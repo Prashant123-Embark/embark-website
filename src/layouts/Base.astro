@@ -1,0 +1,133 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Logo from '../components/Logo.astro';
+import { SITE, SOCIAL } from '../content/site';
+import { ANALYTICS } from '../content/analytics';
+
+interface Crumb { name: string; href: string }
+interface Props {
+  title: string; description: string; headerTheme?: 'light' | 'dark';
+  ogImage?: string; schema?: object[]; crumbs?: Crumb[]; noindex?: boolean;
+}
+const { title, description, headerTheme = 'light', ogImage = '/og-default.jpg', schema = [], crumbs, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const og = new URL(ogImage, SITE.url).href;
+
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#organization`,
+  name: SITE.name, legalName: SITE.legalName, url: SITE.url, logo: `${SITE.url}/embark-logo-purple.png`,
+  email: SITE.email, telephone: SITE.phone, slogan: SITE.strapline, description: `${SITE.name}, ${SITE.descriptor}. ${SITE.proposition}`, areaServed: ['AE', 'SA'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
+  sameAs: SOCIAL.map(x => x.href).filter(Boolean),
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { '@id': `${SITE.url}/#organization` } };
+const webpage = { '@context': 'https://schema.org', '@type': 'WebPage', url: canonical, name: title, description, isPartOf: { '@id': `${SITE.url}/#website` } };
+const bc = crumbs && crumbs.length ? [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, SITE.url).href })),
+}] : [];
+const ld = [org, website, webpage, ...bc, ...schema];
+const gtm = ANALYTICS.gtmId, ga = ANALYTICS.ga4Id;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <meta name="theme-color" content="#090422" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Embark" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {ANALYTICS.searchConsoleVerification && <meta name="google-site-verification" content={ANALYTICS.searchConsoleVerification} />}
+  <script is:inline>
+    (function () {
+      var r = document.documentElement; r.classList.add('js');
+      try {
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!still) {
+          r.classList.add('has-particles');
+          if (!sessionStorage.getItem('embark-intro')) { r.classList.add('intro-on'); sessionStorage.setItem('embark-intro', '1'); }
+          else if (sessionStorage.getItem('embark-nav')) r.classList.add('nav-in');
+        }
+        sessionStorage.removeItem('embark-nav');
+      } catch (e) {}
+    })();
+  </script>
+  {ld.map(s => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  <script is:inline define:vars={{ gtm, ga }}>
+    // Analytics loads only when an ID is configured AND the visitor has accepted analytics cookies.
+    window.dataLayer = window.dataLayer || [];
+    window.embarkTrack = function (event, params) { window.dataLayer.push(Object.assign({ event }, params || {})); };
+    window.embarkLoadAnalytics = function () {
+      if (window.__embarkAnalytics || (!gtm && !ga)) return; window.__embarkAnalytics = true;
+      if (gtm) { window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm; document.head.appendChild(s); }
+      else if (ga) { var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga; document.head.appendChild(g); window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', ga); }
+    };
+    try { if ((gtm || ga) && localStorage.getItem('embark-consent') === 'granted') window.embarkLoadAnalytics(); } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="intro-screen" data-intro aria-hidden="true"><div class="intro-logo"><Logo variant="white" width={280} eager /></div><div class="intro-bar"><span></span></div></div>
+  <canvas class="pcv" data-particles aria-hidden="true"></canvas>
+  <div class="curtain" data-curtain aria-hidden="true"></div>
+  <div class="cursor" data-cursor aria-hidden="true"><i></i><span></span></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header theme={headerTheme} />
+  <main id="main" tabindex="-1"><slot /></main>
+  <Footer />
+  {(gtm || ga) && (
+    <div class="consent" data-consent hidden role="region" aria-label="Cookie preferences">
+      <p>We use analytics cookies to understand how the site is used. They stay off unless you accept.</p>
+      <div class="btns"><button class="btn btn--sm" data-consent-accept>Accept</button><button class="btn btn--sm btn--ghost" data-consent-decline>Decline</button></div>
+    </div>
+  )}
+  <script>
+    import '../scripts/motion';
+    import '../scripts/particles';
+    // Progressive reveal: content is visible without JavaScript or with reduced motion.
+    const els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(el => io.observe(el));
+    } else els.forEach(el => el.classList.add('in'));
+
+    // CTA and outbound tracking hooks (pushed to dataLayer; nothing is sent without analytics consent).
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest('[data-track]') as HTMLElement | null;
+      if (a) (window as any).embarkTrack?.(a.dataset.track, { location: a.dataset.trackLocation || location.pathname, href: a.getAttribute('href') });
+    });
+
+    const c = document.querySelector('[data-consent]') as HTMLElement | null;
+    if (c) {
+      let v: string | null = null; try { v = localStorage.getItem('embark-consent'); } catch {}
+      if (!v) c.hidden = false;
+      const set = (val: string) => { try { localStorage.setItem('embark-consent', val); } catch {} c.hidden = true; if (val === 'granted') (window as any).embarkLoadAnalytics?.(); };
+      c.querySelector('[data-consent-accept]')?.addEventListener('click', () => set('granted'));
+      c.querySelector('[data-consent-decline]')?.addEventListener('click', () => set('denied'));
+    }
+  </script>
+  <style is:global>
+    .consent { position: fixed; z-index: 70; left: var(--s4); right: var(--s4); bottom: var(--s4); max-width: 520px; background: var(--white); color: var(--black); border: 1px solid var(--grey-200); padding: var(--s5); display: grid; gap: var(--s4); box-shadow: 0 10px 30px rgba(20,11,58,.12); }
+    .consent[hidden] { display: none; }
+  </style>
+</body>
+</html>

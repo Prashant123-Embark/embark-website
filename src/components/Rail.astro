@@ -1,0 +1,22 @@
+---
+// Horizontal rail: native scrolling with snap points, drag on desktop, buttons and arrow keys.
+interface Props { label: string; id?: string }
+const { label, id = `rail-${Math.random().toString(36).slice(2, 7)}` } = Astro.props;
+---
+<div class="rail" data-rail>
+  <div class="wrap rail-head">
+    <slot name="head" />
+    <div class="rail-ctl">
+      <button class="rail-btn" type="button" data-rail-prev aria-controls={id}><span class="sr-only">Previous</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="rail-btn" type="button" data-rail-next aria-controls={id}><span class="sr-only">Next</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <ul role="list" class="rail-track" id={id} aria-label={label} tabindex="0" data-rail-track data-lenis-prevent-horizontal><slot /></ul>
+  <div class="rail-bar" aria-hidden="true"><span data-rail-bar></span></div>
+</div>
+<style>
+  .rail-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s5); margin-bottom: clamp(28px, 3.4vw, 48px); }
+  .rail-track { cursor: grab; }
+  .rail-track.is-drag { cursor: grabbing; scroll-snap-type: none; }
+  .rail-track.is-drag :global(a) { pointer-events: none; }
+</style>

@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Close from '../../components/Close.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import LogoMarquee from '../../components/LogoMarquee.astro';
+import { Image } from 'astro:assets';
+import Arrow from '../../components/Arrow.astro';
+import { CASES, servicesForCase } from '../../content/site';
+import { WORK } from '../../content/images';
+const crumbs = [{ name: 'Work', href: '/case-studies/' }];
+const [lead, ...rest] = CASES;
+---
+<Base title="Our work | Embark Growth Partners" description="Work for clients in the UAE, Saudi Arabia and beyond: the business problem, what we did and what changed." crumbs={crumbs}>
+  <PageHero label="Case studies" title="Our work" lead="A selection of work for clients in the UAE, Saudi Arabia and beyond. Every figure comes from the client's own reporting or campaign data." crumbs={crumbs} gesture="arc-midnight-right" size="compact" />
+  <section class="section white" aria-label="Featured case study">
+    <div class="wrap ft">
+      <a class="ft-img" href={`/case-studies/${lead.slug}/`} tabindex="-1" aria-hidden="true"><Image src={WORK[lead.images[0].file]} alt="" widths={[800, 1300, 1800]} sizes="(min-width: 1024px) 60vw, 100vw" /></a>
+      <div class="ft-copy">
+        <p class="label">Featured · {lead.client} · {lead.market}</p>
+        <h2 class="ft-t"><a href={`/case-studies/${lead.slug}/`}>{lead.headline}</a></h2>
+        <p class="ft-s">{lead.summary}</p>
+        <dl class="ft-st">{lead.results.map(r => <div><dd>{r.value}</dd><dt>{r.label}</dt></div>)}</dl>
+        <p class="ft-svc"><span class="label label--muted">Service lines</span> {servicesForCase(lead.slug).map(s => s.name).join(' · ')}</p>
+        <a class="go" href={`/case-studies/${lead.slug}/`}>Read the case study <Arrow /></a>
+      </div>
+    </div>
+  </section>
+  <section class="section--tight white more" aria-label="More case studies">
+    <div class="wrap">
+      <ul role="list" class="grid3 cs" data-stagger>{rest.map(c => <li><CaseCard c={c} /></li>)}</ul>
+    </div>
+  </section>
+  <LogoMarquee />
+  <Close />
+</Base>
+<style>
+  .ft { display: grid; gap: var(--s7); align-items: center; }
+  @media (min-width: 1024px) { .ft { grid-template-columns: 7fr 5fr; gap: var(--s8); } }
+  .ft-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+  .ft-img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .ft-img:hover :global(img) { transform: scale(1.03); }
+  .ft-copy { display: grid; gap: var(--s5); justify-items: start; }
+  .ft-t { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem); font-weight: 440; letter-spacing: -0.04em; line-height: 1.02; }
+  .ft-t a { text-decoration: none; } .ft-t a:hover { color: var(--purple); }
+  .ft-s { font-size: 1.125rem; color: var(--ink-2); }
+  .ft-st { display: grid; grid-template-columns: repeat(3, auto); gap: var(--s6); margin: 0; border-top: 1px solid var(--line-2); padding-top: var(--s4); }
+  .ft-st dd { margin: 0; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); font-weight: 450; letter-spacing: -0.04em; color: var(--purple); }
+  .ft-st dt { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .ft-svc { font-size: .9375rem; }
+  .more { padding-top: 0; padding-bottom: var(--section); }
+  .cs { row-gap: var(--s8); column-gap: var(--s6); }
+</style>

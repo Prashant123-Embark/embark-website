@@ -1,0 +1,164 @@
+{
+ "keypoints": [
+  "There is no single right first channel. It depends on your margins, your category and how much control you need.",
+  "Marketplaces give reach quickly but you compete on the same page as every alternative.",
+  "Your own site gives you customer data and control, but you have to bring every visitor yourself."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "text": "Most brands arriving in the UAE ask the same question early: should we launch on Amazon.ae, on Noon, on our own site or through a retailer? The honest answer is that each channel does a different job, and the right first choice depends on what you need most in year one."
+  },
+  {
+   "t": "p",
+   "text": "The question matters more than it first appears. Your first channel shapes your margins, because each one takes a different share of the price. It shapes your data, because some channels tell you who your customers are and others tell you almost nothing. And it shapes how shoppers see you, because a brand discovered in a premium pharmacy feels different from one discovered on a crowded search results page next to cheaper alternatives."
+  },
+  {
+   "t": "chart",
+   "kind": "compare",
+   "title": "What each channel gives you in year one",
+   "note": "Our view, based on launches we have run. Not measured data.",
+   "cols": [
+    "Channel",
+    "Speed to first sale",
+    "Control of brand",
+    "Customer data",
+    "Margin pressure"
+   ],
+   "rows": [
+    [
+     "Amazon.ae",
+     "Fast",
+     "Limited",
+     "Limited",
+     "High"
+    ],
+    [
+     "Noon",
+     "Fast",
+     "Limited",
+     "Limited",
+     "High"
+    ],
+    [
+     "Your own site",
+     "Slower",
+     "Full",
+     "Full",
+     "Lower"
+    ],
+    [
+     "Retail via a distributor",
+     "Slowest",
+     "Shared",
+     "Very little",
+     "Highest"
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Start with the job, not the channel"
+  },
+  {
+   "t": "p",
+   "text": "If you need proof of demand quickly, a marketplace can show you within weeks whether shoppers will buy at your price. If you need to build a brand that can charge a premium, your own site lets you control how the product is presented and keeps the customer relationship. If you need volume and shelf presence, retail matters, but distributors will want evidence first."
+  },
+  {
+   "t": "p",
+   "text": "Writing down the single most important thing you need from the first twelve months makes the choice much easier. Most brands want all three at once, which is exactly how they end up spread across every channel with too little support in any of them."
+  },
+  {
+   "t": "p",
+   "text": "Consider a typical situation. A skincare brand with a strong following at home wants to enter the UAE. If its priority is to learn whether shoppers here will pay its price, a small marketplace listing with a few hero products will answer that quickly. If its priority is to hold a premium position, launching on its own site with carefully chosen creators may matter more than early volume. Same brand, different first channel, because the job is different."
+  },
+  {
+   "t": "h2",
+   "text": "Marketplaces: reach with strings attached"
+  },
+  {
+   "t": "p",
+   "text": "Amazon.ae and Noon are where many UAE shoppers begin a product search, and in Saudi Arabia they play a similar role alongside other local platforms. That makes them a fast route to first sales. The infrastructure is there: payments, delivery and in many cases fulfilment are handled for you, and shoppers already trust the checkout."
+  },
+  {
+   "t": "p",
+   "text": "The trade-off is that you are on the same page as every alternative. Shoppers compare price, ratings and delivery speed in seconds. A new brand with no reviews starts at a disadvantage, and marketplace advertising is usually needed to be seen at all. Fees, advertising and the pressure to discount during events such as White Friday can take a large share of the price. You also learn relatively little about who your customers are, which limits what you can do to win them back."
+  },
+  {
+   "t": "p",
+   "text": "Amazon.ae and Noon are not identical. Their audiences, category strengths, fee structures, advertising tools and fulfilment options differ, and they change over time. Check the current terms for your category on each before deciding, and look at which competitors sell where and how they are reviewed."
+  },
+  {
+   "t": "h2",
+   "text": "Your own site: control, but you bring the traffic"
+  },
+  {
+   "t": "p",
+   "text": "Your own site gives you full control over how the product is presented, how it is priced and what the customer experience feels like. You own the customer data, so you can build an email or messaging list, understand repeat purchase and run your own offers. For brands that plan to charge a premium, this matters a great deal."
+  },
+  {
+   "t": "p",
+   "text": "The catch is that no one arrives by accident. Every visitor has to be won through paid social, search, creators or partnerships, and that cost can be significant in the early months. You also need to handle payments, delivery, returns and customer service in a way that meets local expectations, including Arabic content, cash on delivery where shoppers expect it, and delivery times that compare well with the marketplaces."
+  },
+  {
+   "t": "h2",
+   "text": "Retail: volume, once you have earned it"
+  },
+  {
+   "t": "p",
+   "text": "Supermarkets, pharmacies and specialist stores still matter enormously in the Gulf, especially for categories where shoppers want to see and touch the product. But retail is usually the slowest route and the one with the most margin taken out along the way, because the distributor and the retailer each need their share. Distributors also tend to ask what demand already exists and who will pay to build more. A brand that can show sales and reviews from a marketplace or its own site is in a much stronger position."
+  },
+  {
+   "t": "chart",
+   "kind": "flow",
+   "title": "A simple way to decide",
+   "note": "A decision guide, not a rule.",
+   "steps": [
+    {
+     "label": "Do you need proof of demand fast?",
+     "text": "Start on a marketplace with a small range."
+    },
+    {
+     "label": "Do you need to protect price and brand?",
+     "text": "Lead with your own site, and list selectively."
+    },
+    {
+     "label": "Do you need shelf presence?",
+     "text": "Build demand first, then take it to distributors."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "What usually goes wrong"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Listing the full range everywhere at once, with too few reviews to rank anywhere.",
+    "Pricing for the marketplace and then finding there is no margin left for advertising.",
+    "Treating Arabic listings as a translation rather than a sales page."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A fourth mistake is quieter: inconsistent pricing across channels. If the same product is noticeably cheaper on one marketplace than on your own site or in store, shoppers will find it, and retail partners will notice too. Decide your price architecture before you list, not after the first promotion."
+  },
+  {
+   "t": "quote",
+   "text": "Pick the channel that answers your most urgent question. Add the others when you have the evidence."
+  },
+  {
+   "t": "h2",
+   "text": "Where to start"
+  },
+  {
+   "t": "p",
+   "text": "Begin by answering three questions honestly. What do we most need to learn or prove in year one? How much margin can we give away and still fund marketing? How much does controlling the brand experience matter in our category? Then choose one lead channel, launch a focused range of your strongest products, and set clear measures for the first few months, such as cost per sale, conversion rate, reviews and repeat purchase."
+  },
+  {
+   "t": "p",
+   "text": "Add the next channel when the first one has given you evidence, not when a competitor appears there. If you want help weighing the options for your category, we are happy to talk."
+  }
+ ]
+}

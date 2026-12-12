@@ -1,0 +1,173 @@
+{
+  "keypoints": [
+    "Flat sales usually have one main cause: channel, price, message or repeat purchase.",
+    "Find the cause before changing everything at once.",
+    "A short diagnostic and a focused test are cheaper than a full relaunch."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "text": "A familiar story: a brand launches in the UAE, the first months go well, and then sales level off. The team tries more advertising, a new agency or a discount, and nothing changes much. Usually, that is because the real cause has not been identified."
+    },
+    {
+      "t": "p",
+      "text": "Early growth is often easier than it looks. The first customers are the ones already looking for you: people who knew the brand from abroad, early adopters who try anything new, and shoppers in the one channel where you happened to launch. They arrive at a low cost and buy readily. When they have all bought, growth depends on persuading people who were never looking, and that is a different job."
+    },
+    {
+      "t": "h2",
+      "text": "Start by separating new and returning customers"
+    },
+    {
+      "t": "p",
+      "text": "Total sales hide the story. A flat line can mean steady new customers who never return, or loyal customers with no one new joining them. Each has a different cause and a different fix. The simplest first step is to split revenue into first orders and repeat orders, month by month, for each channel. Most brands have this data somewhere, across their own site, marketplace dashboards and distributor reports, even if nobody has put it together."
+    },
+    {
+      "t": "chart",
+      "kind": "matrix",
+      "title": "Where to look first",
+      "note": "A diagnostic framework. Positions are illustrative.",
+      "x": [
+        "Few new customers",
+        "Many new customers"
+      ],
+      "y": [
+        "Few come back",
+        "Many come back"
+      ],
+      "items": [
+        {
+          "label": "Reach or channel problem",
+          "x": 0.25,
+          "y": 0.75
+        },
+        {
+          "label": "Product, price or experience problem",
+          "x": 0.75,
+          "y": 0.25
+        },
+        {
+          "label": "Both: revisit the plan",
+          "x": 0.25,
+          "y": 0.25
+        },
+        {
+          "label": "Healthy: scale carefully",
+          "x": 0.75,
+          "y": 0.75
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "If people who try you keep coming back but too few are trying, the product is working and the problem is reach. If plenty are trying but few return, spending more to bring in new customers will only fill a leaking bucket. If both are weak, the original plan needs a harder look before any more budget goes in."
+    },
+    {
+      "t": "h2",
+      "text": "The usual causes"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "The channel has run out of easy customers, and the next ones cost more.",
+        "The price was right for early adopters but not for the wider market.",
+        "The message was translated rather than written for this market.",
+        "Customers buy once but are never given a reason to come back."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Channel saturation is common for brands that launched on a single marketplace or a single social platform. The first audience responds well, and then the cost of reaching each additional customer climbs. Signs include rising cost per order with stable conversion rates, and the same audiences being shown the same ads again and again. The answer is usually a new channel or a new audience, not more of the same."
+    },
+    {
+      "t": "p",
+      "text": "Price problems tend to show up as good interest and weak conversion. People visit, add to basket and leave, or they only buy during promotions. Early adopters may have accepted a premium that the wider market will not, especially once comparable products appear alongside you on Amazon.ae or Noon. Discounting to fix this often trains shoppers to wait for the next sale."
+    },
+    {
+      "t": "p",
+      "text": "Message problems are harder to see. The ads run, the numbers are acceptable, but nothing really lands. This often happens when the campaign was built for the home market and adapted afterwards. The references, tone and reasons to buy may not match what shoppers in Dubai, Abu Dhabi or Riyadh care about, and Arabic content written as a translation tends to read flat."
+    },
+    {
+      "t": "p",
+      "text": "Repeat purchase problems are the most overlooked. Many brands invest heavily in the first sale and then do very little after it. There is no follow-up, no reason to return, no reminder when the product is likely to run out, and no subscription or bundle that makes the second order easy."
+    },
+    {
+      "t": "quote",
+      "text": "Before you change everything, find the one thing that is actually wrong."
+    },
+    {
+      "t": "h2",
+      "text": "Why the usual fixes fail"
+    },
+    {
+      "t": "p",
+      "text": "Each cause has a different fix. Spending more on advertising helps with the first, and makes the others worse. A new agency often brings a new campaign but the same assumptions. A discount lifts sales for a few weeks and can hurt the price position for much longer. A full relaunch changes so much at once that, even if results improve, nobody knows why."
+    },
+    {
+      "t": "chart",
+      "kind": "compare",
+      "title": "Matching the fix to the cause",
+      "note": "A diagnostic guide. Most brands have one main cause and one or two smaller ones.",
+      "cols": [
+        "Cause",
+        "What you tend to see",
+        "Where to act first"
+      ],
+      "rows": [
+        [
+          "Channel saturation",
+          "Rising cost per new customer",
+          "Test a new channel or audience"
+        ],
+        [
+          "Price",
+          "Interest without conversion, sales only on promotion",
+          "Test price points and pack sizes"
+        ],
+        [
+          "Message",
+          "Acceptable numbers, weak response",
+          "Rewrite for the market and test against current copy"
+        ],
+        [
+          "Repeat purchase",
+          "Steady first orders, few second orders",
+          "Build follow-up, bundles and reminders"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "A short diagnostic, then one focused test"
+    },
+    {
+      "t": "p",
+      "text": "That is why we start established clients with a diagnostic rather than a new campaign. In practice it covers a few weeks, not months. It brings together sales by channel, new and repeat customers, pricing against the products shoppers compare you with, the messages and creative that have run, and the customer experience from first ad to second order. Talking to a handful of customers, and to people who bought once and stopped, is often the most revealing part."
+    },
+    {
+      "t": "p",
+      "text": "The output should be one main hypothesis and a test to check it. If the cause is price, test a different price or pack size in one channel. If it is the message, run newly written copy against the current version. If it is repeat purchase, build a simple follow-up programme for one product and compare it with customers who do not receive it. Keep the test small enough to be cheap and clear enough to give a decision."
+    },
+    {
+      "t": "h2",
+      "text": "Questions to ask your team this month"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "What share of this month's revenue came from customers buying for the first time?",
+        "Of last quarter's new customers, how many have bought again?",
+        "Has our cost to win a new customer risen, and in which channel?",
+        "Do we sell at full price, or mostly on promotion?",
+        "Was our Arabic content written for the market or translated from English?"
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Where to start"
+    },
+    {
+      "t": "p",
+      "text": "Pull the new and repeat customer split for the last twelve months, by channel. Place yourself on the matrix above. Agree on the one cause that seems most likely, and design a test that will confirm or rule it out within a few weeks. Only once you know what is wrong should you decide how much to spend fixing it. If an outside view would help, we are happy to look at the numbers with you."
+    }
+  ]
+}

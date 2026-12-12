@@ -1,0 +1,28 @@
+---
+import FluidShape from './FluidShape.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { label?: string; title: string; lead?: string; crumbs?: { name: string; href: string }[]; gesture?: string; size?: 'tall' | 'compact' }
+const { label, title, lead, crumbs, gesture = 'arc-midnight-right', size = 'tall' } = Astro.props;
+---
+<section class:list={['ph', `ph--${size}`]} data-hero aria-labelledby="ph-title">
+  <FluidShape gesture={`l-${gesture}`} class="ph-shape" pos="100% 50%" intro eager />
+  <div class="wrap ph-in">
+    <div data-hero-fade>{crumbs && <Breadcrumbs items={crumbs} />}</div>
+    <div class="ph-main">
+      {label && <p class="label" data-hero-fade>{label}</p>}
+      <h1 id="ph-title" class="display ph-title" data-hero-split set:html={title} />
+      {lead && <p class="lead" data-hero-fade>{lead}</p>}
+      <slot />
+    </div>
+  </div>
+</section>
+<style>
+  .ph { position: relative; display: flex; overflow: hidden; }
+  .ph--tall { min-height: clamp(560px, 82svh, 860px); }
+  .ph--compact { min-height: clamp(440px, 60svh, 620px); }
+  .ph :global(.ph-shape) { right: 0; top: 0; bottom: 0; width: 52%; }
+  @media (max-width: 899px) { .ph :global(.ph-shape) { width: 100%; top: auto; height: 46%; opacity: .7; } }
+  .ph-in { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s8); padding-top: calc(var(--header-h) + 24px); padding-bottom: clamp(48px, 6vw, 96px); }
+  .ph-main { display: grid; gap: var(--s5); justify-items: start; max-width: 680px; }
+  .ph-title { max-width: 18ch; }
+</style>

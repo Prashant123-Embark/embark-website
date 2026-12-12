@@ -1,0 +1,433 @@
+// Insights. Perspectives are drafts written from the 2027 business plan for Faisal's review.
+// They make no client or performance claims. Approve before launch.
+export type Chart =
+  | { t: 'chart'; kind: 'compare'; title: string; note: string; cols: string[]; rows: string[][] }
+  | { t: 'chart'; kind: 'flow'; title: string; note: string; steps: { label: string; text: string }[] }
+  | { t: 'chart'; kind: 'bars'; title: string; note: string; illustrative: true; unit?: string; bars: [string, number][] }
+  | { t: 'chart'; kind: 'matrix'; title: string; note: string; x: [string, string]; y: [string, string]; items: { label: string; x: number; y: number }[] };
+export type Block = { t: 'p' | 'h2' | 'quote'; text: string } | { t: 'ul'; items: string[] } | Chart;
+export type Perspective = {
+  slug: string; title: string; dek: string; tag: string; date: string; read: string;
+  fluid: string; author: string; metaTitle: string; metaDescription: string; body: Block[];
+  topic?: string; keypoints?: string[];
+};
+
+export const REPORT = {
+  slug: 'gcc-brand-entry-report', name: 'GCC Brand Entry Report',
+  line: 'Our annual report on brands entering the Gulf: who entered, which categories grew, what advertising cost and what worked.',
+  status: 'Launching March 2027',
+  points: ['Who entered the market', 'Which categories grew', 'What advertising cost', 'What worked'],
+  dek: 'Every year, brands arrive in the UAE and Saudi Arabia with a licence, a product and a plan. Very few share what happened next.',
+  date: '2026-12-11', read: '5 min read', author: 'Embark',
+  keypoints: ['Most of what separates a lasting launch from an expensive one is never written down.', 'The report answers four questions: who entered, which categories grew, what advertising cost and what worked.', 'The first edition is published in March 2027. Register to read the full preview and receive the report.'],
+  // Shown to everyone. The gate sits after these blocks.
+  open: [
+    { t: 'p', text: 'Every year, international brands arrive in the UAE and Saudi Arabia with a licence, a product and a plan. Some build a business that lasts. Others spend their first-year budget and leave quietly. Most of what separates the two is never written down.' },
+    { t: 'p', text: 'The GCC Brand Entry Report is our attempt to write it down. It looks at the brands that entered the Gulf over the past year and asks four plain questions about what happened to them.' },
+    { t: 'chart', kind: 'flow', title: 'The four questions the report answers', note: 'The structure of the report.', steps: [{ label: 'Who entered', text: 'Categories, home markets and the route in.' }, { label: 'What grew', text: 'Where demand rose, held or slowed.' }, { label: 'What it cost', text: 'How media and creator costs moved.' }, { label: 'What worked', text: 'The launch choices that paid back.' }] },
+    { t: 'h2', text: 'Why we are publishing it' },
+    { t: 'p', text: 'Most entry decisions in the region are made on desk research, on what a distributor says, or on what worked in another country. Each has its place. None of them tells you what is happening in this market now, and that is the gap the report is meant to close.' },
+  ] as Block[],
+  // Shown after the reader registers.
+  gated: [
+    { t: 'h2', text: 'Who entered the market' },
+    { t: 'p', text: 'The first section maps the brands that entered the UAE and Saudi Arabia during the year: which categories they came from, which market they started in, and whether they went in through a distributor, a marketplace, their own online store or retail.' },
+    { t: 'h2', text: 'Which categories grew' },
+    { t: 'p', text: 'The second section looks at demand. It shows the categories where interest and spending rose, the ones that held steady and the ones that slowed, and how the picture differed between the UAE and Saudi Arabia.' },
+    { t: 'h2', text: 'What advertising cost' },
+    { t: 'p', text: 'The third section tracks the cost of being seen. It follows media and creator costs across the year, including the seasonal moments that shape budgets here, such as Ramadan, Eid, White Friday and back to school.' },
+    { t: 'h2', text: 'What worked' },
+    { t: 'p', text: 'The last section is the practical one. It sets out the launch choices that paid back and the ones that did not, written so that a brand team can lift them straight into its own plan.' },
+    { t: 'quote', text: 'Entry decisions should rest on what is happening in this market now.' },
+    { t: 'h2', text: 'How the report is built' },
+    { t: 'p', text: 'The report draws on the same sources we use in client work: research from established market research firms, digital and marketplace data, and results from the major media platforms. No client is named or can be identified in the report.' },
+    { t: 'h2', text: 'What you will receive' },
+    { t: 'p', text: 'The full GCC Brand Entry Report, sent to your inbox when it is published in March 2027.' },
+  ] as Block[],
+};
+
+export const PULSE = {
+  slug: 'consumer-pulse', name: 'GCC Consumer Pulse',
+  line: 'A monthly one-page note on seasonal moments, marketplace trends and advertising costs in the UAE and Saudi Arabia.',
+  status: 'Monthly, from 2027',
+};
+
+export const PERSPECTIVES: Perspective[] = [
+  {
+    slug: 'entering-the-gulf-on-evidence',
+    title: 'Entering the Gulf on evidence, not guesswork',
+    dek: 'A licence tells you that you can trade here. It does not tell you who will buy.',
+    tag: 'Market entry', topic: 'Market entry', keypoints: ['A licence lets you trade. It does not tell you who will buy.', 'Six commercial questions should be answered before stock, distributors or budgets are committed.', 'Desk research is the start. Evidence from the market itself turns a plan into a decision.'], date: '2026-12-01', read: '4 min read', fluid: 'l-arc-midnight', author: 'Faisal Contractor, Founder & CEO',
+    metaTitle: 'Entering the Gulf on evidence, not guesswork | Embark',
+    metaDescription: 'Why international consumer brands should answer the commercial questions before they commit stock, distributors or launch budgets in the UAE and Saudi Arabia.',
+    body: [
+      { t: 'p', text: 'Every week, international brands arrive in the UAE. Company setup firms handle the licence, the bank account and the visas. Regulatory consultants register the products. Agencies are ready to run campaigns. And yet the most expensive question is often the one nobody owns.' },
+      { t: 'quote', text: 'Will this sell here, to whom, at what price, and through which channel?' },
+      { t: 'p', text: 'That decision is where most of the money gets wasted. A brand signs a distributor before it knows whether shoppers want the product. It opens on a marketplace because a competitor did. It translates its home-market campaign and wonders why it does not land.' },
+      { t: 'h2', text: 'Six questions before the first dirham' },
+      { t: 'ul', items: [
+        'Is there demand, and how big is it?',
+        'Who will buy, and what moment triggers the purchase?',
+        'How do we win against the brands already here?',
+        'What do we charge, and how do we say it in English and Arabic?',
+        'Which channel do we open first?',
+        'What will it cost, and what comes back?',
+      ] },
+      { t: 'p', text: 'None of these are new questions. What is different now is how quickly they can be answered. Research that used to take months can be done in days. That frees the time for the part that still needs people: judgement, and evidence gathered in the market itself.' },
+      { t: 'h2', text: 'Desk research is the start, not the end' },
+      { t: 'p', text: 'Anyone can now produce a market overview in an afternoon. What cannot be produced from a desk is what a retail buyer says in a meeting, what a store shelf looks like on a Thursday evening, or what a shopper in Riyadh actually clicks on. That first-hand evidence is what turns a plan into a decision.' },
+    ],
+  },
+  {
+    slug: 'test-before-you-ship',
+    title: 'Test demand before you ship stock',
+    dek: 'Real ads and real shoppers give you numbers no forecast can.',
+    tag: 'Demand', topic: 'Demand and pricing', keypoints: ['Most market entries are planned on a forecast built from borrowed assumptions.', 'A live test with real shoppers shows costs, messages, prices and audiences that work here.', 'A good test ends in a clear decision: go, adapt or stop.'], date: '2026-11-17', read: '3 min read', fluid: 'l-drift-purple', author: 'Embark',
+    metaTitle: 'Test demand before you ship stock | Embark',
+    metaDescription: 'How a live demand test in the UAE or Saudi Arabia turns an opinion about demand into evidence before a brand commits.',
+    body: [
+      { t: 'p', text: 'Most brands enter a new market on a forecast. The forecast is built on assumptions, and the assumptions are usually borrowed from somewhere else. It is the most reasonable guess available, and it is still a guess.' },
+      { t: 'p', text: 'There is a cheaper way to find out. Put the brand in front of real shoppers in the UAE or Saudi Arabia, on a test landing page or a marketplace listing, and measure what they do.' },
+      { t: 'h2', text: 'What a live test tells you' },
+      { t: 'ul', items: [
+        'What it really costs to win a click, a sign-up and a sale here',
+        'Which messages work, in English and in Arabic',
+        'Which price points convert',
+        'Which audiences respond, and which do not',
+      ] },
+      { t: 'p', text: 'A good test ends in a clear decision: go, adapt or stop. Whichever it is, the brand walks into its distributor meetings and budget conversations with numbers from this market, not hopes from another.' },
+      { t: 'quote', text: 'An opinion about demand is cheap. Evidence is not much more expensive.' },
+    ],
+  },
+  {
+    slug: 'saudi-is-not-a-bigger-uae',
+    title: 'Saudi Arabia is not a bigger UAE',
+    dek: 'What works in Dubai does not automatically work in Riyadh.',
+    tag: 'Saudi Arabia', topic: 'Market entry', keypoints: ['What works in Dubai will not automatically work in Riyadh.', 'The customer, the geography and the message all change.', 'Keep what is proven, change what is local and test what is uncertain.'], date: '2026-11-03', read: '4 min read', fluid: 'l-fold-purple', author: 'Embark',
+    metaTitle: 'Saudi Arabia is not a bigger UAE | Embark',
+    metaDescription: 'Why brands expanding from the UAE to Saudi Arabia should plan for a different customer, different channels and different cues.',
+    body: [
+      { t: 'p', text: 'For many brands, Saudi Arabia is the obvious next step after the UAE. It is a large market, its consumers are optimistic about spending, and it is no longer a test market for multinationals. The temptation is to lift what worked in Dubai and run it again.' },
+      { t: 'h2', text: 'Three things that change' },
+      { t: 'ul', items: [
+        'The customer: how shoppers discover, compare and decide is different, and so are the cultural cues that build trust.',
+        'The geography: Riyadh or Jeddah first is a real strategic choice, with different partners and different costs.',
+        'The message: the brand may stay the same while the story, the creators and the language need to change.',
+      ] },
+      { t: 'p', text: 'None of this means starting from zero. A brand that has learned what sells in the UAE has a head start. The work is to decide what to keep, what to change and what to test before the spend.' },
+      { t: 'quote', text: 'Keep what is proven. Change what is local. Test what is uncertain.' },
+    ],
+  },
+  {
+    slug: 'choosing-your-first-channel',
+    title: 'Amazon.ae, Noon or your own site: choosing your first channel',
+    dek: 'The first channel shapes your margins, your data and how shoppers see you.',
+    tag: 'Channels', topic: 'Channels and launch', date: '2026-10-20', read: '5 min read', fluid: 'l-loop-midnight', author: 'Embark',
+    metaTitle: 'Choosing your first channel in the UAE | Embark',
+    metaDescription: 'How consumer brands should choose between Amazon.ae, Noon, their own site and retail when entering the UAE or Saudi Arabia.',
+    keypoints: ['There is no single right first channel. It depends on your margins, your category and how much control you need.', 'Marketplaces give reach quickly but you compete on the same page as every alternative.', 'Your own site gives you customer data and control, but you have to bring every visitor yourself.'],
+    body: [
+      { t: 'p', text: 'Most brands arriving in the UAE ask the same question early: should we launch on Amazon.ae, on Noon, on our own site or through a retailer? The honest answer is that each channel does a different job, and the right first choice depends on what you need most in year one.' },
+      { t: 'chart', kind: 'compare', title: 'What each channel gives you in year one', note: 'Our view, based on launches we have run. Not measured data.', cols: ['Channel', 'Speed to first sale', 'Control of brand', 'Customer data', 'Margin pressure'], rows: [['Amazon.ae', 'Fast', 'Limited', 'Limited', 'High'], ['Noon', 'Fast', 'Limited', 'Limited', 'High'], ['Your own site', 'Slower', 'Full', 'Full', 'Lower'], ['Retail via a distributor', 'Slowest', 'Shared', 'Very little', 'Highest']] },
+      { t: 'h2', text: 'Start with the job, not the channel' },
+      { t: 'p', text: 'If you need proof of demand quickly, a marketplace can show you within weeks whether shoppers will buy at your price. If you need to build a brand that can charge a premium, your own site lets you control how the product is presented and keeps the customer relationship. If you need volume and shelf presence, retail matters, but distributors will want evidence first.' },
+      { t: 'chart', kind: 'flow', title: 'A simple way to decide', note: 'A decision guide, not a rule.', steps: [{ label: 'Do you need proof of demand fast?', text: 'Start on a marketplace with a small range.' }, { label: 'Do you need to protect price and brand?', text: 'Lead with your own site, and list selectively.' }, { label: 'Do you need shelf presence?', text: 'Build demand first, then take it to distributors.' }] },
+      { t: 'h2', text: 'What usually goes wrong' },
+      { t: 'ul', items: ['Listing the full range everywhere at once, with too few reviews to rank anywhere.', 'Pricing for the marketplace and then finding there is no margin left for advertising.', 'Treating Arabic listings as a translation rather than a sales page.'] },
+      { t: 'quote', text: 'Pick the channel that answers your most urgent question. Add the others when you have the evidence.' },
+    ],
+  },
+  {
+    slug: 'what-distributors-want',
+    title: 'What a distributor wants to see before saying yes',
+    dek: 'A sample and a price list are not enough. Evidence of demand changes the conversation.',
+    tag: 'Distribution', topic: 'Market entry', date: '2026-10-06', read: '4 min read', fluid: 'l-arc-midnight-right', author: 'Embark',
+    metaTitle: 'What a UAE distributor wants to see | Embark',
+    metaDescription: 'What distributors and retailers in the UAE and Saudi Arabia look for before taking on a new consumer brand.',
+    keypoints: ['Distributors are taking a risk on every new line. Your job is to reduce it.', 'Evidence that shoppers here want the product is more persuasive than success at home.', 'Come with a plan for demand, not just a product.'],
+    body: [
+      { t: 'p', text: 'Trade shows bring many brands to the region with a stack of distributor business cards. The follow-up meetings often end in the same place: interest, but no commitment. From the distributor’s side, that is reasonable. Shelf space, warehouse space and sales time are limited, and every new line is a bet.' },
+      { t: 'h2', text: 'What they are really asking' },
+      { t: 'ul', items: ['Will shoppers here buy this, and at what price?', 'Who will create the demand: the brand, the distributor or the retailer?', 'What marketing support comes with the product?', 'How quickly will it sell through?'] },
+      { t: 'chart', kind: 'flow', title: 'Turning interest into a listing', note: 'The sequence we recommend to brands.', steps: [{ label: 'Test', text: 'Run a short live test with real shoppers.' }, { label: 'Show', text: 'Take the results to distributors: cost per sale, best messages, best price.' }, { label: 'Plan', text: 'Agree a launch plan and who pays for demand.' }, { label: 'List', text: 'Launch with marketing already planned.' }] },
+      { t: 'p', text: 'A brand that walks in with numbers from this market, rather than numbers from home, is asking the distributor to take a much smaller risk. That usually shows up in better terms and faster decisions.' },
+      { t: 'quote', text: 'Do not ask a distributor to believe in your product. Show them that shoppers already do.' },
+    ],
+  },
+  {
+    slug: 'pricing-from-the-shelf',
+    title: 'Pricing for the Gulf: start from the shelf, not the spreadsheet',
+    dek: 'Your home price plus costs is rarely the price shoppers here will pay.',
+    tag: 'Pricing', topic: 'Demand and pricing', date: '2026-09-22', read: '4 min read', fluid: 'l-drift-midnight', author: 'Embark',
+    metaTitle: 'Pricing a consumer brand for the UAE and Saudi Arabia | Embark',
+    metaDescription: 'Why consumer brands should set prices in the UAE and Saudi Arabia from the shelf and the shopper, not from home-market costs.',
+    keypoints: ['Build the price from what is already on the shelf and the marketplace page.', 'Work backwards to check the margin survives every party in the chain.', 'Test two or three price points before you print packaging.'],
+    body: [
+      { t: 'p', text: 'Many brands set their Gulf price by taking the home price, adding freight, duty and distributor margin, and seeing what comes out. The result often sits well above the products shoppers are comparing it with, or leaves nothing for marketing.' },
+      { t: 'h2', text: 'Work from the shelf backwards' },
+      { t: 'p', text: 'Start with what shoppers see: the prices of the brands next to you in store and on Amazon.ae and Noon, and where you want to sit among them. Then work backwards through retailer margin, distributor margin, marketplace fees, freight and duty to see what is left for you and for advertising.' },
+      { t: 'chart', kind: 'bars', title: 'How a shelf price can be divided', note: 'Illustrative only. These are not real figures and every category is different.', illustrative: true, unit: '%', bars: [['Retailer or marketplace', 30], ['Distributor', 20], ['Freight, duty and storage', 12], ['Marketing', 15], ['Brand margin', 23]] },
+      { t: 'h2', text: 'Then test it' },
+      { t: 'p', text: 'A short live test with two or three price points tells you more than any model. You see what shoppers actually do, and you can set the price with evidence before committing to packaging and stock.' },
+      { t: 'quote', text: 'The right price is the one shoppers here will pay and that still leaves you money to grow.' },
+    ],
+  },
+  {
+    slug: 'ramadan-is-not-one-campaign',
+    title: 'Ramadan is not one campaign',
+    dek: 'The month has a rhythm. Plans that treat it as a single burst miss most of it.',
+    tag: 'Seasonality', topic: 'Growth', date: '2026-09-08', read: '4 min read', fluid: 'l-loop-midnight-right', author: 'Embark',
+    metaTitle: 'Planning for Ramadan in the UAE and Saudi Arabia | Embark',
+    metaDescription: 'How brands and charities should plan Ramadan as a season with distinct phases, rather than one campaign.',
+    keypoints: ['Behaviour changes across the weeks before, during and after Ramadan.', 'Messages, timing and offers should change with it.', 'Each year’s plan should be built on what last year showed.'],
+    body: [
+      { t: 'p', text: 'For many categories, and for charities, Ramadan is the most important period of the year. Yet many plans still treat it as one campaign with one message, launched at the start of the month and left to run.' },
+      { t: 'chart', kind: 'flow', title: 'The phases we plan for', note: 'A planning framework. Timing varies by category.', steps: [{ label: 'Before', text: 'Preparation and planning purchases. Shoppers stock up and plan gifts.' }, { label: 'Early weeks', text: 'New routines settle. Evening viewing and shopping patterns shift.' }, { label: 'Final ten nights', text: 'For giving in particular, a period of especially high intent.' }, { label: 'Eid', text: 'Gifting, new clothes, family occasions and travel.' }] },
+      { t: 'h2', text: 'What changes between phases' },
+      { t: 'ul', items: ['When people are online and shopping during the day and night.', 'Which messages feel appropriate, and which do not.', 'What people are buying for: the household, guests, gifts or giving.'] },
+      { t: 'p', text: 'The brands that do best treat each Ramadan as a chance to learn. They record what worked by week, by message and by audience, and build the next year’s plan from it rather than from scratch.' },
+      { t: 'quote', text: 'Plan Ramadan as a season. Learn from it as a season.' },
+    ],
+  },
+  {
+    slug: 'why-sales-flatten-after-year-one',
+    title: 'Why sales flatten after year one in the UAE',
+    dek: 'Early growth often comes from the easy customers. Then the real work starts.',
+    tag: 'Growth', topic: 'Growth', date: '2026-08-25', read: '5 min read', fluid: 'l-fold-purple-right', author: 'Embark',
+    metaTitle: 'Why sales flatten after the first year | Embark',
+    metaDescription: 'Common reasons consumer brands see sales flatten after their first year in the UAE, and how to find out which one applies.',
+    keypoints: ['Flat sales usually have one main cause: channel, price, message or repeat purchase.', 'Find the cause before changing everything at once.', 'A short diagnostic and a focused test are cheaper than a full relaunch.'],
+    body: [
+      { t: 'p', text: 'A familiar story: a brand launches in the UAE, the first months go well, and then sales level off. The team tries more advertising, a new agency or a discount, and nothing changes much. Usually, that is because the real cause has not been identified.' },
+      { t: 'chart', kind: 'matrix', title: 'Where to look first', note: 'A diagnostic framework. Positions are illustrative.', x: ['Few new customers', 'Many new customers'], y: ['Few come back', 'Many come back'], items: [{ label: 'Reach or channel problem', x: 0.25, y: 0.75 }, { label: 'Product, price or experience problem', x: 0.75, y: 0.25 }, { label: 'Both: revisit the plan', x: 0.25, y: 0.25 }, { label: 'Healthy: scale carefully', x: 0.75, y: 0.75 }] },
+      { t: 'h2', text: 'The usual causes' },
+      { t: 'ul', items: ['The channel has run out of easy customers, and the next ones cost more.', 'The price was right for early adopters but not for the wider market.', 'The message was translated rather than written for this market.', 'Customers buy once but are never given a reason to come back.'] },
+      { t: 'p', text: 'Each cause has a different fix. Spending more on advertising helps with the first, and makes the others worse. That is why we start established clients with a diagnostic rather than a new campaign.' },
+      { t: 'quote', text: 'Before you change everything, find the one thing that is actually wrong.' },
+    ],
+  },
+  {
+    slug: 'arabic-is-not-a-translation',
+    title: 'Arabic is not a translation job',
+    dek: 'Content written in Arabic, for this market, works differently from content translated into it.',
+    tag: 'Language', topic: 'Channels and launch', date: '2026-08-11', read: '3 min read', fluid: 'l-drift-purple', author: 'Embark',
+    metaTitle: 'Writing in Arabic for the UAE and Saudi Arabia | Embark',
+    metaDescription: 'Why brands entering the UAE and Saudi Arabia should write Arabic content for the market rather than translate it.',
+    keypoints: ['Translated copy is usually accurate and rarely persuasive.', 'Tone, references and humour differ between markets, including between the UAE and Saudi Arabia.', 'Brief Arabic content as its own work, with its own testing.'],
+    body: [
+      { t: 'p', text: 'Many brands treat Arabic as the last step: finish the English, then translate it. The result is often correct and flat. It reads like a manual rather than something written for the person reading it.' },
+      { t: 'chart', kind: 'compare', title: 'Translation versus writing for the market', note: 'Our view.', cols: ['', 'Translated', 'Written for the market'], rows: [['Starting point', 'English copy', 'The shopper and the moment'], ['Tone', 'Literal', 'Natural for the audience'], ['References', 'From the home market', 'Local and seasonal'], ['Testing', 'Rarely', 'Alongside English']] },
+      { t: 'p', text: 'The difference shows up in results. Writing in Arabic from the start, with people who know the market, and testing it alongside English, usually tells you quickly which version your audience prefers and why.' },
+      { t: 'quote', text: 'If it reads like a translation, shoppers will treat it like one.' },
+    ],
+  },
+  {
+    slug: 'claims-before-creative',
+    title: 'Check the claims before you write the creative',
+    dek: 'In beauty, wellness and supplements, the rules decide what you can say.',
+    tag: 'Regulation', topic: 'Market entry', date: '2026-07-28', read: '3 min read', fluid: 'l-arc-midnight', author: 'Embark',
+    metaTitle: 'Product claims for beauty and wellness brands in the Gulf | Embark',
+    metaDescription: 'Why beauty, wellness and supplement brands should check product claims and registration rules before writing campaigns in the UAE and Saudi Arabia.',
+    keypoints: ['Claim and registration rules affect packs, listings and ads.', 'Checking them first saves rebuilding creative later.', 'Credible messages that pass compliance can still sell.'],
+    body: [
+      { t: 'p', text: 'A common and expensive mistake in regulated categories is writing the launch campaign first and checking the rules afterwards. When claims have to be removed, the creative often has to be rebuilt, and launch dates slip.' },
+      { t: 'chart', kind: 'flow', title: 'The order we work in', note: 'Specific rules depend on the product and the market. They must be checked for each product.', steps: [{ label: 'Rules', text: 'Check registration and claim rules for each product and market.' }, { label: 'Messages', text: 'Write messages that are allowed and credible.' }, { label: 'Creative', text: 'Brief content, creators and listings from approved messages.' }, { label: 'Launch', text: 'Go live without having to pull anything back.' }] },
+      { t: 'p', text: 'Compliant does not have to mean bland. Education, ingredients, routines, expert voices and real reviews often persuade better than bold claims, especially with careful shoppers.' },
+      { t: 'quote', text: 'The fastest launch is the one you do not have to rebuild.' },
+    ],
+  },
+  {
+    slug: 'trust-before-installs',
+    title: 'For financial apps, trust comes before installs',
+    dek: 'People check ratings, reviews and search results before they open an account.',
+    tag: 'Trust', topic: 'Growth', date: '2026-07-14', read: '4 min read', fluid: 'l-loop-midnight', author: 'Embark',
+    metaTitle: 'Building trust for financial apps in the Gulf | Embark',
+    metaDescription: 'Why financial apps in the UAE and Saudi Arabia should manage ratings, reviews, store listings and search as one job alongside acquisition.',
+    keypoints: ['Every ad sends people to places where they check whether to trust you.', 'Ratings, reviews, store listings and search results should be managed together.', 'Measure active users, not just installs.'],
+    body: [
+      { t: 'p', text: 'Financial apps ask for more trust than most products. Before someone opens an account, they usually look at the app store rating, skim the reviews and search for the brand. If any of those raise doubts, the advertising that brought them there is wasted.' },
+      { t: 'chart', kind: 'flow', title: 'The path to an active user', note: 'A typical path. Each step can lose people.', steps: [{ label: 'See an ad', text: 'Interest is created.' }, { label: 'Check the store', text: 'Rating, reviews and screenshots.' }, { label: 'Search the brand', text: 'Including AI search tools.' }, { label: 'Install and sign up', text: 'Onboarding has to be simple.' }, { label: 'Become active', text: 'The number that matters.' }] },
+      { t: 'p', text: 'The answer is to treat those steps as one job. Review management, store optimisation and search visibility should sit alongside campaigns, and the weekly report should show active users as well as installs.' },
+      { t: 'quote', text: 'Advertising brings people to the door. Trust decides whether they walk in.' },
+    ],
+  },
+  {
+    slug: 'uae-or-saudi-first',
+    title: 'UAE or Saudi Arabia first?',
+    dek: 'Most brands ask which market is bigger. The better question is which one you can win in first.',
+    tag: 'Market choice', topic: 'Market entry', date: '2026-07-01', read: '5 min read', fluid: 'l-fold-purple', author: 'Embark',
+    metaTitle: 'UAE or Saudi Arabia first? | Embark', metaDescription: 'How brands should decide whether to enter the UAE or Saudi Arabia first.',
+    keypoints: ['Size matters less than your ability to win and learn quickly.', 'The two markets differ in customers, channels, rules and pace.', 'Many brands use one market to prove the model before taking on the other.'],
+    body: [
+      { t: 'p', text: 'It is the first question in most entry conversations: should we start in the UAE or in Saudi Arabia? The instinct is to compare population and spending. That matters, but it rarely decides whether a launch works.' },
+      { t: 'chart', kind: 'compare', title: 'Questions to compare the two markets on', note: 'A decision framework. The answers depend on your category.', cols: ['Question', 'Why it matters'], rows: [['Who is your customer, and where do they live?', 'Decides cities, channels and language.'], ['Which channels carry your category?', 'Marketplaces, retail and delivery apps differ by market.'], ['What do the rules require?', 'Registration and claims can change the timeline.'], ['How fast can you learn?', 'A market where you can test quickly gives you evidence sooner.'], ['What will it cost to be visible?', 'Media and creator costs shape the first-year budget.']] },
+      { t: 'h2', text: 'Prove it, then expand' },
+      { t: 'p', text: 'A common route is to start where you can learn fastest, prove that the product sells at your price, and then take that evidence into the second market. What you take across is the method and the lessons, not the exact campaign.' },
+      { t: 'quote', text: 'Choose the market you can win in first, not just the one that looks biggest on paper.' },
+    ],
+  },
+  {
+    slug: 'what-an-entry-plan-should-answer',
+    title: 'What a market entry plan should actually answer',
+    dek: 'A good plan is short, specific and something a board can say yes or no to.',
+    tag: 'Planning', topic: 'Market entry', date: '2026-06-17', read: '4 min read', fluid: 'l-arc-midnight', author: 'Embark',
+    metaTitle: 'What a market entry plan should answer | Embark', metaDescription: 'The questions a market entry plan for the UAE or Saudi Arabia should answer before a board signs it off.',
+    keypoints: ['Many entry plans describe the market but do not make decisions.', 'A useful plan names the customer, price, channels, budget and targets.', 'It also says what would make you stop.'],
+    body: [
+      { t: 'p', text: 'Many entry plans are long descriptions of a market. They explain population, spending and trends, and stop short of the decisions a business actually has to make.' },
+      { t: 'chart', kind: 'flow', title: 'Six decisions a plan should make', note: 'Our planning checklist.', steps: [{ label: 'Customer', text: 'Who, where and why they will switch.' }, { label: 'Price', text: 'Where you sit on the shelf.' }, { label: 'Channels', text: 'Where you sell first, and why.' }, { label: 'Budget', text: 'What it costs to be visible.' }, { label: 'Targets', text: 'The numbers you will be measured on.' }, { label: 'Stop rule', text: 'What result would make you pause.' }] },
+      { t: 'p', text: 'The last point is the one most plans leave out. Agreeing in advance what would make you stop protects the business from spending a year hoping things will turn around.' },
+      { t: 'quote', text: 'If a plan cannot be said yes or no to, it is not a plan yet.' },
+    ],
+  },
+  {
+    slug: 'what-marketplaces-tell-you',
+    title: 'What the marketplaces can tell you before you launch',
+    dek: 'Amazon.ae and Noon are shop windows, and also some of the best free research available.',
+    tag: 'Research', topic: 'Demand and pricing', date: '2026-06-03', read: '4 min read', fluid: 'l-drift-midnight', author: 'Embark',
+    metaTitle: 'Using marketplaces as research | Embark', metaDescription: 'How to use Amazon.ae and Noon to understand a category in the UAE before you launch.',
+    keypoints: ['Marketplace pages show prices, ranges and reviews in your category.', 'Reviews tell you what shoppers here care about, in their own words.', 'Use it to shape your offer, then test it for real.'],
+    body: [
+      { t: 'p', text: 'Before spending on research, look at what is already in front of you. Marketplace category pages show who sells, at what prices, in what pack sizes and with how many reviews.' },
+      { t: 'chart', kind: 'flow', title: 'A simple marketplace review', note: 'A method we use in early assessments.', steps: [{ label: 'Map', text: 'List the brands and price points in your category.' }, { label: 'Read', text: 'Read the reviews of the leaders and the strugglers.' }, { label: 'Spot gaps', text: 'Note complaints and unmet needs.' }, { label: 'Shape', text: 'Adjust your offer, price and message.' }] },
+      { t: 'p', text: 'This does not replace a live test, but it means the test starts from a sharper hypothesis, which makes it cheaper and more useful.' },
+      { t: 'quote', text: 'The reviews on a competitor’s page are your customers telling you what they want.' },
+    ],
+  },
+  {
+    slug: 'go-adapt-or-stop',
+    title: 'Go, adapt or stop: reading a demand test',
+    dek: 'A test is only useful if everyone agrees in advance what the result will mean.',
+    tag: 'Testing', topic: 'Demand and pricing', date: '2026-05-20', read: '4 min read', fluid: 'l-loop-midnight-right', author: 'Embark',
+    metaTitle: 'Reading a demand test | Embark', metaDescription: 'How to decide whether to go, adapt or stop after a live demand test in the UAE or Saudi Arabia.',
+    keypoints: ['Agree what success looks like before the test starts.', 'Look at cost per sale and repeat interest, not just clicks.', 'Adapt is a valid answer, and often the most useful one.'],
+    body: [
+      { t: 'p', text: 'A demand test puts real ads in front of real shoppers. The hard part is not running it, but agreeing what the result means. Without a rule set in advance, every result can be argued either way.' },
+      { t: 'chart', kind: 'matrix', title: 'Reading the result', note: 'A decision framework. Positions are illustrative.', x: ['Cost per sale too high', 'Cost per sale works'], y: ['Weak interest', 'Strong interest'], items: [{ label: 'Adapt: fix price or offer', x: 0.25, y: 0.75 }, { label: 'Go', x: 0.75, y: 0.75 }, { label: 'Stop or rethink', x: 0.25, y: 0.25 }, { label: 'Adapt: fix message or audience', x: 0.75, y: 0.25 }] },
+      { t: 'p', text: 'Most tests land in one of the adapt boxes. That is good news: it tells you what to change before you commit stock and budget.' },
+      { t: 'quote', text: 'Decide what the answer will mean before you ask the question.' },
+    ],
+  },
+  {
+    slug: 'year-one-budget',
+    title: 'How to think about a year-one budget',
+    dek: 'The first year is for learning as much as selling. Budget for both.',
+    tag: 'Budget', topic: 'Demand and pricing', date: '2026-05-06', read: '4 min read', fluid: 'l-fold-purple-right', author: 'Embark',
+    metaTitle: 'Planning a first-year budget in the Gulf | Embark', metaDescription: 'How brands entering the UAE or Saudi Arabia should think about splitting their first-year budget.',
+    keypoints: ['Hold back part of the budget until the first tests report.', 'Separate learning money from scaling money.', 'Review the split every quarter against results.'],
+    body: [
+      { t: 'p', text: 'Many first-year budgets are committed in full before anything has been learned. A better approach treats the year in stages, releasing money as the evidence comes in.' },
+      { t: 'chart', kind: 'bars', title: 'One way to stage a first-year budget', note: 'Illustrative only. These are not real figures or a recommendation for any category.', illustrative: true, unit: '%', bars: [['Research and planning', 10], ['Testing', 20], ['Launch', 35], ['Held back to scale what works', 35]] },
+      { t: 'p', text: 'The held-back share is the important part. It means that when something works, there is money ready to put behind it, and when something does not, you have not already spent it.' },
+      { t: 'quote', text: 'Spend to learn first. Then spend to grow.' },
+    ],
+  },
+  {
+    slug: 'creators-without-waste',
+    title: 'Working with creators in the Gulf without wasting budget',
+    dek: 'Follower counts are the least useful number on a creator’s profile.',
+    tag: 'Creators', topic: 'Channels and launch', date: '2026-04-22', read: '4 min read', fluid: 'l-drift-purple', author: 'Embark',
+    metaTitle: 'Working with creators in the UAE and Saudi Arabia | Embark', metaDescription: 'How brands can choose and brief creators in the UAE and Saudi Arabia so the spend pays back.',
+    keypoints: ['Choose creators for audience fit and trust, not reach alone.', 'Brief on the message and leave room for their voice.', 'Measure sales and saves, not just views.'],
+    body: [
+      { t: 'p', text: 'Creators are a big part of how people in the region discover products. But it is easy to spend heavily on reach that never turns into sales.' },
+      { t: 'chart', kind: 'compare', title: 'What to look at when choosing a creator', note: 'Our checklist.', cols: ['Signal', 'What it tells you'], rows: [['Audience location and language', 'Whether they reach your market at all'], ['Comments, not likes', 'Whether people trust and talk to them'], ['Past brand work', 'Whether their audience tires of ads'], ['Fit with your category', 'Whether a recommendation feels natural']] },
+      { t: 'p', text: 'Start with a small group, measure what each one actually drives, and put more behind the ones that work. Treat creator content as something to test, like any other channel.' },
+      { t: 'quote', text: 'Pay for trust, not for followers.' },
+    ],
+  },
+  {
+    slug: 'launches-fall-apart',
+    title: 'Why launches fall apart between agencies',
+    dek: 'When five teams own five pieces, nobody owns the result.',
+    tag: 'Execution', topic: 'Channels and launch', date: '2026-04-08', read: '4 min read', fluid: 'l-arc-midnight-right', author: 'Embark',
+    metaTitle: 'Why launches fall apart between agencies | Embark', metaDescription: 'Why market launches often fail in the gaps between agencies, and how to run a launch as one plan.',
+    keypoints: ['Most launch problems sit between teams, not within them.', 'One plan, one calendar and one report keep everyone aligned.', 'Someone has to own the commercial result.'],
+    body: [
+      { t: 'p', text: 'A typical launch involves a media agency, a creative agency, a marketplace partner, a PR firm and an internal team. Each does its own part well. The launch still stumbles, because the pieces do not meet.' },
+      { t: 'chart', kind: 'flow', title: 'What holds a launch together', note: 'How we run launches.', steps: [{ label: 'One plan', text: 'Agreed targets for every channel.' }, { label: 'One calendar', text: 'Stock, content and media timed together.' }, { label: 'One report', text: 'Weekly, on the commercial number.' }, { label: 'One owner', text: 'Accountable for the result.' }] },
+      { t: 'p', text: 'This does not mean one company has to do everything. It means one plan sits above everyone, and someone is responsible for making it work.' },
+      { t: 'quote', text: 'A launch is one project, not five.' },
+    ],
+  },
+  {
+    slug: 'the-weekly-report',
+    title: 'The one report a growth team needs every week',
+    dek: 'Dashboards are full of numbers. A useful report answers three questions.',
+    tag: 'Reporting', topic: 'Growth', date: '2026-03-25', read: '3 min read', fluid: 'l-loop-midnight', author: 'Embark',
+    metaTitle: 'The weekly growth report | Embark', metaDescription: 'What a weekly growth report should contain so a business can act on it.',
+    keypoints: ['Start with the commercial number, not channel metrics.', 'Explain what changed and why.', 'End with what you will do next week.'],
+    body: [
+      { t: 'p', text: 'Most businesses do not lack data. They lack a short report that tells them what happened, why, and what to do about it.' },
+      { t: 'chart', kind: 'flow', title: 'Three questions, every week', note: 'The structure of our weekly reports.', steps: [{ label: 'What happened?', text: 'Revenue, orders or donations against target.' }, { label: 'Why?', text: 'The two or three changes that explain it.' }, { label: 'What next?', text: 'The actions for the coming week.' }] },
+      { t: 'p', text: 'If a report cannot be read in five minutes and acted on, it is a record, not a tool.' },
+      { t: 'quote', text: 'Report on the number the business cares about, then explain it.' },
+    ],
+  },
+  {
+    slug: 'the-second-order',
+    title: 'Your second order matters more than your first',
+    dek: 'Growth that depends only on new customers gets more expensive every month.',
+    tag: 'Retention', topic: 'Growth', date: '2026-03-11', read: '4 min read', fluid: 'l-drift-midnight', author: 'Embark',
+    metaTitle: 'Why repeat purchase matters | Embark', metaDescription: 'Why consumer brands in the UAE and Saudi Arabia should plan for repeat purchase from the start.',
+    keypoints: ['New customers get harder to reach over time.', 'Repeat buyers make advertising pay back.', 'Plan the second purchase before you launch.'],
+    body: [
+      { t: 'p', text: 'Early growth usually comes from the easiest customers to reach. After that, each new customer costs more. Brands that grow steadily are the ones that bring customers back.' },
+      { t: 'chart', kind: 'flow', title: 'Planning for the second order', note: 'A planning guide.', steps: [{ label: 'First order', text: 'Make the first experience easy and memorable.' }, { label: 'Follow-up', text: 'A reason to come back: refill, routine or offer.' }, { label: 'Second order', text: 'Measure how many return, and when.' }, { label: 'Habit', text: 'Subscription, loyalty or bundles.' }] },
+      { t: 'p', text: 'Watching how many customers come back, and how quickly, is one of the earliest signs of whether growth will last.' },
+      { t: 'quote', text: 'Advertising finds customers. The product and the follow-up keep them.' },
+    ],
+  },
+  {
+    slug: 'selling-property-to-buyers-abroad',
+    title: 'Selling Dubai property to buyers abroad',
+    dek: 'International buyers need more reassurance and more time than local ones.',
+    tag: 'Real estate', topic: 'Growth', date: '2026-02-25', read: '4 min read', fluid: 'l-fold-purple', author: 'Embark',
+    metaTitle: 'Marketing Dubai property to international buyers | Embark', metaDescription: 'How developers and brokers can market Dubai property to buyers in other countries.',
+    keypoints: ['Buyers abroad research for longer and need more trust signals.', 'Each source market needs its own message and channels.', 'Measure qualified leads and site visits, not just enquiries.'],
+    body: [
+      { t: 'p', text: 'Dubai property attracts buyers from many countries. But a buyer in another country is making a bigger leap than one who lives here, and the marketing has to reflect that.' },
+      { t: 'chart', kind: 'compare', title: 'Local buyer versus buyer abroad', note: 'Our view, based on campaigns we have run.', cols: ['', 'Local buyer', 'Buyer abroad'], rows: [['Main question', 'Is this the right unit?', 'Can I trust this developer and market?'], ['Research time', 'Shorter', 'Longer'], ['Key content', 'Floor plans and pricing', 'Track record, process and legal clarity'], ['Next step', 'Site visit', 'Video call or event']] },
+      { t: 'p', text: 'Treat each source market separately, and judge campaigns on the quality of leads, because a flood of unqualified enquiries costs a sales team time.' },
+      { t: 'quote', text: 'Abroad, you are selling trust before you are selling a unit.' },
+    ],
+  },
+  {
+    slug: 'where-ai-helps-marketing',
+    title: 'Where AI actually helps a marketing team',
+    dek: 'Start with the work that takes the most time, not the tool everyone is talking about.',
+    tag: 'AI', topic: 'AI and technology', date: '2026-02-11', read: '4 min read', fluid: 'l-loop-midnight-right', author: 'Embark',
+    metaTitle: 'Where AI helps a marketing team | Embark', metaDescription: 'A practical way for marketing teams in the Gulf to decide where AI is worth using.',
+    keypoints: ['Begin with tasks that are frequent, time-consuming and low-risk.', 'Keep people in charge of anything customer-facing.', 'Measure time saved or results gained, then decide.'],
+    body: [
+      { t: 'p', text: 'Many teams feel pressure to use AI but are unsure where to start. Tools get bought, tried for a few weeks and forgotten. The problem is usually that nobody started with the work itself.' },
+      { t: 'chart', kind: 'matrix', title: 'Where to start with AI', note: 'A prioritisation framework. Positions are illustrative.', x: ['Low effort to try', 'High effort to try'], y: ['Low value', 'High value'], items: [{ label: 'Start here: quick wins', x: 0.25, y: 0.75 }, { label: 'Plan carefully', x: 0.75, y: 0.75 }, { label: 'Only if easy', x: 0.25, y: 0.25 }, { label: 'Leave for now', x: 0.75, y: 0.25 }] },
+      { t: 'p', text: 'Good first candidates are often reporting, first drafts of content in English and Arabic, research summaries and sorting customer questions. Each should be checked by a person before anything reaches a customer.' },
+      { t: 'quote', text: 'Start with the problem, not the tool.' },
+    ],
+  },
+  {
+    slug: 'found-by-ai-search',
+    title: 'Being found when shoppers ask AI',
+    dek: 'More people now ask an AI assistant before they search. What it says about you matters.',
+    tag: 'AI search', topic: 'AI and technology', date: '2026-01-28', read: '4 min read', fluid: 'l-arc-midnight', author: 'Embark',
+    metaTitle: 'Brand visibility in AI search | Embark', metaDescription: 'How brands in the UAE and Saudi Arabia can make sure AI assistants describe them accurately.',
+    keypoints: ['AI assistants draw on what is published about you across the web.', 'Clear, consistent information on your own site and listings helps.', 'Check regularly what the assistants say about your brand.'],
+    body: [
+      { t: 'p', text: 'Shoppers increasingly ask AI assistants for recommendations: the best app for a task, a trusted brand in a category, a developer worth looking at. The answer they get shapes their shortlist.' },
+      { t: 'chart', kind: 'flow', title: 'A simple routine', note: 'How we approach AI search visibility.', steps: [{ label: 'Ask', text: 'Check what assistants say about you and competitors.' }, { label: 'Fix', text: 'Make your site, listings and profiles clear and consistent.' }, { label: 'Earn', text: 'Reviews and coverage from trusted sources.' }, { label: 'Repeat', text: 'Check again every month.' }] },
+      { t: 'p', text: 'None of this replaces good search and marketplace work. It builds on it, because the same clear, trusted information feeds both.' },
+      { t: 'quote', text: 'If an assistant cannot describe you clearly, shoppers will not either.' },
+    ],
+  },
+];
+
+/* Full article text lives in content/articles/<slug>.json */
+const ARTICLE_FILES = import.meta.glob<{ default: { keypoints: string[]; body: Block[] } }>('./articles/*.json', { eager: true });
+const words = (b: Block[]) => b.map(x => 'text' in x ? x.text : 'items' in x ? x.items.join(' ') : '').join(' ').split(/\s+/).filter(Boolean).length;
+for (const p of PERSPECTIVES) {
+  const f = ARTICLE_FILES[`./articles/${p.slug}.json`];
+  if (f) { p.body = f.default.body; p.keypoints = f.default.keypoints; }
+  p.read = `${Math.max(1, Math.round(words(p.body) / 220))} min read`;
+}
+export const perspectiveBySlug = (s: string) => PERSPECTIVES.find(a => a.slug === s)!;

@@ -1,0 +1,100 @@
+{
+  "headline": "Reaching property buyers who are ready to reserve",
+  "intro": "Property marketing in the UAE and Saudi Arabia is judged in the sales gallery, not in the lead report. Developers and brokers need enquiries from people who can afford the unit, understand the payment plan and are ready to visit or reserve. We plan and run the work around that.",
+  "buyers": "Buyers include end users moving from renting to owning, local and Gulf investors building portfolios, and overseas buyers who may reserve without ever visiting. In Saudi Arabia many buyers are nationals looking for a family home in new communities, while Dubai draws investors from many countries alongside residents. Most compare developers' track records, delivery history, payment plans and service charges across portals, brokers and social media, then visit a sales centre or join a video call. Brokers often stand between the developer and the buyer, so they need persuading too.",
+  "matters": [
+    {
+      "title": "Track record",
+      "text": "Off-plan buyers are buying a promise. Delivery history, construction updates and the developer's reputation carry as much weight as the render."
+    },
+    {
+      "title": "Payment plans",
+      "text": "Down payments, instalments and post-handover terms often decide the sale. They need to be explained clearly and accurately for each audience."
+    },
+    {
+      "title": "From enquiry to keys",
+      "text": "A cheap enquiry that never answers the phone costs more than it looks. We judge sources by viewings, reservations and sales."
+    }
+  ],
+  "mistakes": [
+    "Judging campaigns on cost per lead while the sales team is buried in enquiries that never pick up.",
+    "Selling to overseas investors with the same story and visuals used for end users at home.",
+    "Launching a project without briefing brokers, so agents pitch it inconsistently or not at all.",
+    "Putting return or yield claims in ads before checking what the rules on property advertising allow."
+  ],
+  "services": [
+    {
+      "service": "market-readiness-opportunity",
+      "title": "Will this project sell, and to whom?",
+      "text": "Before a launch or a new phase, we look at comparable projects nearby, their prices, payment plans and how quickly they are selling, alongside what buyers search for and ask about. We test the unit mix, pricing and story against the buyers most likely to purchase. For developers selling abroad, or foreign developers looking at the Gulf, we check whether demand and the rules on selling to that audience support the plan.",
+      "examples": [
+        "Comparable launches, prices and payment plans",
+        "Unit mix against likely buyer profiles",
+        "Advertising and sales rules to check in each market"
+      ]
+    },
+    {
+      "service": "market-entry-strategy",
+      "title": "Opening a new buyer market or a new city",
+      "text": "Whether a Dubai developer wants Saudi buyers, a Saudi developer is launching in a new city, or a project abroad wants Gulf investors, we set out who to target, which brokers and portals matter, how to price and present the payment plan, and what the first year of sales and marketing should cost. The plan covers roadshows, exhibitions and broker networks as well as digital channels.",
+      "examples": [
+        "Target buyer and investor profiles by country",
+        "Broker, portal and roadshow choices",
+        "A first-year sales and marketing budget set against reservations"
+      ]
+    },
+    {
+      "service": "demand-generation-validation",
+      "title": "Testing which buyers and messages lead to viewings",
+      "text": "We run live campaigns before the main launch spend to see which audiences, unit types and messages produce enquiries that book a viewing or a video call. Ads point to expression of interest pages, so the sales team can qualify people early. Once we know which sources produce real buyers, we build demand through search, social, portals and WhatsApp, with budgets that follow results.",
+      "examples": [
+        "Expression of interest campaigns ahead of launch",
+        "Messages for end users and investors tested separately",
+        "Enquiry quality tracked through to viewings and reservations"
+      ]
+    },
+    {
+      "service": "market-launch-execution",
+      "title": "Launch events, sales centres and campaigns on one timeline",
+      "text": "A project launch brings together the sales centre opening, broker briefings, portal listings, the website, paid media and often an event or roadshow. We plan these as one programme so the content, availability and pricing match everywhere a buyer looks. We also set up CRM routing and WhatsApp follow-up so no enquiry waits a day for a call, and sales managers can see which agent is following up.",
+      "examples": [
+        "Broker briefing kits and launch content in Arabic and English",
+        "Lead routing and follow-up rules in the CRM",
+        "Promotion for launch events and roadshows"
+      ]
+    },
+    {
+      "service": "growth-performance-management",
+      "title": "Selling through every phase, not just the launch",
+      "text": "After launch, interest tends to fade and the remaining stock gets harder to move. We report weekly on enquiries, viewings, reservations and cost by source, and move spend towards what sells. We keep buyers informed with construction progress and handover news, refresh the story for later phases and resale, and plan around property exhibitions, Ramadan and the quieter summer months, when overseas buyers often have more time to look.",
+      "examples": [
+        "A weekly report from enquiry to reservation by source",
+        "Construction updates that support later phases",
+        "Campaigns for remaining inventory and resale"
+      ]
+    },
+    {
+      "service": "ai-strategy-implementation",
+      "title": "Faster follow-up and clearer answers for buyers",
+      "text": "Buyers ask the same questions about payment plans, handover dates and service charges at all hours. We help sales and marketing teams use AI to draft answers for agents to review, summarise call notes into the CRM, flag which enquiries to call first and write listing descriptions in Arabic and English. People check anything that mentions prices, returns or dates before it reaches a buyer.",
+      "examples": [
+        "Draft replies to common buyer questions, approved by your team",
+        "Call notes summarised into the CRM",
+        "How your projects appear in AI search answers"
+      ]
+    }
+  ],
+  "questions": [
+    "Which buyers are most likely to reserve in this project, and where do we find them?",
+    "Which lead sources turn into viewings and sales, and which only fill the CRM?",
+    "How should we present the payment plan to end users and to investors?",
+    "Is a roadshow abroad worth it, or should we start online?",
+    "How do we keep selling once the launch excitement has passed?"
+  ],
+  "insights": [
+    "selling-property-to-buyers-abroad",
+    "test-before-you-ship",
+    "the-weekly-report",
+    "found-by-ai-search"
+  ]
+}

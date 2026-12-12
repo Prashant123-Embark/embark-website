@@ -1,0 +1,28 @@
+---
+interface Props { items: { q: string; a: string }[]; title?: string; tone?: 'white' | 'light' }
+const { items, title = 'Questions people ask', tone = 'light' } = Astro.props;
+---
+<section class:list={['section', tone]} aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <h2 id="faq-h" class="display">{title}</h2>
+    <div class="faq-l">
+      {items.map(i => (
+        <details class="faq-i">
+          <summary><span class="h3">{i.q}</span><span class="faq-x" aria-hidden="true">+</span></summary>
+          <p>{i.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .faq { display: grid; gap: var(--s7); }
+  @media (min-width: 1024px) { .faq { grid-template-columns: 5fr 7fr; gap: var(--s9); } }
+  .faq-l { border-top: 2px solid var(--black); }
+  .faq-i { border-bottom: 1px solid var(--line-2); }
+  .faq-i summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s5) 0; }
+  .faq-i summary::-webkit-details-marker { display: none; }
+  .faq-x { font-size: 1.5rem; line-height: 1; transition: transform .3s; color: var(--purple); }
+  .faq-i[open] .faq-x { transform: rotate(45deg); }
+  .faq-i p { margin: 0 0 var(--s5); max-width: 62ch; color: var(--ink-2); }
+</style>

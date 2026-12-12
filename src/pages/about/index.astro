@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import Close from '../../components/Close.astro';
+import Leadership from '../../components/Leadership.astro';
+import { VALUES, CASES, CLIENT_NAMES, LOGO_ORDER, INDUSTRIES } from '../../content/site';
+import { WORK, LOGOS } from '../../content/images';
+import teamImg from '../../assets/team.jpg';
+const crumbs = [{ name: 'About', href: '/about/' }];
+const logos = LOGO_ORDER.filter(l => LOGOS[l]);
+const proof = ['matw-project', 'madfu', 'cfi'].map(s => CASES.find(c => c.slug === s)!).filter(Boolean);
+const who = [
+  { k: 'What we do', t: 'We help you decide, then we do the work.' },
+  { k: 'Who we work with', t: 'Brands entering the region, and businesses already here that want more.' },
+  { k: 'How we are different', t: 'Advice first. And we stay accountable for the result.' },
+];
+---
+<Base title="About | Embark Growth Partners" description="Embark is a Dubai growth partner trusted by businesses and brands across the UAE and Saudi Arabia." crumbs={crumbs}>
+  <PageHero label="About Embark" title="Businesses and brands trust us with their growth." lead="We are Embark, a growth partner based in Dubai. We help businesses in the UAE and Saudi Arabia decide where to put their money next, then make it happen." crumbs={crumbs} gesture="arc-midnight-right" />
+
+  <section class="section white tr" aria-labelledby="tr-h">
+    <div class="wrap">
+      <div class="tr-top">
+        <p class="label">Trusted by</p>
+        <h2 id="tr-h" class="display" data-split>Some of the businesses we work with</h2>
+      </div>
+      <ul role="list" class="tr-g" data-stagger>
+        {logos.map(l => <li><Image src={LOGOS[l]} alt={CLIENT_NAMES[l]} height={64} densities={[1, 2]} /></li>)}
+      </ul>
+      <p class="tr-sec mono">Across {INDUSTRIES.length} sectors · UAE · Saudi Arabia · and markets beyond</p>
+    </div>
+  </section>
+
+  <section class="section light pr" aria-labelledby="pr-h">
+    <div class="wrap">
+      <div class="pr-top">
+        <div><p class="label">Proof</p><h2 id="pr-h" class="display" data-split>What that trust has delivered</h2></div>
+        <a class="go" href="/case-studies/">All our work <Arrow /></a>
+      </div>
+      <div class="pr-g">
+        {proof.map(c => (
+          <a class="pr-c" href={`/case-studies/${c.slug}/`} data-reveal>
+            <div class="pr-img">{c.images?.[0] && WORK[c.images[0].file] && <Image src={WORK[c.images[0].file]} alt={c.images[0].alt} widths={[500, 900]} sizes="(min-width: 1024px) 30vw, 100vw" />}</div>
+            <div class="pr-b">
+              <p class="label">{c.client} · {c.sector}</p>
+              <h3 class="h3">{c.headline}</h3>
+              <dl class="pr-s">{c.results.slice(0, 2).map(r => <div><dd>{r.value}</dd><dt>{r.label}</dt></div>)}</dl>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section wh" aria-labelledby="wh-h">
+    <div class="wrap">
+      <p class="label">Who we are</p>
+      <h2 id="wh-h" class="display wh-t" data-split>A growth consultancy that still does the work.</h2>
+      <ol role="list" class="wh-g" data-stagger>
+        {who.map((w, k) => <li><span class="mono">0{k + 1} · {w.k}</span><p>{w.t}</p></li>)}
+      </ol>
+      <figure class="wh-team" data-reveal>
+        <Image src={teamImg} alt="The Embark team on a rooftop terrace in Downtown Dubai, with the Burj Khalifa behind them" widths={[800, 1400, 2400]} sizes="(min-width: 1440px) 1240px, 92vw" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section white" aria-labelledby="v-h">
+    <div class="wrap">
+      <div class="pr-top"><div><p class="label">Why clients stay</p><h2 id="v-h" class="display" data-split>What you can expect from us</h2></div></div>
+      <ul role="list" class="vg" data-stagger>
+        {VALUES.map((v, k) => <li><span class="vg-n">0{k + 1}</span><h3 class="h3">{v.title}</h3><p>{v.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="ld-h" id="leadership">
+    <div class="wrap">
+      <div class="pr-top"><div><p class="label">Leadership</p><h2 id="ld-h" class="display" data-split>The people you will work with</h2></div><a class="go" href="/about/partners/">Our specialist partners <Arrow /></a></div>
+      <Leadership full />
+    </div>
+  </section>
+
+  <Close title="Come and meet us in Dubai." text="Most first conversations happen over a coffee or a video call. Tell us a little about the business and we will set one up." />
+</Base>
+<style>
+  .tr-top, .pr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4); margin-bottom: clamp(40px, 5vw, 72px); }
+  .tr-top { display: grid; gap: var(--s3); }
+  .tr-g { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  @media (min-width: 720px) { .tr-g { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1200px) { .tr-g { grid-template-columns: repeat(6, 1fr); } }
+  .tr-g li { background: #fff; display: grid; place-items: center; aspect-ratio: 3 / 2; padding: var(--s4); }
+  .tr-g :global(img) { max-height: 44px; max-width: 80%; width: auto; height: auto; object-fit: contain; filter: grayscale(1) brightness(0); opacity: .7; transition: opacity .3s, filter .3s; }
+  .tr-g li:hover :global(img) { filter: none; opacity: 1; }
+  .tr-sec { margin-top: var(--s5); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .pr-g { display: grid; gap: var(--s5); }
+  @media (min-width: 1024px) { .pr-g { grid-template-columns: repeat(3, 1fr); } }
+  .pr-c { display: grid; grid-template-rows: auto 1fr; background: #fff; text-decoration: none; transition: transform .4s var(--ease-out); }
+  .pr-c:hover { transform: translateY(-6px); } .pr-c:hover .h3 { color: var(--purple); }
+  .pr-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--midnight); }
+  .pr-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pr-b { display: grid; gap: var(--s3); align-content: start; padding: var(--s5); }
+  .pr-s { display: flex; gap: var(--s6); margin: var(--s2) 0 0; padding-top: var(--s3); border-top: 1px solid var(--line-2); }
+  .pr-s div { display: flex; flex-direction: column-reverse; gap: 2px; }
+  .pr-s dd { margin: 0; font-size: 2rem; font-weight: 450; letter-spacing: -0.04em; color: var(--purple); line-height: 1; }
+  .pr-s dt { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .wh { background: var(--midnight); }
+  .wh-t { max-width: 24ch; margin: var(--s3) 0 clamp(40px, 5vw, 72px); }
+  .wh-g { display: grid; gap: var(--s5); }
+  @media (min-width: 900px) { .wh-g { grid-template-columns: repeat(3, 1fr); } }
+  .wh-g li { display: grid; gap: var(--s3); border-top: 3px solid var(--amber); padding-top: var(--s4); }
+  .wh-g .mono { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
+  .wh-team { margin: clamp(48px, 6vw, 88px) 0 0; }
+  .wh-team :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .wh-g p { font-size: clamp(1.25rem, 1rem + .8vw, 1.625rem); font-weight: 460; letter-spacing: -0.02em; line-height: 1.25; }
+  .vg { display: grid; gap: 1px; background: var(--line); }
+  @media (min-width: 720px) { .vg { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .vg { grid-template-columns: repeat(3, 1fr); } }
+  .vg li { background: #fff; padding: var(--s6) var(--s5); display: grid; gap: var(--s3); align-content: start; }
+  .vg-n { font-size: 2.25rem; font-weight: 380; letter-spacing: -0.05em; color: var(--purple); line-height: 1; }
+  .vg p { color: var(--ink-2); }
+</style>

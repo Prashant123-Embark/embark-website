@@ -1,0 +1,202 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Arrow from '../../components/Arrow.astro';
+import Close from '../../components/Close.astro';
+import ArticleChart from '../../components/ArticleChart.astro';
+import { REPORT, type Block } from '../../content/insights';
+import { fluidMid } from '../../content/images';
+const crumbs = [{ name: 'Insights', href: '/insights/' }, { name: REPORT.name, href: `/insights/${REPORT.slug}/` }];
+const date = new Date(REPORT.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: REPORT.name, description: REPORT.line, datePublished: REPORT.date, author: { '@type': 'Organization', name: 'Embark' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, isAccessibleForFree: false, hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.gate-rest' } }];
+let ex = 0;
+const render = (blocks: Block[]) => blocks.map(b => ({ b, n: b.t === 'chart' ? ++ex : 0 }));
+const open = render(REPORT.open);
+const gated = render(REPORT.gated);
+---
+<Base title="GCC Brand Entry Report | Embark Growth Partners" description={REPORT.line} crumbs={crumbs} schema={schema}>
+  <header class="ah" data-hero>
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <div class="ah-top mono" data-hero-fade><span>Embark · Research</span><span>{REPORT.status}</span></div>
+      <div class="ah-in">
+        <div class="ah-copy">
+          <h1 class="ah-t" data-hero-split>{REPORT.name}</h1>
+          <p class="ah-d" data-hero-fade>{REPORT.dek}</p>
+          <p class="mono ah-by" data-hero-fade>By {REPORT.author} · {date} · {REPORT.read}</p>
+        </div>
+        <div class="ah-art" data-hero-fade><Image src={fluidMid('l-arc-midnight-right')} alt="" widths={[600, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" /></div>
+      </div>
+    </div>
+  </header>
+
+  <article class="section white art">
+    <div class="wrap art-in">
+      <aside class="art-side">
+        <p class="mono art-k">Type</p><p>Research report</p>
+        <p class="mono art-k">Published</p><p>{REPORT.status}</p>
+        <p class="mono art-k">Read</p><p>{REPORT.read}</p>
+        <p class="flag">Draft for review</p>
+      </aside>
+      <div class="art-main">
+        <section class="glance" aria-labelledby="glance-h">
+          <h2 id="glance-h" class="mono">At a glance</h2>
+          <ol role="list">{REPORT.keypoints.map((k, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><p>{k}</p></li>)}</ol>
+        </section>
+        <div class="prose gate-open" data-gate-open>
+          {open.map(({ b, n }, k) => b.t === 'p' ? <p class:list={{ first: k === 0 }}>{b.text}</p> : b.t === 'h2' ? <h2>{b.text}</h2> : b.t === 'quote' ? <blockquote>{b.text}</blockquote> : b.t === 'ul' ? <ul>{b.items.map(i => <li>{i}</li>)}</ul> : <ArticleChart c={b} n={n} />)}
+        </div>
+
+        <section class="gate" aria-labelledby="gate-h" data-gate>
+          <p class="label">Keep reading</p>
+          <h2 id="gate-h" class="h2">Read the full preview and get the report</h2>
+          <p class="gate-lead">Tell us who you are and we will open the rest of this page now, then send you the GCC Brand Entry Report when it is published in {REPORT.status.replace('Launching ', '')}.</p>
+          <form class="gate-f" action="/.netlify/functions/contact" method="post" novalidate data-gate-form>
+            <div class="hp" aria-hidden="true"><label for="g-website">Leave this field empty</label><input id="g-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+            <input type="hidden" name="started" value="" data-started />
+            <input type="hidden" name="need" value="The GCC Brand Entry Report" />
+            <input type="hidden" name="message" value="" data-msg />
+            <div class="gate-g">
+              <div class="f"><label for="g-name">Name *</label><input id="g-name" name="name" type="text" autocomplete="name" required maxlength="120" /><p class="err" hidden>Please tell us your name.</p></div>
+              <div class="f"><label for="g-company">Company *</label><input id="g-company" name="company" type="text" autocomplete="organization" required maxlength="160" /><p class="err" hidden>Please tell us which company you're with.</p></div>
+              <div class="f"><label for="g-email">Work email *</label><input id="g-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" /><p class="err" hidden>Please enter a valid email address, like name@company.com.</p></div>
+              <div class="f"><label for="g-market">Which market are you looking at? *</label>
+                <select id="g-market" name="market" required><option value="">Choose one</option><option>The UAE</option><option>Saudi Arabia</option><option>Both</option><option>Not decided yet</option></select>
+                <p class="err" hidden>Please choose one.</p></div>
+            </div>
+            <p class="small muted">We'll use these details only to send you the report. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+            <button class="btn" type="submit" data-gate-submit>Unlock the full preview <Arrow /></button>
+            <p class="gate-st" role="status" aria-live="polite" data-gate-status></p>
+          </form>
+        </section>
+
+        <div class="prose gate-rest" hidden data-gate-rest>
+          <p class="gate-ok" tabindex="-1" data-gate-ok>Thank you. The rest of the preview is below, and we will email you the full report when it is published.</p>
+          {gated.map(({ b, n }) => b.t === 'p' ? <p>{b.text}</p> : b.t === 'h2' ? <h2>{b.text}</h2> : b.t === 'quote' ? <blockquote>{b.text}</blockquote> : b.t === 'ul' ? <ul>{b.items.map(i => <li>{i}</li>)}</ul> : <ArticleChart c={b} n={n} />)}
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    const KEY = 'embark-gcc-report';
+    const openBox = document.querySelector<HTMLElement>('[data-gate-open]');
+    const gate = document.querySelector<HTMLElement>('[data-gate]');
+    const rest = document.querySelector<HTMLElement>('[data-gate-rest]');
+    const form = document.querySelector<HTMLFormElement>('[data-gate-form]');
+    const unlock = (thanks: boolean) => {
+      if (!openBox || !gate || !rest) return;
+      openBox.classList.remove('clamped'); openBox.style.maxHeight = '';
+      gate.hidden = true; rest.hidden = false;
+      const ok = rest.querySelector<HTMLElement>('[data-gate-ok]')!;
+      ok.hidden = !thanks; if (thanks) ok.focus();
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Cut the open text so the gate lands after about two screens of scrolling.
+    const clamp = () => {
+      if (!openBox || openBox.classList.contains('done')) return;
+      const top = openBox.getBoundingClientRect().top + window.scrollY;
+      const limit = window.innerHeight * 3 - top - 200;
+      if (openBox.scrollHeight > limit && limit > 240) { openBox.style.maxHeight = `${limit}px`; openBox.classList.add('clamped'); }
+      else { openBox.style.maxHeight = ''; openBox.classList.remove('clamped'); }
+    };
+    let saved = false; try { saved = localStorage.getItem(KEY) === '1'; } catch {}
+    if (saved) { unlock(false); openBox?.classList.add('done'); }
+    else { clamp(); window.addEventListener('resize', clamp); }
+
+    if (form && !saved) {
+      (form.querySelector('[data-started]') as HTMLInputElement).value = String(Date.now());
+      const status = form.querySelector<HTMLElement>('[data-gate-status]')!;
+      const submit = form.querySelector<HTMLButtonElement>('[data-gate-submit]')!;
+      const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('.gate-g input, .gate-g select'));
+      const check = (f: HTMLInputElement | HTMLSelectElement) => {
+        const bad = !f.value.trim() || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.value.trim()));
+        const err = f.parentElement!.querySelector<HTMLElement>('.err')!; err.hidden = !bad; f.setAttribute('aria-invalid', String(bad)); return !bad;
+      };
+      fields.forEach(f => f.addEventListener('blur', () => { if (f.value) check(f); }));
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const bad = fields.filter(f => !check(f));
+        if (bad.length) { bad[0].focus(); return; }
+        const market = (form.elements.namedItem('market') as HTMLSelectElement).value;
+        (form.querySelector('[data-msg]') as HTMLInputElement).value = `Request for the GCC Brand Entry Report from the report page. Market of interest: ${market}.`;
+        submit.disabled = true; status.textContent = 'Sending...';
+        try {
+          const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+          if (res.status === 404 || res.status === 405) {
+            // Preview copy of the site with no form service: open the page but say nothing was sent.
+            openBox?.classList.add('done'); unlock(true);
+            rest!.querySelector<HTMLElement>('[data-gate-ok]')!.textContent = 'Preview only: the form service is not connected here, so your details were not sent. The rest of the preview is below.';
+            return;
+          }
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) throw new Error('send');
+          (window as any).embarkTrack?.('generate_lead', { form: 'gcc_report', market });
+          try { localStorage.setItem(KEY, '1'); } catch {}
+          openBox?.classList.add('done');
+          unlock(true);
+        } catch {
+          status.textContent = 'Sorry, we could not send your details just now. Please try again in a moment.';
+          submit.disabled = false;
+        }
+      });
+    }
+  </script>
+
+  <Close title="Planning an entry now?" text="You do not have to wait for the report. Tell us the market and the product you are weighing up, and we will tell you what we would look at first." />
+</Base>
+<style>
+  .ah { padding: calc(var(--header-h) + clamp(16px, 2vw, 32px)) 0 clamp(48px, 6vw, 88px); }
+  .ah-top { display: flex; justify-content: space-between; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--line-2); padding-bottom: var(--s3); margin-top: var(--s5); }
+  .ah-in { display: grid; gap: var(--s7); margin-top: clamp(32px, 4vw, 64px); align-items: end; }
+  @media (min-width: 1024px) { .ah-in { grid-template-columns: 7fr 5fr; gap: var(--s8); } }
+  .ah-copy { display: grid; gap: var(--s5); }
+  .ah-t { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem); font-weight: 420; letter-spacing: -0.05em; line-height: .98; max-width: 16ch; }
+  .ah-d { font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem); color: var(--ink-2); max-width: 40ch; line-height: 1.35; }
+  .ah-by { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .ah-art { aspect-ratio: 4 / 3; overflow: hidden; }
+  .ah-art :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .art-in { display: grid; gap: var(--s7); }
+  @media (min-width: 1024px) { .art-in { grid-template-columns: 3fr 7fr 2fr; } }
+  .art-side { display: grid; gap: 4px var(--s4); align-content: start; font-weight: 500; border-top: 2px solid var(--black); padding-top: var(--s4); }
+  @media (min-width: 1024px) { .art-side { position: sticky; top: calc(var(--header-h) + 32px); } }
+  .art-k { font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-top: var(--s3); font-weight: 400; }
+  .art-side .flag { justify-self: start; margin-top: var(--s5); }
+  .art-main { display: grid; gap: var(--s6); min-width: 0; }
+  .glance { border-top: 3px solid var(--black); padding-top: var(--s4); display: grid; gap: var(--s4); }
+  .glance h2 { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+  .glance ol { display: grid; gap: var(--s4); }
+  @media (min-width: 720px) { .glance ol { grid-template-columns: repeat(3, 1fr); } }
+  .glance li { display: grid; gap: 8px; align-content: start; border-left: 2px solid var(--purple); padding-left: var(--s3); font-size: 1.0625rem; line-height: 1.45; font-weight: 500; }
+  .glance li span { color: var(--purple); font-size: .75rem; }
+  .prose { font-size: 1.1875rem; line-height: 1.72; color: var(--ink-2); display: grid; gap: var(--s5); }
+  .prose .first::first-letter { float: left; font-size: 4.4em; line-height: .82; font-weight: 420; color: var(--purple); margin: .06em .1em 0 0; }
+  .prose :global(h2), .prose h2 { font-size: var(--fs-h2); font-weight: 460; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); margin-top: var(--s5); }
+  .prose blockquote { margin: var(--s5) 0; padding: var(--s6) 0; border-top: 3px solid var(--purple); border-bottom: 1px solid var(--line-2); font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 440; color: var(--ink); }
+  .prose ul { padding-left: 1.1em; display: grid; gap: var(--s2); }
+  .prose li::marker { color: var(--purple); }
+  .gate-open { position: relative; }
+  .gate-open.clamped { overflow: hidden; }
+  .gate-open.clamped::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 85%); pointer-events: none; }
+  .gate { background: var(--midnight); color: #f4f2fb; padding: clamp(24px, 4vw, 48px); display: grid; gap: var(--s4); }
+  .gate[hidden] { display: none; }
+  .gate .label { color: var(--amber); }
+  .gate-lead { color: #c4bfdc; max-width: 56ch; font-size: 1.0625rem; line-height: 1.5; }
+  .gate-f { display: grid; gap: var(--s4); margin-top: var(--s2); }
+  .gate-g { display: grid; gap: var(--s4); }
+  @media (min-width: 720px) { .gate-g { grid-template-columns: 1fr 1fr; } }
+  .gate .f { display: grid; gap: 6px; }
+  .gate label { font-size: .875rem; font-weight: 500; }
+  .gate input, .gate select { font: inherit; font-size: 1rem; padding: 12px 14px; border: 1px solid rgba(255,255,255,.3); background: #fff; color: var(--ink); border-radius: 0; width: 100%; }
+  .gate input:focus-visible, .gate select:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .gate [aria-invalid="true"] { border-color: #ffb4a8; }
+  .gate .err { color: #ffb4a8; font-size: .875rem; }
+  .gate .small { font-size: .875rem; } .gate .muted { color: #a9a3c4; } .gate a { color: #fff; }
+  .gate .btn { justify-self: start; --bg: var(--amber); --fg: #1a1530; --bd: var(--amber); }
+  .gate .btn[disabled] { opacity: .7; cursor: progress; }
+  .gate-st { font-size: .9375rem; color: #ffd9a0; min-height: 1.2em; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .gate-ok { background: #f1eefb; color: var(--ink); padding: var(--s4); font-size: 1rem; border-left: 3px solid var(--purple); }
+  .gate-ok[hidden] { display: none; }
+</style>

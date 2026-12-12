@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import Close from '../../components/Close.astro';
+import StageCarousel from '../../components/StageCarousel.astro';
+import Faq from '../../components/Faq.astro';
+import { FAQ_SERVICES, faqSchema, SITE } from '../../content/site';
+import { SERVICES, AI_SERVICE, SERVICE_FINDER, serviceBySlug, intelBySlug, caseBySlug } from '../../content/site';
+import { WORK, fluidMid } from '../../content/images';
+const crumbs = [{ name: 'Services', href: '/what-we-do/' }];
+const all = [...SERVICES, AI_SERVICE];
+const svcSchema = all.map(s => ({ '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.short, serviceType: s.name, url: `${SITE.url}/what-we-do/#${s.slug}`, provider: { '@id': `${SITE.url}/#organization` }, areaServed: ['AE', 'SA'] }));
+const art = ['l-arc-midnight', 'l-drift-purple', 'l-loop-midnight-right', 'l-fold-purple', 'l-drift-midnight', 'l-arc-midnight-right'];
+---
+<Base title="Services | Embark Growth Partners" description="Five services that take a business from the first question about a market to growing in it, plus AI Strategy & Implementation." crumbs={crumbs} schema={[...svcSchema, faqSchema(FAQ_SERVICES)]}>
+  <PageHero label="Services" title="From the first decision to lasting growth." lead="Six services that cover the whole journey: deciding where to grow, proving demand, launching, scaling and putting AI to work. Use one, or all of them." crumbs={crumbs} gesture="arc-midnight-right" size="compact" />
+
+
+  <StageCarousel id="ov" tone="white" label="Our services" title="Six services. Use one, or all of them." lead="Already established in the region? The services are the same. You just start at a different point." cards={all.map((s, k) => ({ num: s.n, d: s.duration, t: s.name, p: s.short, next: s.gate.replace(/^You move on when /, '').replace(/^./, c => c.toUpperCase()), nextLabel: 'Next step when', href: `#${s.slug}`, art: art[k] }))} />
+
+  {all.map((s, k) => { const intel = intelBySlug(s.intelligence); const ai = k === 5; return (
+    <section class:list={['sv', k % 2 ? 'light' : 'white']} id={s.slug} aria-labelledby={`${s.slug}-h`}>
+      <div class="wrap">
+        <div class="sv-top">
+          <div class="sv-intro">
+            <p class="label">Service {s.n} · {s.duration}</p>
+            <h2 id={`${s.slug}-h`} class="display sv-name">{s.name}</h2>
+            <p class="sv-q">{s.question}</p>
+            <p class="sv-when"><span class="mono">Right for you when</span>{s.when}</p>
+          </div>
+          <figure class="sv-fig"><Image src={fluidMid(art[k])} alt="" widths={[600, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" /><span class="sv-fn">{s.n}</span></figure>
+        </div>
+        <div class="sv-cards">
+          <div class="sv-card sv-card--steps">
+            <h3 class="mono sv-k">What we do</h3>
+            <ol role="list" class="sv-steps">{s.steps.map((t, j) => <li><span class="mono">{String(j + 1).padStart(2, '0')}</span><p>{t}</p></li>)}</ol>
+          </div>
+          <div class="sv-side">
+            <div class="sv-card">
+              <h3 class="mono sv-k">What you get</h3>
+              <ul role="list" class="sv-get">{s.receive.map(l => <li>{l}</li>)}</ul>
+            </div>
+            <div class="sv-card sv-card--gate">
+              <h3 class="mono sv-k">Next step when</h3>
+              <p>{s.gate.replace(/^You move on when /, '').replace(/^./, c => c.toUpperCase())}</p>
+            </div>
+            {!ai && <a class="sv-intel" href="/what-we-do/intelligence/"><span class="mono">Powered by</span>{intel.name} <Arrow /></a>}
+          </div>
+        </div>
+      </div>
+    </section>
+  ); })}
+
+  <section class="section light" aria-labelledby="find-h">
+    <div class="wrap">
+      <div class="find-head">
+        <p class="label">Service finder</p>
+        <h2 id="find-h" class="display" data-split>Which service do I need?</h2>
+        <p class="lead" data-reveal>Pick the situation closest to yours. If none fits, talk to us and we will give you a straight answer.</p>
+      </div>
+      <div class="fd" data-finder>
+        <div class="fd-tabs" role="tablist" aria-label="Your situation">
+          {SERVICE_FINDER.map((f, k) => (
+            <button type="button" role="tab" id={`fd-t${k}`} aria-controls={`fd-p${k}`} aria-selected={k === 0 ? 'true' : 'false'} tabindex={k === 0 ? 0 : -1} class="fd-tab">
+              <span class="fd-tn mono">0{k + 1}</span><span>{f.situation}</span>
+            </button>
+          ))}
+        </div>
+        <div class="fd-panels">
+          {SERVICE_FINDER.map((f, k) => { const s = serviceBySlug(f.service); return (
+            <div class="fd-p" role="tabpanel" id={`fd-p${k}`} aria-labelledby={`fd-t${k}`} hidden={k !== 0}>
+              <p class="label">Start with service {s.n}</p>
+              <h3 class="fd-name">{s.name}</h3>
+              <p class="fd-q">{s.question}</p>
+              <p class="fd-j">{s.journey}</p>
+              <a class="btn" href={`#${s.slug}`}>Read about {s.name} <Arrow /></a>
+            </div>
+          ); })}
+          <p class="fd-none">Still not sure? <a href="/contact/">Talk to us</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={FAQ_SERVICES} title="How long each service takes" tone="white" />
+  <Close title="Not sure where to start?" text="Tell us what you are weighing up. We will tell you which service fits, or whether you need us at all." />
+</Base>
+<style>
+  .svc { padding: 0; margin: 0; border-top: 2px solid var(--black); }
+  .svc-a { display: grid; gap: var(--s3); padding-block: clamp(28px, 3vw, 44px); border-bottom: 1px solid var(--line-2); text-decoration: none; }
+  @media (min-width: 1024px) { .svc-a { grid-template-columns: 4rem 1.1fr 1fr 3rem; gap: var(--s6); align-items: start; } }
+  .svc-n { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--purple); letter-spacing: .1em; padding-top: .7em; }
+  .svc-name { font-size: var(--fs-h2); font-weight: 480; letter-spacing: -0.03em; line-height: 1.1; transition: color .4s, transform .6s var(--ease-out); }
+  .svc-q { display: grid; gap: var(--s2); font-size: 1.0625rem; padding-top: .4em; }
+  .svc-q strong { font-weight: 500; }
+  .svc-who { color: var(--ink-3); font-size: .9375rem; }
+  .svc-go { justify-self: end; padding-top: .5em; transition: transform .5s var(--ease-out); }
+  .svc-go :global(svg) { width: 22px; }
+  .svc-a:hover .svc-name { color: var(--purple); transform: translateX(8px); }
+  .svc-a:hover .svc-go { transform: translateX(6px); }
+  .find-head { display: grid; gap: var(--s4); max-width: 760px; margin-bottom: clamp(40px, 5vw, 72px); }
+  .fd { display: grid; gap: var(--s6); }
+  @media (min-width: 1024px) { .fd { grid-template-columns: 5fr 6fr; gap: var(--s8); align-items: start; } }
+  .fd-tabs { display: grid; border-top: 2px solid var(--black); }
+  .fd-tab { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--s3); padding: var(--s4) var(--s4) var(--s4) 0; border-bottom: 1px solid var(--line-2); font-size: 1.0625rem; line-height: 1.4; transition: color .25s, padding .35s var(--ease-out), background .25s; }
+  .fd-tn { font-size: var(--fs-label); color: var(--ink-3); padding-top: .3em; }
+  .fd-tab:hover { color: var(--purple); }
+  .fd-tab[aria-selected='true'] { background: var(--midnight); color: var(--white); padding-left: var(--s4); }
+  .fd-tab[aria-selected='true'] .fd-tn { color: var(--amber, #f5a524); }
+  .fd-tab:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+  .fd-panels { position: relative; }
+  @media (min-width: 1024px) { .fd-panels { position: sticky; top: calc(var(--header-h) + 32px); } }
+  .fd-p { background: #fff; padding: clamp(28px, 4vw, 56px); display: grid; gap: var(--s4); justify-items: start; border-top: 4px solid var(--purple); }
+  .fd-name { font-size: var(--fs-h2); font-weight: 480; letter-spacing: -0.03em; line-height: 1.1; }
+  .fd-q { font-size: 1.25rem; }
+  .fd-j { color: var(--ink-2); }
+  .fd-p .btn { margin-top: var(--s3); }
+  .fd-none { margin-top: var(--s4); color: var(--ink-3); }
+  .fd-none a { color: var(--purple); }
+  .find { padding: 0; border-top: 1px solid var(--line-2); }
+  .find li { display: grid; gap: var(--s2); padding: var(--s5) 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 768px) { .find li { grid-template-columns: 1fr 1fr; gap: var(--s6); align-items: baseline; } }
+  .find-s { font-size: 1.0625rem; }
+  .find a { display: inline-flex; gap: var(--s2); align-items: center; font-weight: 500; color: var(--purple); text-decoration: none; }
+  .find a :global(svg) { width: 14px; }
+  .find .mono { font-size: var(--fs-label); }
+  .sn { position: sticky; top: var(--header-h); z-index: 20; background: rgba(9, 4, 34, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .sn-in { display: flex; gap: var(--s5); overflow-x: auto; scrollbar-width: none; padding-block: 14px; }
+  .sn a { display: inline-flex; gap: 8px; align-items: baseline; white-space: nowrap; text-decoration: none; font-size: .875rem; font-weight: 500; color: var(--ink-2); }
+  .sn a .mono { font-size: .6875rem; color: var(--lavender); }
+  .sn a:hover { color: var(--white); }
+  .sn-f { margin-left: auto; color: var(--amber) !important; }
+  .ov-g { display: grid; gap: var(--s4); }
+  @media (min-width: 640px) { .ov-g { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .ov-g { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1280px) { .ov-g { grid-template-columns: repeat(6, 1fr); } }
+  .ov-c a { display: grid; grid-template-rows: auto 1fr; height: 100%; text-decoration: none; background: var(--mist); transition: transform .4s var(--ease-out); }
+  .ov-c a:hover { transform: translateY(-6px); }
+  .ov-img { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--midnight); }
+  .ov-img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+  .ov-c a:hover .ov-img :global(img) { transform: scale(1.06); }
+  .ov-n { position: absolute; left: 16px; top: 12px; font-size: 2.75rem; font-weight: 380; letter-spacing: -0.05em; color: #fff; line-height: 1; }
+  .ov-b { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s2); padding: var(--s4); }
+  .ov-d { font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; color: var(--purple); }
+  .ov-name { font-size: 1.125rem; font-weight: 560; letter-spacing: -0.015em; line-height: 1.2; }
+  .ov-q { font-size: .875rem; color: var(--ink-2); }
+  .ov-go { display: inline-flex; gap: 6px; align-items: center; font-size: .8125rem; font-weight: 600; margin-top: var(--s2); }
+  .ov-go :global(svg) { width: 14px; }
+  .ov-c a:hover .ov-go { color: var(--purple); }
+  .ov-note { margin-top: var(--s5); color: var(--ink-2); }
+  .sv { scroll-margin-top: calc(var(--header-h) + 56px); padding-block: clamp(72px, 9vw, 140px); }
+  .sv--ai { background: var(--midnight); color: #f4f2fb; }
+  .sv-top { display: grid; gap: var(--s7); align-items: center; margin-bottom: clamp(40px, 5vw, 72px); }
+  @media (min-width: 1024px) { .sv-top { grid-template-columns: 6fr 5fr; gap: var(--s9); } }
+  .sv-intro { display: grid; gap: var(--s4); align-content: start; }
+  .sv-name { display: grid; gap: var(--s2); max-width: 14ch; }
+  .sv-n { font-size: .35em; font-weight: 500; color: var(--purple); letter-spacing: 0; font-family: var(--font-mono); }
+  .sv--ai .sv-n { color: var(--amber); }
+  .sv-q { font-size: clamp(1.125rem, 1rem + .6vw, 1.4rem); line-height: 1.35; max-width: 34ch; }
+  .sv-when { display: grid; gap: 4px; color: var(--ink-2); max-width: 52ch; padding-left: var(--s4); border-left: 3px solid var(--amber); }
+  .sv--ai .sv-when { color: #c4bfdc; }
+  .sv-when .mono, .sv-intel .mono { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .sv-fig { margin: 0; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--midnight); }
+  .sv-fig :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .sv-fn { position: absolute; right: 20px; bottom: 8px; font-size: clamp(4rem, 3rem + 4vw, 7rem); font-weight: 380; letter-spacing: -0.06em; color: #fff; line-height: 1; }
+  .sv-fig figcaption { position: absolute; left: 0; bottom: 0; background: var(--midnight); padding: 8px 14px; font-size: .8125rem; }
+  .sv-fig figcaption a { color: #fff; text-decoration: none; } .sv-fig figcaption a::after { content: ' →'; }
+  .sv-cards { display: grid; gap: var(--s4); }
+  @media (min-width: 1024px) { .sv-cards { grid-template-columns: 7fr 5fr; } }
+  .sv-card { background: var(--mist); padding: clamp(24px, 3vw, 40px); display: grid; gap: var(--s4); align-content: start; color: var(--ink); }
+  .light .sv-card { background: #fff; }
+  .sv--ai .sv-card { background: rgba(255,255,255,.06); color: #f4f2fb; }
+  .sv-side { display: grid; gap: var(--s4); align-content: start; }
+  .sv-k { font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--purple); font-weight: 500; }
+  .sv--ai .sv-k { color: var(--amber); }
+  .sv-steps { display: grid; }
+  .sv-steps li { display: grid; grid-template-columns: 2.25rem 1fr; gap: var(--s3); padding-block: 12px; border-top: 1px solid rgba(26,21,48,.12); }
+  .sv--ai .sv-steps li { border-color: rgba(255,255,255,.14); }
+  .sv-steps .mono { color: var(--purple); font-size: .75rem; padding-top: .3em; }
+  .sv--ai .sv-steps .mono { color: var(--amber); }
+  .sv-get { display: grid; gap: 10px; }
+  .sv-get li { padding-left: 26px; position: relative; font-weight: 500; }
+  .sv-get li::before { content: ''; position: absolute; left: 0; top: .45em; width: 14px; height: 8px; border-left: 2px solid var(--purple); border-bottom: 2px solid var(--purple); transform: rotate(-45deg); }
+  .sv--ai .sv-get li::before { border-color: var(--amber); }
+  .sv-card--gate { background: var(--midnight) !important; color: #fff !important; }
+  .sv-card--gate .sv-k { color: var(--amber); }
+  .sv-card--gate p { font-size: 1.125rem; font-weight: 500; line-height: 1.35; }
+  .sv-intel { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; text-decoration: none; font-weight: 500; padding: var(--s3) 0; }
+  .sv-intel:hover { color: var(--purple); }
+  .sv-intel :global(svg) { width: 14px; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-finder]').forEach(fd => {
+    const tabs = Array.from(fd.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+    const sel = (t: HTMLButtonElement) => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; (document.getElementById(x.getAttribute('aria-controls')!) as HTMLElement).hidden = !on; }); };
+    tabs.forEach((t, i) => { t.addEventListener('click', () => sel(t)); t.addEventListener('keydown', e => { const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); sel(n); } }); });
+  });
+</script>

@@ -1,0 +1,62 @@
+{
+  "headline": "Every global label is already here. Make yours the one they want.",
+  "intro": "Clothing, abayas, footwear, bags, jewellery and watches compete with almost every international label in the malls and online. A new brand needs a clear reason to exist here, a price that makes sense next to the brands on the rail, and a steady supply of fresh content. We help you find that position and keep it visible all year.",
+  "buyers": "Fashion shoppers in the UAE and Saudi Arabia travel, follow global trends and buy from brand stores, multi-brand retailers, Namshi, Ounass, Noon and Instagram boutiques alike. Malls remain social destinations, so online and in-store shopping feed each other. Modest fashion and abayas are major categories in their own right, especially in Saudi Arabia. Ramadan and Eid drive new outfits and gifting, while Dubai Shopping Festival, White Friday and summer travel set the rhythm of the rest of the year.",
+  "matters": [
+    {"title": "Position and price", "text": "Shoppers here can compare you with any label in seconds. Where you sit on price and style, and why that gap is worth paying for, has to be clear from the first look."},
+    {"title": "The fashion calendar", "text": "Ramadan, Eid, Dubai Shopping Festival, White Friday and summer each need different stock, offers and creative, planned months ahead."},
+    {"title": "Returns and fit", "text": "Free returns are common, so size guides, fit notes and accurate imagery protect margin as much as they help conversion."}
+  ],
+  "mistakes": [
+    "Bringing a home-market collection without adjusting for modest fashion, climate or local occasions.",
+    "Running out of fresh imagery a few weeks after launch.",
+    "Discounting at every sales event until shoppers stop paying full price.",
+    "Underestimating how much returns will cost on a marketplace with free returns."
+  ],
+  "services": [
+    {
+      "service": "market-readiness-opportunity",
+      "title": "Is there a gap on the rail for your label?",
+      "text": "We map the brands already selling in your category across malls, Namshi, Ounass, Noon and Instagram, by price, style and how often they discount. We read what shoppers say about fit, quality and value in Arabic and English, and look at how modest and occasion wear fits your range. You get an honest view of whether your label has room here, at what price, and what would need to change in the collection.",
+      "examples": ["Price and style map of competing labels across malls and fashion platforms", "Collection review for modest wear, climate and occasions", "Shopper conversation on fit, quality and value"]
+    },
+    {
+      "service": "market-entry-strategy",
+      "title": "Choosing your rail, your price and your platform",
+      "text": "We decide whether you should launch on a fashion platform, with a multi-brand retailer, through a pop-up or with your own store, and what each does to margin and brand. We set a price position against the labels you will sit next to, decide which part of the collection leads, and plan the year around the key seasons. The plan includes messages in both languages, a content volume estimate and a first-year forecast.",
+      "examples": ["Platform choice across fashion marketplaces, retail and your own store", "Price position against neighbouring labels", "A seasonal plan built around Ramadan, Eid and Dubai Shopping Festival"]
+    },
+    {
+      "service": "demand-generation-validation",
+      "title": "Testing styles and prices before you buy depth",
+      "text": "Before committing to large orders, we test which styles, colours and price points shoppers respond to, using paid social, creators and a test collection on your store or a platform. We compare full-price interest with offer-led interest, and audiences in the UAE with those in Saudi Arabia. You learn which pieces to buy deep on, which to drop and what it really costs to win a fashion customer here.",
+      "examples": ["Style and colour test with paid social and creators", "Full-price versus offer-led response", "UAE and Saudi audience comparison"]
+    },
+    {
+      "service": "market-launch-execution",
+      "title": "Launching with enough content to stay visible",
+      "text": "We set up your store and platform listings with size guides, fit notes and imagery that shows the clothes on people who look like your shoppers. We plan the launch drop, the creator line-up and the first few months of content so you do not go quiet after week three. Product pages, campaigns and CRM are written in Arabic and English, and we line up any pop-up or retail partners with the same calendar.",
+      "examples": ["Product pages with size guides and fit notes in both languages", "Launch drop and creator line-up", "A content plan covering the first three months"]
+    },
+    {
+      "service": "growth-performance-management",
+      "title": "Running the fashion year season by season",
+      "text": "We run media, creators, platforms and CRM as one plan and report weekly on sales, sell-through and returns. We plan each season early, deciding which events get an offer and which do not, so that discounting does not become a habit. We track which products bring new customers and which bring them back, use returns data to fix sizing and imagery, and plan the move into Saudi Arabia when the UAE is ready.",
+      "examples": ["Weekly sales, sell-through and returns reporting", "Discount discipline across White Friday and other sales events", "Returns analysis that feeds back into sizing and imagery"]
+    },
+    {
+      "service": "ai-strategy-implementation",
+      "title": "Using AI to keep pace with the content fashion needs",
+      "text": "Fashion brands publish a lot of product content and answer the same questions about size, delivery and returns every day. We help you use AI tools to draft product descriptions and styling notes in Arabic and English, sort customer messages so your team answers the urgent ones first, and spot patterns in returns reasons. A person checks every description and reply before it reaches a customer. We measure the time saved.",
+      "examples": ["Bilingual product descriptions drafted for your team to edit", "Sorting of size, delivery and returns questions", "Pattern spotting in returns reasons by product"]
+    }
+  ],
+  "questions": [
+    "Where do we sit against the labels already selling here?",
+    "Should we launch on a fashion platform, with a retailer or on our own store?",
+    "How should our collection change for modest fashion and local occasions?",
+    "How much content will we need each month to stay visible?",
+    "How do we take part in sales events without training shoppers to wait for discounts?"
+  ],
+  "insights": ["pricing-from-the-shelf", "ramadan-is-not-one-campaign", "creators-without-waste", "choosing-your-first-channel"]
+}

@@ -1,0 +1,156 @@
+{
+  "keypoints": [
+    "AI assistants draw on what is published about you across the web.",
+    "Clear, consistent information on your own site and listings helps.",
+    "Check regularly what the assistants say about your brand."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "text": "Shoppers increasingly ask AI assistants for recommendations: the best app for a task, a trusted brand in a category, a developer worth looking at. The answer they get shapes their shortlist. Instead of scanning a page of search results and clicking through several websites, a shopper might ask ChatGPT or Gemini a question in plain language and receive a short answer naming two or three options. If your brand is not among them, or is described inaccurately, you may never get the chance to make your case."
+    },
+    {
+      "t": "p",
+      "text": "For brands in the UAE and Saudi Arabia, this raises a practical question. What do these assistants say about you today, and what can you do to make sure it is accurate and fair?"
+    },
+    {
+      "t": "h2",
+      "text": "How assistants form a view of your brand"
+    },
+    {
+      "t": "p",
+      "text": "AI assistants do not have a private file on your company. They build their answers from what is published across the web and, depending on the assistant, from search results retrieved at the time of the question. That includes your own website, your marketplace listings on Amazon.ae and Noon, your app store pages, business directories, review sites, news coverage, forum discussions and social profiles."
+    },
+    {
+      "t": "p",
+      "text": "This has two consequences. First, the assistant can only be as clear as the information it finds. If your website is vague about what you do, where you operate and who you serve, the answer will be vague too. Second, what others say about you counts. Reviews, articles and comparisons on trusted sites can carry more weight than your own claims."
+    },
+    {
+      "t": "chart",
+      "kind": "flow",
+      "title": "A simple routine",
+      "note": "How we approach AI search visibility.",
+      "steps": [
+        {
+          "label": "Ask",
+          "text": "Check what assistants say about you and competitors."
+        },
+        {
+          "label": "Fix",
+          "text": "Make your site, listings and profiles clear and consistent."
+        },
+        {
+          "label": "Earn",
+          "text": "Reviews and coverage from trusted sources."
+        },
+        {
+          "label": "Repeat",
+          "text": "Check again every month."
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Step one: ask"
+    },
+    {
+      "t": "p",
+      "text": "Start by asking the assistants the questions your customers would ask. Not just your brand name, but the category questions where you want to appear. Which are good skincare brands available in Dubai? What is a reliable furniture store in Riyadh that delivers quickly? Which developers in Dubai have a strong delivery record? Ask in English and in Arabic, because the answers can differ."
+    },
+    {
+      "t": "p",
+      "text": "Record what you find in a simple table: the question, the assistant, whether you were mentioned, how you were described, which competitors appeared and which sources were cited where the assistant shows them. Do this across several assistants, because they do not always agree. Keep the questions the same each time so you can compare month to month."
+    },
+    {
+      "t": "h2",
+      "text": "Step two: fix your own information"
+    },
+    {
+      "t": "p",
+      "text": "Most of the quick improvements come from making your own information clear, complete and consistent. In our experience, many brands have a website that describes them one way, marketplace listings that describe them another, and directory entries that are several years out of date."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Say plainly on your website what you sell, who it is for and where you operate, including which cities and countries you deliver to.",
+        "Keep your brand name, address, contact details and opening hours identical across your website, Google Business Profile, marketplaces and directories.",
+        "Write product and service pages that answer the questions customers actually ask, in English and Arabic.",
+        "Add a clear about page with your history, the people behind the brand and any genuine credentials.",
+        "Remove or correct outdated pages, old offers and closed locations."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "None of this is new. It is the same work that helps traditional search, marketplace ranking and customer trust. That is the point: clarity serves every channel at once."
+    },
+    {
+      "t": "p",
+      "text": "Structure helps as well. Pages with clear headings, short factual answers to common questions, and accurate details such as prices, sizes and delivery areas are easier for any system to read and summarise. If you operate in both the UAE and Saudi Arabia, make it obvious which products, prices and services apply in each market, so an assistant does not mix them up."
+    },
+    {
+      "t": "quote",
+      "text": "If an assistant cannot describe you clearly, shoppers will not either."
+    },
+    {
+      "t": "h2",
+      "text": "Step three: earn trust from others"
+    },
+    {
+      "t": "p",
+      "text": "Assistants tend to reflect the broader conversation about a brand. Genuine reviews on marketplaces and Google, coverage in respected regional publications, mentions in comparison articles and helpful answers in community discussions all shape that conversation. You cannot control these sources, but you can encourage them. Ask happy customers for reviews, respond to negative ones constructively, share useful expertise with journalists, and make it easy for writers to find accurate facts about you."
+    },
+    {
+      "t": "chart",
+      "kind": "compare",
+      "title": "Where to focus your effort",
+      "note": "Our view of the main sources assistants draw on, and what brands can do about each.",
+      "cols": [
+        "",
+        "What it is",
+        "What you can do"
+      ],
+      "rows": [
+        [
+          "Your own site",
+          "Pages you publish and control",
+          "Make them clear, current and complete"
+        ],
+        [
+          "Listings and profiles",
+          "Marketplaces, maps and directories",
+          "Keep details consistent everywhere"
+        ],
+        [
+          "Reviews",
+          "What customers say in public",
+          "Ask for reviews and respond well"
+        ],
+        [
+          "Coverage",
+          "Articles, comparisons and discussions",
+          "Share useful expertise and accurate facts"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Mistakes to avoid"
+    },
+    {
+      "t": "p",
+      "text": "Some brands react to this shift by publishing large volumes of thin content designed to be picked up by assistants. In our view this is a poor bet. Assistants are improving at judging quality, and low-value pages can weaken how a brand is perceived by people as well. Others try to game reviews, which carries obvious risks and breaks platform rules. A third mistake is checking once, finding a good answer and assuming it will stay that way. Answers change as the assistants and the web change, so a monthly check is worth the small effort."
+    },
+    {
+      "t": "p",
+      "text": "Be careful, too, about drawing big conclusions from a single answer. Assistants can vary their responses to the same question. Look for patterns across several questions and several weeks before deciding something needs fixing."
+    },
+    {
+      "t": "h2",
+      "text": "Where to start"
+    },
+    {
+      "t": "p",
+      "text": "Write ten questions a customer might ask an assistant about your category, in English and Arabic. Ask them across two or three assistants and record the answers. Then fix the most obvious gaps on your own website and listings, and set a reminder to repeat the check every month. If you would like help building this into your search and marketplace work, we are glad to help."
+    }
+  ]
+}

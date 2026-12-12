@@ -1,0 +1,163 @@
+{
+  "keypoints": [
+    "Begin with tasks that are frequent, time-consuming and low-risk.",
+    "Keep people in charge of anything customer-facing.",
+    "Measure time saved or results gained, then decide."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "text": "Many teams feel pressure to use AI but are unsure where to start. Tools get bought, tried for a few weeks and forgotten. The problem is usually that nobody started with the work itself. A new tool is chosen because a competitor mentioned it or a vendor gave a good demonstration, and then the team looks for something to use it on. It rarely sticks."
+    },
+    {
+      "t": "p",
+      "text": "The teams we see getting real value from AI in the UAE and Saudi Arabia work the other way round. They look at where their people spend their time, pick the tasks that are repetitive and well understood, and test whether AI can do a useful share of that work. The tool comes last."
+    },
+    {
+      "t": "h2",
+      "text": "Start with the work, not the tool"
+    },
+    {
+      "t": "p",
+      "text": "Before choosing anything, spend a week noting what the marketing team actually does. Which tasks happen every day or every week? Which take hours of copying, formatting and checking? Which follow the same pattern each time? These are the candidates. Tasks that are rare, highly creative or politically sensitive are usually poor places to begin, even if they are where the excitement is."
+    },
+    {
+      "t": "p",
+      "text": "Then ask three questions of each candidate. How often does it happen? How much time does it take? What is the damage if the output is wrong? The best first projects are frequent, time-consuming and low-risk, because the payback is clear and mistakes are easy to catch."
+    },
+    {
+      "t": "chart",
+      "kind": "matrix",
+      "title": "Where to start with AI",
+      "note": "A prioritisation framework. Positions are illustrative.",
+      "x": [
+        "Low effort to try",
+        "High effort to try"
+      ],
+      "y": [
+        "Low value",
+        "High value"
+      ],
+      "items": [
+        {
+          "label": "Start here: quick wins",
+          "x": 0.25,
+          "y": 0.75
+        },
+        {
+          "label": "Plan carefully",
+          "x": 0.75,
+          "y": 0.75
+        },
+        {
+          "label": "Only if easy",
+          "x": 0.25,
+          "y": 0.25
+        },
+        {
+          "label": "Leave for now",
+          "x": 0.75,
+          "y": 0.25
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Good first candidates"
+    },
+    {
+      "t": "p",
+      "text": "Good first candidates are often reporting, first drafts of content in English and Arabic, research summaries and sorting customer questions. Each should be checked by a person before anything reaches a customer."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Weekly reporting: pulling figures from several platforms into one summary, and drafting a first explanation of what moved.",
+        "First drafts: product descriptions for Amazon.ae and Noon, social captions and email variations, which a person then edits for tone and accuracy.",
+        "Arabic and English versions: producing a starting draft in the second language, to be reviewed by a fluent speaker who knows the brand.",
+        "Research: summarising competitor websites, reviews and public information before a planning session.",
+        "Customer questions: sorting incoming messages by topic so the right person answers them faster."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Notice what these have in common. A person still owns the result. AI does the first pass, the slow and repetitive part, and frees the team to spend more time on judgement, creative ideas and conversations with customers."
+    },
+    {
+      "t": "p",
+      "text": "It also helps to write down how each task should be done before handing any of it to a tool. A short brief with the brand's tone of voice, words to avoid, approved claims and a few good examples makes the output far more consistent. Teams that skip this step often blame the tool for results that were really caused by unclear instructions. The same brief then becomes a useful training document for new team members."
+    },
+    {
+      "t": "quote",
+      "text": "Start with the problem, not the tool."
+    },
+    {
+      "t": "h2",
+      "text": "Keep people in charge of what customers see"
+    },
+    {
+      "t": "p",
+      "text": "Anything that reaches a customer needs a human check. AI tools can produce text that sounds confident and is simply wrong: an invented product feature, a price that is out of date, a claim the brand cannot support. In Arabic in particular, output can be grammatically correct and still miss the tone a Gulf audience expects, or use phrasing that feels translated. A fluent reviewer who knows the brand is essential."
+    },
+    {
+      "t": "p",
+      "text": "There are also questions of data and rules. Be careful about what customer information is put into any tool, check where it is stored, and make sure the use fits your own policies and the data protection rules that apply in each market. Advertising and content rules also apply to anything produced with AI, so the same approval steps should be followed."
+    },
+    {
+      "t": "chart",
+      "kind": "flow",
+      "title": "A simple way to run an AI pilot",
+      "note": "How we suggest teams test a use of AI before committing to it.",
+      "steps": [
+        {
+          "label": "Pick one task",
+          "text": "Frequent, time-consuming and low-risk."
+        },
+        {
+          "label": "Measure today",
+          "text": "Note how long it takes and how good the output is."
+        },
+        {
+          "label": "Test for a month",
+          "text": "Use AI for the first pass, with a person checking."
+        },
+        {
+          "label": "Compare",
+          "text": "Time saved, quality and any errors caught."
+        },
+        {
+          "label": "Decide",
+          "text": "Keep, adjust or stop, then choose the next task."
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Measure, then decide"
+    },
+    {
+      "t": "p",
+      "text": "The only way to know whether AI is helping is to measure before and after. Before the pilot, note how long the task takes and what good output looks like. During the pilot, track the time spent, including the time spent checking and correcting. Afterwards, compare honestly. Some tasks will show a clear saving. Others will turn out to take as long once the editing is counted, and that is a useful finding too."
+    },
+    {
+      "t": "p",
+      "text": "Measure results as well as time where you can. If AI-assisted product descriptions are live on a marketplace, watch whether conversion holds up. If customer questions are sorted faster, check whether response times and satisfaction improve. A saving that quietly lowers quality is not a saving."
+    },
+    {
+      "t": "h2",
+      "text": "Mistakes to avoid"
+    },
+    {
+      "t": "p",
+      "text": "The most common mistake is buying several tools at once and expecting the team to work out how to use them alongside their normal work. Another is giving AI work to the most junior person without guidance, so nobody senior sees whether it is any good. A third is publishing AI output without a proper review because it looked fine at a glance. Finally, some teams treat a failed pilot as proof that AI does not work for them, when the real issue was the choice of task."
+    },
+    {
+      "t": "h2",
+      "text": "Where to start"
+    },
+    {
+      "t": "p",
+      "text": "List the ten tasks that take your team the most time each month. Score each one on frequency, time and risk. Choose one quick win, measure how it works today, and run a one-month pilot with a named owner and a person checking every output. Review the results together, then decide on the next task. If you would like help structuring the first pilot, we are happy to talk."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import Close from '../../components/Close.astro';
+import { PULSE } from '../../content/insights';
+const crumbs = [{ name: 'Insights', href: '/insights/' }, { name: PULSE.name, href: `/insights/${PULSE.slug}/` }];
+---
+<Base title="GCC Consumer Pulse | Embark Growth Partners" description={PULSE.line} crumbs={crumbs}>
+  <PageHero label={PULSE.status} title={PULSE.name} lead={PULSE.line} crumbs={crumbs} gesture="loop-midnight-right">
+    <div class="btns" data-hero-fade><a class="btn" href="/contact/?need=pulse" data-magnetic>Get the Pulse <Arrow /></a></div>
+  </PageHero>
+  <section class="section white" aria-labelledby="w-h">
+    <div class="wrap two">
+      <div class="sh"><p class="label">Every month</p><h2 id="w-h" class="h2" data-split>One page. Three things to watch.</h2></div>
+      <ol role="list" class="rows">
+        <li data-reveal><span class="r-n">01</span><span class="r-t">Seasonal moments</span><span class="r-d">What is coming up in the shopping calendar, and how to plan for it.</span></li>
+        <li data-reveal><span class="r-n">02</span><span class="r-t">Marketplace trends</span><span class="r-d">What is moving on the marketplaces shoppers use most.</span></li>
+        <li data-reveal><span class="r-n">03</span><span class="r-t">Advertising costs</span><span class="r-d">What it costs to reach shoppers in the UAE and Saudi Arabia right now.</span></li>
+      </ol>
+    </div>
+  </section>
+  <Close title="Get the Pulse every month." text="A one-page note on the UAE and Saudi markets, sent to your inbox." cta="Get the Pulse" href="/contact/?need=pulse" />
+</Base>

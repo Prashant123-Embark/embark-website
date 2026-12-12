@@ -1,0 +1,175 @@
+{
+ "keypoints": [
+  "Agree what success looks like before the test starts.",
+  "Look at cost per sale and repeat interest, not just clicks.",
+  "Adapt is a valid answer, and often the most useful one."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "text": "A demand test puts real ads in front of real shoppers. The hard part is not running it, but agreeing what the result means. Without a rule set in advance, every result can be argued either way."
+  },
+  {
+   "t": "p",
+   "text": "We see this often. A brand runs a few weeks of paid social and a small marketplace listing in the UAE or Saudi Arabia. The numbers come back. The person who championed the market sees promise. The finance lead sees cost. The regional manager sees a seasonal blip. Everyone is looking at the same figures and reaching different conclusions, because nobody agreed beforehand what good would look like."
+  },
+  {
+   "t": "h2",
+   "text": "Set the rules before the test"
+  },
+  {
+   "t": "p",
+   "text": "The most important part of a demand test happens before a single ad goes live. Agree, in writing, what you are testing, what you will measure, how long it will run and what each outcome will lead to. It does not need to be elaborate. A single page is enough, as long as the people who will make the decision have signed up to it."
+  },
+  {
+   "t": "chart",
+   "kind": "flow",
+   "title": "Agreeing the rules up front",
+   "note": "The steps we take before a test goes live.",
+   "steps": [
+    {
+     "label": "Question",
+     "text": "Name the one thing the test must answer."
+    },
+    {
+     "label": "Measures",
+     "text": "Pick the few numbers that will decide it."
+    },
+    {
+     "label": "Thresholds",
+     "text": "Write down what counts as good enough."
+    },
+    {
+     "label": "Duration",
+     "text": "Set the run time and the review date."
+    },
+    {
+     "label": "Outcomes",
+     "text": "Agree what go, adapt and stop will each mean."
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Thresholds are the part people resist, because they feel like guesswork. They are guesswork, to a degree. But a reasoned estimate, based on your margin and what you can afford to pay for a customer, is far better than no line at all. If you do not know what cost per sale you can sustain, work that out first. It is the single most useful number in the whole exercise."
+  },
+  {
+   "t": "p",
+   "text": "It also helps to agree who makes the final call. In many businesses, a test result passes through several hands before anyone decides anything, and each person adds their own reading. Name the decision maker in advance, and agree that they will decide on the measures in the brief, not on whatever new number appears in the report. That one step removes a surprising amount of debate."
+  },
+  {
+   "t": "h2",
+   "text": "Look past the clicks"
+  },
+  {
+   "t": "p",
+   "text": "Early tests produce a lot of numbers, and the easiest ones to report are often the least useful. Impressions, views and clicks tell you that the ads were seen. They do not tell you whether anyone will pay."
+  },
+  {
+   "t": "p",
+   "text": "The measures that matter are closer to money. Cost per sale shows whether you can acquire customers at a price the business can live with. Conversion on the product page shows whether the offer persuades once people arrive. Repeat interest, such as returning visitors, saved items, sign ups or second orders, shows whether people want more than a single trial. Where you can, also read the comments and messages your ads attract. They often explain the numbers."
+  },
+  {
+   "t": "h2",
+   "text": "Reading the result"
+  },
+  {
+   "t": "p",
+   "text": "Once the test has run, plot where it landed on two simple questions: did the cost per sale work, and was there real interest?"
+  },
+  {
+   "t": "chart",
+   "kind": "matrix",
+   "title": "Reading the result",
+   "note": "A decision framework. Positions are illustrative.",
+   "x": [
+    "Cost per sale too high",
+    "Cost per sale works"
+   ],
+   "y": [
+    "Weak interest",
+    "Strong interest"
+   ],
+   "items": [
+    {
+     "label": "Adapt: fix price or offer",
+     "x": 0.25,
+     "y": 0.75
+    },
+    {
+     "label": "Go",
+     "x": 0.75,
+     "y": 0.75
+    },
+    {
+     "label": "Stop or rethink",
+     "x": 0.25,
+     "y": 0.25
+    },
+    {
+     "label": "Adapt: fix message or audience",
+     "x": 0.75,
+     "y": 0.25
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Go means both signals are healthy. People are interested and you can reach them at a cost that works. The next step is to scale carefully, keeping the same measures in view as spend grows. Costs often rise as you move beyond the most interested early audience, so expect some drift and watch for it."
+  },
+  {
+   "t": "p",
+   "text": "Stop or rethink means neither signal is there. That is a useful answer, and a cheap one compared with a full launch. It may mean the product, the market or the timing is wrong. It does not always mean never. It means not this way, not now."
+  },
+  {
+   "t": "h2",
+   "text": "Why adapt is often the best answer"
+  },
+  {
+   "t": "p",
+   "text": "Most tests land in one of the adapt boxes. That is good news: it tells you what to change before you commit stock and budget."
+  },
+  {
+   "t": "p",
+   "text": "If interest is strong but the cost per sale is too high, the problem is usually the offer. Shoppers like the idea but are not converting at the price, pack size or delivery terms on offer. A smaller entry pack, a bundle, a clearer value message or a different price point may be the fix."
+  },
+  {
+   "t": "p",
+   "text": "If the cost per sale works but interest is weak, you are converting a small group efficiently but not reaching enough people, or not saying the right thing to the wider audience. The fix is usually the message or the audience: different creative, Arabic language versions, other platforms such as Snapchat or TikTok, or a narrower group who care more."
+  },
+  {
+   "t": "quote",
+   "text": "Decide what the answer will mean before you ask the question."
+  },
+  {
+   "t": "p",
+   "text": "An adapt result should lead to a second, smaller test that changes one thing at a time. Change everything at once and you will not know what worked."
+  },
+  {
+   "t": "h2",
+   "text": "Common traps"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Running the test over Ramadan, Eid or White Friday and treating the result as normal demand.",
+    "Ending a test early because the first few days look bad, or extending it because they look good.",
+    "Changing creative, price and audience in the middle of a test.",
+    "Spending so little that the result is too thin to read.",
+    "Reporting the number that looks best instead of the number that was agreed."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Seasonality deserves a special mention. Shopping behaviour across the Gulf can shift sharply around religious and retail moments. A test can be run during those periods, but the thresholds should reflect it, and the result should be read with that in mind."
+  },
+  {
+   "t": "h2",
+   "text": "Where to start"
+  },
+  {
+   "t": "p",
+   "text": "Before your next test, write a one page brief. State the question, the three or four measures that will decide it, the threshold for each, the run time and the date you will meet to decide. Add one line each for what go, adapt and stop will mean in practice. Ask everyone involved in the decision to agree it. When the results arrive, the conversation will be shorter, calmer and far more useful. If you would like help setting those thresholds, we are glad to talk it through."
+  }
+ ]
+}

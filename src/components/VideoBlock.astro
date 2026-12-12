@@ -1,0 +1,25 @@
+---
+// Autoplaying, muted, looping video with a visible pause control (WCAG 2.2.2).
+// The file only loads when the block scrolls into view.
+import { getImage } from 'astro:assets';
+import { WORK, FLUID } from '../content/images';
+interface Props { src: string; poster?: string; label: string; ratio?: string; class?: string; caption?: string }
+const { src, poster, label, ratio = '16 / 9', class: cls, caption } = Astro.props;
+const pimg = poster ? (WORK[poster] || FLUID[poster]) : undefined;
+const p = pimg ? (await getImage({ src: pimg, width: 1600, format: 'webp', quality: 70 })).src : undefined;
+---
+<figure class:list={['vb', cls]}>
+  <div class="vid" data-video style={`aspect-ratio:${ratio}`}>
+    <video muted loop playsinline preload="none" data-src={src} poster={p} aria-label={label}></video>
+    <button class="vid-toggle" type="button" data-video-toggle aria-pressed="true">
+      <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg>
+      <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>
+      <span class="vt-l">Play video</span>
+    </button>
+  </div>
+  {caption && <figcaption class="vb-cap mono">{caption}</figcaption>}
+</figure>
+<style>
+  .vb { margin: 0; display: grid; gap: var(--s3); }
+  .vb-cap { font-size: .75rem; letter-spacing: .08em; color: var(--ink-muted); }
+</style>

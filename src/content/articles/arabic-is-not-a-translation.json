@@ -1,0 +1,161 @@
+{
+  "keypoints": [
+    "Translated copy is usually accurate and rarely persuasive.",
+    "Tone, references and humour differ between markets, including between the UAE and Saudi Arabia.",
+    "Brief Arabic content as its own work, with its own testing."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "text": "Many brands treat Arabic as the last step: finish the English, then translate it. The result is often correct and flat. It reads like a manual rather than something written for the person reading it."
+    },
+    {
+      "t": "p",
+      "text": "It is easy to see how this happens. The campaign is developed at head office or by an English-speaking team. Deadlines are tight. Arabic is needed for the app, the packaging, the marketplace listing and the ads, so the finished English goes to a translator. The translator does what was asked, accurately. Nobody asks whether the result would persuade anyone."
+    },
+    {
+      "t": "h2",
+      "text": "Accurate is not the same as persuasive"
+    },
+    {
+      "t": "p",
+      "text": "Good marketing copy depends on rhythm, word choice, cultural reference and a sense of who is speaking. A literal translation carries the meaning across and often loses everything else. Wordplay disappears. Idioms turn odd. Sentences built for English rhythm become long and formal in Arabic. A friendly, informal brand voice can end up sounding like a government notice."
+    },
+    {
+      "t": "p",
+      "text": "There is also the question of what is being said, not just how. The reasons to buy that work in London or Seoul may not be the ones that matter to a family in Sharjah or a young professional in Riyadh. A message about individual self-expression may matter less than one about family, hosting or quality. These are not translation problems. They are briefing problems."
+    },
+    {
+      "t": "chart",
+      "kind": "compare",
+      "title": "Translation versus writing for the market",
+      "note": "Our view.",
+      "cols": [
+        "",
+        "Translated",
+        "Written for the market"
+      ],
+      "rows": [
+        [
+          "Starting point",
+          "English copy",
+          "The shopper and the moment"
+        ],
+        [
+          "Tone",
+          "Literal",
+          "Natural for the audience"
+        ],
+        [
+          "References",
+          "From the home market",
+          "Local and seasonal"
+        ],
+        [
+          "Testing",
+          "Rarely",
+          "Alongside English"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "One language, many audiences"
+    },
+    {
+      "t": "p",
+      "text": "Arabic is not a single register. Modern Standard Arabic is widely understood and suits formal content, but everyday conversation, social media and much advertising lean towards dialect. Gulf dialects differ from Levantine or Egyptian Arabic, and there are differences within the Gulf too. Copy that feels natural to a Saudi audience may not feel quite right to an Emirati one, and the reverse."
+    },
+    {
+      "t": "p",
+      "text": "The right choice depends on the channel and the purpose. Packaging, legal text and formal listings often call for standard Arabic. A short video on TikTok or Snapchat may work far better in a light, conversational dialect. A brand voice guide for Arabic should make these choices explicit, rather than leaving each writer or translator to guess."
+    },
+    {
+      "t": "p",
+      "text": "It is also worth remembering that the UAE in particular has a very mixed population. Some campaigns need Arabic and English. Some audiences are best reached in other languages entirely. Deciding which audience a piece of content is for comes before deciding what language it is written in."
+    },
+    {
+      "t": "quote",
+      "text": "If it reads like a translation, shoppers will treat it like one."
+    },
+    {
+      "t": "h2",
+      "text": "How to brief Arabic content properly"
+    },
+    {
+      "t": "p",
+      "text": "The practical fix is to brief Arabic as its own piece of work, starting from the same strategy as the English rather than from the finished English copy. The brief should describe the audience, the moment, what we want them to think and do, and the tone. Writers who know the market then create the copy in Arabic. Some lines may match the English closely. Others will be quite different, because they need to be."
+    },
+    {
+      "t": "chart",
+      "kind": "flow",
+      "title": "A better order of work",
+      "note": "A working process. Adjust the steps for the size of the campaign.",
+      "steps": [
+        {
+          "label": "Shared strategy",
+          "text": "One brief on audience, message and objective, written before any copy."
+        },
+        {
+          "label": "Parallel writing",
+          "text": "English and Arabic created at the same time by writers who know each audience."
+        },
+        {
+          "label": "Native review",
+          "text": "Checked by people from the target market for tone and meaning."
+        },
+        {
+          "label": "Test both",
+          "text": "Run versions side by side and read the results by language."
+        },
+        {
+          "label": "Keep what works",
+          "text": "Feed the lessons into the Arabic voice guide."
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Review matters as much as writing. Ask someone from the target audience, not just a fluent speaker, to read the copy and tell you how it sounds. Would they say it this way? Does it feel like a brand talking to them, or a document handed to them? Does any word or image carry a meaning you did not intend?"
+    },
+    {
+      "t": "p",
+      "text": "A few decisions are worth making once, at the start, so that every writer follows them. Will product names and key ingredients stay in English, be transliterated or be translated? Which terms should never change? How formal should the brand sound, and does that differ between social content and customer service? Should numbers, prices and dates follow Western or Arabic numerals in each channel? Writing these answers into a short glossary saves time, keeps the brand consistent across agencies and creators, and stops the same debate happening on every project."
+    },
+    {
+      "t": "h2",
+      "text": "Test it, do not assume it"
+    },
+    {
+      "t": "p",
+      "text": "The difference shows up in results. Writing in Arabic from the start, with people who know the market, and testing it alongside English, usually tells you quickly which version your audience prefers and why. Many brands are surprised. Sometimes Arabic content outperforms English with audiences they assumed would prefer English. Sometimes the reverse. Either way, the answer comes from the data rather than from an assumption made at head office."
+    },
+    {
+      "t": "p",
+      "text": "Testing works best when the versions are genuinely different, not two translations of the same line. Compare an English concept with an Arabic concept written for the same audience. Look beyond clicks to what happens next: sign-ups, add to basket, purchases and comments. Read the comments, too. They often tell you more about how the copy landed than any number."
+    },
+    {
+      "t": "h2",
+      "text": "Mistakes we see often"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Sending finished English to a translator with no brief or context.",
+        "Using one Arabic version for every market and every channel.",
+        "Leaving Arabic until the end, so there is no time to review it.",
+        "Letting right-to-left layouts break because the design was built only for English.",
+        "Judging Arabic copy by asking someone in the office who speaks the language, rather than the audience it is for.",
+        "Never testing Arabic against English, so nobody knows which works better."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Where to start"
+    },
+    {
+      "t": "p",
+      "text": "Pick one high-value piece of content, such as your main marketplace listing, your app store page or your next campaign. Brief it in Arabic from the strategy, have it written and reviewed by people who know the audience, and test it against your current version. Use what you learn to write a short Arabic voice guide. If you would like help setting this up, we are happy to talk."
+    }
+  ]
+}

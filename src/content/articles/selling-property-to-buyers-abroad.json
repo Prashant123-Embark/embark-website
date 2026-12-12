@@ -1,0 +1,156 @@
+{
+  "keypoints": [
+    "Buyers abroad research for longer and need more trust signals.",
+    "Each source market needs its own message and channels.",
+    "Measure qualified leads and site visits, not just enquiries."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "text": "Dubai property attracts buyers from many countries. But a buyer in another country is making a bigger leap than one who lives here, and the marketing has to reflect that. They are committing a large sum to an asset they may never have seen, in a market whose rules, process and developers they know mainly from what they read online. Their questions are different, they take longer to decide, and they need more reassurance at every step."
+    },
+    {
+      "t": "p",
+      "text": "Many developers and brokers run the same campaign everywhere, with the same visuals and the same promise of returns, and then wonder why international leads rarely convert. In our experience, the fix is not more budget. It is a plan built around how a buyer abroad actually decides."
+    },
+    {
+      "t": "chart",
+      "kind": "compare",
+      "title": "Local buyer versus buyer abroad",
+      "note": "Our view, based on campaigns we have run.",
+      "cols": [
+        "",
+        "Local buyer",
+        "Buyer abroad"
+      ],
+      "rows": [
+        [
+          "Main question",
+          "Is this the right unit?",
+          "Can I trust this developer and market?"
+        ],
+        [
+          "Research time",
+          "Shorter",
+          "Longer"
+        ],
+        [
+          "Key content",
+          "Floor plans and pricing",
+          "Track record, process and legal clarity"
+        ],
+        [
+          "Next step",
+          "Site visit",
+          "Video call or event"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Trust comes before the unit"
+    },
+    {
+      "t": "p",
+      "text": "A local buyer can drive past the site, visit a show apartment and talk to friends who bought from the same developer. A buyer abroad cannot. Before they care about the view or the layout, they want to know whether the developer is credible, whether the project will be delivered, and how the purchase actually works for someone living overseas."
+    },
+    {
+      "t": "p",
+      "text": "That means the content that matters most is often the content developers treat as an afterthought. Completed projects, with real photographs. A clear explanation of the buying process, step by step, from reservation to handover. Plain information on payment plans, fees and what happens if the buyer cannot travel. A named contact who answers questions properly. Rules on ownership, escrow and residency apply and change, so any claims should be checked with the relevant authorities and stated carefully, rather than repeated from an old brochure."
+    },
+    {
+      "t": "p",
+      "text": "Trust also builds through consistency. If the website, the brochure, the sales call and the social content all tell the same story with the same facts, buyers relax. If the payment plan differs between the brochure and the call, or a completion date shifts without explanation, doubts grow quickly, and a buyer abroad has no easy way to settle them in person."
+    },
+    {
+      "t": "quote",
+      "text": "Abroad, you are selling trust before you are selling a unit."
+    },
+    {
+      "t": "h2",
+      "text": "Each source market is its own campaign"
+    },
+    {
+      "t": "p",
+      "text": "Buyers from different countries are motivated by different things. Some are looking for a holiday home, some for rental income, some for a future base for their family, and some for a place to move their business. They use different platforms, speak different languages, and trust different kinds of proof. A message about lifestyle that works in one market may sound vague in another, where buyers want to see numbers and process."
+    },
+    {
+      "t": "p",
+      "text": "Treat each important source market as a separate campaign with its own audience, message, language, channels and sales follow-up. That might mean working with local partners or agents in some markets, running events or roadshows in others, and relying mainly on search and social in the rest. Time zones matter too. A lead that arrives in the evening abroad and receives a reply the next afternoon in Dubai has often cooled."
+    },
+    {
+      "t": "p",
+      "text": "Language deserves more care than it usually gets. A careful translation that reads naturally, with prices shown in the buyer's own currency alongside dirhams where appropriate, signals that the developer understands and respects the market. A rushed machine translation signals the opposite, and buyers notice."
+    },
+    {
+      "t": "chart",
+      "kind": "flow",
+      "title": "The path for a buyer abroad",
+      "note": "A typical sequence. The exact steps vary by market and project.",
+      "steps": [
+        {
+          "label": "Discover",
+          "text": "Search, social or a partner introduces the project."
+        },
+        {
+          "label": "Research",
+          "text": "The buyer checks the developer, process and area."
+        },
+        {
+          "label": "Talk",
+          "text": "A video call or event answers their questions."
+        },
+        {
+          "label": "Visit or reserve",
+          "text": "A site visit or a remote reservation."
+        },
+        {
+          "label": "Handover",
+          "text": "Updates through construction keep trust intact."
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Content that answers the real questions"
+    },
+    {
+      "t": "p",
+      "text": "Because the research phase is long, content does a lot of the selling. The best international campaigns we have seen give buyers material they can study and share with family members or advisers at home."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "A short guide to buying in Dubai from abroad, in the buyer's language.",
+        "Video walkthroughs of the project, the area and nearby completed buildings.",
+        "A clear breakdown of the payment plan and all associated costs.",
+        "Regular construction updates with dated photographs.",
+        "Answers to common questions about financing, management and renting the unit out, with a reminder to check current rules."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Video calls deserve particular attention. For many buyers abroad, the video call is the site visit. The sales team should be trained for it, with a consistent structure, good materials to share on screen, and a clear next step at the end."
+    },
+    {
+      "t": "h2",
+      "text": "Measure leads by quality, not volume"
+    },
+    {
+      "t": "p",
+      "text": "Treat each source market separately, and judge campaigns on the quality of leads, because a flood of unqualified enquiries costs a sales team time. Cheap lead forms can fill a CRM quickly, and most of those leads go nowhere. The sales team then stops trusting marketing leads at all, and good enquiries get ignored alongside bad ones."
+    },
+    {
+      "t": "p",
+      "text": "Agree with sales what a qualified lead looks like: budget, timeline, purpose and a confirmed contact. Track how many leads in each market reach that stage, how many book a call, how many visit or reserve, and how long each step takes. Feed that back into targeting every week. Over time, it becomes clear which markets and channels produce buyers, rather than form fills."
+    },
+    {
+      "t": "h2",
+      "text": "Where to start"
+    },
+    {
+      "t": "p",
+      "text": "Pick the two or three source markets that matter most to your project. For each one, write down who the buyer is, what they worry about and how they prefer to talk. Review your website and brochures through their eyes and fill the gaps on trust and process. Agree a definition of a qualified lead with your sales team, and report on it weekly by market. If you would like a second opinion on your international plan, we are happy to help."
+    }
+  ]
+}

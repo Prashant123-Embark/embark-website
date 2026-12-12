@@ -1,0 +1,14 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Close from '../../../components/Close.astro';
+import Leadership from '../../../components/Leadership.astro';
+import { LEADERSHIP, SITE } from '../../../content/site';
+const people = LEADERSHIP.map(p => ({ '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.role, description: p.bio, worksFor: { '@id': `${SITE.url}/#organization` } }));
+const crumbs = [{ name: 'About', href: '/about/' }, { name: 'Leadership', href: '/about/leadership/' }];
+---
+<Base title="Leadership | Embark Growth Partners" description="Meet the people who lead Embark in Dubai: Faisal Contractor, Founder & CEO, Prashant Lodaya, Head of Growth, and the wider leadership team." crumbs={crumbs} schema={people}>
+  <PageHero label="Leadership" title="The people you will work with" lead="A team based in Dubai, working across strategy, delivery, technology and content." crumbs={crumbs} size="compact" gesture="drift-midnight" />
+  <section class="section white" aria-label="Leadership team"><div class="wrap"><Leadership full /></div></section>
+  <Close />
+</Base>

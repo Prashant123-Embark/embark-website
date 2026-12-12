@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { WORK } from '../content/images';
+import type { CaseStudy } from '../content/site';
+import Arrow from './Arrow.astro';
+interface Props { c: CaseStudy; size?: 'feature' | 'regular'; headingLevel?: 'h2' | 'h3' }
+const { c, size = 'regular', headingLevel = 'h3' } = Astro.props;
+const img = c.images[0]; const H = headingLevel;
+const lead = c.results[0];
+---
+<a href={`/case-studies/${c.slug}/`} class:list={['cc', `cc--${size}`]} data-cursor-label="View">
+  <div class="frame cc-img"><Image src={WORK[img.file]} alt={img.alt} widths={[480, 800, 1200, 1600]} sizes={size === 'feature' ? '(min-width: 1024px) 60vw, 100vw' : '(min-width: 1024px) 30vw, 85vw'} /></div>
+  <p class="label label--muted">{c.client} · {c.market}</p>
+  <H class="cc-t">{c.headline}</H>
+  {lead && <p class="cc-stat"><strong>{lead.value}</strong> <span>{lead.label}</span></p>}
+</a>
+<style>
+  .cc { display: grid; gap: var(--s3); align-content: start; height: 100%; text-decoration: none; }
+  .cc-img { aspect-ratio: 4 / 3; margin-bottom: var(--s2); }
+  .cc--feature .cc-img { aspect-ratio: 16 / 9; }
+  .cc-img :global(img) { transition: transform 1.2s var(--ease-out); }
+  .cc:hover .cc-img :global(img) { transform: scale(1.04); }
+  .cc-t { font-size: clamp(1.1875rem, 1.05rem + .5vw, 1.5rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; transition: color .3s; }
+  .cc:hover .cc-t { color: var(--accent); }
+  .cc-stat { display: flex; align-items: baseline; gap: var(--s3); font-family: var(--font-mono); font-size: .75rem; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: var(--s3); margin-top: var(--s2); }
+  .cc-stat strong { font-family: var(--font-sans); font-size: clamp(1.375rem, 1.1rem + .9vw, 1.875rem); font-weight: 500; letter-spacing: -0.04em; color: var(--ink); }
+  .cc--feature .cc-t { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); }
+</style>

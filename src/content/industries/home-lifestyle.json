@@ -1,0 +1,62 @@
+{
+  "headline": "Be there while they plan the home, not just at checkout.",
+  "intro": "Furniture, homeware, kitchen, bedding and décor are considered purchases. People save ideas for weeks, compare across marketplaces and showrooms, and then decide quickly. We help you stay visible during that research and make the final decision easy, including delivery, assembly and returns.",
+  "buyers": "Home purchases in the UAE and Saudi Arabia are often triggered by a move, a new villa or apartment, a wedding, a new baby or the run-up to Ramadan and Eid hosting. Shoppers collect ideas on Pinterest and Instagram, compare on Amazon.ae, Noon and large home stores, and visit showrooms or home centres to touch larger pieces. Majlis seating, dining for large gatherings and outdoor living shape demand. Delivery dates, assembly and payment in instalments can decide the sale.",
+  "matters": [
+    {"title": "Life events trigger purchases", "text": "Moving home, getting married and preparing to host for Ramadan and Eid are when people buy. Reaching them at those moments matters more than constant presence."},
+    {"title": "Delivery, assembly and returns", "text": "For larger items these costs can quietly erase margin. They need to be in the price and the plan from the start."},
+    {"title": "Showroom and screen together", "text": "Many shoppers research online and buy after seeing an item, or the reverse. The right mix of showroom, marketplace and your own store depends on your range."}
+  ],
+  "mistakes": [
+    "Competing on price alone on the marketplaces against a long list of similar products.",
+    "Pricing bulky items without the full cost of delivery, assembly and returns.",
+    "Showing products in rooms that look nothing like homes in the Gulf.",
+    "Reaching shoppers only after they have already chosen what to buy."
+  ],
+  "services": [
+    {
+      "service": "market-readiness-opportunity",
+      "title": "Is there demand for your range in homes here?",
+      "text": "We look at how your category sells across home centres, specialist stores, Amazon.ae and Noon: who leads, at what price, with what delivery promise and review scores. We read what shoppers say about quality, size, delivery and assembly in Arabic and English. We check how your range fits local homes, from villa living rooms to compact apartments and majlis seating, and whether any product standards or import rules need checking.",
+      "examples": ["Price, delivery promise and review map by competitor", "Range fit for villas, apartments and majlis spaces", "Shopper complaints on delivery, assembly and quality"]
+    },
+    {
+      "service": "market-entry-strategy",
+      "title": "Setting the balance between showroom and online",
+      "text": "We decide whether to lead with a showroom, concessions in home centres, marketplaces or your own store, and how they work together. We build prices that hold up after freight, delivery, assembly and returns, and consider instalment payment options shoppers expect for larger purchases. We define the customers and life events to target, and set messages in Arabic and English, a first-year budget and a forecast.",
+      "examples": ["Showroom, concession and online channel balance", "Prices that include delivery, assembly and returns", "Target life events such as moving home and wedding season"]
+    },
+    {
+      "service": "demand-generation-validation",
+      "title": "Testing which rooms and products pull people in",
+      "text": "We test hero products and room sets with real shoppers through paid social, search and Pinterest, pointing to your store or a marketplace listing. We measure which pieces, price points and delivery promises lead to enquiries and orders, and compare audiences who are moving home with those refreshing a room. You find out what draws people in and what a sale costs before you commit to a showroom lease or deep stock.",
+      "examples": ["Room set and hero product test across social, search and Pinterest", "Delivery promise and instalment option comparison", "Mover versus room refresh audience test"]
+    },
+    {
+      "service": "market-launch-execution",
+      "title": "Launching with content that sells a room, not a product",
+      "text": "We set up listings and your own store with dimensions, materials, care notes and delivery details clear in both languages. We shoot or brief content that shows products in rooms shoppers here recognise. We plan the launch campaign around a moment that matters, such as the start of the moving season or the run-up to Ramadan, and set up journeys that follow a sofa with cushions, rugs and lighting.",
+      "examples": ["Listings with dimensions, materials and delivery details in Arabic and English", "Content shot in rooms that reflect local homes", "Follow-up journeys that suggest matching items"]
+    },
+    {
+      "service": "growth-performance-management",
+      "title": "Growing a home brand through the year",
+      "text": "We manage media, marketplaces, showroom traffic and CRM together and report weekly on orders, average basket and returns. We plan ahead for the peaks in home buying, including pre-Ramadan hosting, Eid, Dubai Shopping Festival, White Friday and the back to school move-in period. We watch delivery times and reviews closely, since both affect rankings, and plan the move from the UAE into Saudi Arabia when the economics work.",
+      "examples": ["Weekly orders, basket size and returns reporting", "Season planning around hosting, moving and sales events", "Review and delivery time tracking by marketplace"]
+    },
+    {
+      "service": "ai-strategy-implementation",
+      "title": "Using AI to handle product detail and customer questions",
+      "text": "Home ranges are large, and every product needs dimensions, materials and care notes. We help you use AI tools to draft that detail in Arabic and English from your product data, sort customer questions about delivery dates, assembly and returns, and summarise review themes by product. Your team checks everything before it goes live. We start with the job that takes the most hours and measure the change.",
+      "examples": ["Bilingual product detail drafted from your data, then checked", "Sorting of delivery, assembly and returns questions", "Review themes summarised by product and category"]
+    }
+  ],
+  "questions": [
+    "Do we need a showroom, and if so, where?",
+    "How do delivery, assembly and returns change our margins?",
+    "How do we stand out on Amazon.ae and Noon in a crowded category?",
+    "When are people here most likely to buy furniture and homeware?",
+    "Should we start in the UAE or go straight to Saudi Arabia?"
+  ],
+  "insights": ["pricing-from-the-shelf", "choosing-your-first-channel", "what-marketplaces-tell-you", "uae-or-saudi-first"]
+}

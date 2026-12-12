@@ -1,0 +1,62 @@
+{
+  "headline": "In wellness, what you may say shapes how you sell.",
+  "intro": "Vitamins, supplements, sports nutrition and functional wellness products are closely regulated, and shoppers are careful about what they take. A brand needs messages that pass the rules, sound credible and still make people want to buy, in Arabic and English. The real value comes from customers who reorder.",
+  "buyers": "Wellness buyers in the UAE and Saudi Arabia tend to research before they buy. They read labels, look for a doctor, pharmacist or nutritionist they trust, and want to know where a product is made. Pharmacy chains remain an important place to buy, alongside Amazon.ae, Noon, iHerb and brand stores. Gym goers, new parents and people managing their own health each look for different reassurance. Ramadan changes eating and sleep patterns, which affects when people start and stop a routine.",
+  "matters": [
+    {"title": "Registration and health claims", "text": "Product registration and claim rules affect your packs, listings, ads and which channels you may use. We check them with regulatory partners and build the plan around the answer."},
+    {"title": "Credibility over discounts", "text": "Shoppers want evidence they can trust: clear ingredients, expert voices and honest reviews. Heavy discounting can make a supplement look less serious."},
+    {"title": "The second and third order", "text": "A supplement pays back when people keep taking it. Reorder reminders, subscriptions and bundles matter as much as winning the first sale."}
+  ],
+  "mistakes": [
+    "Running ads with health claims that later have to be withdrawn.",
+    "Assuming a product registered in Europe or the US can be sold here unchanged.",
+    "Spending almost everything on first orders and very little on the reorder.",
+    "Using fitness creators whose audience does not match the people who actually buy the product."
+  ],
+  "services": [
+    {
+      "service": "market-readiness-opportunity",
+      "title": "Can your supplements be sold here, and is there demand?",
+      "text": "We start with the question that decides everything else: what registration your products may need, and which claims you may make. We work through this with regulatory partners. Alongside it, we size the category in pharmacies and online, map competing brands by price per serving and ingredient, and read what shoppers here ask about in Arabic and English. You get a clear view of the market and the regulatory path before you commit.",
+      "examples": ["Registration and claims questions worked through with regulatory partners", "Competitor map by price per serving and key ingredient", "Shopper questions and concerns from Arabic and English sources"]
+    },
+    {
+      "service": "market-entry-strategy",
+      "title": "Building a credible position you are allowed to use",
+      "text": "We build your positioning around what you can say, not what you would like to say. We decide which products to lead with, whether pharmacy, marketplace or your own store should come first, and how to price against established brands. We plan the expert voices, ingredient education and reviews that will earn trust, write the key messages in both languages, and put a first-year budget and forecast behind it.",
+      "examples": ["Positioning and messages built within permitted claims", "Channel choice between pharmacy chains, marketplaces and direct", "Expert and education plan for doctors, pharmacists or coaches"]
+    },
+    {
+      "service": "demand-generation-validation",
+      "title": "Testing which reassurance actually sells",
+      "text": "We run live campaigns with approved messages and measure what makes people buy: ingredient detail, origin, expert endorsement, routine or price. We test subscription and bundle offers against single purchases, and compare audiences such as gym goers, new parents and people over forty. You see the real cost of a first order and an early sign of who comes back, before you scale stock or media.",
+      "examples": ["Message test across ingredient, origin and expert angles", "Subscription and bundle offer test", "Audience comparison by life stage and fitness habit"]
+    },
+    {
+      "service": "market-launch-execution",
+      "title": "A compliant launch across pharmacy, marketplace and direct",
+      "text": "We set up listings and your own store with ingredient panels, dosage guidance and answers to common questions, written in both languages and checked against your approved claims. We brief creators and experts on exactly what they can and cannot say. We set up reorder reminders and subscriptions from day one, and keep regulatory, pharmacy and distribution partners on the same timeline so nothing has to be pulled after launch.",
+      "examples": ["Listings with ingredient and dosage content checked against approved claims", "Creator and expert briefs with clear claim guidance", "Reorder reminders and subscriptions ready at launch"]
+    },
+    {
+      "service": "growth-performance-management",
+      "title": "Growing reorders, not just first orders",
+      "text": "We run acquisition and retention together and report weekly on new customers, reorders and what each costs. We track how long people stay on a product and where they drop off, adjust bundles and subscriptions, and plan around January resolutions, Ramadan routines and summer. We keep checking ads and creator content against your approved claims as the range grows, and plan the move into Saudi Arabia when the UAE is working.",
+      "examples": ["Weekly report on new customers, reorders and subscription retention", "Drop-off analysis by product and month", "Ongoing claims checks on new ads and creator content"]
+    },
+    {
+      "service": "ai-strategy-implementation",
+      "title": "Using AI carefully in a regulated category",
+      "text": "In wellness, AI needs firm guardrails. We help you use it where the risk is low and the time saved is real: sorting customer questions about dosage, delivery and subscriptions, drafting first versions of listings in Arabic and English from approved copy, and summarising reorder and review data. Every output that a customer will see is checked by a person against your approved claims. We write the rules your team follows.",
+      "examples": ["Customer question sorting for dosage, delivery and subscription queries", "Bilingual drafts built only from approved claims, then reviewed", "Monthly summary of reorder patterns and review themes"]
+    }
+  ],
+  "questions": [
+    "What will we need to register, and what does that mean for our launch date?",
+    "Which claims can we use on packs, listings and ads?",
+    "Should we lead with pharmacy chains, marketplaces or our own store?",
+    "Which experts or creators will shoppers here actually trust?",
+    "How do we keep people reordering after the first month?"
+  ],
+  "insights": ["claims-before-creative", "the-second-order", "creators-without-waste", "why-sales-flatten-after-year-one"]
+}

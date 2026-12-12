@@ -1,0 +1,163 @@
+{
+  "keypoints": [
+    "Size matters less than your ability to win and learn quickly.",
+    "The two markets differ in customers, channels, rules and pace.",
+    "Many brands use one market to prove the model before taking on the other."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "text": "It is the first question in most entry conversations: should we start in the UAE or in Saudi Arabia? The instinct is to compare population and spending. That matters, but it rarely decides whether a launch works."
+    },
+    {
+      "t": "p",
+      "text": "Market size tells you how much there is to win in the long run. It does not tell you whether you can win any of it in the first year, at what cost, or how quickly you will know whether your plan is working. A larger market can be the wrong first choice if you cannot reach your customers there efficiently. A smaller one can be the right choice if it lets you prove the model quickly and cheaply."
+    },
+    {
+      "t": "h2",
+      "text": "Change the question"
+    },
+    {
+      "t": "p",
+      "text": "The better question is which market you can win in first. That depends on your product, your customer, your category's channels, the rules that apply, your budget and your team. It is a question about fit and speed, not just about size. Answering it honestly usually means comparing the two markets on a handful of specific points rather than on headline figures."
+    },
+    {
+      "t": "chart",
+      "kind": "compare",
+      "title": "Questions to compare the two markets on",
+      "note": "A decision framework. The answers depend on your category.",
+      "cols": [
+        "Question",
+        "Why it matters"
+      ],
+      "rows": [
+        [
+          "Who is your customer, and where do they live?",
+          "Decides cities, channels and language."
+        ],
+        [
+          "Which channels carry your category?",
+          "Marketplaces, retail and delivery apps differ by market."
+        ],
+        [
+          "What do the rules require?",
+          "Registration and claims can change the timeline."
+        ],
+        [
+          "How fast can you learn?",
+          "A market where you can test quickly gives you evidence sooner."
+        ],
+        [
+          "What will it cost to be visible?",
+          "Media and creator costs shape the first-year budget."
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "How the two markets tend to differ"
+    },
+    {
+      "t": "p",
+      "text": "The UAE is often described as a natural first step for international brands. Many companies find it quick to set up in, it is home to a very international population, and a great deal of shopping is concentrated in Dubai, Abu Dhabi and Sharjah. English goes a long way, although Arabic still matters for many audiences. For some categories, it offers a fast place to test messages, prices and channels."
+    },
+    {
+      "t": "p",
+      "text": "Saudi Arabia is a different market, not a larger version of the UAE. The customer base is spread across several major cities, including Riyadh, Jeddah and the Eastern Province, each with its own character. Arabic content written for Saudi audiences tends to matter more. Local presence, relationships with retailers and distributors, and familiarity with how the market works often count for a great deal. The opportunity can be large, and so can the investment needed to reach it properly."
+    },
+    {
+      "t": "p",
+      "text": "Channels differ too. Marketplaces such as Amazon and Noon operate in both, but their role in your category may not be the same. Delivery apps, modern retail, pharmacies and specialist stores vary in importance. Social platforms are used differently, with Snapchat and TikTok playing a large part in many brands' plans in Saudi Arabia. Rules on registration, labelling and claims apply in both markets, are not identical, and need to be checked for your products in each."
+    },
+    {
+      "t": "quote",
+      "text": "Choose the market you can win in first, not just the one that looks biggest on paper."
+    },
+    {
+      "t": "h2",
+      "text": "Scoring the decision"
+    },
+    {
+      "t": "p",
+      "text": "A simple way to bring this together is to rate each market on two things: how attractive it is for your category, and how ready you are to win there now. Attractiveness covers demand, price levels and competition. Readiness covers registration, distribution, content in the right language, budget and people on the ground. The answer is often not the market that scores highest on attractiveness alone."
+    },
+    {
+      "t": "chart",
+      "kind": "matrix",
+      "title": "Attractiveness versus readiness",
+      "note": "A decision framework. Place each market for your own category.",
+      "x": [
+        "Not yet ready to win",
+        "Ready to win now"
+      ],
+      "y": [
+        "Less attractive for the category",
+        "More attractive for the category"
+      ],
+      "items": [
+        {
+          "label": "Build readiness, then enter",
+          "x": 0.25,
+          "y": 0.75
+        },
+        {
+          "label": "Enter first",
+          "x": 0.75,
+          "y": 0.75
+        },
+        {
+          "label": "Not a priority yet",
+          "x": 0.25,
+          "y": 0.25
+        },
+        {
+          "label": "Use as a test market",
+          "x": 0.75,
+          "y": 0.25
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Prove it, then expand"
+    },
+    {
+      "t": "p",
+      "text": "A common route is to start where you can learn fastest, prove that the product sells at your price, and then take that evidence into the second market. What you take across is the method and the lessons, not the exact campaign."
+    },
+    {
+      "t": "p",
+      "text": "That distinction matters. Brands that copy their UAE campaign into Saudi Arabia often find it does not land, because the audience, the language and the references are different. What does travel well is knowledge: which customer segments responded, which price points held, which channels delivered, what onboarding or packaging changes helped, and how long it took to reach a sustainable cost per customer. That evidence also helps with distributors, retailers and investors in the second market."
+    },
+    {
+      "t": "p",
+      "text": "Some brands do enter both at once, and for some it is the right choice, especially those with strong funding, a clear Saudi customer base or a partner already in place. The risk is splitting budget and attention so thinly that neither market gets enough to give a clear answer."
+    },
+    {
+      "t": "p",
+      "text": "Whichever market comes first, agree before launch what would count as proof. That might be a cost per customer you can sustain, a share of customers who buy again, a price that holds without constant promotion, or a retailer willing to expand your range. Set a review point, perhaps after one or two seasons, and decide in advance what result would trigger the second market and what would mean adjusting the plan first. Without that, expansion tends to happen because the calendar says so, not because the evidence does."
+    },
+    {
+      "t": "h2",
+      "text": "Mistakes to avoid"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Choosing on population or spending figures alone.",
+        "Assuming Saudi Arabia will behave like a bigger UAE.",
+        "Entering both markets with too little budget to learn anything in either.",
+        "Signing exclusive distribution for the whole region before testing demand.",
+        "Treating the second market as a copy and paste of the first."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Where to start"
+    },
+    {
+      "t": "p",
+      "text": "Write down your answers to the five questions in the first table, for each market, as honestly as you can. Mark where you are guessing. Place each market on the matrix. Then design a first phase in the market you are most ready to win, with clear measures that would justify expanding into the other. If a second opinion on your thinking would help, we are happy to talk."
+    }
+  ]
+}

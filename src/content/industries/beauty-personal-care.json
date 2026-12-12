@@ -1,0 +1,62 @@
+{
+  "headline": "Beauty shoppers here are spoilt for choice. Give them a reason.",
+  "intro": "Skincare, haircare, fragrance and makeup buyers in the UAE and Saudi Arabia are well informed and loyal to brands that have earned their trust. A new brand has to win in three places at once: in creator content, on the marketplace review page and on the specialist retail shelf. We help you plan all three around what you are allowed to claim.",
+  "buyers": "Beauty shoppers here often discover a product in a TikTok, Instagram or Snapchat video, then check ingredients, shade ranges and reviews on Amazon.ae, Noon or a specialist beauty retailer before buying. Many still want to test texture and scent in a mall counter or pharmacy. Arabic and English sit side by side in the same basket. Fragrance and oud carry deep cultural weight, routines respond to heat and humidity, and gifting peaks around Ramadan, Eid and White Friday shape how much people spend and on what.",
+  "matters": [
+    {"title": "Claims and product registration", "text": "Cosmetic registration and claim rules decide what goes on the pack, the listing and the ad. We check them with regulatory partners before the creative brief is written."},
+    {"title": "Creators and reviews carry the decision", "text": "A beauty shopper usually sees a product used on someone like her before she buys. Creator content and early reviews are planned into the launch, not bolted on afterwards."},
+    {"title": "Shade, skin and climate", "text": "Shade ranges, skin concerns and products that hold up in heat are what shoppers look for first. Your range and your content need to answer those questions directly."}
+  ],
+  "mistakes": [
+    "Briefing creators on claims that have not been checked, then reshooting when they cannot be used.",
+    "Launching the full range when two or three hero products would build reviews faster.",
+    "Showing shade ranges and models that do not reflect shoppers in the Gulf.",
+    "Treating fragrance as an afterthought in a region where scent is central to the routine."
+  ],
+  "services": [
+    {
+      "service": "market-readiness-opportunity",
+      "title": "Is there room on the shelf for another beauty brand?",
+      "text": "We map your category on Amazon.ae, Noon and the specialist beauty retailers: who leads, at what price, with which ingredients and with what review scores. We read what shoppers say about competing products in Arabic and English to find the complaints nobody has fixed. We check which of your products need registration and which claims will need changing. You get an honest view of where a new brand can win and what to adjust before you ship.",
+      "examples": ["Price and review map of the leading brands in your category", "Unmet needs from Arabic and English beauty reviews", "Registration and claims checklist for each product"]
+    },
+    {
+      "service": "market-entry-strategy",
+      "title": "Choosing your hero products, price and first channel",
+      "text": "Most beauty brands should not launch everything at once. We pick the hero products most likely to earn reviews and repeat purchase here, set a price that holds against the brands already on the shelf, and decide whether to lead with a marketplace, a specialist retailer, a pharmacy chain or your own store. The plan covers positioning, Arabic and English messages, the creator approach and a first-year budget with a forecast.",
+      "examples": ["Hero product selection and launch range", "Shelf price position against specialist retail and marketplaces", "Creator, sampling and review plan for year one"]
+    },
+    {
+      "service": "demand-generation-validation",
+      "title": "Testing products and messages with real beauty shoppers",
+      "text": "Before you commit stock to a retailer, we run a short live test with paid social and a handful of creators. We measure which products, shades, prices and messages people actually click and buy, and what a customer costs in the UAE compared with Saudi Arabia. We compare routine-led messages with ingredient-led ones, and Arabic creative with English. You come away knowing which products to lead with and what acquisition will really cost.",
+      "examples": ["Creator and paid social test across UAE and Saudi audiences", "Ingredient-led versus results-led message comparison", "Cost per sale by product and price point"]
+    },
+    {
+      "service": "market-launch-execution",
+      "title": "Getting your beauty launch live in both languages",
+      "text": "We set up the marketplace listings and your own store with shade guides, ingredient lists and usage content written for shoppers here, not translated. We brief and manage creators, plan sampling and gifting, and time the launch campaign so that stock, reviews and media arrive together. CRM and WhatsApp journeys are ready to prompt a refill or a second product. Regulatory, distribution and retail partners work to the same launch calendar.",
+      "examples": ["Marketplace listings with shade and ingredient content in Arabic and English", "Creator seeding and sampling plan around launch week", "Refill and cross-sell journeys by email and WhatsApp"]
+    },
+    {
+      "service": "growth-performance-management",
+      "title": "Growing beauty sales month by month",
+      "text": "Once you are trading, we run media, creators, marketplaces and CRM as one plan and report weekly on what moved revenue. We watch ratings, search rank and stock on each marketplace, and plan gift sets and offers early for Ramadan, Eid, Dubai Shopping Festival and White Friday. We track how many customers come back for a refill and which product brings them back, and we plan the move from the UAE into Saudi Arabia when the numbers support it.",
+      "examples": ["Weekly view of sales, ratings and search rank by marketplace", "Gift set and offer planning for Ramadan, Eid and White Friday", "Refill and repeat rate tracking by hero product"]
+    },
+    {
+      "service": "ai-strategy-implementation",
+      "title": "Using AI to keep up with beauty content and questions",
+      "text": "Beauty brands need a lot of words: product descriptions, shade guides, ingredient explanations and replies to shoppers asking which product suits their skin. We help you use AI tools to draft listings and captions in Arabic and English, sort customer questions by topic, and summarise review themes each month. Your team checks every output, especially anything that touches claims, before it goes live. We set the guidelines and measure the time saved.",
+      "examples": ["Bilingual first drafts of listings and ingredient copy, reviewed by your team", "Sorting of customer questions on skin type, shade and delivery", "Monthly summary of review themes across marketplaces"]
+    }
+  ],
+  "questions": [
+    "Which of our product claims can we use here, and which need rewording?",
+    "Should we launch with a specialist beauty retailer, a marketplace or our own store?",
+    "Which two or three products should lead our launch?",
+    "How many creators do we need, and should they be in the UAE, Saudi Arabia or both?",
+    "How do we get a first-time buyer to come back for a refill?"
+  ],
+  "insights": ["claims-before-creative", "creators-without-waste", "arabic-is-not-a-translation", "what-marketplaces-tell-you"]
+}

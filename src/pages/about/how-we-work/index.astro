@@ -1,0 +1,42 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Arrow from '../../../components/Arrow.astro';
+import Close from '../../../components/Close.astro';
+import { HOW_WE_WORK, EVIDENCE_RULES, SERVICES } from '../../../content/site';
+const crumbs = [{ name: 'About', href: '/about/' }, { name: 'How we work', href: '/about/how-we-work/' }];
+---
+<Base title="How we work | Embark Growth Partners" description="What happens when you work with Embark, from the first conversation to weekly reporting." crumbs={crumbs}>
+  <PageHero label="How we work" title="How a project with us runs" lead="Every project is different, but the shape is usually the same. Here is what happens and what you will see from us at each point." crumbs={crumbs} gesture="loop-midnight-right" size="compact" />
+  <section class="section white" aria-label="The process">
+    <div class="wrap">
+      <ol role="list" class="pr">
+        {HOW_WE_WORK.map(h => <li data-reveal><span class="pr-n">{h.n}</span><h2 class="h3">{h.title}</h2><p>{h.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+  <section class="section light" aria-labelledby="ru-h">
+    <div class="wrap two">
+      <h2 id="ru-h" class="h2" data-split>What we hold ourselves to</h2>
+      <ul role="list" class="ticks" data-stagger>{EVIDENCE_RULES.map(r => <li>{r}</li>)}</ul>
+    </div>
+  </section>
+  <section class="section white" aria-labelledby="sv-h">
+    <div class="wrap two">
+      <h2 id="sv-h" class="h2" data-split>Start with the service you need</h2>
+      <ul role="list" class="sl">{SERVICES.map(s => <li><a href={`/what-we-do/#${s.slug}`}><span class="mono faint small">{s.n}</span><span>{s.name}</span><Arrow /></a></li>)}</ul>
+    </div>
+  </section>
+  <Close />
+</Base>
+<style>
+  .pr { padding: 0; display: grid; gap: var(--s5); }
+  @media (min-width: 1100px) { .pr { grid-template-columns: repeat(5, 1fr); } }
+  .pr li { display: grid; gap: var(--s3); align-content: start; border-top: 2px solid var(--black); padding-top: var(--s5); }
+  .pr-n { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--purple); letter-spacing: .1em; }
+  .pr p { color: var(--ink-2); }
+  .sl { padding: 0; border-top: 1px solid var(--line-2); }
+  .sl a { display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: var(--s4); padding-block: var(--s4); border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500; }
+  .sl a:hover { color: var(--purple); }
+  .sl :global(svg) { width: 16px; }
+</style>

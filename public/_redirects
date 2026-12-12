@@ -1,0 +1,21 @@
+# Old agency-era URLs, moved permanently to the Embark 2.0 structure
+/why-embark/            /about/                          301
+/who-we-work-with/*     /industries/                     301
+/our-work/matw/         /case-studies/matw-project/      301
+/our-work/              /case-studies/                   301
+/our-work/*             /case-studies/:splat             301
+/our-thinking/*         /insights/                       301
+/what-we-do/strategy-growth-consulting/                 /what-we-do/#market-entry-strategy   301
+/what-we-do/brand-creative-content/                     /what-we-do/#market-launch-execution   301
+/what-we-do/performance-marketing-media/                /what-we-do/#demand-generation-validation   301
+/what-we-do/digital-experience-commerce/                /what-we-do/#market-launch-execution   301
+/what-we-do/customer-engagement-lifecycle-marketing/    /what-we-do/#growth-performance-management   301
+/what-we-do/marketing-intelligence-technology/          /what-we-do/intelligence/                   301
+/industries/other-industries/   /industries/                     301
+/markets/*               /what-we-do/#market-entry-strategy   301
+/markets/                /what-we-do/#market-entry-strategy   301
+/what-we-do/market-readiness-opportunity/   /what-we-do/#market-readiness-opportunity   301
+/what-we-do/market-entry-strategy/   /what-we-do/#market-entry-strategy   301
+/what-we-do/demand-generation-validation/   /what-we-do/#demand-generation-validation   301
+/what-we-do/market-launch-execution/   /what-we-do/#market-launch-execution   301
+/what-we-do/growth-performance-management/   /what-we-do/#growth-performance-management   301

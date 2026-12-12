@@ -1,0 +1,53 @@
+{
+  "keypoints": [
+    "What works in Dubai will not automatically work in Riyadh.",
+    "The customer, the geography and the message all change.",
+    "Keep what is proven, change what is local and test what is uncertain."
+  ],
+  "body": [
+    {"t":"p","text":"For many brands, Saudi Arabia is the obvious next step after the UAE. It is a large market, its consumers are optimistic about spending, and it is no longer a test market for multinationals. The temptation is to lift what worked in Dubai and run it again."},
+    {"t":"p","text":"It is an understandable instinct. The team has a playbook, the creative is already made, and the marketplace listings exist. Yet in our experience, brands that treat Saudi Arabia as a scaled-up UAE often find that results lag well behind what the UAE numbers suggested, and they struggle to work out why. The answer is usually that they took the wrong things with them."},
+    {"t":"h2","text":"Why the UAE playbook does not simply scale"},
+    {"t":"p","text":"The UAE is a compact market with a large and varied expatriate population, and many brands there succeed by speaking to a broad, international audience, usually in English first. Saudi Arabia is a much larger country with a predominantly national consumer base, several major cities that each have their own character, and a stronger expectation that brands will speak in Arabic and reflect local life. The difference is not only scale. It is who you are talking to and how they decide."},
+    {"t":"h2","text":"Three things that change"},
+    {"t":"ul","items":[
+      "The customer: how shoppers discover, compare and decide is different, and so are the cultural cues that build trust.",
+      "The geography: Riyadh or Jeddah first is a real strategic choice, with different partners and different costs.",
+      "The message: the brand may stay the same while the story, the creators and the language need to change."
+    ]},
+    {"t":"p","text":"Take the customer first. Discovery habits, the platforms people spend time on and the voices they trust can all differ from what worked in Dubai. Many brands find that Snapchat and TikTok, and local creators who speak to Saudi audiences in their own dialect and humour, carry more weight than a polished campaign built for an international audience. Family and social recommendation often matter a great deal. A shopper may also expect different things from delivery, returns and payment options, and it is worth checking these against what local competitors offer."},
+    {"t":"p","text":"Geography is the second change, and it is easy to underestimate. Riyadh, Jeddah and the Eastern Province are distinct markets, not neighbourhoods of one city. Distributors, retail partners, logistics and delivery times can vary between them. Trying to launch everywhere at once spreads budget and attention thin. Choosing one city first, learning there and then expanding is often the more efficient path, but which city depends on your category, your partners and where your likely customers are concentrated."},
+    {"t":"p","text":"The message is the third. Your brand identity can travel. The way you tell its story may not. A product position that felt aspirational in Dubai might feel distant in Riyadh, or the reverse. Arabic creative written from scratch, rather than translated, tends to perform better, and the creators you work with should be people Saudi audiences recognise and trust."},
+    {"t":"chart","kind":"matrix","title":"What to keep, change and test","note":"A thinking tool, not measured data. Where each item sits will vary by brand and category.","x":["Less likely to transfer","More likely to transfer"],"y":["Lower impact on results","Higher impact on results"],"items":[
+      {"label":"Core product and brand identity: keep","x":0.75,"y":0.75},
+      {"label":"Creators, language and tone: change and test","x":0.25,"y":0.75},
+      {"label":"Operations and back-office set-up: reuse","x":0.75,"y":0.25},
+      {"label":"Seasonal calendar and promotions: adjust locally","x":0.25,"y":0.25}
+    ]},
+    {"t":"h2","text":"What you can carry across"},
+    {"t":"p","text":"None of this means starting from zero. A brand that has learned what sells in the UAE has a head start. The work is to decide what to keep, what to change and what to test before the spend."},
+    {"t":"p","text":"Several things usually travel well. Product knowledge, such as which items in the range sell and which do not, is valuable. So is operational experience with marketplaces such as Amazon and Noon, with customer service in Arabic, and with running campaigns around Ramadan and Eid. Data from the UAE can also tell you which messages and benefits customers respond to, even if the way you express them needs to change. Treat this learning as a set of hypotheses for Saudi Arabia, not as conclusions."},
+    {"t":"quote","text":"Keep what is proven. Change what is local. Test what is uncertain."},
+    {"t":"h2","text":"Questions to ask before you commit"},
+    {"t":"ul","items":[
+      "Who exactly is our first Saudi customer, and how is that person different from our best UAE customer?",
+      "Which city do we start in, and why that one?",
+      "Which of our UAE messages were really about Dubai, and which were about the product?",
+      "Do we have Arabic creative made for Saudi audiences, or only translated from English?",
+      "Which partners do we need locally, and what will they expect from us in marketing support?",
+      "Which registration, labelling and licensing requirements apply to our products, and have we checked them with qualified advisers?"
+    ]},
+    {"t":"p","text":"If several of these answers are vague, that is normal at the start. It simply tells you where the testing budget should go."},
+    {"t":"h2","text":"Mistakes we often see"},
+    {"t":"ul","items":[
+      "Running UAE creative in Saudi Arabia with a translated caption and expecting the same result.",
+      "Choosing a distributor before deciding which city and which customer come first.",
+      "Planning the calendar around UAE moments such as the Dubai Shopping Festival and missing Saudi moments such as Saudi National Day.",
+      "Assuming advertising costs and conversion rates will match the UAE, and setting budgets on that basis.",
+      "Managing Saudi Arabia from Dubai with no one who knows the market closely."
+    ]},
+    {"t":"h2","text":"Where to start"},
+    {"t":"p","text":"Write down everything you plan to take from the UAE into Saudi Arabia and sort it into three lists: keep, change and test. Keep the product truths and operations that have nothing to do with location. Change the creative, the creators and the language. Then pick the two or three things you genuinely do not know, such as the first city, the price point or the right platform mix, and run a small live test on those before committing a full launch budget."},
+    {"t":"p","text":"Saudi Arabia rewards brands that take it seriously as its own market. A few weeks of focused learning before launch costs little compared with a year of spending on a playbook written for somewhere else. If it helps to think it through with someone who works across both markets, we are glad to talk."}
+  ]
+}

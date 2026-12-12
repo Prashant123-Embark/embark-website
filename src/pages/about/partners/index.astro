@@ -1,0 +1,22 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Close from '../../../components/Close.astro';
+import { PARTNER_TYPES } from '../../../content/site';
+const crumbs = [{ name: 'About', href: '/about/' }, { name: 'Partners', href: '/about/partners/' }];
+---
+<Base title="Partners | Embark Growth Partners" description="The setup, regulatory, distribution and legal specialists Embark works alongside." crumbs={crumbs}>
+  <PageHero label="Partners" title="The specialists we work alongside" lead="We do the commercial and marketing work. Some steps need a licensed specialist, so we work with partners and keep everyone on the same timeline." crumbs={crumbs} size="compact" gesture="arc-midnight-right" />
+  <section class="section white" aria-label="Partner types">
+    <div class="wrap">
+      <ol role="list" class="rows">{PARTNER_TYPES.map((p, n) => <li data-reveal><span class="r-n">0{n + 1}</span><span class="r-t">{p.title}</span><span class="r-d">{p.text}</span></li>)}</ol>
+    </div>
+  </section>
+  <section class="section light" aria-labelledby="fp-h">
+    <div class="wrap two">
+      <h2 id="fp-h" class="h2" data-split>For setup firms and free zones</h2>
+      <p class="lead" data-reveal>Your clients leave with a licence. Many still do not know who will buy, at what price or through which channel. We help with that, and refer clients who need setup or regulatory help back to firms we trust.</p>
+    </div>
+  </section>
+  <Close title="Want to work with us as a partner?" text="Tell us about your firm and the clients you serve." href="/contact/?need=partner" />
+</Base>

@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import Close from '../../components/Close.astro';
+import { INDUSTRIES, CLIENT_NAMES } from '../../content/site';
+import { WORK } from '../../content/images';
+const crumbs = [{ name: 'Industries', href: '/industries/' }];
+const groups = [
+  { key: 'consumer', title: 'Consumer brands', text: 'Where most of our new work is. Categories with plenty of choice, where the plan has to be sharp.', img: 'ya-man-campaign-creative', cls: 'white' },
+  { key: 'experience', title: 'Where we have long-standing clients', text: 'Sectors where we have worked for years across the UAE and the Gulf.', cls: 'light' },
+];
+---
+<Base title="Industries | Embark Growth Partners" description="The sectors we work in across the UAE and the Gulf, from beauty, food and wellness to real estate, hospitality and the public sector." crumbs={crumbs}>
+  <PageHero label="Industries" title="Industries" lead="Every sector has its own buying habits, rules and calendar. We concentrate on consumer brands, and we have worked for years with clients in five other sectors across the UAE and the Gulf." crumbs={crumbs} gesture="drift-midnight" size="compact" />
+
+  {groups.map(g => (
+    <section class:list={['section', g.cls]} aria-labelledby={`g-${g.key}`}>
+      <div class="wrap grp">
+        <div class="grp-head">
+          <h2 id={`g-${g.key}`} class="display" data-split>{g.title}</h2>
+          <p class="lead" data-reveal>{g.text}</p>
+        </div>
+        <ul role="list" class="il">
+          {INDUSTRIES.filter(i => i.group === g.key).map(i => (
+            <li data-reveal><a href={`/industries/${i.slug}/`}>
+              <span class="il-n h3">{i.name}</span>
+              <span class="il-d">{i.headline}</span>
+              {i.logos && i.logos.length > 0 && <span class="il-c mono">{i.logos.map(l => CLIENT_NAMES[l]).filter(Boolean).join(' · ')}</span>}
+              <Arrow />
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <Close title="Not sure where your business fits?" text="Tell us what you sell and where. We will tell you honestly whether we are the right partner." />
+</Base>
+<style>
+  .grp { display: grid; gap: var(--s7); }
+  @media (min-width: 1024px) { .grp { grid-template-columns: 5fr 7fr; gap: var(--s9); } .grp-head { position: sticky; top: calc(var(--header-h) + 40px); align-self: start; } }
+  .grp-head { display: grid; gap: var(--s5); }
+  .grp-img { aspect-ratio: 4 / 3; margin-top: var(--s3); }
+  .il { padding: 0; border-top: 2px solid var(--black); }
+  .il a { position: relative; display: grid; gap: var(--s2); padding: var(--s5) var(--s7) var(--s5) 0; border-bottom: 1px solid var(--line-2); text-decoration: none; }
+  .il a :global(svg) { position: absolute; right: 0; top: 50%; width: 20px; margin-top: -10px; transition: transform .4s var(--ease-out); }
+  .il a:hover .il-n { color: var(--purple); }
+  .il a:hover :global(svg) { transform: translateX(4px); }
+  .il-d { color: var(--ink-2); }
+  .il-c { font-size: .75rem; color: var(--ink-3); }
+</style>

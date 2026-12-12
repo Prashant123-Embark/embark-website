@@ -1,0 +1,180 @@
+{
+ "keypoints": [
+  "Many entry plans describe the market but do not make decisions.",
+  "A useful plan names the customer, price, channels, budget and targets.",
+  "It also says what would make you stop."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "text": "Many entry plans are long descriptions of a market. They explain population, spending and trends, and stop short of the decisions a business actually has to make. They read well in a board pack, and then very little changes on the ground, because nobody can tell from the document what will happen on Monday morning."
+  },
+  {
+   "t": "p",
+   "text": "In our experience, the problem is rarely a lack of effort. Teams entering the UAE or Saudi Arabia often gather a great deal of information: reports on the category, notes from distributor meetings, screenshots of competitor pages. What is missing is the step from information to choice. A plan should take everything you know and turn it into a small number of commitments that someone can approve, fund and later check."
+  },
+  {
+   "t": "h2",
+   "text": "Description is not a decision"
+  },
+  {
+   "t": "p",
+   "text": "A quick way to test a draft plan is to read each section and ask: what does this tell us to do? A paragraph on rising online spending in the Gulf is context. A sentence that says you will launch on Amazon.ae first, with two products, at a set price, is a decision."
+  },
+  {
+   "t": "p",
+   "text": "Context is useful when it explains why a decision was made. It becomes a problem when it replaces the decision. Long market overviews can give a board a feeling of confidence without giving it anything to approve. When the first quarter goes badly, there is nothing to go back to, because nothing specific was ever promised."
+  },
+  {
+   "t": "chart",
+   "kind": "compare",
+   "title": "Descriptive plan or decision plan",
+   "note": "How we review a draft plan.",
+   "cols": [
+    "A descriptive plan says",
+    "A decision plan says"
+   ],
+   "rows": [
+    [
+     "The market is growing",
+     "We will win this customer, for this reason"
+    ],
+    [
+     "Prices vary widely",
+     "We will sit here on the shelf, at this price"
+    ],
+    [
+     "E-commerce is important",
+     "We sell on these channels first, in this order"
+    ],
+    [
+     "Marketing will be needed",
+     "This is the budget, released in these stages"
+    ],
+    [
+     "Success will be monitored",
+     "These are the targets, and this is when we pause"
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "The six decisions a plan should make"
+  },
+  {
+   "t": "p",
+   "text": "A useful plan names six things clearly. Each one can be written in a few sentences, and each one should be specific enough that a colleague could disagree with it."
+  },
+  {
+   "t": "chart",
+   "kind": "flow",
+   "title": "Six decisions a plan should make",
+   "note": "Our planning checklist.",
+   "steps": [
+    {
+     "label": "Customer",
+     "text": "Who, where and why they will switch."
+    },
+    {
+     "label": "Price",
+     "text": "Where you sit on the shelf."
+    },
+    {
+     "label": "Channels",
+     "text": "Where you sell first, and why."
+    },
+    {
+     "label": "Budget",
+     "text": "What it costs to be visible."
+    },
+    {
+     "label": "Targets",
+     "text": "The numbers you will be measured on."
+    },
+    {
+     "label": "Stop rule",
+     "text": "What result would make you pause."
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The customer section should go beyond demographics. It should say who you are taking sales from, and why that shopper would change. In a region with a large expatriate population and a strong local consumer base, the answer for Dubai may differ from the answer for Riyadh, and a plan should say which one comes first."
+  },
+  {
+   "t": "p",
+   "text": "Price should be set against the actual shelf, not against your home market. Look at what similar products cost on Noon, Amazon.ae and in the shops your customer uses, and decide whether you are the premium choice, the value choice or something in between. Then check that the margin still works after marketplace fees, delivery, returns and any local partner costs."
+  },
+  {
+   "t": "p",
+   "text": "Channels need an order. Most brands cannot do marketplaces, their own website, quick commerce such as Talabat, and retail listings all at once. The plan should say which channel comes first, what has to be true before the next one opens, and who runs each."
+  },
+  {
+   "t": "p",
+   "text": "Budget and targets belong together. A budget without targets is a spending plan. Targets without a budget are a wish. The plan should show what it costs to be visible in the chosen channels and what that spending is expected to return, even if the first figures are estimates to be tested."
+  },
+  {
+   "t": "h2",
+   "text": "The stop rule most plans leave out"
+  },
+  {
+   "t": "p",
+   "text": "The last point is the one most plans leave out. Agreeing in advance what would make you stop protects the business from spending a year hoping things will turn around."
+  },
+  {
+   "t": "p",
+   "text": "A stop rule does not have to mean leaving the market. It can mean pausing paid media, changing the price, narrowing to one emirate or switching the lead product. What matters is that the trigger is written down before money is spent, when everyone is calm and thinking clearly. Once a launch is under way, people become attached to it, and it gets much harder to call a halt."
+  },
+  {
+   "t": "quote",
+   "text": "If a plan cannot be said yes or no to, it is not a plan yet."
+  },
+  {
+   "t": "p",
+   "text": "Good stop rules are tied to things you can measure early: cost per sale after a set period, repeat purchase rate, conversion on product pages, or sell-through at a retail partner. They should also have a date. A rule that says you will review results \"in due course\" is not a rule."
+  },
+  {
+   "t": "h2",
+   "text": "Questions a board should ask"
+  },
+  {
+   "t": "p",
+   "text": "If you are the person approving an entry plan, a few questions will tell you quickly whether it is ready."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Who exactly is the first customer, and what are they buying today instead?",
+    "What will we charge, and what margin is left after every cost of selling here?",
+    "Which channel opens first, and what would make us add the next one?",
+    "How much is committed now, and how much is held back until we have results?",
+    "What numbers will we see each month, and who reports them?",
+    "What result, by what date, would make us pause or change course?"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If the plan cannot answer these in plain language, it needs another round. It is far cheaper to find the gaps on paper than in the market."
+  },
+  {
+   "t": "h2",
+   "text": "Keeping it short enough to use"
+  },
+  {
+   "t": "p",
+   "text": "A plan that answers these questions can often fit on a few pages, with supporting detail in an appendix. The best plans we see are short enough that the people running the launch actually refer to them, week after week, and specific enough that progress can be checked against them."
+  },
+  {
+   "t": "p",
+   "text": "It also helps to treat the plan as a living document. Rules and requirements for selling, labelling and advertising in each market apply and must be checked with the right advisers, and some of what you learn will change the plan. Review it each quarter, note what changed and why, and keep the stop rule visible."
+  },
+  {
+   "t": "h2",
+   "text": "Where to start"
+  },
+  {
+   "t": "p",
+   "text": "Take your current plan, or your notes if there is no plan yet, and write one sentence for each of the six decisions. Where you cannot write the sentence, you have found the next piece of work. Share the six sentences with the people who will approve and run the launch, and agree them before anything else is spent. If it helps to have an outside view on that first draft, that is the kind of conversation we are happy to have."
+  }
+ ]
+}

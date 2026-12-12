@@ -1,0 +1,62 @@
+{
+  "headline": "Get on the shelf with proof that shoppers want it.",
+  "intro": "Packaged food, snacks, drinks and coffee brands often meet the region at a trade show and leave with distributor cards but no plan for demand. Buyers, distributors and delivery apps listen more closely when you can show that shoppers here already want your product. We help you build that evidence, then turn it into sales.",
+  "buyers": "Food and drink in the UAE and Saudi Arabia is bought in hypermarkets, supermarkets and neighbourhood groceries, and more and more through delivery apps and quick-commerce such as Talabat, Careem, Noon Minutes and Jahez. Families often buy in large baskets, and tastes from South Asia, the Levant, Europe and the Gulf share the same aisle. Halal status, Arabic labelling and shelf life in hot conditions come up early. Ramadan shifts meal times, basket sizes and media habits across a whole month.",
+  "matters": [
+    {"title": "Distributor and retailer listing", "text": "Most food brands reach the shelf through a distributor, and listing fees, promotions and margins add up quickly. Evidence that shoppers want the product gives you a stronger hand."},
+    {"title": "Delivery apps and quick-commerce", "text": "For snacks, drinks and convenience items these apps are a channel in their own right, with their own fees, rankings and promotion mechanics."},
+    {"title": "Ramadan, Eid and the food calendar", "text": "Iftar, suhoor, Eid hosting and summer heat change what people buy and when. A food brand's year is planned around these weeks."}
+  ],
+  "mistakes": [
+    "Signing an exclusive distributor deal before knowing whether shoppers will buy.",
+    "Pricing from the factory cost upwards and arriving at a shelf price nobody will pay.",
+    "Leaving labelling, halal and shelf life questions until the stock is already on the water.",
+    "Running one Ramadan campaign instead of planning for iftar, suhoor, the last ten nights and Eid separately."
+  ],
+  "services": [
+    {
+      "service": "market-readiness-opportunity",
+      "title": "Does your product have a place in the Gulf aisle?",
+      "text": "We look at your category on the shelf, on the delivery apps and online: which brands are listed, at what price, in which pack sizes, and how often they are on promotion. We read shopper conversation about taste, value and origin in Arabic and English. We check what labelling, halal certification and import rules may apply to your range and flag them early. You get a view of where your product fits and what may need to change first.",
+      "examples": ["Shelf and delivery app price and pack size review", "Labelling, halal and import questions flagged for checking", "Shopper conversation on taste, value and origin"]
+    },
+    {
+      "service": "market-entry-strategy",
+      "title": "Planning the route from distributor to basket",
+      "text": "We decide which channel should come first: modern retail through a distributor, the delivery apps, an online grocer or your own direct sales. We build the price from the shelf back, allowing for distributor and retailer margins, listing fees and promotions. We define who will buy, for which occasion, and what makes them try. The plan covers pack sizes, Arabic and English messaging, the first-year budget and what you should ask of a distributor.",
+      "examples": ["Shelf-back pricing that allows for distributor and retailer margin", "Channel order across retail, delivery apps and online grocers", "A distributor brief covering who pays for demand"]
+    },
+    {
+      "service": "demand-generation-validation",
+      "title": "Proving demand before you ship containers",
+      "text": "We run a short live test with real shoppers, pointing paid social and search to a delivery app listing, an online grocer or a test page. We measure which flavours, pack sizes, prices and messages people respond to, and what a sale costs. The results give you something concrete to take into distributor and retailer meetings: proof of interest, the best message and a sensible price, rather than a sample and a sales deck.",
+      "examples": ["Live test of flavours and pack sizes with real shoppers", "Cost per sale on delivery apps compared with online grocers", "A results pack to take into distributor meetings"]
+    },
+    {
+      "service": "market-launch-execution",
+      "title": "Launching on shelf, in app and online together",
+      "text": "We keep stock arrival, listings, in-store activity and media on the same calendar so shoppers can find the product when they see the ad. We set up delivery app and online grocer listings with Arabic and English content, plan sampling and in-store promotion with your distributor, and run the launch campaign across social, search and creators. Where your product suits it, we build recipe and occasion content that shows how it fits a meal here.",
+      "examples": ["Delivery app and online grocer listings in both languages", "Sampling and in-store activity timed with media", "Recipe and occasion content for iftar, suhoor and family meals"]
+    },
+    {
+      "service": "growth-performance-management",
+      "title": "Keeping a food brand moving after launch",
+      "text": "After launch, we manage media, delivery app promotions and retailer activity as one plan and report on sell-out weekly. We watch rankings and availability on the apps, compare your promotion costs with what they return, and plan Ramadan, Eid, summer and back to school well ahead. We work with your distributor on what to push next, and we test new flavours or formats with shoppers before they go into full production.",
+      "examples": ["Weekly sell-out and promotion return report", "Delivery app ranking and availability tracking", "Season planning for Ramadan, Eid, summer and back to school"]
+    },
+    {
+      "service": "ai-strategy-implementation",
+      "title": "Putting AI to work on listings, promotions and reporting",
+      "text": "Food brands manage many products across many listings and promotions. We help you use AI tools to draft product descriptions and recipe ideas in Arabic and English, pull sales and promotion data into a single weekly summary, and sort customer messages about availability, allergens and delivery. People on your team review everything before it is published or sent. We start with the task that eats the most time and measure what changes.",
+      "examples": ["Bilingual drafts of listings and recipe content, checked by your team", "Automated weekly summary of sell-out and promotion data", "Sorting of shopper messages on allergens, stock and delivery"]
+    }
+  ],
+  "questions": [
+    "Is there demand for our product at a price that still works after distributor and retailer margins?",
+    "Should we start with a distributor, the delivery apps or an online grocer?",
+    "What will a distributor want to see before taking us on?",
+    "What should change in our plan for Ramadan and Eid?",
+    "Which flavours and pack sizes should we bring first?"
+  ],
+  "insights": ["what-distributors-want", "ramadan-is-not-one-campaign", "pricing-from-the-shelf", "test-before-you-ship"]
+}

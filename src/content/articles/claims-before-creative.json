@@ -1,0 +1,176 @@
+{
+  "keypoints": [
+    "Claim and registration rules affect packs, listings and ads.",
+    "Checking them first saves rebuilding creative later.",
+    "Credible messages that pass compliance can still sell."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "text": "A common and expensive mistake in regulated categories is writing the launch campaign first and checking the rules afterwards. When claims have to be removed, the creative often has to be rebuilt, and launch dates slip."
+    },
+    {
+      "t": "p",
+      "text": "The pattern is familiar in beauty, skincare, wellness and supplements. A brand arrives with a successful campaign from its home market. The headline promises visible results, the packaging lists benefits, and creators have been briefed on the same lines. Then someone checks what can be said in the UAE or Saudi Arabia, and a large part of it cannot be used as it stands. The work goes back to the start, often with stock already landed and media already booked."
+    },
+    {
+      "t": "h2",
+      "text": "Why claims are different here"
+    },
+    {
+      "t": "p",
+      "text": "Every market has its own rules on what products can claim, how they must be registered and what has to appear on the pack and in advertising. The UAE and Saudi Arabia each have their own requirements, and they are not identical to each other or to those in Europe, the United States or Asia. A claim that is routine at home may need evidence, approval or different wording here, or may not be allowed at all for your product type."
+    },
+    {
+      "t": "p",
+      "text": "The details depend on the product, its ingredients, how it is classified and where it will be sold. Rules also change, and how they are applied can shift over time. That is why the specific position for each product and each market should always be checked with qualified regulatory advisers rather than assumed from another country or from what a competitor appears to be doing."
+    },
+    {
+      "t": "chart",
+      "kind": "flow",
+      "title": "The order we work in",
+      "note": "Specific rules depend on the product and the market. They must be checked for each product.",
+      "steps": [
+        {
+          "label": "Rules",
+          "text": "Check registration and claim rules for each product and market."
+        },
+        {
+          "label": "Messages",
+          "text": "Write messages that are allowed and credible."
+        },
+        {
+          "label": "Creative",
+          "text": "Brief content, creators and listings from approved messages."
+        },
+        {
+          "label": "Launch",
+          "text": "Go live without having to pull anything back."
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Where claims show up"
+    },
+    {
+      "t": "p",
+      "text": "Claims are not only in the headline of an ad. They appear in many places, and each one needs to be consistent with what is allowed. Brands are often careful with their main campaign and then find problems somewhere less obvious."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Packaging and labels, including any stickers added for the local market.",
+        "Marketplace listings on Amazon.ae, Noon and other retailers, where product titles and bullet points often carry claims.",
+        "Paid ads on Meta, TikTok, Snapchat and Google, which also have their own platform policies.",
+        "Creator and influencer content, where scripts and captions can drift from the approved wording.",
+        "Your own website, app and customer service replies.",
+        "Retail point of sale, sampling scripts and training for sales staff."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Creators deserve particular attention. They speak in their own voice, which is why they work, but it also means they may describe results in ways the brand itself could not. A clear brief that lists approved messages and phrases to avoid, and a review step before content goes live, protects both the brand and the creator."
+    },
+    {
+      "t": "quote",
+      "text": "The fastest launch is the one you do not have to rebuild."
+    },
+    {
+      "t": "h2",
+      "text": "Building a claims map before the brief"
+    },
+    {
+      "t": "p",
+      "text": "A practical tool is a simple claims map. For each product, list every claim you would like to make, where it would appear, and its status in each market: approved, needs evidence, needs rewording or not allowed. Note the evidence you hold for each one. This document then becomes the starting point for every brief, whether it goes to a creative agency, a creator, a marketplace team or a translator."
+    },
+    {
+      "t": "p",
+      "text": "The claims map also makes Arabic content safer. When copy is written in Arabic from approved messages, rather than translated from an English line that was never checked, there is less risk of a stronger claim appearing by accident. It is worth having the Arabic versions reviewed against the map too."
+    },
+    {
+      "t": "chart",
+      "kind": "matrix",
+      "title": "Sorting claims before the brief",
+      "note": "A planning framework. Status must be confirmed for each product and market.",
+      "x": [
+        "Weak persuasive value",
+        "Strong persuasive value"
+      ],
+      "y": [
+        "Uncertain or restricted",
+        "Clearly allowed"
+      ],
+      "items": [
+        {
+          "label": "Use freely in support",
+          "x": 0.25,
+          "y": 0.75
+        },
+        {
+          "label": "Lead the campaign with these",
+          "x": 0.75,
+          "y": 0.75
+        },
+        {
+          "label": "Drop them",
+          "x": 0.25,
+          "y": 0.25
+        },
+        {
+          "label": "Check with advisers before use",
+          "x": 0.75,
+          "y": 0.25
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Questions to settle early"
+    },
+    {
+      "t": "p",
+      "text": "Some questions are worth answering before any creative work begins, because the answers shape the timeline and the budget as much as the copy. Bring them to your regulatory advisers and your distributor at the same meeting, so that commercial and compliance plans move together."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "How is each product classified in each market, and does that change what we can say?",
+        "Which of our current claims need evidence, and is the evidence we hold accepted here?",
+        "Does any registration or approval need to be in place before we can advertise or list?",
+        "Do marketplaces or ad platforms apply stricter policies than the general rules?",
+        "Who signs off creator content, and how quickly?"
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Compliant does not have to mean bland"
+    },
+    {
+      "t": "p",
+      "text": "Compliant does not have to mean bland. Education, ingredients, routines, expert voices and real reviews often persuade better than bold claims, especially with careful shoppers. Many buyers in this region research carefully, read reviews, compare products and ask friends before they buy. Showing how a product is used, what is in it and why, and what real customers say about it can do more than a promise of dramatic results."
+    },
+    {
+      "t": "p",
+      "text": "Sensory and experience-led messages also help: texture, scent, routine, ritual and how a product fits into daily life. These are often easier to say and more memorable than a technical benefit. Content that teaches something useful earns attention and trust that a claim on its own rarely does."
+    },
+    {
+      "t": "h2",
+      "text": "Where to start"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "List every claim you currently make, across packs, listings, ads and creator content.",
+        "Have the position for each product and market checked with qualified regulatory advisers.",
+        "Build a claims map and make it the first page of every creative brief.",
+        "Plan messages around education, ingredients, routines and reviews, not only results.",
+        "Add a review step for creator and marketplace content before it goes live."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Doing this before the campaign is written costs a little time at the start and saves a great deal later. If you would like help planning messages around the rules, we are happy to talk."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+ "keypoints": [
+  "Most launch problems sit between teams, not within them.",
+  "One plan, one calendar and one report keep everyone aligned.",
+  "Someone has to own the commercial result."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "text": "A typical launch involves a media agency, a creative agency, a marketplace partner, a PR firm and an internal team. Each does its own part well. The launch still stumbles, because the pieces do not meet."
+  },
+  {
+   "t": "p",
+   "text": "This is one of the most common patterns we see when brands enter the UAE or Saudi Arabia. Every partner can show a good report. The media agency hit its reach targets. The creative was approved on time. The marketplace listing went live. And yet sales are well below plan, and nobody can quite say why. The problem is rarely inside any one team. It sits in the gaps between them."
+  },
+  {
+   "t": "h2",
+   "text": "Where the gaps appear"
+  },
+  {
+   "t": "p",
+   "text": "Most launch problems are not dramatic. They are small mismatches that add up. Some of the ones we see most often:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Media goes live before stock has cleared and reached the marketplace warehouse, so ads send shoppers to an out of stock page.",
+    "The creative promises an offer that the marketplace listing does not show.",
+    "Creator posts drive people to the brand website, while the plan assumed sales would come through Noon or Amazon.ae.",
+    "PR lands a strong story in a week when paid media has paused.",
+    "Arabic content arrives late, so the first weeks run in English only.",
+    "Each partner reports on its own measures, and no report shows sales."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "None of these are failures of skill. Each team did what it was asked to do. The trouble is that nobody was asked to make sure the pieces fitted together, and nobody was measured on the result that actually mattered."
+  },
+  {
+   "t": "h2",
+   "text": "Why it happens"
+  },
+  {
+   "t": "p",
+   "text": "Launches fall apart between agencies for structural reasons, not personal ones. Each partner is briefed separately, often by different people inside the brand. Each has its own timeline, its own reporting format and its own definition of success. Media agencies are usually judged on delivery and efficiency. Creative agencies on quality and approval. Marketplace partners on listings and operations. PR on coverage."
+  },
+  {
+   "t": "p",
+   "text": "All of those measures are reasonable. But none of them is the commercial result. When no one is accountable for sales, every partner can succeed while the launch fails."
+  },
+  {
+   "t": "p",
+   "text": "Distance makes it worse. Many brands run their Gulf entry from a head office elsewhere, with partners spread across several cities. Decisions that would take a corridor conversation at home take a week of emails, and by the time they are made, the moment has passed."
+  },
+  {
+   "t": "h2",
+   "text": "What holds a launch together"
+  },
+  {
+   "t": "p",
+   "text": "The fix is not complicated, but it does take discipline."
+  },
+  {
+   "t": "chart",
+   "kind": "flow",
+   "title": "What holds a launch together",
+   "note": "How we run launches.",
+   "steps": [
+    {
+     "label": "One plan",
+     "text": "Agreed targets for every channel."
+    },
+    {
+     "label": "One calendar",
+     "text": "Stock, content and media timed together."
+    },
+    {
+     "label": "One report",
+     "text": "Weekly, on the commercial number."
+    },
+    {
+     "label": "One owner",
+     "text": "Accountable for the result."
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "One plan means every partner works from the same document, with the same targets, and can see how their part contributes to the whole. If the plan expects most early sales to come from marketplaces, the media, creative and creator work should all point there."
+  },
+  {
+   "t": "p",
+   "text": "One calendar means stock, content, media, creators and PR are timed together, not separately. It is especially important around big moments such as Ramadan, Eid, White Friday and the Dubai Shopping Festival, when stock, prices and media all need to move at once and mistakes are expensive."
+  },
+  {
+   "t": "p",
+   "text": "One report means a single weekly view, built around the commercial number, that every partner sees. Channel metrics still matter, but they sit underneath sales, not alongside them. When the sales number moves, the report should make it easy to see why, whether that is a stock gap, a pricing change, a slow week for creative or a competitor running a heavy promotion."
+  },
+  {
+   "t": "quote",
+   "text": "A launch is one project, not five."
+  },
+  {
+   "t": "h2",
+   "text": "Someone has to own the result"
+  },
+  {
+   "t": "p",
+   "text": "This does not mean one company has to do everything. It means one plan sits above everyone, and someone is responsible for making it work."
+  },
+  {
+   "t": "p",
+   "text": "That owner might be someone inside the brand with real authority and enough time, or an outside partner given that role. What matters is that the person is accountable for the commercial result, can see across every workstream, and has the standing to change course when something is not working."
+  },
+  {
+   "t": "chart",
+   "kind": "compare",
+   "title": "Separate pieces or one launch",
+   "note": "How the same launch looks with and without an owner.",
+   "cols": [
+    "Without an owner",
+    "With an owner"
+   ],
+   "rows": [
+    [
+     "Each partner briefed separately",
+     "One brief, shared with every partner"
+    ],
+    [
+     "Separate timelines",
+     "One calendar for stock, content and media"
+    ],
+    [
+     "Reports on channel measures",
+     "One weekly report on sales"
+    ],
+    [
+     "Problems found at month end",
+     "Problems found and fixed within the week"
+    ],
+    [
+     "Success claimed by every team",
+     "Success measured on one number"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In practice, the owner spends much of the time on unglamorous work: checking that stock has landed before media starts, that listings match the creative, that the promotion codes work and that the weekly numbers are honest. It is not a creative role, but it is often the one that decides whether the launch succeeds."
+  },
+  {
+   "t": "h2",
+   "text": "Questions to ask before you launch"
+  },
+  {
+   "t": "p",
+   "text": "If you are about to launch with several partners, a few questions will show whether the gaps are covered."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Is there one plan that every partner has seen and agreed?",
+    "Does one calendar show stock arrival, listing dates, content, creators and media together?",
+    "Who reports the weekly sales number, and do all partners see it?",
+    "Who has the authority to pause media or change an offer mid-launch?",
+    "What happens if stock runs out or a listing goes down?"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If the answers are unclear, it is far better to find out now than in the second week of the launch."
+  },
+  {
+   "t": "h2",
+   "text": "Where to start"
+  },
+  {
+   "t": "p",
+   "text": "Bring every partner into one room, or one call, before the launch. Walk through a single plan and a single calendar together, and agree the weekly report and who owns it. Name the person accountable for the commercial result, and give them the authority to act. It takes a few hours, and it can save weeks of confusion. If that ownership role is the piece you are missing, it is a conversation we are glad to have."
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "headline": "Win the first bowl, then make the reorder effortless.",
+  "intro": "Pet food, treats, litter, grooming and accessories are bought by owners who research carefully before they switch, then stay with what works. A new pet brand has to earn that first trial and make every order after it easy. We help you do both in the UAE and Saudi Arabia.",
+  "buyers": "Pet owners in the UAE and Saudi Arabia buy from specialist pet stores, vet clinics, hypermarkets, marketplaces and pet-focused apps. Cats are common in apartments, and dog ownership brings its own needs in the heat. Owners ask vets, groomers and other owners for advice, check ingredients and origin, and are wary of changing food because of a pet's stomach. Many reorder online on a regular cycle, so delivery speed and stock reliability matter. Summer heat and travel season change routines and demand.",
+  "matters": [
+    {"title": "Trust from vets and other owners", "text": "Owners listen to vets, groomers, breeders and online pet communities more than to advertising. Those voices need to be part of the plan from the start."},
+    {"title": "Trial without risk", "text": "Switching food is a worry for owners. Small packs, samples and clear transition advice lower the barrier to that first try."},
+    {"title": "Reorder and subscription", "text": "Food and litter are bought on a cycle. Reminders, subscriptions and reliable stock are where most of the long-term value lies."}
+  ],
+  "mistakes": [
+    "Spending on awareness without a simple way for owners to try a small amount first.",
+    "Overlooking vets, groomers and specialist stores, who shape early trust.",
+    "Running out of stock and pushing loyal customers back to their old brand.",
+    "Treating each order as a one-off instead of building reminders and subscriptions."
+  ],
+  "services": [
+    {
+      "service": "market-readiness-opportunity",
+      "title": "Is there room for a new pet brand in your category?",
+      "text": "We review your category across specialist pet stores, hypermarkets, Amazon.ae, Noon and pet apps: who leads, at what price per kilo or per pack, and what owners say in reviews and pet communities. We look at which pets and life stages are underserved, and check whether import, registration or labelling rules may apply to your food or treats. You get a clear view of where a new brand can earn a place.",
+      "examples": ["Price per kilo and review map across stores and marketplaces", "Underserved pets, breeds and life stages", "Import and labelling questions flagged for checking"]
+    },
+    {
+      "service": "market-entry-strategy",
+      "title": "Planning the route from first trial to regular order",
+      "text": "We decide where you should sell first: specialist pet chains, vet clinics, marketplaces, pet apps or your own store, and how they support each other. We set the price against the brands owners already use and decide which products lead, often starting with a focused range. We plan how vets, groomers and creators will build trust, write messages in Arabic and English, and put a budget and forecast behind it.",
+      "examples": ["Channel plan across pet chains, vet clinics and online", "Launch range and price per kilo position", "Trust plan with vets, groomers and pet creators"]
+    },
+    {
+      "service": "demand-generation-validation",
+      "title": "Testing trial offers with real pet owners",
+      "text": "We run live campaigns to cat and dog owners in the UAE and Saudi Arabia, testing trial packs, sample offers, subscriptions and messages around ingredients, origin or a specific health need. We measure the cost of a first order and how many owners come back for a second. You learn what persuades an owner to switch, and whether the economics work, before you commit to stock and distribution.",
+      "examples": ["Trial pack and sample offer test", "Message test on ingredients, origin and health needs", "Early second-order rate from test customers"]
+    },
+    {
+      "service": "market-launch-execution",
+      "title": "Launching where owners shop and ask for advice",
+      "text": "We set up listings and your own store with ingredients, feeding guides and advice on switching food, in Arabic and English. We plan sampling through vets, groomers and specialist stores, and brief pet creators whose audiences are local owners. Subscriptions and reorder reminders are ready from the first order, and stock, distribution and retail partners work from the same launch calendar so nobody runs out in week two.",
+      "examples": ["Listings with feeding guides and switching advice in both languages", "Sampling through vets, groomers and pet stores", "Subscriptions and reorder reminders live at launch"]
+    },
+    {
+      "service": "growth-performance-management",
+      "title": "Growing a loyal base of owners",
+      "text": "We run acquisition, CRM and marketplaces together and report weekly on new owners, reorders, subscriptions and stock. We time reminders to each pet's feeding cycle, watch for owners who lapse, and plan for summer, travel season and White Friday. We track which products bring owners in and which keep them, add products around the core range when the data supports it, and plan the move into Saudi Arabia when the UAE is working.",
+      "examples": ["Weekly new owner, reorder and subscription reporting", "Lapsed owner alerts and win-back journeys", "Stock and availability tracking across channels"]
+    },
+    {
+      "service": "ai-strategy-implementation",
+      "title": "Using AI to answer owners and keep orders on schedule",
+      "text": "Pet brands field a steady stream of questions about ingredients, portion sizes, switching food and delivery. We help you use AI tools to sort those questions, draft replies and product content in Arabic and English for your team to approve, and forecast reorder timing so reminders go out at the right moment. Anything touching a pet's health is always answered or checked by a person. We measure what it saves.",
+      "examples": ["Sorting of owner questions on feeding, ingredients and delivery", "Bilingual reply and listing drafts approved by your team", "Reorder timing estimates to schedule reminders"]
+    }
+  ],
+  "questions": [
+    "Is there room for a new brand in our pet category?",
+    "Where do owners here buy, and who do they ask for advice?",
+    "What would persuade an owner to switch their pet's food?",
+    "Should we work with vets and groomers from the start?",
+    "How do we turn a trial pack into a regular subscription?"
+  ],
+  "insights": ["the-second-order", "test-before-you-ship", "choosing-your-first-channel", "why-sales-flatten-after-year-one"]
+}

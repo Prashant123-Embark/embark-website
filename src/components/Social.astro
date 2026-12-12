@@ -1,0 +1,21 @@
+---
+import { SOCIAL } from '../content/site';
+const { size = 40 } = Astro.props as { size?: number };
+const ico: Record<string, string> = {
+  LinkedIn: '<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><rect x="7" y="10.3" width="2" height="6.7" fill="currentColor"/><path d="M11 10.3h1.9v1c.5-.8 1.4-1.2 2.4-1.2 1.8 0 2.7 1.1 2.7 3.2V17h-2v-3.4c0-1-.4-1.6-1.3-1.6-1 0-1.7.7-1.7 1.9V17h-2z" fill="currentColor"/>',
+  Instagram: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/>',
+  Facebook: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 20v-6.3h2.2l.3-2.5h-2.5V9.6c0-.7.2-1.2 1.3-1.2h1.3V6.2c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.5v2.5h2.2V20" fill="currentColor"/>',
+  TikTok: '<path d="M14.2 3.5c.3 2.2 1.7 3.7 3.9 3.9v2.6c-1.4 0-2.7-.4-3.8-1.2v5.6c0 3-2.3 5.1-5.1 5.1s-5-2.2-5-5c0-2.9 2.4-5.2 5.4-4.9v2.7c-1.4-.3-2.7.7-2.7 2.2 0 1.3 1 2.3 2.3 2.3 1.4 0 2.4-1 2.4-2.6V3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+};
+---
+<ul role="list" class="soc" style={`--s:${size}px`}>
+  {SOCIAL.map(s => (
+    <li><a href={s.href || '#'} target={s.href ? '_blank' : undefined} rel="noopener" aria-label={`Embark on ${s.name}`} title={s.name} data-track="social" data-track-location={s.name}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ico[s.name]} /></a></li>
+  ))}
+</ul>
+<style>
+  .soc { display: flex; gap: 10px; flex-wrap: wrap; }
+  .soc a { width: var(--s); height: var(--s); display: grid; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; color: #f4f2fb; transition: background .25s, color .25s, border-color .25s; }
+  .soc a:hover { background: var(--amber); border-color: var(--amber); color: #1a1530; }
+  .soc svg { width: 46%; height: 46%; }
+</style>

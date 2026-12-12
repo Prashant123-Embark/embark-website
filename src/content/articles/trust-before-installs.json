@@ -1,0 +1,176 @@
+{
+  "keypoints": [
+    "Every ad sends people to places where they check whether to trust you.",
+    "Ratings, reviews, store listings and search results should be managed together.",
+    "Measure active users, not just installs."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "text": "Financial apps ask for more trust than most products. Before someone opens an account, they usually look at the app store rating, skim the reviews and search for the brand. If any of those raise doubts, the advertising that brought them there is wasted."
+    },
+    {
+      "t": "p",
+      "text": "This applies across the category: digital banks, payment and remittance apps, buy now pay later services, investment and trading platforms, and insurance. Each asks people to hand over personal details, identity documents and, eventually, money. People in the UAE and Saudi Arabia have plenty of choice, and many have heard stories of scams or poor service. They are right to be careful, and they check."
+    },
+    {
+      "t": "h2",
+      "text": "The checks people make before they sign up"
+    },
+    {
+      "t": "p",
+      "text": "Think about what happens after someone sees your ad. They rarely install straight away. More often they open the App Store or Google Play and look at the rating. They read a few of the most recent reviews, especially the negative ones. They look at the screenshots to see whether the app looks professional and whether it is available in Arabic. Then many of them search for the brand name, to see what comes up and whether anything looks worrying."
+    },
+    {
+      "t": "chart",
+      "kind": "flow",
+      "title": "The path to an active user",
+      "note": "A typical path. Each step can lose people.",
+      "steps": [
+        {
+          "label": "See an ad",
+          "text": "Interest is created."
+        },
+        {
+          "label": "Check the store",
+          "text": "Rating, reviews and screenshots."
+        },
+        {
+          "label": "Search the brand",
+          "text": "Including AI search tools."
+        },
+        {
+          "label": "Install and sign up",
+          "text": "Onboarding has to be simple."
+        },
+        {
+          "label": "Become active",
+          "text": "The number that matters."
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Increasingly, people also ask AI assistants whether an app is safe or which option is best. Those answers draw on what is published about you: reviews, news coverage, forum threads, comparison sites and your own pages. If the public picture is thin or negative, that is what people will hear."
+    },
+    {
+      "t": "h2",
+      "text": "Why acquisition alone is not enough"
+    },
+    {
+      "t": "p",
+      "text": "In many financial app businesses, acquisition and reputation sit with different teams. Performance marketing is measured on installs and cost per install. App store listings belong to product. Reviews are handled, if at all, by customer service. Search and public relations sit somewhere else again. Nobody owns the whole path, so nobody sees that a strong campaign is sending people to a weak store page."
+    },
+    {
+      "t": "p",
+      "text": "The result is a familiar pattern. Installs look healthy, but too few people complete sign-up, pass identity checks and start using the app. The marketing team buys more installs to hit its target, and the cost per active customer keeps rising. Improving the trust signals often does more for the business than another increase in media budget."
+    },
+    {
+      "t": "quote",
+      "text": "Advertising brings people to the door. Trust decides whether they walk in."
+    },
+    {
+      "t": "h2",
+      "text": "Managing trust as one job"
+    },
+    {
+      "t": "p",
+      "text": "The answer is to treat those steps as one job. Review management, store optimisation and search visibility should sit alongside campaigns, and the weekly report should show active users as well as installs. In practice, that means a few concrete habits."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Reply to reviews, especially critical ones, quickly and helpfully, in the language they were written in.",
+        "Ask satisfied users for a rating at the right moment, such as after a successful transfer, not on first launch.",
+        "Keep store screenshots, descriptions and Arabic listings up to date and consistent with your ads.",
+        "Check what appears when people search your brand on Google and in AI tools, and fill gaps with clear, accurate content.",
+        "Track the issues raised in reviews and pass them to the product team, so the causes get fixed.",
+        "Make sure ads promise only what the app and onboarding actually deliver."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Consistency matters. If an ad promises account opening in minutes and the reviews describe days of waiting for verification, people believe the reviews. Messages should reflect the real experience, and any rules that apply to financial promotions in each market must be checked before campaigns go live."
+    },
+    {
+      "t": "chart",
+      "kind": "compare",
+      "title": "Two ways to run growth for a financial app",
+      "note": "Our view of the two approaches.",
+      "cols": [
+        "",
+        "Install-led",
+        "Trust-led"
+      ],
+      "rows": [
+        [
+          "Main measure",
+          "Installs and cost per install",
+          "Active users and cost per active user"
+        ],
+        [
+          "Store listing",
+          "Updated occasionally",
+          "Managed alongside campaigns"
+        ],
+        [
+          "Reviews",
+          "Left to customer service",
+          "Answered, tracked and fed back to product"
+        ],
+        [
+          "Brand search",
+          "Not monitored",
+          "Checked regularly, including AI answers"
+        ],
+        [
+          "Ad messages",
+          "Written to drive clicks",
+          "Written to match the real experience"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Onboarding is part of trust"
+    },
+    {
+      "t": "p",
+      "text": "Trust does not stop at the install. The first few minutes inside the app decide whether people go further. Long forms, unclear requests for documents, failed identity checks and silence while an application is reviewed all create doubt, and doubt at this stage often turns into an uninstall and a one-star review. That review then affects the next person who checks the store."
+    },
+    {
+      "t": "p",
+      "text": "Simple steps help. Explain why each piece of information is needed. Show progress. Offer Arabic throughout, not just on the first screen. Tell people what happens next and roughly how long it will take, then keep them informed. Make it easy to reach a real person if something goes wrong. Each of these reduces the gap between installs and active users, and each one shows up later in your ratings."
+    },
+    {
+      "t": "h2",
+      "text": "Measure what matters"
+    },
+    {
+      "t": "p",
+      "text": "Installs are easy to count and easy to buy. They are also a poor guide to whether the business is growing. The measures that matter are further down the path: completed sign-ups, verified accounts, first transactions and people who are still active after a month or a quarter. Reporting these by channel and by campaign shows which spend actually builds the business."
+    },
+    {
+      "t": "p",
+      "text": "It also helps to watch the trust signals directly. Track the store rating over time, the volume and tone of reviews, response times, and what appears on the first page of brand search. When any of these slip, the cost of acquisition usually rises soon after."
+    },
+    {
+      "t": "h2",
+      "text": "Where to start"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Look at your app the way a new customer would: ad, store page, reviews, brand search and onboarding.",
+        "Note every point where you would hesitate if you were deciding whether to trust it.",
+        "Put one person in charge of the whole path, not just one step.",
+        "Add active users and cost per active user to the weekly report.",
+        "Fix the weakest trust signal before increasing media spend."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Trust is slower to build than an install campaign, and it lasts longer. If you would like a fresh look at your path from ad to active user, we are happy to help."
+    }
+  ]
+}

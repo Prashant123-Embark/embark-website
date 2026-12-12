@@ -1,0 +1,148 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Arrow from '../../components/Arrow.astro';
+import { SITE, NEED_OPTIONS } from '../../content/site';
+const OPTIONS = NEED_OPTIONS;
+const NEXT = [
+  'We read your message and reply by email to arrange a first conversation.',
+  'In that first conversation we ask about the business, the decision in front of you and what you have tried so far.',
+  'If we can help, we tell you which service fits and what it would involve. If we cannot, we say so and, where we can, point you to someone who can.',
+];
+const crumbs = [{ name: 'Contact', href: '/contact/' }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url: `${SITE.url}/contact/`, name: 'Contact Embark', mainEntity: { '@id': `${SITE.url}/#organization` } }];
+---
+<Base title="Talk to us | Embark Growth Partners" description="Talk to Embark about launching or growing your business in the UAE and Saudi Arabia." crumbs={crumbs} schema={schema}>
+  <section class="ct" data-hero aria-labelledby="ct-h1">
+    <div class="wrap ct-in">
+      <div class="ct-copy">
+        <Breadcrumbs items={crumbs} />
+        <p class="label" data-hero-fade>Contact</p>
+        <h1 id="ct-h1" class="hero-t" data-hero-split>Let’s talk.</h1>
+        <p class="lead" data-hero-fade>You do not need a brief. Most of our conversations start with a sentence like one of these:</p>
+        <ul role="list" class="phr" data-hero-fade>
+          <li>“We sell well in Europe. Would it work in Dubai?”</li>
+          <li>“Sales have gone flat and we are not sure why.”</li>
+          <li>“Everyone tells us to go to Saudi. Should we?”</li>
+          <li>“We have a new product and one chance to launch it.”</li>
+        </ul>
+        <p class="ct-sub" data-hero-fade>Tell us yours. We will come back with a straight answer, even if it is that you do not need us yet.</p>
+        <dl class="details">
+          <div><dt class="label label--muted">Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+          <div><dt class="label label--muted">Phone</dt><dd><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></dd></div>
+          <div><dt class="label label--muted">Office</dt><dd>{SITE.city}</dd></div>
+        </dl>
+      </div>
+
+      <div class="ct-form-wrap">
+        <form class="form white" action="/.netlify/functions/contact" method="post" novalidate data-form>
+          <h2 class="h3">Tell us what is on your mind</h2>
+          <p class="small muted">All fields marked * are required.</p>
+          <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <input type="hidden" name="started" value="" data-started />
+          <div class="f"><label for="name">Name *</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="name-err" /><p class="err" id="name-err" hidden>Please tell us your name.</p></div>
+          <div class="f"><label for="company">Company *</label><input id="company" name="company" type="text" autocomplete="organization" required maxlength="160" aria-describedby="company-err" /><p class="err" id="company-err" hidden>Please tell us which company you're with.</p></div>
+          <div class="f2">
+            <div class="f"><label for="email">Work email *</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="email-err" /><p class="err" id="email-err" hidden>Please enter a valid email address, like name@company.com.</p></div>
+            <div class="f"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" pattern="[0-9+()\- ]{6,40}" aria-describedby="phone-err" /><p class="err" id="phone-err" hidden>Please use digits, spaces, + or brackets only.</p></div>
+          </div>
+          <div class="f"><label for="need">What would you like to talk about? *</label>
+            <select id="need" name="need" required aria-describedby="need-err"><option value="">Choose one</option>{OPTIONS.map(o => <option>{o}</option>)}</select>
+            <p class="err" id="need-err" hidden>Please choose the closest option.</p></div>
+          <div class="f"><label for="message">What is going on? *</label><textarea id="message" name="message" rows="6" required minlength="20" maxlength="4000" aria-describedby="message-err msg-hint"></textarea><p class="small muted" id="msg-hint">A few sentences is plenty: what you sell, where you sell it today and what you would like to change.</p><p class="err" id="message-err" hidden>Please add a little more detail (at least 20 characters).</p></div>
+          <p class="small muted">We'll use these details only to reply to your enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+          <button class="btn" type="submit" data-submit>Send <Arrow /></button>
+          <div class="status" role="status" aria-live="polite" tabindex="-1" data-status hidden></div>
+        </form>
+        <div class="done white" data-done hidden tabindex="-1">
+          <p class="label">Enquiry received</p>
+          <h2 class="h2">Thank you. We will be in touch.</h2>
+          <p class="muted">Your message has reached our team. We'll reply to the email address you gave us.</p>
+          <a class="btn btn--ghost" href="/case-studies/">See our work while you wait <Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section white" aria-labelledby="nx-h">
+    <div class="wrap two">
+      <h2 id="nx-h" class="h2" data-split>What happens next</h2>
+      <ol role="list" class="nx" data-stagger>{NEXT.map((t, k) => <li><span class="nx-n">0{k + 1}</span><p>{t}</p></li>)}</ol>
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector('[data-form]') as HTMLFormElement | null;
+  if (form) {
+    const pre = new URLSearchParams(location.search).get('need');
+    const map: Record<string, string> = { report: 'The GCC Brand Entry Report', pulse: 'The GCC Consumer Pulse', partner: 'Working with Embark as a partner', readiness: 'My free Readiness Score' };
+    if (pre && map[pre]) (form.elements.namedItem('need') as HTMLSelectElement).value = map[pre];
+    const started = form.querySelector('[data-started]') as HTMLInputElement; started.value = String(Date.now());
+    const status = form.querySelector('[data-status]') as HTMLElement;
+    const submit = form.querySelector('[data-submit]') as HTMLButtonElement;
+    const done = document.querySelector('[data-done]') as HTMLElement;
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input:not([type=hidden]):not(#website), textarea, select'));
+    const check = (el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
+      if ('value' in el) el.value = el.value.trimStart();
+      const ok = el.checkValidity(); const err = document.getElementById(`${el.id}-err`);
+      el.setAttribute('aria-invalid', String(!ok)); if (err) err.hidden = ok; return ok;
+    };
+    fields.forEach(el => el.addEventListener('blur', () => { if (el.value) check(el); }));
+    let sending = false;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); if (sending) return;
+      const bad = fields.filter(el => !check(el));
+      if (bad.length) { bad[0].focus(); status.hidden = false; status.className = 'status status--err'; status.textContent = `Please check ${bad.length === 1 ? 'the highlighted field' : `${bad.length} highlighted fields`}.`; return; }
+      sending = true; submit.disabled = true; submit.setAttribute('aria-busy', 'true'); submit.firstChild!.textContent = 'Sending… ';
+      status.hidden = true;
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || 'failed');
+        (window as any).embarkTrack?.('generate_lead', { form: 'contact', need: (form.elements.namedItem('need') as HTMLSelectElement).value });
+        form.hidden = true; done.hidden = false; done.focus();
+      } catch (err) {
+        status.hidden = false; status.className = 'status status--err';
+        status.innerHTML = 'Sorry, your message could not be sent just now. Please try again, or email us at <a href="mailto:prashant@embark.media">prashant@embark.media</a>.';
+        status.focus();
+        sending = false; submit.disabled = false; submit.removeAttribute('aria-busy'); submit.firstChild!.textContent = 'Send ';
+      }
+    });
+  }
+</script>
+<style>
+  .ct { position: relative; padding-block: calc(var(--header-h) + clamp(32px, 5vw, 72px)) var(--section); }
+  .ct-in { position: relative; z-index: 1; display: grid; gap: var(--s8); }
+  .ct-copy { display: grid; gap: var(--s5); align-content: start; }
+  .ct h1 { max-width: 10ch; }
+  .phr { display: grid; border-top: 1px solid var(--line-2); }
+  .phr li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); font-weight: 450; letter-spacing: -0.01em; color: var(--white); }
+  .phr li:nth-child(odd) { color: var(--lavender); }
+  .ct-sub { color: var(--ink-2); }
+  .details { margin: var(--s5) 0 0; display: grid; border-top: 1px solid var(--line-2); }
+  .details div { display: grid; grid-template-columns: 6rem 1fr; gap: var(--s4); padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .details dd { margin: 0; font-weight: 500; font-size: 1.0625rem; word-break: break-word; }
+  .details a { text-decoration: none; } .details a:hover { color: var(--lavender); }
+  @media (min-width: 1024px) { .ct-in { grid-template-columns: 5fr 6fr; gap: var(--s9); } .ct-copy { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; } }
+  .form { display: grid; gap: var(--s5); background: #fff; color: var(--ink); padding: clamp(24px, 4vw, 48px); }
+  .form a { color: var(--purple); }
+  .f { display: grid; gap: var(--s2); }
+  .f2 { display: grid; gap: var(--s5); }
+  @media (min-width: 640px) { .f2 { grid-template-columns: 1fr 1fr; } }
+  label { font-weight: 500; font-size: .9375rem; }
+  input, select, textarea { width: 100%; min-height: 52px; padding: 12px 14px; background: #fff; color: var(--ink); border: 1px solid var(--line-2); border-radius: 0; font: inherit; font-size: 1rem; }
+  textarea { resize: vertical; min-height: 150px; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--purple); outline-offset: 0; border-color: var(--purple); }
+  [aria-invalid='true'] { border-color: #b3261e; border-width: 2px; }
+  .err { color: #b3261e; font-size: .875rem; font-weight: 500; }
+  .err::before { content: '! '; font-weight: 700; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .form .btn { justify-self: start; }
+  .form .btn[disabled] { opacity: .7; cursor: progress; }
+  .status { padding: var(--s4); font-weight: 500; }
+  .status--err { background: #fde7e5; color: #8c1d18; }
+  .status a { color: inherit; }
+  .nx { padding: 0; display: grid; border-top: 2px solid var(--black); }
+  .nx li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--s4); padding-block: var(--s5); border-bottom: 1px solid var(--line); }
+  .nx-n { font-family: var(--font-mono); color: var(--purple); font-size: var(--fs-label); padding-top: .3em; }
+  .done { background: #fff; color: var(--ink); padding: clamp(32px, 5vw, 64px); display: grid; gap: var(--s5); justify-items: start; border: 1px solid var(--line); }
+</style>

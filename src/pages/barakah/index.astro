@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import Faq from '../../components/Faq.astro';
+import VideoBlock from '../../components/VideoBlock.astro';
+import { faqSchema } from '../../content/site';
+import { BARAKAH as B } from '../../content/barakah';
+const crumbs = [{ name: 'Group brands', href: '/barakah/' }, { name: 'Barakah', href: '/barakah/' }];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Barakah', url: B.url, email: B.email, telephone: B.phone, description: B.lead, address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' }, parentOrganization: { '@id': 'https://embark-growth.com/#organization' } },
+  faqSchema(B.faq),
+];
+---
+<Base title="Barakah | Corporate giving advisory | An Embark group brand" description="Barakah helps UAE companies plan, run and report their zakat, Ramadan, Qurbani and CSR giving through the UAE's official giving channels, for a fixed fee." crumbs={[crumbs[1]]} schema={schema}>
+  <PageHero label="Group brand · Barakah" title={B.title} lead={B.lead} crumbs={[crumbs[1]]} gesture="arc-midnight-right">
+    <p class="bk-promise" data-hero-fade>{B.promise}</p>
+    <div class="btns" data-hero-fade>
+      <a class="btn" href="#contact" data-magnetic>Book a free giving review <Arrow /></a>
+      <a class="btn btn--ghost bk-ghost" href="#how">How it works</a>
+    </div>
+  </PageHero>
+
+  <section class="section bk-what" aria-labelledby="what-h">
+    <div class="wrap bk-what-in">
+      <div class="bk-what-copy">
+        <p class="label">Barakah explained</p>
+        <h2 id="what-h" class="display" data-split>{B.what.title}</h2>
+        {B.what.text.map(t => <p class="lead" data-reveal>{t}</p>)}
+      </div>
+      <div data-reveal>
+        {B.video
+          ? <VideoBlock src={B.video} label="What is Barakah: explainer film" caption="Barakah explained" />
+          : <div class="bk-vph">
+              <div class="bk-vgrid" aria-hidden="true"></div>
+              <div class="bk-vmeta"><p class="label">The Barakah film</p><p class="bk-vt">What is Barakah?</p><p class="mono bk-vcap">Film to come</p></div>
+              <span class="bk-vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+            </div>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="sh"><p class="label">Why now</p><h2 id="why-h" class="display" data-split>{B.why.title}</h2><p class="lead" data-reveal>{B.why.lead}</p></div>
+      <ul role="list" class="bk-why" data-stagger>
+        {B.why.items.map((w, n) => <li><span class="mono bk-k">0{n + 1} · {w.k}</span><h3 class="h3">{w.t}</h3><p>{w.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section light" id="services" aria-labelledby="svc-h">
+    <div class="wrap two">
+      <div class="sticky sh"><p class="label">Services</p><h2 id="svc-h" class="display" data-split>Four ways to work with us</h2></div>
+      <div>
+        <ol role="list" class="rows">{B.services.map((s, n) => <li data-reveal><span class="r-n">0{n + 1}</span><span class="r-t">{s.t}</span><span class="r-d">{s.d}</span></li>)}</ol>
+        <div class="bk-review" data-reveal><p class="label">Free</p><h3 class="h3">{B.review.t}</h3><p>{B.review.d}</p><a class="go" href="#contact">Book a review <Arrow /></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white" id="inhouse" aria-labelledby="ih-h">
+    <div class="wrap">
+      <div class="sh"><p class="label">Why not in-house?</p><h2 id="ih-h" class="display" data-split>“Can’t we just do it ourselves?”</h2><p class="lead" data-reveal>{B.inhouse.lead}</p></div>
+      <div class="bk-tbl" data-reveal>
+        <table>
+          <thead><tr><th scope="col">The job</th><th scope="col">Doing it in-house</th><th scope="col">With Barakah</th></tr></thead>
+          <tbody>{B.inhouse.rows.map(r => <tr><th scope="row">{r[0]}</th><td data-l="In-house">{r[1]}</td><td data-l="With Barakah">{r[2]}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bk-dark" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sh"><p class="label">How it works</p><h2 id="how-h" class="display" data-split>How the money moves, and how we work</h2><p class="lead" data-reveal>{B.flow.lead}</p></div>
+      <div class="bk-flow" data-reveal>
+        <div class="bk-node"><p class="mono">From</p><h3 class="h3">Your company</h3><p>{B.flow.company}</p></div>
+        <div class="bk-arrow" aria-hidden="true"><svg viewBox="0 0 120 24"><path d="M2 12H106" stroke="currentColor" stroke-width="2"/><path d="M100 4L116 12L100 20" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="mono">{B.flow.arrow}</span></div>
+        <div class="bk-node bk-node--to"><p class="mono">To</p><h3 class="h3">Official giving channels</h3><p>{B.flow.channels}</p></div>
+      </div>
+      <div class="bk-us" data-reveal><h3 class="h3">Barakah</h3><p>{B.flow.us}</p></div>
+      <ol role="list" class="bk-steps" data-stagger>{B.flow.steps.map((s, n) => <li><span class="mono">0{n + 1}</span><h3 class="h3">{s.t}</h3><p>{s.d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="cal-h">
+    <div class="wrap">
+      <div class="sh"><p class="label">All year</p><h2 id="cal-h" class="display" data-split>A giving calendar, not a Ramadan rush</h2></div>
+      <ol role="list" class="bk-cal" data-stagger>{B.calendar.map(c => <li><h3 class="h3">{c.t}</h3><p>{c.d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section white" id="channels" aria-labelledby="ch-h">
+    <div class="wrap two">
+      <div class="sticky sh"><p class="label">Channels</p><h2 id="ch-h" class="display" data-split>Where your giving goes</h2><p class="lead">{B.channels.lead}</p><p class="small muted bk-note">{B.channels.note}</p></div>
+      <ol role="list" class="rows">{B.channels.items.map((c, n) => <li data-reveal><span class="r-n">0{n + 1}</span><span class="r-t">{c.t}</span><span class="r-d">{c.d}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section bk-amber" aria-labelledby="pr-h">
+    <div class="wrap">
+      <div class="sh"><p class="label">Principles</p><h2 id="pr-h" class="display" data-split>Our principles</h2></div>
+      <ul role="list" class="bk-pr" data-stagger>{B.principles.map(p => <li><h3 class="h3">{p.t}</h3><p>{p.d}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section white" aria-labelledby="ab-h">
+    <div class="wrap two">
+      <div class="sh"><p class="label">About</p><h2 id="ab-h" class="display" data-split>Why Barakah</h2></div>
+      <div class="bk-about" data-reveal>{B.about.map(t => <p class="lead">{t}</p>)}</div>
+    </div>
+  </section>
+
+  <Faq items={B.faq} title="Questions companies ask" tone="light" />
+
+  <section class="section bk-dark" id="contact" aria-labelledby="ct-h">
+    <div class="wrap">
+      <div class="sh"><p class="label">Contact</p><h2 id="ct-h" class="display" data-split>Start with a free review of last year’s giving</h2><p class="lead" data-reveal>Thirty minutes, no obligation. We will tell you what was tax deductible, what the new rules mean for you, and what your giving achieved.</p></div>
+      <ul role="list" class="bk-ct" data-stagger>
+        <li><a href={`mailto:${B.email}`}><span class="mono">Email</span><strong>{B.email}</strong></a></li>
+        <li><a href={B.whatsapp} target="_blank" rel="noopener"><span class="mono">WhatsApp or call</span><strong>{B.phone}</strong><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><div><span class="mono">Office</span><strong>Dubai, United Arab Emirates</strong></div></li>
+      </ul>
+      <p class="bk-disc small">{B.disclaimer}</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .bk-what { background: var(--midnight); color: #f4f2fb; }
+  .bk-what .lead { color: #c4bfdc; } .bk-what .label { color: var(--amber); }
+  .bk-what-in { display: grid; gap: var(--s7); align-items: center; }
+  @media (min-width: 1024px) { .bk-what-in { grid-template-columns: 5fr 7fr; gap: var(--s8); } }
+  .bk-what-copy { display: grid; gap: var(--s4); }
+  .bk-vph { position: relative; overflow: hidden; aspect-ratio: 16 / 9; display: flex; align-items: end; justify-content: space-between; gap: var(--s5); padding: clamp(20px, 3vw, 36px); background: radial-gradient(60% 120% at 85% 20%, rgba(87, 65, 214, .55) 0%, rgba(20, 11, 58, 0) 60%), linear-gradient(160deg, #1b1150 0%, #0d0726 70%); border: 1px solid rgba(255,255,255,.14); }
+  .bk-vgrid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(90deg, transparent, #000 60%); }
+  .bk-vmeta { position: relative; display: grid; gap: var(--s2); }
+  .bk-vt { font-size: clamp(1.375rem, 2.2vw, 2rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+  .bk-vcap { color: #a9a3c4; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+  .bk-vplay { position: relative; flex: none; width: clamp(56px, 5vw, 80px); height: clamp(56px, 5vw, 80px); border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--midnight); }
+  .bk-vplay svg { width: 40%; margin-left: 4px; }
+  .bk-promise { color: #c4bfdc; max-width: 54ch; margin-top: var(--s4); }
+  .bk-ghost { --fg: #fff !important; --bd: rgba(255,255,255,.4) !important; }
+  .bk-why { display: grid; gap: var(--s6); }
+  @media (min-width: 900px) { .bk-why { grid-template-columns: repeat(2, 1fr); gap: var(--s7) var(--s8); } }
+  .bk-why li { display: grid; gap: var(--s3); align-content: start; border-top: 3px solid var(--black); padding-top: var(--s4); }
+  .bk-why p { color: var(--ink-2); }
+  .bk-k { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--purple); }
+  .bk-review { margin-top: var(--s6); background: var(--midnight); color: #f4f2fb; padding: clamp(24px, 3vw, 40px); display: grid; gap: var(--s3); justify-items: start; }
+  .bk-review p:not(.label) { color: #c4bfdc; } .bk-review .label { color: var(--amber); } .bk-review .go { color: #fff; }
+  .bk-tbl table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .bk-tbl th, .bk-tbl td { text-align: left; vertical-align: top; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line-2); }
+  .bk-tbl thead th { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-weight: 400; border-bottom: 2px solid var(--black); }
+  .bk-tbl tbody th { font-weight: 560; font-size: 1.0625rem; width: 22%; }
+  .bk-tbl td { color: var(--ink-2); }
+  .bk-tbl td:last-child { color: var(--ink); font-weight: 500; }
+  @media (max-width: 720px) {
+    .bk-tbl thead { display: none; } .bk-tbl tr, .bk-tbl th, .bk-tbl td { display: block; width: auto !important; }
+    .bk-tbl tr { padding: var(--s4) 0; border-bottom: 1px solid var(--line-2); } .bk-tbl th, .bk-tbl td { border: 0; padding: 4px 0; }
+    .bk-tbl td::before { content: attr(data-l) ': '; font-weight: 600; color: var(--ink-3); }
+  }
+  .bk-dark { background: var(--midnight); color: #f4f2fb; }
+  .bk-dark .lead { color: #c4bfdc; } .bk-dark .label { color: var(--amber); }
+  .bk-flow { display: grid; gap: var(--s4); align-items: stretch; }
+  @media (min-width: 900px) { .bk-flow { grid-template-columns: 1fr 200px 1fr; align-items: center; } }
+  .bk-node { border: 1px solid rgba(255,255,255,.2); padding: clamp(20px, 2.5vw, 32px); display: grid; gap: var(--s2); }
+  .bk-node .mono { font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: #a9a3c4; }
+  .bk-node p:not(.mono) { color: #c4bfdc; }
+  .bk-node--to { background: rgba(255,255,255,.06); border-color: var(--amber); }
+  .bk-arrow { display: grid; gap: 8px; justify-items: center; text-align: center; color: var(--amber); }
+  .bk-arrow svg { width: 120px; height: 24px; }
+  @media (max-width: 899px) { .bk-arrow svg { transform: rotate(90deg); } }
+  .bk-arrow .mono { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; }
+  .bk-us { margin-top: var(--s5); background: var(--purple); padding: clamp(20px, 2.5vw, 32px); display: grid; gap: var(--s2); }
+  .bk-us p { color: #ece8fb; max-width: 70ch; }
+  .bk-steps { display: grid; gap: var(--s5); margin-top: clamp(40px, 5vw, 72px); }
+  @media (min-width: 720px) { .bk-steps { grid-template-columns: repeat(5, 1fr); } }
+  .bk-steps li { border-top: 2px solid rgba(255,255,255,.4); padding-top: var(--s3); display: grid; gap: var(--s2); align-content: start; }
+  .bk-steps .mono { color: var(--amber); font-size: .75rem; } .bk-steps p { color: #c4bfdc; font-size: .9375rem; }
+  .bk-cal { display: grid; gap: 1px; background: var(--line-2); border: 1px solid var(--line-2); }
+  @media (min-width: 720px) { .bk-cal { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .bk-cal { grid-template-columns: repeat(6, 1fr); } }
+  .bk-cal li { background: #fff; padding: var(--s5); display: grid; gap: var(--s2); align-content: start; }
+  .bk-cal .h3 { color: var(--purple); } .bk-cal p { color: var(--ink-2); font-size: .9375rem; }
+  .bk-note { margin-top: var(--s3); max-width: 46ch; color: var(--ink-3); }
+  .bk-amber { background: var(--amber); color: #1a1530; }
+  .bk-amber .label { color: #1a1530; }
+  .bk-pr { display: grid; gap: var(--s5); }
+  @media (min-width: 720px) { .bk-pr { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .bk-pr { grid-template-columns: repeat(4, 1fr); } }
+  .bk-pr li { border-top: 2px solid #1a1530; padding-top: var(--s3); display: grid; gap: var(--s2); align-content: start; }
+  .bk-about { display: grid; gap: var(--s4); }
+  .bk-ct { display: grid; gap: var(--s4); margin-top: var(--s3); }
+  @media (min-width: 900px) { .bk-ct { grid-template-columns: repeat(3, 1fr); } }
+  .bk-ct a, .bk-ct div { display: grid; gap: 6px; border: 1px solid rgba(255,255,255,.25); padding: var(--s5); text-decoration: none; color: #fff; height: 100%; }
+  .bk-ct a:hover { border-color: var(--amber); }
+  .bk-ct .mono { font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
+  .bk-ct strong { font-size: 1.25rem; font-weight: 500; overflow-wrap: anywhere; }
+  .bk-disc { margin-top: clamp(40px, 5vw, 64px); color: #a9a3c4; max-width: 80ch; }
+</style>

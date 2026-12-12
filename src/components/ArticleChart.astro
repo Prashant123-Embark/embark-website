@@ -1,0 +1,71 @@
+---
+import type { Chart } from '../content/insights';
+const { c, n } = Astro.props as { c: Chart; n: number };
+const max = c.kind === 'bars' ? Math.max(...c.bars.map(b => b[1])) : 1;
+---
+<figure class="ch" data-noread>
+  <figcaption class="ch-h">
+    <span class="mono ch-n">Exhibit {n}</span>
+    <span class="ch-t">{c.title}</span>
+    {c.kind === 'bars' && <span class="ch-ill">Illustrative: not real data</span>}
+  </figcaption>
+  {c.kind === 'compare' && (
+    <div class="ch-scroll"><table class="ch-tb">
+      <thead><tr>{c.cols.map(h => <th scope="col">{h}</th>)}</tr></thead>
+      <tbody>{c.rows.map(r => <tr>{r.map((v, i) => i === 0 ? <th scope="row">{v}</th> : <td>{v}</td>)}</tr>)}</tbody>
+    </table></div>
+  )}
+  {c.kind === 'flow' && (
+    <ol class="ch-flow" role="list">{c.steps.map((s, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><strong>{s.label}</strong><p>{s.text}</p></li>)}</ol>
+  )}
+  {c.kind === 'bars' && (
+    <div class="ch-bars">{c.bars.map(([l, v]) => (
+      <div class="ch-bar"><span class="ch-bl">{l}</span><span class="ch-track"><span class="ch-fill" style={`width:${(v / max) * 100}%`}></span></span><span class="mono ch-bv">{v}{c.unit}</span></div>
+    ))}</div>
+  )}
+  {c.kind === 'matrix' && (
+    <div class="ch-mx">
+      <span class="mono ch-ay ch-ay1">{c.y[1]}</span><span class="mono ch-ay ch-ay0">{c.y[0]}</span>
+      <div class="ch-grid">
+        <i></i><i></i><i></i><i></i>
+        {c.items.map(it => <span class="ch-pt" style={`left:${it.x * 100}%;top:${(1 - it.y) * 100}%`}><b></b>{it.label}</span>)}
+      </div>
+      <span class="mono ch-ax ch-ax0">{c.x[0]}</span><span class="mono ch-ax ch-ax1">{c.x[1]}</span>
+    </div>
+  )}
+  <p class="ch-note mono">Source: {c.note}</p>
+</figure>
+<style>
+  .ch { margin: var(--s5) 0; padding: clamp(20px, 3vw, 36px); background: var(--mist); color: var(--ink); display: grid; gap: var(--s5); font-size: 1rem; line-height: 1.5; }
+  @media (min-width: 1024px) { .ch { margin-right: -30%; } }
+  .ch-h { display: grid; gap: 6px; border-top: 3px solid var(--purple); padding-top: var(--s3); }
+  .ch-n { font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--purple); }
+  .ch-t { font-size: clamp(1.25rem, 1rem + .8vw, 1.625rem); font-weight: 480; letter-spacing: -0.02em; line-height: 1.2; }
+  .ch-ill { justify-self: start; font-size: .75rem; font-weight: 600; background: var(--amber); color: #1a1530; padding: 3px 10px; border-radius: 99px; }
+  .ch-scroll { overflow-x: auto; }
+  .ch-tb { width: 100%; border-collapse: collapse; min-width: 520px; }
+  .ch-tb th, .ch-tb td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid rgba(26,21,48,.15); vertical-align: top; }
+  .ch-tb thead th { font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; color: #5a5470; border-bottom: 2px solid #1a1530; }
+  .ch-tb tbody th { font-weight: 600; }
+  .ch-flow { display: grid; gap: 2px; counter-reset: s; }
+  @media (min-width: 720px) { .ch-flow { grid-auto-flow: column; grid-auto-columns: 1fr; } }
+  .ch-flow li { background: #fff; padding: var(--s4); display: grid; gap: 6px; align-content: start; position: relative; }
+  .ch-flow li span { font-size: .75rem; color: var(--purple); }
+  .ch-flow li p { font-size: .9375rem; color: #4a4560; }
+  .ch-bars { display: grid; gap: 12px; }
+  .ch-bar { display: grid; grid-template-columns: minmax(120px, 34%) 1fr 48px; gap: 12px; align-items: center; }
+  .ch-track { height: 22px; background: rgba(87,65,214,.12); }
+  .ch-fill { display: block; height: 100%; background: var(--purple); }
+  .ch-bv { text-align: right; font-size: .875rem; }
+  .ch-mx { display: grid; grid-template-columns: auto 1fr 1fr; grid-template-rows: 1fr 1fr auto; gap: 8px; }
+  .ch-ay { writing-mode: vertical-rl; transform: rotate(180deg); font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: #5a5470; text-align: center; }
+  .ch-ay1 { grid-column: 1; grid-row: 1; } .ch-ay0 { grid-column: 1; grid-row: 2; }
+  .ch-grid { grid-column: 2 / 4; grid-row: 1 / 3; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; min-height: 340px; }
+  .ch-grid i { background: #fff; }
+  .ch-grid i:nth-child(2) { background: #fff8ea; }
+  .ch-pt { position: absolute; transform: translate(-50%, -50%); max-width: 44%; text-align: center; font-weight: 600; font-size: .9375rem; display: grid; justify-items: center; gap: 8px; }
+  .ch-pt b { width: 14px; height: 14px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 0 6px rgba(87,65,214,.18); }
+  .ch-ax { font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: #5a5470; text-align: center; grid-row: 3; }
+  .ch-ax0 { grid-column: 2; } .ch-ax1 { grid-column: 3; }
+  .ch-note { font-size: .75rem; color: #5a5470; letter-spacing: .02em; }
+</style>

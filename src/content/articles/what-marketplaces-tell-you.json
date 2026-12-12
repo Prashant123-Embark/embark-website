@@ -1,0 +1,167 @@
+{
+ "keypoints": [
+  "Marketplace pages show prices, ranges and reviews in your category.",
+  "Reviews tell you what shoppers here care about, in their own words.",
+  "Use it to shape your offer, then test it for real."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "text": "Before spending on research, look at what is already in front of you. Marketplace category pages show who sells, at what prices, in what pack sizes and with how many reviews. For a brand thinking about the UAE or Saudi Arabia, Amazon.ae, Amazon.sa and Noon are among the most useful places to start, and they cost nothing but time."
+  },
+  {
+   "t": "p",
+   "text": "Formal research has its place, especially for larger commitments. But many brands commission studies before they have done the simple work of looking at how their category is already sold. In our experience, a few focused days on the marketplaces can sharpen almost every early decision: price, range, pack size, message and even which product to lead with."
+  },
+  {
+   "t": "h2",
+   "text": "Why marketplaces are such good research"
+  },
+  {
+   "t": "p",
+   "text": "A marketplace category page is a live record of what shoppers here are being offered and what they are choosing. Rankings, review counts and ratings are imperfect signals, but they are real ones. They reflect what people actually bought, not what they said they might buy in a survey. And because the pages change every day, you can come back and see how a category moves over weeks and months."
+  },
+  {
+   "t": "p",
+   "text": "They also show the competitive set as the shopper sees it. Your internal list of competitors may be built around brands you know from home. On Noon or Amazon.ae, you may find that the real competition is a regional brand you had never heard of, a private label, or an imported product sold by a reseller at a price you did not expect."
+  },
+  {
+   "t": "h2",
+   "text": "A simple method"
+  },
+  {
+   "t": "p",
+   "text": "You do not need special tools to start. A spreadsheet and a clear method are enough."
+  },
+  {
+   "t": "chart",
+   "kind": "flow",
+   "title": "A simple marketplace review",
+   "note": "A method we use in early assessments.",
+   "steps": [
+    {
+     "label": "Map",
+     "text": "List the brands and price points in your category."
+    },
+    {
+     "label": "Read",
+     "text": "Read the reviews of the leaders and the strugglers."
+    },
+    {
+     "label": "Spot gaps",
+     "text": "Note complaints and unmet needs."
+    },
+    {
+     "label": "Shape",
+     "text": "Adjust your offer, price and message."
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Mapping means recording, for the products that matter, the brand, price, pack size, seller, delivery promise, rating and number of reviews. Look at the first few pages of results for the searches your customer would actually type, in English and in Arabic. Note which listings are sponsored, because that tells you who is paying to be seen."
+  },
+  {
+   "t": "p",
+   "text": "Reading is where most of the value sits. Read the reviews of the products that lead the category, and also of the ones that are clearly struggling. Leaders tell you what shoppers reward. Strugglers often tell you more, because their reviews spell out what went wrong."
+  },
+  {
+   "t": "h2",
+   "text": "What the page is telling you"
+  },
+  {
+   "t": "p",
+   "text": "Each part of a listing carries information if you know how to read it."
+  },
+  {
+   "t": "chart",
+   "kind": "compare",
+   "title": "Reading a category page",
+   "note": "Signals we record in a marketplace review.",
+   "cols": [
+    "What you see",
+    "What it can tell you"
+   ],
+   "rows": [
+    [
+     "Price spread across the first pages",
+     "Where the crowded price points are, and where there is room"
+    ],
+    [
+     "Pack sizes and bundles",
+     "How shoppers here prefer to buy, and at what entry price"
+    ],
+    [
+     "Review count against rating",
+     "Whether a leader is loved or simply early and well funded"
+    ],
+    [
+     "Sponsored placements",
+     "Who is investing to win the search, and on which terms"
+    ],
+    [
+     "Seller and delivery details",
+     "Whether brands sell direct or through resellers, and how fast"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Reviews deserve special attention. They tell you what shoppers here care about, in their own words. Comments about heat, packaging arriving damaged, sizing, scent, ingredients, instructions only in one language or slow delivery are common themes in many categories. Each one is a clue about what your product page, packaging or service should address before a shopper has to ask."
+  },
+  {
+   "t": "p",
+   "text": "Look for repeated phrases rather than single complaints. One angry review is noise. The same issue raised across several brands is a gap that a new entrant might be able to fill."
+  },
+  {
+   "t": "quote",
+   "text": "The reviews on a competitor's page are your customers telling you what they want."
+  },
+  {
+   "t": "h2",
+   "text": "Mistakes to avoid"
+  },
+  {
+   "t": "p",
+   "text": "Marketplace research is easy to do badly. A few habits keep it honest."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Do not treat ranking as market share. A product can rank well for a while because of heavy promotion.",
+    "Do not compare prices without checking pack size, delivery terms and whether a deal is running.",
+    "Do not only read five star and one star reviews. The three star reviews are often the most specific.",
+    "Do not assume the UAE and Saudi Arabia look the same. Check each marketplace for each country.",
+    "Do not stop at the first page. The long tail shows how many brands are trying, and failing, to break through."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Timing matters too. Prices and rankings move around big moments such as Ramadan, Eid, White Friday and the Dubai Shopping Festival. If you look only during a sale period, you may come away with a distorted view of normal pricing. Where you can, look at the category more than once."
+  },
+  {
+   "t": "h2",
+   "text": "From research to a sharper test"
+  },
+  {
+   "t": "p",
+   "text": "This does not replace a live test, but it means the test starts from a sharper hypothesis, which makes it cheaper and more useful."
+  },
+  {
+   "t": "p",
+   "text": "For example, a review might suggest that shoppers in a category want smaller pack sizes to try a new brand, or that a common complaint is missing instructions in Arabic. That gives you something concrete to test: a smaller entry pack, a clearer product page, a different lead message. Instead of testing everything, you test the few things the evidence points to."
+  },
+  {
+   "t": "p",
+   "text": "It also helps with conversations inside the business. A page of real competitor prices and a handful of quoted reviews is often more persuasive than a market report, because everyone can see where the conclusions came from."
+  },
+  {
+   "t": "h2",
+   "text": "Where to start"
+  },
+  {
+   "t": "p",
+   "text": "Pick the five searches your ideal customer is most likely to type. For each, record the top products across Amazon.ae, Noon and, if Saudi Arabia is in scope, the Saudi marketplaces. Read at least a few dozen reviews across leaders and strugglers, and write down the recurring themes. Then write three sentences: where you would price, what you would lead with, and what you would fix that others have not. That is the starting point for your first test, and a good basis for a conversation with us if you want a second pair of eyes."
+  }
+ ]
+}

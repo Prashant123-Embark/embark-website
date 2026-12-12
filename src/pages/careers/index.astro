@@ -1,0 +1,210 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import { CAREERS, SITE } from '../../content/site';
+const crumbs = [{ name: 'About', href: '/about/' }, { name: 'Careers', href: '/careers/' }];
+const schema = CAREERS.roles.map(r => ({
+  '@context': 'https://schema.org', '@type': 'JobPosting', title: r.title, description: `${r.summary} ${r.do} ${r.bring.join(' ')}`,
+  datePosted: '2026-12-11', employmentType: 'FULL_TIME', directApply: true,
+  hiringOrganization: { '@id': 'https://embark-growth.com/#organization' },
+  jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' } },
+}));
+---
+<Base title="Careers | Embark Growth Partners" description="Work at Embark in Dubai: who we are, why we exist, our mission and the roles we are hiring for. Apply with your CV and LinkedIn profile." crumbs={crumbs} schema={schema}>
+  <PageHero label="Careers" title="Do the work that decides the result." lead="This is not a list of perks. It is what we are trying to do, why it matters, and the people we need to do it." crumbs={crumbs} gesture="drift-midnight" />
+
+  <section class="section white cr-m" aria-label="Who we are and why we exist">
+    <div class="wrap">
+      <ol role="list" class="cr-ch">
+        <li data-reveal><p class="cr-n mono">01 · Who we are</p><h2 class="h2">A growth consultancy that still does the work.</h2><p class="lead">{CAREERS.who}</p></li>
+        <li data-reveal><p class="cr-n mono">02 · Why we exist</p><h2 class="h2">Because the most important job is often nobody's.</h2><p class="lead">{CAREERS.why}</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section cr-mi" aria-labelledby="mi-h">
+    <div class="wrap">
+      <p class="cr-n mono">03 · Our mission</p>
+      <h2 id="mi-h" class="cr-mt" data-split>{CAREERS.mission}</h2>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="wk-h">
+    <div class="wrap two">
+      <div class="sticky sh"><p class="label">04 · Working here</p><h2 id="wk-h" class="display" data-split>What we will ask of you</h2></div>
+      <ol role="list" class="rows">{CAREERS.work.map((w, n) => <li data-reveal><span class="r-n">0{n + 1}</span><span class="r-t">{w.title}</span><span class="r-d">{w.text}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section white" id="roles" aria-labelledby="ro-h">
+    <div class="wrap">
+      <div class="sh-row"><div><p class="label">05 · Open roles</p><h2 id="ro-h" class="display" data-split>Where you could fit</h2></div></div>
+      <ul role="list" class="ro">
+        {CAREERS.roles.map(r => (
+          <li>
+            <details class="ro-d">
+              <summary>
+                <span class="ro-t h3">{r.title}</span>
+                <span class="ro-meta mono">{r.team} · {r.place} · {r.type}</span>
+                <span class="ro-x" aria-hidden="true"></span>
+              </summary>
+              <div class="ro-b">
+                <p class="ro-s">{r.summary}</p>
+                <div class="ro-cols">
+                  <div><p class="label label--muted">Your part in what we do</p><p class="ro-p">{r.do}</p></div>
+                  <div><p class="label label--muted">What you bring</p><ul>{r.bring.map(x => <li>{x}</li>)}</ul></div>
+                </div>
+                <a class="btn" href="#apply" data-apply={r.title}>Apply for this role <Arrow /></a>
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section light cr-ap" id="apply" aria-labelledby="ap-h">
+    <div class="wrap two">
+      <div class="sh">
+        <p class="label">Apply</p>
+        <h2 id="ap-h" class="display" data-split>Two minutes. Your CV and your LinkedIn.</h2>
+        <p class="lead">No cover letter, no long forms. If there is a fit, someone from the team will contact you directly. Don't see your role? Choose "Open application" and tell us what you would bring.</p>
+      </div>
+      <div>
+        <form class="ap-f" action="/.netlify/functions/apply" method="post" enctype="multipart/form-data" novalidate data-apply-form data-email={SITE.email}>
+          <div class="hp" aria-hidden="true"><label for="a-website">Leave this field empty</label><input id="a-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <input type="hidden" name="started" value="" data-started />
+          <div class="f"><label for="a-role">Role *</label>
+            <select id="a-role" name="role" required><option value="">Choose a role</option>{CAREERS.roles.map(r => <option>{r.title}</option>)}<option>Open application</option></select>
+            <p class="err" hidden>Please choose a role.</p></div>
+          <div class="ap-g">
+            <div class="f"><label for="a-name">Full name *</label><input id="a-name" name="name" type="text" autocomplete="name" required maxlength="120" /><p class="err" hidden>Please tell us your name.</p></div>
+            <div class="f"><label for="a-email">Email *</label><input id="a-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" /><p class="err" hidden>Please enter a valid email address, like name@example.com.</p></div>
+            <div class="f"><label for="a-phone">Phone number</label><input id="a-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" /><p class="err" hidden>Please use digits, spaces, + or brackets only.</p></div>
+            <div class="f"><label for="a-li">LinkedIn profile *</label><input id="a-li" name="linkedin" type="url" inputmode="url" placeholder="https://www.linkedin.com/in/your-name" required maxlength="300" /><p class="err" hidden>Please paste the link to your LinkedIn profile.</p></div>
+          </div>
+          <div class="f"><span class="lbl" id="cv-l">CV *</span>
+            <label class="cv" for="a-cv" data-cv>
+              <input id="a-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-describedby="cv-l cv-h" />
+              <span class="cv-t" data-cv-name>Drop your CV here or <u>choose a file</u></span>
+              <span class="cv-h mono" id="cv-h">PDF or Word · up to 4 MB</span>
+            </label>
+            <p class="err" hidden>Please attach your CV as a PDF or Word file under 4 MB.</p></div>
+          <div class="f"><label for="a-note">Anything you want us to know? <span class="muted">(optional)</span></label><textarea id="a-note" name="note" rows="4" maxlength="2000"></textarea></div>
+          <p class="small muted">We'll use your details only to consider your application. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+          <button class="btn" type="submit" data-apply-submit>Send application <Arrow /></button>
+          <p class="ap-st" role="status" aria-live="polite" data-apply-status></p>
+        </form>
+        <div class="ap-done" hidden tabindex="-1" data-apply-done>
+          <p class="label">Received</p>
+          <h3 class="h2">Thank you for applying.</h3>
+          <p>We read every application. If there is a fit, someone from the team will be in touch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('[data-apply-form]');
+    const role = document.querySelector<HTMLSelectElement>('#a-role');
+    document.querySelectorAll<HTMLAnchorElement>('[data-apply]').forEach(a => a.addEventListener('click', () => { if (role) role.value = a.dataset.apply || ''; }));
+    if (form && role) {
+      (form.querySelector('[data-started]') as HTMLInputElement).value = String(Date.now());
+      const cv = form.querySelector<HTMLInputElement>('#a-cv')!;
+      const drop = form.querySelector<HTMLElement>('[data-cv]')!;
+      const cvName = form.querySelector<HTMLElement>('[data-cv-name]')!;
+      const OK = /\.(pdf|docx?)$/i; const MAXB = 4 * 1024 * 1024;
+      const showFile = () => { const f = cv.files?.[0]; cvName.textContent = f ? `${f.name} · ${(f.size / 1024 / 1024).toFixed(1)} MB` : 'Drop your CV here or choose a file'; drop.classList.toggle('has', !!f); };
+      cv.addEventListener('change', showFile);
+      ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+      ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+      drop.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer?.files.length) { cv.files = e.dataTransfer.files; showFile(); } });
+      const tests: Record<string, (el: any) => boolean> = {
+        role: el => !!el.value, name: el => !!el.value.trim(),
+        email: el => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()),
+        phone: el => !el.value.trim() || /^[0-9+()\- ]{6,40}$/.test(el.value.trim()),
+        linkedin: el => /^https:\/\/([a-z]{2,3}\.)?(www\.)?linkedin\.com\/in\/[^\s/?#]+\/?(\?.*)?$/i.test(el.value.trim()),
+        cv: el => { const f = el.files?.[0]; return !!f && OK.test(f.name) && f.size <= MAXB; },
+      };
+      const check = (name: string) => {
+        const el = form.elements.namedItem(name) as HTMLInputElement; const ok = tests[name](el);
+        el.closest('.f')!.querySelector<HTMLElement>('.err')!.hidden = ok; el.setAttribute('aria-invalid', String(!ok)); return ok;
+      };
+      Object.keys(tests).forEach(n => (form.elements.namedItem(n) as HTMLElement).addEventListener('change', () => check(n)));
+      const status = form.querySelector<HTMLElement>('[data-apply-status]')!;
+      const submit = form.querySelector<HTMLButtonElement>('[data-apply-submit]')!;
+      const done = document.querySelector<HTMLElement>('[data-apply-done]')!;
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const bad = Object.keys(tests).filter(n => !check(n));
+        if (bad.length) { (form.elements.namedItem(bad[0]) as HTMLElement).focus(); return; }
+        submit.disabled = true; status.textContent = 'Sending your application...';
+        try {
+          const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) throw new Error('send');
+          (window as any).embarkTrack?.('job_application', { role: role.value });
+          form.hidden = true; done.hidden = false; done.focus();
+        } catch {
+          const em = form.dataset.email || ''; status.textContent = `Sorry, we could not send your application just now. Please try again, or email your CV to ${em}.`;
+          submit.disabled = false;
+        }
+      });
+    }
+  </script>
+</Base>
+<style>
+  .cr-ch { display: grid; gap: clamp(48px, 6vw, 96px); }
+  @media (min-width: 1024px) { .cr-ch { grid-template-columns: 1fr 1fr; gap: var(--s9); } }
+  .cr-ch li { display: grid; gap: var(--s4); align-content: start; border-top: 3px solid var(--black); padding-top: var(--s4); }
+  .cr-ch .h2 { max-width: 20ch; }
+  .cr-n { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--purple); }
+  .cr-mi { background: var(--midnight); color: #f4f2fb; }
+  .cr-mi .cr-n { color: var(--amber); margin-bottom: var(--s5); }
+  .cr-mt { font-size: clamp(2rem, 1.2rem + 3.4vw, 4.5rem); font-weight: 440; letter-spacing: -0.04em; line-height: 1.04; max-width: 22ch; text-wrap: balance; }
+  .ro { border-top: 1px solid var(--line-2); }
+  .ro > li { border-bottom: 1px solid var(--line-2); }
+  .ro-d summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 6px var(--s5); padding-block: clamp(20px, 2.4vw, 32px); align-items: center; }
+  .ro-d summary::-webkit-details-marker { display: none; }
+  @media (min-width: 900px) { .ro-d summary { grid-template-columns: 1fr auto auto; } }
+  .ro-t { font-weight: 520; }
+  .ro-d summary:hover .ro-t { color: var(--purple); }
+  .ro-meta { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); grid-row: 2; }
+  @media (min-width: 900px) { .ro-meta { grid-row: auto; } }
+  .ro-x { width: 22px; height: 22px; position: relative; grid-row: 1 / span 2; grid-column: 2; }
+  @media (min-width: 900px) { .ro-x { grid-row: auto; grid-column: auto; } }
+  .ro-x::before, .ro-x::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--ink); transition: transform .3s var(--ease-out); }
+  .ro-x::after { transform: rotate(90deg); }
+  .ro-d[open] .ro-x::after { transform: rotate(0); }
+  .ro-b { display: grid; gap: var(--s5); padding-bottom: clamp(28px, 3vw, 44px); max-width: 960px; }
+  .ro-s { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink); max-width: 60ch; }
+  .ro-cols { display: grid; gap: var(--s5); }
+  @media (min-width: 768px) { .ro-cols { grid-template-columns: 1fr 1fr; gap: var(--s7); } }
+  .ro-cols ul { margin-top: var(--s3); padding-left: 1.1em; display: grid; gap: var(--s2); color: var(--ink-2); }
+  .ro-p { margin-top: var(--s3); color: var(--ink-2); line-height: 1.6; }
+  .ro-cols li::marker { color: var(--purple); }
+  .ro-b .btn { justify-self: start; }
+  .ap-f { display: grid; gap: var(--s5); background: #fff; padding: clamp(24px, 4vw, 48px); }
+  .ap-g { display: grid; gap: var(--s5); }
+  @media (min-width: 720px) { .ap-g { grid-template-columns: 1fr 1fr; } }
+  .ap-f .f { display: grid; gap: 6px; }
+  .ap-f label, .ap-f .lbl { font-size: .875rem; font-weight: 500; }
+  .ap-f input:not([type=file]), .ap-f select, .ap-f textarea { font: inherit; font-size: 1rem; padding: 12px 14px; border: 1px solid var(--line-2); background: #fff; color: var(--ink); border-radius: 0; width: 100%; }
+  .ap-f [aria-invalid="true"] { border-color: #c0392b; }
+  .ap-f .err { color: #b42318; font-size: .875rem; }
+  .ap-f a { color: var(--purple); }
+  .ap-f .btn { justify-self: start; }
+  .ap-f .btn[disabled] { opacity: .7; cursor: progress; }
+  .cv { position: relative; display: grid; gap: 4px; place-items: center; text-align: center; padding: 28px 16px; border: 1.5px dashed var(--line-2); cursor: pointer; transition: border-color .2s, background .2s; font-weight: 400 !important; }
+  .cv:hover, .cv.over { border-color: var(--purple); background: #f6f3fd; }
+  .cv.has { border-style: solid; border-color: var(--purple); }
+  .cv input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .cv:focus-within { outline: 2px solid var(--purple); outline-offset: 2px; }
+  .cv-t { font-size: 1rem; color: var(--ink); } .cv-t u { color: var(--purple); }
+  .cv-h { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .ap-st { font-size: .9375rem; color: #b42318; min-height: 1.2em; }
+  .ap-done { background: #fff; padding: clamp(24px, 4vw, 48px); display: grid; gap: var(--s4); }
+  .ap-done[hidden] { display: none; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+</style>

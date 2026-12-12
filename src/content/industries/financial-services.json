@@ -1,0 +1,100 @@
+{
+  "headline": "Earning trust before asking for money or data",
+  "intro": "In financial services, people check before they commit. They read reviews, search the brand, look for the licence and ask someone they trust. Banks, fintechs, brokers and insurers in the UAE and Saudi Arabia need marketing that answers those checks and brings in customers who stay active.",
+  "buyers": "Customers range from young Saudis opening their first digital account to expatriate professionals sending money home, small business owners looking for working capital and experienced traders choosing a broker. Most compare fees, how fast they can open an account and app ratings, and many look for Sharia-compliant products. They want signs that a provider is licensed locally, and they abandon sign-up quickly if identity checks feel slow or intrusive. Salary day, school fees, Ramadan spending and travel season all change what people need and when they search.",
+  "matters": [
+    {
+      "title": "Visible trust",
+      "text": "Ratings, reviews, search results and the licence details are checked before anyone applies. Gaps there cost more than any ad can recover."
+    },
+    {
+      "title": "Active, verified customers",
+      "text": "An install is not a customer. What matters is how many complete verification, fund an account or make a first transaction."
+    },
+    {
+      "title": "Compliant messaging",
+      "text": "Financial promotions are regulated. Claims about returns, fees and approvals need checking before the creative is made, not after."
+    }
+  ],
+  "mistakes": [
+    "Paying for installs and sign-ups without tracking how many pass verification and transact.",
+    "Writing ads around rates or returns before compliance has agreed what can be said.",
+    "Ignoring Arabic app store reviews until the rating starts to cost installs.",
+    "Using UAE messaging in Saudi Arabia, where language, tone and the products people want are different."
+  ],
+  "services": [
+    {
+      "service": "market-readiness-opportunity",
+      "title": "Is there room for another provider in this segment?",
+      "text": "We look at the segment you want to serve and the providers already in it: their fees, features, ratings and what customers complain about in Arabic and English. We check your readiness against what the market expects, including local licensing, Sharia-compliant options where relevant, onboarding and payment methods. The answer tells you whether to enter now, adapt the product or wait, and which gaps to close first.",
+      "examples": [
+        "Competitor fees, features and app store reviews",
+        "Licensing and promotion rules to check with your compliance team",
+        "Customer complaints that point to gaps in the market"
+      ]
+    },
+    {
+      "service": "market-entry-strategy",
+      "title": "Choosing the segment, the proposition and the channels",
+      "text": "We help you decide who to serve first, whether salaried expatriates, young Saudis, small businesses or active traders, and what to lead with: fees, speed, rewards or Sharia compliance. The plan covers channels from app stores and search to partnerships with employers, merchants and creators, with a budget tied to funded or active accounts rather than downloads. It also sets out how the approach should differ between the UAE and Saudi Arabia.",
+      "examples": [
+        "Priority customer segments and the proposition for each",
+        "Partnership channels such as merchants and employers",
+        "An acquisition budget built on the cost of an active customer"
+      ]
+    },
+    {
+      "service": "demand-generation-validation",
+      "title": "Testing which messages bring in customers who stay",
+      "text": "We run live campaigns across search, social and app store ads to test messages, offers and audiences, and judge them on verified sign-ups and first transactions. Tests in Arabic and English show what reassures people and what puts them off. We also review the full journey, from the ad to the store listing to the onboarding screens, because drop-off there quietly wastes media budget.",
+      "examples": [
+        "Messages judged on verified sign-ups, not installs",
+        "App store listing tests in both languages",
+        "Onboarding drop-off reviewed with your product team"
+      ]
+    },
+    {
+      "service": "market-launch-execution",
+      "title": "Launching with compliance in the room",
+      "text": "We launch with legal and compliance in the plan from the first week. Approved claims, disclaimers in both languages, store listings, the website, creator briefs and campaign creative are all ready together. We set up lifecycle messages that guide new users through verification and their first transaction, and we prepare responses for the reviews and social comments that follow any launch.",
+      "examples": [
+        "An approved claims library and disclaimers for every channel",
+        "Lifecycle messages from download to first transaction",
+        "A plan for responding to reviews and comments in launch weeks"
+      ]
+    },
+    {
+      "service": "growth-performance-management",
+      "title": "Growing active customers, ratings and lifetime value",
+      "text": "We report weekly on acquisition cost, verification rates, active customers and ratings by store, and change spend, messages and journeys accordingly. We plan around salary days, Ramadan, back to school and travel season, when needs and searches shift. Reviews, search visibility and referral programmes are part of the growth plan, because in finance they decide whether the next customer trusts you.",
+      "examples": [
+        "A weekly scorecard from install to active customer",
+        "Calendar plans around salary days, Ramadan and travel",
+        "Ratings and review management in each store"
+      ]
+    },
+    {
+      "service": "ai-strategy-implementation",
+      "title": "Using AI inside the rules of a regulated business",
+      "text": "We help financial businesses find practical uses for AI in marketing and service: drafting campaign variations for compliance review, sorting app reviews and support tickets by issue, summarising customer feedback and answering routine questions with approved wording. Each use is checked against data protection, customer consent and what your regulator expects, and people review anything customers will see before it is sent or published.",
+      "examples": [
+        "App reviews and complaints sorted by issue each week",
+        "Draft creative variations for compliance review",
+        "Data protection checks before any customer data is used"
+      ]
+    }
+  ],
+  "questions": [
+    "What do people find when they check whether we can be trusted?",
+    "How many of our installs pass verification and make a first transaction?",
+    "Which messages work in Saudi Arabia, and which only in the UAE?",
+    "How do we make our offer compelling without saying something compliance will reject?",
+    "How do we lift our ratings in each app store?"
+  ],
+  "insights": [
+    "trust-before-installs",
+    "claims-before-creative",
+    "saudi-is-not-a-bigger-uae",
+    "arabic-is-not-a-translation"
+  ]
+}

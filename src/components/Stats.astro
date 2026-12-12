@@ -1,0 +1,20 @@
+---
+import type { Result } from '../content/site';
+interface Props { items: Result[]; note?: string; cols?: number }
+const { items, note, cols } = Astro.props;
+---
+<div class="st">
+  <dl class="st-grid" style={cols ? `--cols:${cols}` : undefined} data-stagger>
+    {items.map(r => <div class="st-i"><dt class="st-l">{r.label}</dt><dd class="st-v" data-count={r.value}>{r.value}</dd></div>)}
+  </dl>
+  {note && <p class="st-note mono">{note}</p>}
+</div>
+<style>
+  .st-grid { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; border-top: 1px solid var(--line-2); }
+  @media (min-width: 560px) { .st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .st-grid { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); } }
+  .st-i { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s2); padding: var(--s5) var(--s4) var(--s5) 0; border-bottom: 1px solid var(--line); }
+  .st-v { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem); font-weight: 450; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .st-l { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .st-note { margin-top: var(--s4); font-size: .75rem; color: var(--ink-3); }
+</style>

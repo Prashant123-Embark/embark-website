@@ -1,0 +1,157 @@
+{
+ "keypoints": [
+  "Build the price from what is already on the shelf and the marketplace page.",
+  "Work backwards to check the margin survives every party in the chain.",
+  "Test two or three price points before you print packaging."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "text": "Many brands set their Gulf price by taking the home price, adding freight, duty and distributor margin, and seeing what comes out. The result often sits well above the products shoppers are comparing it with, or leaves nothing for marketing."
+  },
+  {
+   "t": "p",
+   "text": "This cost-plus approach feels responsible. It protects the margin on paper and it is easy to explain to a finance team. The problem is that shoppers never see your costs. They see your product next to four or five others, on a shelf in Dubai or a search results page on Noon, and they decide in seconds whether the price makes sense. If it does not, your careful spreadsheet produces no sales at all."
+  },
+  {
+   "t": "h2",
+   "text": "Why the spreadsheet price misleads"
+  },
+  {
+   "t": "p",
+   "text": "A price built from home costs answers the wrong question. It tells you what you need to charge, not what shoppers here are willing to pay. Those two numbers can be far apart. The competitive set is often different from home: a mid-market brand at home may find itself next to premium international names, or next to strong regional brands at lower prices. Shoppers in the UAE and Saudi Arabia are also experienced comparers, especially online, where alternatives sit on the same page."
+  },
+  {
+   "t": "p",
+   "text": "Cost-plus pricing also tends to leave out marketing. Brands add up freight, duty, storage, distributor margin and retailer margin, then find there is nothing left to pay for the advertising, creators and promotions needed to build demand. Without that investment, even a well-priced product struggles to be seen."
+  },
+  {
+   "t": "h2",
+   "text": "Work from the shelf backwards"
+  },
+  {
+   "t": "p",
+   "text": "Start with what shoppers see: the prices of the brands next to you in store and on Amazon.ae and Noon, and where you want to sit among them. Then work backwards through retailer margin, distributor margin, marketplace fees, freight and duty to see what is left for you and for advertising."
+  },
+  {
+   "t": "chart",
+   "kind": "flow",
+   "title": "Building a price from the shelf",
+   "note": "A working method. The parties and costs in your chain may differ.",
+   "steps": [
+    {
+     "label": "Map the shelf",
+     "text": "Record the real prices and pack sizes of the products shoppers will compare you with."
+    },
+    {
+     "label": "Choose a position",
+     "text": "Decide whether to sit at, above or below the leaders, and why."
+    },
+    {
+     "label": "Work backwards",
+     "text": "Take out retailer or marketplace share, distributor margin, freight, duty and taxes."
+    },
+    {
+     "label": "Check what is left",
+     "text": "Make sure there is money for marketing and a sustainable brand margin."
+    },
+    {
+     "label": "Test",
+     "text": "Put two or three price points in front of real shoppers."
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Mapping the shelf properly takes more care than most brands expect. Compare like with like, by pack size and price per unit, not just headline price. Note which products are on promotion, because regular discounting changes what shoppers think a fair price is. Look at both physical stores and marketplace pages, in both markets if you plan to sell in both, and read the reviews to see whether shoppers mention price as a reason for choosing or rejecting a product."
+  },
+  {
+   "t": "p",
+   "text": "Choosing a position is a strategic decision, not a mathematical one. Sitting above the leaders can work if you have a clear reason that shoppers will recognise, such as a stronger ingredient story, a recognised origin or a better format. Sitting below them can win trial but may be hard to move up from later. Whatever you choose, be able to explain it in a sentence."
+  },
+  {
+   "t": "chart",
+   "kind": "bars",
+   "title": "How a shelf price can be divided",
+   "note": "Illustrative only. These are not real figures and every category is different.",
+   "illustrative": true,
+   "unit": "%",
+   "bars": [
+    [
+     "Retailer or marketplace",
+     30
+    ],
+    [
+     "Distributor",
+     20
+    ],
+    [
+     "Freight, duty and storage",
+     12
+    ],
+    [
+     "Marketing",
+     15
+    ],
+    [
+     "Brand margin",
+     23
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "When you work backwards, include everything. VAT, customs duty and other charges apply in both the UAE and Saudi Arabia and the current rules must be checked for your category. Marketplace fees vary by category and fulfilment option. Distributors and retailers may also expect listing fees, promotional contributions or support for in-store activity. A margin that looks healthy before these items can disappear once they are added."
+  },
+  {
+   "t": "h2",
+   "text": "Then test it"
+  },
+  {
+   "t": "p",
+   "text": "A short live test with two or three price points tells you more than any model. You see what shoppers actually do, and you can set the price with evidence before committing to packaging and stock."
+  },
+  {
+   "t": "p",
+   "text": "The simplest approach is to show the same product and message to comparable audiences at different prices, using a landing page or a small marketplace listing, and compare conversion and cost per sale. The aim is not to find the highest price someone will pay, but the price that gives you sustainable volume and still funds growth. Often the result is a surprise in one direction or the other."
+  },
+  {
+   "t": "quote",
+   "text": "The right price is the one shoppers here will pay and that still leaves you money to grow."
+  },
+  {
+   "t": "h2",
+   "text": "Keep reviewing it after launch"
+  },
+  {
+   "t": "p",
+   "text": "A launch price is a starting point, not a permanent decision. Competitors change their prices, marketplaces change their fees, and your own costs shift as volumes grow. Set a regular point, perhaps each quarter, to check the shelf again and see whether your position still holds. Plan your promotional calendar at the same time, so that discounts around key moments are deliberate and affordable rather than reactive. A brand that knows its numbers can respond calmly when a competitor cuts prices, instead of following them down."
+  },
+  {
+   "t": "h2",
+   "text": "Mistakes to avoid"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Printing the price, or a price-led message, on packaging before it has been tested.",
+    "Setting different prices across channels without a plan, so shoppers and retail partners spot the gap.",
+    "Launching at a price that only works with permanent discounts, then struggling during White Friday, Ramadan and Eid, when promotions deepen.",
+    "Forgetting to price in Arabic as well as English, including how the value is explained on the pack and the listing.",
+    "Copying a competitor’s price without understanding their cost structure or their reasons."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Where to start"
+  },
+  {
+   "t": "p",
+   "text": "Spend a day mapping the shelf, in store and online, for the products you will be compared with. Choose a target position and write down why. Then work backwards from that shelf price through every party in your chain, including marketing, and see whether the brand margin survives. If it does not, look at pack size, range or route to market before you look at raising the price."
+  },
+  {
+   "t": "p",
+   "text": "Finally, test two or three price points with real shoppers before you commit to packaging and stock. If you would like a second pair of eyes on the numbers, we are happy to help."
+  }
+ ]
+}

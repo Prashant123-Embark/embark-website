@@ -1,0 +1,136 @@
+{
+ "keypoints": [
+  "Most market entries are planned on a forecast built from borrowed assumptions.",
+  "A live test with real shoppers shows costs, messages, prices and audiences that work here.",
+  "A good test ends in a clear decision: go, adapt or stop."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "text": "Most brands enter a new market on a forecast. The forecast is built on assumptions, and the assumptions are usually borrowed from somewhere else. It is the most reasonable guess available, and it is still a guess."
+  },
+  {
+   "t": "p",
+   "text": "There is a cheaper way to find out. Put the brand in front of real shoppers in the UAE or Saudi Arabia, on a test landing page or a marketplace listing, and measure what they do. Not what they say in a survey, and not what a similar brand did in another country, but what people here do when they see your product, your price and your message."
+  },
+  {
+   "t": "h2",
+   "text": "Why forecasts mislead"
+  },
+  {
+   "t": "p",
+   "text": "A typical entry forecast starts with a market size, applies a share the brand hopes to win, and works out volumes from there. Each step looks sensible. The problem is that the numbers that matter most, such as the cost of winning a customer, the conversion rate at your price and how often people buy again, are rarely known for this market. So they are borrowed from home, from a competitor's deck or from a general benchmark."
+  },
+  {
+   "t": "p",
+   "text": "In our experience, those borrowed numbers are where forecasts drift furthest from reality. Advertising costs differ by platform, audience and season. Shoppers compare you with a different set of products. The message that worked at home may carry a different meaning here, or simply be less relevant. A forecast cannot see any of that. A live test can."
+  },
+  {
+   "t": "p",
+   "text": "The difference is not that a test is perfect and a forecast is useless. A forecast is quick and helps you think through the shape of the business. A test is slower by a few weeks, but it replaces the most fragile assumptions with numbers measured here: what a customer actually costs, which message they respond to, and which price they accept. Those are the numbers distributors, investors and finance teams will ask about first."
+  },
+  {
+   "t": "h2",
+   "text": "What a live test tells you"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "What it really costs to win a click, a sign-up and a sale here",
+    "Which messages work, in English and in Arabic",
+    "Which price points convert",
+    "Which audiences respond, and which do not"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Each of these answers feeds a different decision. The cost of a sale tells you whether your margin can support paid growth. The winning message shapes packaging, listings and the brief for creators. The price result tells you where to sit on the shelf. The audience result tells you who to target first and which assumptions to drop."
+  },
+  {
+   "t": "h2",
+   "text": "How to set one up"
+  },
+  {
+   "t": "p",
+   "text": "A demand test does not need a full launch. It needs a place for shoppers to land, a way to reach them and a clear measure of intent. The landing place can be a simple page on your own site, a pre-order or waitlist page, or a small listing on Amazon.ae or Noon if you already have stock in the country. Reach usually comes from paid social and search, using platforms such as Meta, TikTok, Snapchat and Google, because they let you target specific audiences and control spend closely."
+  },
+  {
+   "t": "chart",
+   "kind": "flow",
+   "title": "A simple test, step by step",
+   "note": "A typical sequence. The length of each step depends on budget and category.",
+   "steps": [
+    {
+     "label": "Define",
+     "text": "Write down the questions, the measures and what result would change your plan."
+    },
+    {
+     "label": "Build",
+     "text": "Create a landing page or listing, with English and Arabic versions."
+    },
+    {
+     "label": "Run",
+     "text": "Show two or three messages and price points to a few defined audiences."
+    },
+    {
+     "label": "Read",
+     "text": "Compare costs and conversion by message, price and audience."
+    },
+    {
+     "label": "Decide",
+     "text": "Go, adapt or stop, and record why."
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Keep the number of variables small. Two or three messages, two or three price points and a few audiences are usually enough. Test too many things at once and the budget spreads so thin that nothing reaches a clear result. Any rules on advertising, claims, pre-orders and data collection apply in each market and must be checked before you go live."
+  },
+  {
+   "t": "p",
+   "text": "Budget and duration depend on the category, but the principle is the same: spend enough for each variant to reach a meaningful number of shoppers, and no more. It is usually better to run a focused test for a few weeks than a broad one for a few days. Agree in advance who will read the results and make the call, so the test does not end in a debate about what the numbers mean."
+  },
+  {
+   "t": "quote",
+   "text": "An opinion about demand is cheap. Evidence is not much more expensive."
+  },
+  {
+   "t": "h2",
+   "text": "Mistakes to avoid"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Treating likes and comments as demand. Measure actions that cost the shopper something, such as a sign-up, an add to basket or a purchase.",
+    "Running the test only in English. In both markets, Arabic creative can behave very differently and deserves its own result.",
+    "Testing during an unusual period without noticing. Ramadan, Eid, White Friday and the Dubai Shopping Festival all change costs and behaviour.",
+    "Changing the creative halfway through, which makes the results impossible to compare.",
+    "Deciding what success looks like after the results arrive, rather than before."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Reading the results"
+  },
+  {
+   "t": "p",
+   "text": "A good test ends in a clear decision: go, adapt or stop. Whichever it is, the brand walks into its distributor meetings and budget conversations with numbers from this market, not hopes from another."
+  },
+  {
+   "t": "p",
+   "text": "Go means the economics work at a price you can sustain, with a message and audience you can scale. Adapt means something works but not everything: perhaps the product resonates at a lower price, or with a different audience than planned, or only in Arabic creative. Stop is also a good result. It is far cheaper to learn that the timing is wrong from a test than from a warehouse full of unsold stock."
+  },
+  {
+   "t": "p",
+   "text": "Be careful not to over-read a small test. It tells you direction and relative performance well. It is less reliable as a precise forecast of what will happen at scale, because costs often change as you reach broader audiences. Treat the numbers as the best evidence you have, and keep measuring once you launch."
+  },
+  {
+   "t": "h2",
+   "text": "Where to start"
+  },
+  {
+   "t": "p",
+   "text": "Write down the three assumptions in your entry plan that you are least sure of and that would hurt most if they were wrong. For most brands these are the cost of a customer, the right price and the right message. Design a small test around those three, agree in advance what result would change your plan, and give it a few weeks. If you want help shaping the test, we are happy to talk."
+  }
+ ]
+}

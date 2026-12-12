@@ -1,0 +1,221 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Arrow from '../../components/Arrow.astro';
+import Close from '../../components/Close.astro';
+import { PERSPECTIVES, REPORT, PULSE } from '../../content/insights';
+import { fluidMid, insightArt } from '../../content/images';
+const crumbs = [{ name: 'Insights', href: '/insights/' }];
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const [feature, ...rest] = PERSPECTIVES;
+const topics = ['Market entry', 'Demand and pricing', 'Channels and launch', 'Growth', 'AI and technology'];
+const tid = (t: string) => t.toLowerCase().replace(/\s+/g, '-');
+const latest = rest.slice(0, 4);
+const more = rest.slice(4, 10);
+const shelves = topics.map(t => ({ t, items: PERSPECTIVES.filter(p => p.topic === t) }));
+const month = new Date(feature.date).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+---
+<Base title="Insights | Embark Growth Partners" description="Research and perspectives on growth in the UAE and Saudi Arabia, written by the people doing the work." crumbs={crumbs}>
+  <header class="mh" data-hero>
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <div class="mh-top" data-hero-fade>
+        <p class="mono mh-k">Embark · Insights</p>
+        <p class="mono mh-k">{month}</p>
+      </div>
+      <h1 class="mh-t" data-hero-split>Insights</h1>
+      <div class="mh-bot" data-hero-fade>
+        <p class="mh-d">Research and perspectives on growth in the UAE and Saudi Arabia, written by the people doing the work.</p>
+        <nav aria-label="Topics" class="mh-nav">
+          <span class="mono">Topics</span>
+          {topics.map(t => <a href={`#${tid(t)}`}>{t}</a>)}
+          <a href="#research">Research</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="white fe" aria-label="Featured">
+    <div class="wrap fe-in">
+      <a class="fe-art" href={`/insights/${feature.slug}/`} tabindex="-1" aria-hidden="true" data-clip>
+        <Image src={insightArt(feature)} alt="" widths={[700, 1100, 1500]} sizes="(min-width: 1024px) 55vw, 100vw" />
+      </a>
+      <div class="fe-copy">
+        <p class="label">Featured · {feature.tag}</p>
+        <h2 class="fe-t"><a href={`/insights/${feature.slug}/`}>{feature.title}</a></h2>
+        <p class="fe-d">{feature.dek}</p>
+        <p class="mono byline">{feature.author} · {feature.read}</p>
+        <a class="go" href={`/insights/${feature.slug}/`}>Read the article <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="rule-h"><h2 id="more-h" class="mono">Latest</h2><span class="faint small">Drafts for review. Not yet approved for publication.</span></div>
+      <div class="lt">
+        {latest.map((p, i) => (
+          <article class:list={['card', { 'card--big': i === 0 }]} data-reveal>
+            <a href={`/insights/${p.slug}/`} class="card-a">
+              <div class="card-art"><Image src={insightArt(p)} alt="" widths={[500, 900]} sizes="(min-width: 900px) 40vw, 100vw" /></div>
+              <p class="label">{p.topic}</p>
+              <h3 class="card-t">{p.title}</h3>
+              <p class="card-d">{p.dek}</p>
+              <p class="mono byline">{fmt(p.date)} · {p.read} · Listen</p>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white more2" aria-labelledby="m2-h">
+    <div class="wrap">
+      <div class="rule-h"><h2 id="m2-h" class="mono">More perspectives</h2><span class="faint small">{PERSPECTIVES.length} articles · every one can be listened to</span></div>
+      <div class="m2">
+        {more.map(p => (
+          <a class="m2-a" href={`/insights/${p.slug}/`} data-reveal>
+            <div class="card-art"><Image src={insightArt(p)} alt="" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 100vw" /></div>
+            <p class="label">{p.topic}</p>
+            <h3 class="card-t">{p.title}</h3>
+            <p class="mono byline">{fmt(p.date)} · {p.read}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {shelves.map(sh => (
+    <section class="section white shelf" id={tid(sh.t)} aria-labelledby={`sh-${tid(sh.t)}`}>
+      <div class="wrap sh-in">
+        <div class="sh-h">
+          <p class="mono sh-n">{sh.items.length} articles</p>
+          <h2 id={`sh-${tid(sh.t)}`} class="h2">{sh.t}</h2>
+        </div>
+        <ol class="sh-l" role="list">
+          {sh.items.map(p => (
+            <li><a href={`/insights/${p.slug}/`}>
+              <span class="sh-art"><Image src={insightArt(p)} alt="" widths={[300, 500]} sizes="160px" /></span>
+              <span class="sh-c"><span class="label">{p.tag}</span><strong>{p.title}</strong><span class="faint">{p.dek}</span><span class="mono byline">{p.read}</span></span>
+            </a></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ))}
+
+  <section class="section rs" id="research" aria-labelledby="rs-h">
+    <div class="wrap">
+      <div class="rule-h rule-h--dark"><h2 id="rs-h" class="mono">Research</h2></div>
+      <div class="rs-in">
+        <a class="rs-main" href={`/insights/${REPORT.slug}/`}>
+          <p class="label rs-flag">{REPORT.status} · Annual</p>
+          <h3 class="rs-t">{REPORT.name}</h3>
+          <p class="rs-d">{REPORT.line}</p>
+          <ol role="list" class="rs-pts">{REPORT.points.map((x, k) => <li><span class="mono">0{k + 1}</span>{x}</li>)}</ol>
+          <span class="btn">Register for a copy <Arrow /></span>
+        </a>
+        <a class="rs-side" href={`/insights/${PULSE.slug}/`}>
+          <p class="label">{PULSE.status}</p>
+          <h3 class="h2">{PULSE.name}</h3>
+          <p class="muted">{PULSE.line}</p>
+          <span class="go">Subscribe <Arrow /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Close title="Want to talk about something you read?" text="Tell us what you are working on. The people who wrote these pieces are the people you would work with." />
+</Base>
+<style>
+  .mh { padding: calc(var(--header-h) + clamp(24px, 3vw, 48px)) 0 clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--line); }
+  .mh-top { display: flex; justify-content: space-between; gap: var(--s4); margin-top: var(--s6); padding-bottom: var(--s3); border-bottom: 1px solid var(--line-2); }
+  .mh-k { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .mh-t { font-size: clamp(4rem, 2rem + 10vw, 11rem); font-weight: 420; letter-spacing: -0.055em; line-height: .9; padding-block: var(--s5) var(--s5); border-bottom: 3px solid var(--white); }
+  .mh-bot { display: grid; gap: var(--s5); padding-top: var(--s5); }
+  @media (min-width: 1024px) { .mh-bot { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .mh-d { font-size: 1.125rem; max-width: 44ch; color: var(--ink-2); }
+  .mh-nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: baseline; justify-content: flex-start; }
+  @media (min-width: 1024px) { .mh-nav { justify-content: flex-end; } }
+  .mh-nav .mono { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .mh-nav a { text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--line-2); padding-bottom: 2px; }
+  .mh-nav a:hover { border-color: var(--lavender); color: var(--lavender); }
+  .fe { padding-block: clamp(48px, 6vw, 96px); }
+  .fe-in { display: grid; gap: var(--s7); align-items: center; }
+  @media (min-width: 1024px) { .fe-in { grid-template-columns: 7fr 5fr; gap: var(--s9); } }
+  .fe-art { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--midnight); }
+  .fe-art :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .fe-art:hover :global(img) { transform: scale(1.04); }
+  .fe-copy { display: grid; gap: var(--s5); align-content: start; }
+  .fe-t { font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem); font-weight: 440; letter-spacing: -0.04em; line-height: 1.02; }
+  .fe-t a { text-decoration: none; }
+  .fe-t a:hover { color: var(--purple); }
+  .fe-d { font-size: 1.25rem; color: var(--ink-2); max-width: 36ch; }
+  .byline { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .more { padding-top: 0; }
+  .rule-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s3); border-top: 3px solid var(--black); padding-top: var(--s3); margin-bottom: var(--s7); }
+  .rule-h h2 { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+  .rule-h--dark { border-color: var(--white); }
+  .cards { display: grid; gap: var(--s7); }
+  @media (min-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1200px) { .cards { grid-template-columns: 1fr 1fr .8fr; gap: var(--s7); } }
+  .card-a { display: grid; gap: var(--s3); text-decoration: none; }
+  .card-art { aspect-ratio: 3 / 2; overflow: hidden; background: var(--midnight); margin-bottom: var(--s3); }
+  .card-art :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .card-a:hover :global(img) { transform: scale(1.05); }
+  .card-t { font-size: var(--fs-h3); font-weight: 520; letter-spacing: -0.02em; line-height: 1.2; transition: color .3s; }
+  .card-a:hover .card-t { color: var(--purple); }
+  .card-d { color: var(--ink-2); }
+  .idx { border-left: 1px solid var(--line-2); padding-left: var(--s6); align-self: start; }
+  @media (max-width: 1199px) { .idx { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px solid var(--line-2); padding-top: var(--s5); } }
+  .idx h3 { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; margin-bottom: var(--s4); }
+  .idx ol { display: grid; }
+  .idx a { display: grid; grid-template-columns: 2rem 1fr; gap: var(--s3); padding-block: var(--s4); border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500; line-height: 1.35; }
+  .idx a:hover { color: var(--purple); }
+  .idx-n { font-size: 1.5rem; font-weight: 400; color: var(--purple); line-height: 1; }
+  .lt { display: grid; gap: var(--s7); }
+  @media (min-width: 900px) { .lt { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1200px) { .lt { grid-template-columns: 2fr 1fr 1fr 1fr; } .card--big .card-t { font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); line-height: 1.08; letter-spacing: -0.03em; } }
+  .ex-g { display: grid; gap: var(--s5); }
+  @media (min-width: 900px) { .ex-g { grid-template-columns: repeat(3, 1fr); } }
+  .ex-c { background: #fff; padding: var(--s5); display: grid; gap: var(--s3); align-content: start; text-decoration: none; border-top: 3px solid var(--purple); transition: transform .4s var(--ease-out); }
+  .ex-c:hover { transform: translateY(-4px); } .ex-c:hover .h3 { color: var(--purple); }
+  .ex-k { font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--purple); }
+  .ex-vis { display: grid; gap: 4px; min-height: 150px; align-content: center; padding: var(--s3) 0; font-size: .8125rem; font-weight: 500; }
+  .ex-step { display: flex; gap: 8px; align-items: center; background: var(--mist); padding: 6px 10px; }
+  .ex-step b { color: var(--purple); }
+  .ex-row { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); padding: 4px 0; } .ex-row i { font-style: normal; color: var(--ink-3); }
+  .ex-bar { position: relative; padding: 4px 8px; z-index: 0; } .ex-bar::before { content: ''; position: absolute; inset: 0; width: var(--w); background: rgba(87,65,214,.18); z-index: -1; }
+  .ex-mx { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; height: 140px; } .ex-mx i { background: var(--mist); } .ex-mx i:nth-child(2) { background: #fff3da; }
+  .more2 { padding-top: 0; }
+  .m2 { display: grid; gap: var(--s7) var(--s6); }
+  @media (min-width: 720px) { .m2 { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .m2 { grid-template-columns: repeat(3, 1fr); } }
+  .m2-a { display: grid; gap: var(--s3); align-content: start; text-decoration: none; }
+  .m2-a:hover .card-t { color: var(--purple); }
+  .shelf { padding-block: clamp(40px, 5vw, 72px); border-top: 1px solid var(--line); }
+  .sh-in { display: grid; gap: var(--s6); }
+  @media (min-width: 1024px) { .sh-in { grid-template-columns: 4fr 8fr; gap: var(--s8); } .sh-h { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; } }
+  .sh-n { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--purple); margin-bottom: var(--s2); }
+  .sh-l { display: grid; }
+  .sh-l a { display: grid; grid-template-columns: 120px 1fr; gap: var(--s5); padding-block: var(--s5); border-top: 1px solid var(--line-2); text-decoration: none; }
+  @media (min-width: 720px) { .sh-l a { grid-template-columns: 180px 1fr; } }
+  .sh-art { aspect-ratio: 3 / 2; overflow: hidden; background: var(--midnight); }
+  .sh-art :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .sh-c { display: grid; gap: 6px; align-content: start; } .sh-c strong { font-size: 1.25rem; font-weight: 520; letter-spacing: -0.015em; line-height: 1.25; }
+  .sh-l a:hover strong { color: var(--purple); }
+  .rs { background: var(--midnight); }
+  .rs-in { display: grid; gap: var(--s7); }
+  @media (min-width: 1024px) { .rs-in { grid-template-columns: 7fr 4fr; gap: var(--s9); } }
+  .rs-main, .rs-side { display: grid; gap: var(--s5); align-content: start; justify-items: start; text-decoration: none; }
+  .rs-flag { color: var(--amber); }
+  .rs-t { font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem); font-weight: 420; letter-spacing: -0.045em; line-height: .98; max-width: 12ch; }
+  .rs-d { font-size: 1.125rem; color: var(--ink-2); max-width: 48ch; }
+  .rs-pts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s6); width: 100%; max-width: 560px; border-top: 1px solid var(--line-2); }
+  .rs-pts li { display: flex; gap: var(--s3); padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+  .rs-pts .mono { color: var(--lavender); font-size: .75rem; padding-top: .25em; }
+  .rs-side { border-top: 1px solid var(--line-2); padding-top: var(--s5); }
+  @media (min-width: 1024px) { .rs-side { border-top: 0; border-left: 1px solid var(--line-2); padding: 0 0 0 var(--s6); } }
+  .rs-side:hover .h2, .rs-main:hover .rs-t { color: var(--lavender); }
+</style>

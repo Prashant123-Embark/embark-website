@@ -1,0 +1,15 @@
+---
+// A Fluid Lines frame. Particles sample the supplied artwork and gather here; the original
+// artwork fades in underneath once they settle. With reduced motion, only the artwork shows.
+import { getImage } from 'astro:assets';
+import { FLUID } from '../content/images';
+interface Props { gesture: string; pos?: string; intro?: boolean; class?: string; eager?: boolean }
+const { gesture, pos = '100% 50%', intro = false, class: cls, eager = false } = Astro.props;
+const src = FLUID[`fluid-${gesture}`];
+const sample = (await getImage({ src, width: 720, format: 'webp', quality: 80 })).src;
+const widths = [640, 1024, 1600, 2200];
+const imgs = await Promise.all(widths.map(w => getImage({ src, width: w, format: 'webp', quality: 74 })));
+---
+<div class:list={['shape', cls]} data-shape={sample} data-shape-pos={pos} data-shape-intro={intro ? '' : undefined} aria-hidden="true">
+  <img data-shape-img src={imgs[1].src} srcset={imgs.map((im, i) => `${im.src} ${widths[i]}w`).join(', ')} sizes="60vw" alt="" style={`object-position:${pos}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</div>

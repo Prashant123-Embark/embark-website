@@ -1,0 +1,23 @@
+---
+import FluidShape from './FluidShape.astro';
+import Arrow from './Arrow.astro';
+interface Props { title?: string; text?: string; cta?: string; href?: string; gesture?: string }
+const { title: _t, text = 'Tell us in a sentence or two. We will come back with a straight answer on whether, and how, we can help.', cta = 'Start a conversation', href = '/contact/', gesture = 'loop-midnight-right' } = Astro.props;
+---
+<section class="close" aria-labelledby="close-title">
+  <FluidShape gesture={`l-${gesture}`} class="close-shape" pos="100% 50%" />
+  <div class="wrap close-in">
+    <p class="label">Talk to us</p>
+    <h2 id="close-title" class="display" data-split>Not sure where to begin?</h2>
+    <p class="lead" data-reveal>{text}</p>
+    <div class="btns" data-reveal><a class="btn" href={href} data-magnetic data-track="cta_talk_to_us" data-track-location="close">{cta} <Arrow /></a></div>
+  </div>
+</section>
+<style>
+  .close { position: relative; overflow: hidden; min-height: clamp(520px, 78svh, 760px); display: flex; align-items: center; border-top: 1px solid var(--line); }
+  .close :global(.close-shape) { right: 0; top: 0; bottom: 0; width: 50%; }
+  @media (max-width: 899px) { .close :global(.close-shape) { width: 100%; top: auto; height: 45%; opacity: .7; } }
+  .close-in { position: relative; z-index: 1; display: grid; gap: var(--s5); padding-block: var(--section); }
+  .close h2 { max-width: 16ch; }
+  .close-in > * { max-width: 640px; }
+</style>

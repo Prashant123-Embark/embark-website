@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import Arrow from './Arrow.astro';
+import { fluidMid } from '../content/images';
+interface Card { num: string; d: string; t: string; p: string; next?: string; nextLabel?: string; href: string; art: string; img?: ImageMetadata; alt?: string; free?: boolean }
+interface Props { label: string; title: string; lead?: string; cards: Card[]; id?: string; tone?: 'dark' | 'white' }
+const { label, title, lead, cards, id = 'sc', tone = 'dark' } = Astro.props;
+---
+<section class:list={['sc', tone === 'white' ? 'sc--light white' : 'sc--dark']} data-hscroll aria-labelledby={`${id}-h`}>
+  <div class="sc-in">
+    <div class="wrap sc-head">
+      <div>
+        <p class="label">{label}</p>
+        <h2 id={`${id}-h`} class="display" data-split>{title}</h2>
+      </div>
+      {lead && <p class="lead sc-lead">{lead}</p>}
+    </div>
+    <div class="sc-view">
+      <ol role="list" class="sc-track" data-hscroll-track>
+        {cards.map((c, i) => (
+          <li class:list={['sc-c', { 'sc-c--free': c.free }]}>
+            <a href={c.href}>
+              <span class="sc-img"><Image src={c.img ?? fluidMid(c.art)} alt={c.alt ?? ""} widths={[400, 700]} sizes="380px" class={c.img ? "sc-photo" : undefined} /><span class="sc-dot">{c.num}</span></span>
+              <span class="sc-b">
+                <span class="mono sc-d">{c.d}</span>
+                <span class="sc-t">{c.t}</span>
+                <span class="sc-p">{c.p}</span>
+                <span class="sc-go">Explore <Arrow /></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="wrap"><div class="sc-bar"><span data-hscroll-bar></span></div></div>
+  </div>
+</section>
+<style>
+  .sc { overflow: hidden; }
+  .sc--dark { background: var(--midnight); color: #f4f2fb; }
+  .sc--light { background: #fff; color: var(--ink); }
+  .sc-in { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(28px, 3vw, 48px); padding-block: calc(var(--header-h) + 24px) 48px; }
+  @media (max-width: 1023px) { .sc-in { min-height: 0; padding-block: var(--section); } }
+  .sc-head { display: grid; gap: var(--s4); }
+  @media (min-width: 1024px) { .sc-head { grid-template-columns: 7fr 4fr; gap: var(--s9); align-items: end; } }
+  .sc-head .display { margin-top: var(--s3); max-width: 16ch; }
+  .sc--dark .sc-lead { color: #c4bfdc; }
+  .sc-view { overflow: visible; }
+  @media (max-width: 1023px) { .sc-view { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; } }
+  .sc-track { display: flex; gap: 16px; width: max-content; padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); }
+  .sc-c { width: clamp(260px, 26vw, 360px); flex: none; scroll-snap-align: start; }
+  .sc-c a { display: grid; grid-template-rows: auto 1fr; height: 100%; text-decoration: none; color: inherit; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); transition: transform .4s var(--ease-out), border-color .3s; }
+  .sc--light .sc-c a { background: var(--mist); border-color: transparent; }
+  .sc-c a:hover { transform: translateY(-6px); border-color: var(--amber); }
+  .sc-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0b0624; }
+  .sc-img :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sc-dot { position: absolute; left: 16px; bottom: 16px; min-width: 52px; height: 52px; padding: 0 12px; border-radius: 99px; display: grid; place-items: center; background: var(--purple); color: #fff; font-family: var(--font-mono); font-size: .8125rem; }
+  .sc-c--free .sc-dot { background: var(--amber); color: #1a1530; }
+  .sc-b { display: grid; grid-template-rows: auto auto 1fr auto auto; gap: var(--s2); padding: var(--s5) var(--s4); }
+  .sc-d { font-size: .625rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
+  .sc--light .sc-d { color: var(--purple); }
+  .sc-t { font-size: 1.25rem; font-weight: 560; letter-spacing: -0.015em; line-height: 1.2; }
+  .sc-p { opacity: .8; font-size: .9375rem; }
+  .sc-n { display: grid; gap: 2px; margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid rgba(255,255,255,.18); font-size: .9375rem; font-weight: 500; }
+  .sc--light .sc-n { border-color: var(--line-2); }
+  .sc-n .mono { font-size: .5625rem; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+  .sc-go { display: inline-flex; gap: 6px; align-items: center; font-size: .8125rem; font-weight: 600; margin-top: var(--s3); }
+  .sc-go :global(svg) { width: 14px; }
+  .sc-bar { height: 2px; background: rgba(255,255,255,.15); }
+  .sc--light .sc-bar { background: var(--line-2); }
+  .sc-bar span { display: block; height: 100%; background: var(--amber); transform-origin: left; transform: scaleX(0); }
+  @media (max-width: 1023px) { .sc-bar { display: none; } }
+</style>

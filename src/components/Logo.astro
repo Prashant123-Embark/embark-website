@@ -1,0 +1,10 @@
+---
+// The approved Embark logo files, used exactly as supplied. Never redrawn.
+import { Image } from 'astro:assets';
+import { BRAND } from '../content/images';
+interface Props { variant?: 'purple' | 'white'; width?: number; eager?: boolean }
+const { variant = 'purple', width = 160, eager = false } = Astro.props;
+const src = BRAND[variant === 'white' ? 'embark-white' : 'embark-purple'];
+---
+<Image src={src} alt="Embark" width={width} widths={[width, width * 2]} sizes={`${width}px`} loading={eager ? 'eager' : 'lazy'} class="logo-img" />
+<style>.logo-img { width: var(--logo-w, 160px); height: auto; }</style>

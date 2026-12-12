@@ -1,0 +1,156 @@
+{
+  "keypoints": [
+    "New customers get harder to reach over time.",
+    "Repeat buyers make advertising pay back.",
+    "Plan the second purchase before you launch."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "text": "Early growth usually comes from the easiest customers to reach. After that, each new customer costs more. Brands that grow steadily are the ones that bring customers back. It sounds obvious, yet many consumer brands launching in the UAE and Saudi Arabia put almost all of their plan, budget and attention into the first order, and treat whatever happens afterwards as a bonus."
+    },
+    {
+      "t": "p",
+      "text": "In our experience, the second order is where the economics of a consumer business are decided. A brand that wins customers once and never sees them again has to keep buying growth, at a rising price, forever. A brand that earns the second order turns each acquisition into an asset that keeps paying back."
+    },
+    {
+      "t": "h2",
+      "text": "Why the first customers are the cheapest"
+    },
+    {
+      "t": "p",
+      "text": "When a brand launches, the first people to buy are often the ones already looking for exactly what it sells. They respond to the first ads, find the product on Amazon.ae or Noon, and convert quickly. Advertising costs look healthy, and it is tempting to assume they will stay that way as budgets grow."
+    },
+    {
+      "t": "p",
+      "text": "They rarely do. Once the most eager buyers have been reached, the brand has to persuade people who are less interested, less familiar with the category or loyal to a competitor. Each extra customer takes more impressions, more content and more discounting to win. Add the competition for attention during busy moments such as Ramadan, White Friday and the Dubai Shopping Festival, and acquisition costs tend to climb just when a brand wants to scale."
+    },
+    {
+      "t": "chart",
+      "kind": "flow",
+      "title": "Planning for the second order",
+      "note": "A planning guide.",
+      "steps": [
+        {
+          "label": "First order",
+          "text": "Make the first experience easy and memorable."
+        },
+        {
+          "label": "Follow-up",
+          "text": "A reason to come back: refill, routine or offer."
+        },
+        {
+          "label": "Second order",
+          "text": "Measure how many return, and when."
+        },
+        {
+          "label": "Habit",
+          "text": "Subscription, loyalty or bundles."
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "How repeat buyers change the maths"
+    },
+    {
+      "t": "p",
+      "text": "Think about what a customer is worth over a year rather than on the first order. If a customer buys once, the cost of acquiring them has to be covered by a single basket, after product costs, delivery, returns and marketplace fees. That leaves very little room, and often none at all once a discount is involved."
+    },
+    {
+      "t": "p",
+      "text": "If the same customer comes back two or three times, the picture changes. The cost of winning them is spread across several orders, and the later orders usually cost much less to win, because the customer already knows the brand. This is why two brands with similar advertising costs can have very different results: the one with better repeat purchase can afford to spend more to acquire customers, and so it can outgrow the other."
+    },
+    {
+      "t": "quote",
+      "text": "Advertising finds customers. The product and the follow-up keep them."
+    },
+    {
+      "t": "h2",
+      "text": "Designing the reason to come back"
+    },
+    {
+      "t": "p",
+      "text": "A second order does not happen by accident. The brand has to give customers a clear reason to return, and the right reason depends on the product. It helps to ask a simple question before launch: why would someone buy this again, and when?"
+    },
+    {
+      "t": "p",
+      "text": "The first experience sets this up. Fast delivery, packaging that feels considered, a simple note on how to use the product and a clear way to reorder all make the second purchase easier. If the first order disappoints, no reminder will rescue it."
+    },
+    {
+      "t": "chart",
+      "kind": "compare",
+      "title": "Matching the follow-up to the product",
+      "note": "A planning guide, not a rule. Most brands use a mix.",
+      "cols": [
+        "",
+        "Typical trigger",
+        "Useful follow-up"
+      ],
+      "rows": [
+        [
+          "Consumables, such as coffee or skincare",
+          "The product runs out",
+          "A refill reminder timed to usage"
+        ],
+        [
+          "Routine products, such as supplements",
+          "A daily habit",
+          "Subscription or a bundle for a longer period"
+        ],
+        [
+          "Occasional purchases, such as fashion",
+          "A new season or occasion",
+          "New arrivals and seasonal moments like Eid"
+        ],
+        [
+          "Gifting products",
+          "Celebrations and holidays",
+          "Reminders ahead of key dates"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Timing matters as much as the message. A reminder sent before the product runs out is useful. One sent three weeks after the customer has switched to another brand is wasted. Brands that sell through marketplaces have less direct contact with customers, so they need to think harder: good reviews, strong product pages, bundles and clear packaging that tells customers where to buy again all play a part."
+    },
+    {
+      "t": "h2",
+      "text": "What to measure"
+    },
+    {
+      "t": "p",
+      "text": "Watching how many customers come back, and how quickly, is one of the earliest signs of whether growth will last. You do not need a complex model to start. A few simple measures, tracked monthly, tell you a great deal."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "The share of first-time customers who place a second order within a set period, such as 60 or 90 days.",
+        "The average time between the first and second order, which tells you when follow-up should happen.",
+        "How repeat behaviour differs by channel, because customers won on a deep discount often behave differently from those who paid full price.",
+        "How repeat behaviour differs between the UAE and Saudi Arabia, since delivery, payment habits and expectations vary.",
+        "Revenue from returning customers as a share of the total, tracked over time."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Group customers by the month they first bought, and follow each group over time. This shows whether newer customers are coming back more or less than earlier ones, which is a clearer signal than any single month's total."
+    },
+    {
+      "t": "h2",
+      "text": "Common mistakes"
+    },
+    {
+      "t": "p",
+      "text": "The most common mistake is relying on discounts to win the first order, then being surprised when those customers do not return at full price. Another is sending the same generic email to every customer regardless of what they bought or when. A third is ignoring the experience itself. Late delivery, damaged packaging or a slow response to a question will undo any follow-up campaign, because the customer has already decided not to come back. Finally, many brands simply do not look. Without a regular view of repeat purchase, a business can grow its top line for months while its customer base quietly churns underneath."
+    },
+    {
+      "t": "h2",
+      "text": "Where to start"
+    },
+    {
+      "t": "p",
+      "text": "Before your next campaign, write down why a customer would buy again and when. Set up one follow-up that matches that moment, whether a refill reminder, a bundle or a seasonal message. Start tracking second orders by the month customers first bought. Review it monthly alongside acquisition costs, and let the two numbers guide budget together. If it would help to think this through for your brand, we are glad to have that conversation."
+    }
+  ]
+}

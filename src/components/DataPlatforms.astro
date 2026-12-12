@@ -1,0 +1,60 @@
+---
+// Compact strip of the data sources and platforms behind Embark's intelligence.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { INTEL_PLATFORMS } from '../content/site';
+const logoImgs = Object.fromEntries(Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/platforms/*.png', { eager: true })).map(([k, v]) => [k.split('/').pop()!.replace('.png', ''), v.default]));
+const icons = import.meta.glob<string>('../assets/platforms/*.svg', { eager: true, query: '?raw', import: 'default' });
+const icon = (k: string) => (icons[`../assets/platforms/${k}.svg`] || '').replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" fill="currentColor" ');
+const { ticker = false } = Astro.props as { ticker?: boolean };
+const items = INTEL_PLATFORMS.flatMap(g => g.items) as { name: string; icon: string; logo?: string }[];
+---
+{ticker ? (
+  <div class="dpt">
+    <div class="wrap"><p class="dp-l mono">Data and platforms we work with</p></div>
+    <div class="dpt-m">
+      {[0, 1].map(k => (
+        <ul role="list" class="dpt-track" aria-hidden={k === 1 ? 'true' : undefined}>
+          {items.map(it => (
+            <li class="dp-i">
+              {it.logo && <Image src={logoImgs[it.logo]} alt={k ? '' : it.name} height={22} densities={[1, 2]} class="dp-logo" />}
+              {!it.logo && it.icon && <span class="dp-ic" set:html={icon(it.icon)} />}
+              {!it.logo && <span class="dp-n">{it.name}</span>}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+) : (
+<div class="dp">
+  <p class="dp-l mono">Data and platforms we work with</p>
+  <ul role="list" class="dp-list">
+    {items.map(it => (
+      <li class="dp-i">
+        {it.logo && <Image src={logoImgs[it.logo]} alt={it.name} height={22} densities={[1, 2]} class="dp-logo" />}
+        {!it.logo && it.icon && <span class="dp-ic" set:html={icon(it.icon)} />}
+        {!it.logo && <span class="dp-n">{it.name}</span>}
+      </li>
+    ))}
+  </ul>
+</div>
+)}
+<style>
+  .dp { display: grid; gap: var(--s4); margin-top: clamp(40px, 5vw, 72px); padding-top: var(--s5); border-top: 1px solid var(--line-2); }
+  .dp-l { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .dp-list { display: flex; flex-wrap: wrap; gap: var(--s3); }
+  .dp-i { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px; background: #fff; color: #0b0624; border-radius: 999px; }
+  .dp-i :global(.dp-logo) { height: 20px; width: auto; }
+  .dp-ic { width: 18px; height: 18px; display: grid; }
+  .dp-ic :global(svg) { width: 100%; height: 100%; }
+  .dp-n { font-weight: 560; font-size: .9375rem; letter-spacing: -0.01em; white-space: nowrap; }
+  .dpt { display: grid; gap: var(--s5); padding-block: clamp(48px, 5vw, 80px); border-block: 1px solid var(--line); }
+  .dpt .dp-l { color: #6b6585; }
+  .dpt-m { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .dpt-track { display: flex; gap: var(--s3); padding-right: var(--s3); flex: none; animation: dpt 70s linear infinite; }
+  .dpt-m:hover .dpt-track { animation-play-state: paused; }
+  .dpt .dp-i { background: var(--mist); }
+  @keyframes dpt { to { transform: translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) { .dpt-track { animation: none; } .dpt-m { overflow-x: auto; } }
+</style>

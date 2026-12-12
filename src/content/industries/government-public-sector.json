@@ -1,0 +1,100 @@
+{
+  "headline": "Public programmes people understand, trust and join",
+  "intro": "Ministries, authorities and public bodies in the UAE and Saudi Arabia launch programmes that only succeed if people take part: registering, applying, attending or changing a habit. The communication has to be clear in Arabic and English, reach very different groups and stand up to public scrutiny. We help plan, run and measure it.",
+  "buyers": "The audience for a public programme can be everyone: citizens, long-term residents, new arrivals, young people, families, business owners and investors. Each group uses different channels, from government apps and official accounts to WhatsApp groups, community leaders, majlis conversations, schools and workplaces. People decide whether to take part based on how easy it looks, whether they trust the source and whether someone like them has already done it. Accessibility for people with disabilities, older citizens and speakers of other languages matters as much as reach.",
+  "matters": [
+    {
+      "title": "Plain language",
+      "text": "Programmes are often written in the language of policy. People act when they understand what to do, by when and why it matters to them."
+    },
+    {
+      "title": "Trusted messengers",
+      "text": "Official channels carry authority, but people also listen to community voices, creators and employers. All of them need to say the same thing."
+    },
+    {
+      "title": "Accountable results",
+      "text": "Public money is spent in public. Reporting on registrations, attendance and uptake shows what a campaign achieved and where to adjust."
+    }
+  ],
+  "mistakes": [
+    "Announcing a programme without testing whether people understand what they are being asked to do.",
+    "Reporting impressions and reach to leadership when the target was registrations or attendance.",
+    "Writing in English and translating into Arabic late, so the Arabic reads like an official notice.",
+    "Using the same channels for every audience, so young people, workers and older citizens all miss the message."
+  ],
+  "services": [
+    {
+      "service": "market-readiness-opportunity",
+      "title": "Understanding the audience before the programme launches",
+      "text": "Before a campaign is briefed, we look at who the programme needs to reach, what they already know, the questions they are asking online in Arabic and English, and what has stopped people joining similar initiatives. We check whether the registration journey, the website and frontline teams are ready for the demand a campaign will create. You get a clear view of the gaps to fix before launch.",
+      "examples": [
+        "Public conversation about the topic in Arabic and English",
+        "Audience groups and the barriers each one faces",
+        "Readiness of registration journeys and service teams"
+      ]
+    },
+    {
+      "service": "market-entry-strategy",
+      "title": "A communication strategy tied to participation targets",
+      "text": "We turn policy objectives into a plan people can act on: the audiences in priority order, the single action each should take, the messages and messengers most likely to persuade them, and the channels that reach them, from official platforms to community partners and events on the ground. Every part of the plan links to a participation target and the reporting leadership will need.",
+      "examples": [
+        "Audience priorities and the action asked of each",
+        "Messengers including community partners and creators",
+        "Participation targets and the reporting behind them"
+      ]
+    },
+    {
+      "service": "demand-generation-validation",
+      "title": "Testing which messages make people take part",
+      "text": "Before the main campaign, we test messages, formats and channels with real audiences to see what drives registrations, applications or attendance, and what causes confusion. Small live tests in Arabic and English, and in other community languages where needed, show which explanation works for each group. The campaign then builds on what people actually responded to, not on what the organisation assumed.",
+      "examples": [
+        "Message tests measured on registrations or applications",
+        "Explainers in Arabic, English and other community languages",
+        "Channel tests across official accounts, social media and search"
+      ]
+    },
+    {
+      "service": "market-launch-execution",
+      "title": "Launching programmes and national campaigns on time",
+      "text": "Public campaigns often run to fixed dates set by leadership, an event or a policy start. We coordinate creative, media, digital content, events and partner communication so everything goes live together and says the same thing. We prepare answers to common questions for call centres and social media teams, and plan around national moments such as UAE National Day, Saudi National Day and Founding Day.",
+      "examples": [
+        "A launch plan aligned with policy and event dates",
+        "Question and answer packs for frontline and social media teams",
+        "Content in Arabic and English, checked for accessibility"
+      ]
+    },
+    {
+      "service": "growth-performance-management",
+      "title": "Sustaining participation and reporting it clearly",
+      "text": "Programmes rarely succeed in one burst. We track registrations, attendance and uptake week by week, see which audiences and areas are behind, and adjust messages, channels and partners to reach them. Leadership receives clear reports linking spend to outcomes, and each phase of the programme starts with what the last one showed about who took part and who did not.",
+      "examples": [
+        "Weekly participation reports by audience and area",
+        "Targeted follow-up for groups that are lagging",
+        "Phase reviews for leadership with clear recommendations"
+      ]
+    },
+    {
+      "service": "ai-strategy-implementation",
+      "title": "Responsible AI for clearer public communication",
+      "text": "Public bodies are expected to use AI, and to use it carefully. We help communication teams find practical uses, such as summarising public feedback and questions, drafting plain language versions of complex material, producing first drafts in several languages and checking how programmes are described in AI search tools. Every use respects the privacy and data rules that apply, and people check all public-facing output.",
+      "examples": [
+        "Public questions and feedback summarised by theme",
+        "Plain language drafts of policy material for review",
+        "Guidelines aligned with government AI and data policies"
+      ]
+    }
+  ],
+  "questions": [
+    "Who exactly do we need to reach, and what will make them take part?",
+    "How do we report success to leadership in terms of participation, not views?",
+    "How do we explain this in Arabic and English so it reads naturally in both?",
+    "Which messengers do different communities trust more than an official account?",
+    "Is our registration journey ready for the demand a campaign will create?"
+  ],
+  "insights": [
+    "arabic-is-not-a-translation",
+    "what-an-entry-plan-should-answer",
+    "the-weekly-report",
+    "where-ai-helps-marketing"
+  ]
+}

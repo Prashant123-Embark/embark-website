@@ -1,0 +1,241 @@
+---
+import Base from '../../layouts/Base.astro';
+import Close from '../../components/Close.astro';
+const crumbs = [{ name: 'Readiness Score', href: '/readiness-score/' }];
+const route = {
+  q: 'First, which describes your business?',
+  opts: ['We are entering the UAE or Saudi Arabia', 'We are already established here and want to grow'],
+};
+const qs = [
+  { area: 'Product fit', q: 'How well do you know who will buy your product here?', opts: ['We have not looked at this yet', 'We think we know, from our home market', 'We have some local research or conversations', 'We have sold here, or tested with real buyers'] },
+  { area: 'Pricing', q: 'How have you set your price for this market?', opts: ['It is not set yet', 'Our home price plus costs', 'Checked against the shelf and competitors here', 'Tested with real shoppers here'] },
+  { area: 'Channels', q: 'Do you know which channels you will sell through?', opts: ['Not yet', 'We have a shortlist', 'Chosen, but not tested', 'Chosen, and proven with results'] },
+  { area: 'Regulation', q: 'Are registration, licensing and product claims covered?', opts: ['We have not looked at them', 'We know they apply to us', 'In progress with an adviser', 'Done for everything we sell'] },
+  { area: 'Budget', q: 'Is there a budget for the next 12 months?', opts: ['No', 'We have a figure in mind', 'Agreed, but not tied to targets', 'Agreed, and tied to commercial targets'] },
+  { area: 'Team', q: 'Who will run this day to day?', opts: ['No one yet', 'Someone, part time', 'A dedicated person or partner', 'A team with clear responsibilities'] },
+  { area: 'Evidence of demand', q: 'What evidence do you have that people here want it?', opts: ['None yet', 'Desk research or reports', 'Enquiries, distributor interest or early sales', 'Results from a live test, or steady sales here'] },
+  { area: 'Timing', q: 'How clear is your timeline?', opts: ['Not decided', 'Soon, but there is no plan yet', 'Within a year, with a rough plan', 'A plan with dates and milestones'] },
+];
+---
+<Base title="Free Readiness Score | Embark Growth Partners" description="Answer nine quick questions and see how ready your business is to launch or grow in the UAE or Saudi Arabia." crumbs={crumbs}>
+  <section class="qz" data-quiz aria-live="polite">
+    <div class="qz-top">
+      <div class="qz-prog" aria-hidden="true"><span data-prog></span></div>
+      <div class="wrap qz-meta mono"><span>Free Readiness Score</span><span data-count></span></div>
+    </div>
+
+    <div class="qz-screen is-on" data-screen="intro">
+      <div class="wrap qz-in">
+        <p class="mono qz-k">Free · About three minutes · Nine questions</p>
+        <h1 class="qz-h1">How ready are you for the UAE or Saudi Arabia?</h1>
+        <p class="qz-lead">Answer nine quick questions about your product, pricing, channels and plans. You will see your score straight away, with the gaps that matter most.</p>
+        <div class="qz-row">
+          <button class="btn btn--amber" type="button" data-start>Start <span aria-hidden="true">→</span></button>
+          <span class="mono qz-hint">press Enter ↵</span>
+        </div>
+      </div>
+    </div>
+
+    {[route, ...qs].map((x, i) => (
+      <div class="qz-screen" data-screen="q" data-i={i}>
+        <div class="wrap qz-in">
+          <p class="mono qz-k"><span class="qz-num">{i + 1} →</span> {i === 0 ? 'About you' : (x as any).area}</p>
+          <h2 class="qz-q">{x.q}</h2>
+          <div class="qz-opts" role="radiogroup" aria-label={x.q}>
+            {x.opts.map((o, k) => (
+              <button type="button" class="qz-o" role="radio" aria-checked="false" data-v={k}><span class="qz-key">{String.fromCharCode(65 + k)}</span><span>{o}</span></button>
+            ))}
+          </div>
+          <div class="qz-row qz-nav">
+            <button type="button" class="qz-back" data-back>← Back</button>
+            <span class="mono qz-hint">Choose with keys {x.opts.map((_, k) => String.fromCharCode(65 + k)).join(', ')}</span>
+          </div>
+        </div>
+      </div>
+    ))}
+
+    <div class="qz-screen" data-screen="result">
+      <div class="wrap qz-res">
+        <div class="qz-res-l">
+          <p class="mono qz-k">Your Readiness Score</p>
+          <p class="qz-score"><span data-score>0</span><small>/100</small></p>
+          <h2 class="qz-band" data-band></h2>
+          <p class="qz-lead" data-band-text></p>
+          <div class="qz-next">
+            <p class="mono qz-k">Where we would start</p>
+            <p class="qz-svc" data-svc></p>
+          </div>
+          <button type="button" class="qz-back" data-restart>↺ Start again</button>
+        </div>
+        <div class="qz-res-r">
+          <p class="mono qz-k">By area</p>
+          <ul role="list" class="qz-bars" data-bars></ul>
+          <p class="qz-note">A quick self-assessment to start a conversation, not an audit. Your full scorecard comes from the 30-minute call.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <form class="qz-form" data-form novalidate>
+          <div class="qz-form-h">
+            <h3 class="h2">Get your full scorecard and a free 30-minute call</h3>
+            <p class="muted">We will send your scores with a short note on the gaps, and suggest a time to talk them through.</p>
+          </div>
+          <div class="qz-fields">
+            <label><span>Your name</span><input name="name" required autocomplete="name" /></label>
+            <label><span>Company</span><input name="company" required autocomplete="organization" /></label>
+            <label><span>Work email</span><input name="email" type="email" required autocomplete="email" /></label>
+            <label><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel" /></label>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+            <button class="btn btn--amber" type="submit">Send me my scorecard <span aria-hidden="true">→</span></button>
+            <p class="qz-msg" data-msg role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <Close title="Rather just talk it through?" text="Some people prefer a conversation to a questionnaire. Tell us what you are trying to decide." />
+</Base>
+
+<script define:vars={{ qs, route }}>
+  const root = document.querySelector('[data-quiz]');
+  const screens = [...root.querySelectorAll('[data-screen]')];
+  const qScreens = screens.filter(s => s.dataset.screen === 'q');
+  const prog = root.querySelector('[data-prog]');
+  const count = root.querySelector('[data-count]');
+  const answers = new Array(qScreens.length).fill(null);
+  const started = Date.now();
+  let cur = 0; // index in screens
+
+  const show = (n) => {
+    screens[cur].classList.remove('is-on');
+    cur = n; const s = screens[cur]; s.classList.add('is-on');
+    const qi = qScreens.indexOf(s);
+    prog.style.width = s.dataset.screen === 'result' ? '100%' : qi >= 0 ? `${(qi / qScreens.length) * 100}%` : '0%';
+    count.textContent = qi >= 0 ? `${qi + 1} of ${qScreens.length}` : '';
+    const f = s.querySelector('.qz-o[aria-checked="true"]') || s.querySelector('.qz-o, [data-start], input');
+    if (f) setTimeout(() => f.focus({ preventScroll: true }), 350);
+    root.scrollIntoView({ block: 'start' });
+  };
+
+  const band = (score, established) => {
+    if (score < 40) return ['Early days', 'There are important questions still open. Answering them now is far cheaper than finding out after you have spent.', 'Market Readiness & Opportunity'];
+    if (score < 70) return ['Getting there', 'You have a foundation, with a few gaps that could cost you if they are left open. Close them before you commit serious budget.', established ? 'Growth & Performance Management' : 'Market Entry & Strategy'];
+    return ['Ready to move', 'Most of the basics are in place. The next step is proving it in the market and scaling what works.', established ? 'Growth & Performance Management' : 'Market Launch & Execution'];
+  };
+
+  const result = () => {
+    const scored = answers.slice(1);
+    const total = scored.reduce((a, b) => a + b, 0);
+    const score = Math.round((total / (qs.length * 3)) * 100);
+    const established = answers[0] === 1;
+    let [b, t, svc] = band(score, established);
+    const evidence = scored[qs.findIndex(q => q.area === 'Evidence of demand')];
+    if (score >= 40 && score < 70 && evidence <= 1) svc = 'Demand Generation & Validation';
+    root.querySelector('[data-score]').textContent = score;
+    root.querySelector('[data-band]').textContent = b;
+    root.querySelector('[data-band-text]').textContent = t;
+    root.querySelector('[data-svc]').textContent = svc;
+    const ul = root.querySelector('[data-bars]'); ul.innerHTML = '';
+    qs.forEach((q, i) => {
+      const v = scored[i]; const li = document.createElement('li');
+      li.className = v <= 1 ? 'gap' : '';
+      li.innerHTML = `<span class="qz-bl">${q.area}${v <= 1 ? ' <em>Gap</em>' : ''}</span><span class="qz-tr"><span style="width:${Math.max(6, (v / 3) * 100)}%"></span></span>`;
+      ul.appendChild(li);
+    });
+    root.dataset.summary = [`Route: ${route.opts[answers[0]]}`, `Score: ${score}/100 (${b})`, `Suggested start: ${svc}`, '', ...qs.map((q, i) => `${q.area}: ${q.opts[scored[i]]}`)].join('\n');
+    show(screens.length - 1);
+  };
+
+  root.querySelector('[data-start]').addEventListener('click', () => show(1));
+  qScreens.forEach((s, qi) => {
+    s.querySelectorAll('.qz-o').forEach(o => o.addEventListener('click', () => {
+      s.querySelectorAll('.qz-o').forEach(x => x.setAttribute('aria-checked', 'false'));
+      o.setAttribute('aria-checked', 'true'); o.classList.add('pick');
+      answers[qi] = Number(o.dataset.v);
+      setTimeout(() => { o.classList.remove('pick'); qi === qScreens.length - 1 ? result() : show(cur + 1); }, 380);
+    }));
+    s.querySelector('[data-back]').addEventListener('click', () => show(cur - 1));
+  });
+  root.querySelector('[data-restart]').addEventListener('click', () => { answers.fill(null); root.querySelectorAll('.qz-o').forEach(x => x.setAttribute('aria-checked', 'false')); show(0); });
+
+  document.addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    const s = screens[cur];
+    if (s.dataset.screen === 'intro' && e.key === 'Enter') { e.preventDefault(); show(1); return; }
+    if (s.dataset.screen === 'q') {
+      const k = e.key.toUpperCase().charCodeAt(0) - 65;
+      const opts = s.querySelectorAll('.qz-o');
+      if (e.key.length === 1 && k >= 0 && k < opts.length) opts[k].click();
+    }
+  });
+
+  const form = root.querySelector('[data-form]'); const msg = root.querySelector('[data-msg]');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    if (!d.name || !d.company || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { msg.textContent = 'Please add your name, company and a valid email.'; return; }
+    msg.textContent = 'Sending...';
+    try {
+      const r = await fetch('/.netlify/functions/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...d, need: 'My free Readiness Score', message: root.dataset.summary, started }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { form.innerHTML = '<div class="qz-form-h"><h3 class="h2">Thank you. Your scorecard is on its way.</h3><p class="muted">We will be in touch to suggest a time for the call.</p></div>'; }
+      else msg.textContent = 'Sorry, that did not send. Please email prashant@embark.media and we will reply.';
+    } catch { msg.textContent = 'Sorry, that did not send. Please email prashant@embark.media and we will reply.'; }
+  });
+</script>
+
+<style>
+  .qz { min-height: 100svh; background: var(--midnight); color: #f4f2fb; position: relative; padding: calc(var(--header-h) + 24px) 0 clamp(48px, 6vw, 96px); display: grid; }
+  .qz-top { position: absolute; inset: var(--header-h) 0 auto; }
+  .qz-prog { height: 4px; background: rgba(255,255,255,.1); } .qz-prog span { display: block; height: 100%; width: 0; background: var(--amber); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+  .qz-meta { display: flex; justify-content: space-between; padding-top: 14px; font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: #a9a3c4; }
+  .qz-screen { display: none; align-self: center; padding-top: 48px; }
+  .qz-screen.is-on { display: block; animation: qzin .5s cubic-bezier(.2,.8,.2,1); }
+  @keyframes qzin { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .qz-screen.is-on { animation: none; } }
+  .qz-in { max-width: 860px; display: grid; gap: var(--s5); }
+  .qz-k { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
+  .qz-num { color: #fff; margin-right: 6px; }
+  .qz-h1 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.25rem); font-weight: 420; letter-spacing: -0.05em; line-height: .98; }
+  .qz-q { font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.25rem); font-weight: 440; letter-spacing: -0.035em; line-height: 1.08; }
+  .qz-lead { font-size: clamp(1.0625rem, 1rem + .4vw, 1.3125rem); color: #c4bfdc; max-width: 46ch; }
+  .qz-row { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; margin-top: var(--s3); }
+  .qz-hint { font-size: .6875rem; letter-spacing: .08em; color: #8a84a6; }
+  .qz-opts { display: grid; gap: 10px; max-width: 640px; margin-top: var(--s3); }
+  .qz-o { display: flex; gap: 14px; align-items: center; text-align: left; padding: 14px 16px; border: 1px solid rgba(196,191,220,.35); background: rgba(255,255,255,.04); color: #fff; font: inherit; font-size: 1.0625rem; border-radius: 6px; cursor: pointer; transition: background .2s, border-color .2s; }
+  .qz-o:hover, .qz-o:focus-visible { background: rgba(255,255,255,.1); border-color: #c4bfdc; outline: none; }
+  .qz-o[aria-checked='true'] { background: rgba(255,178,63,.16); border-color: var(--amber); }
+  .qz-o.pick { animation: blink .38s steps(2) 1; }
+  @keyframes blink { 50% { background: rgba(255,178,63,.35); } }
+  .qz-key { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid rgba(196,191,220,.5); border-radius: 4px; font-family: var(--font-mono); font-size: .75rem; }
+  .qz-o[aria-checked='true'] .qz-key { background: var(--amber); color: #1a1530; border-color: var(--amber); }
+  .qz-back { background: none; border: 0; color: #c4bfdc; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 4px; }
+  .qz-res { display: grid; gap: var(--s8); }
+  @media (min-width: 1024px) { .qz-res { grid-template-columns: 5fr 6fr; } }
+  .qz-res-l, .qz-res-r { display: grid; gap: var(--s4); align-content: start; justify-items: start; }
+  .qz-score { font-size: clamp(5rem, 3rem + 8vw, 10rem); font-weight: 420; letter-spacing: -0.06em; line-height: .9; }
+  .qz-score small { font-size: .3em; color: #a9a3c4; letter-spacing: -0.02em; }
+  .qz-band { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 460; letter-spacing: -0.03em; }
+  .qz-next { border-top: 1px solid rgba(196,191,220,.3); padding-top: var(--s4); display: grid; gap: 6px; width: 100%; }
+  .qz-svc { font-size: 1.375rem; font-weight: 500; }
+  .qz-bars { display: grid; gap: 14px; width: 100%; }
+  .qz-bars :global(li) { display: grid; gap: 6px; }
+  .qz-bars :global(.qz-bl) { display: flex; justify-content: space-between; font-weight: 500; }
+  .qz-bars :global(em) { font-style: normal; font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: #1a1530; background: var(--amber); padding: 2px 8px; border-radius: 99px; }
+  .qz-bars :global(.qz-tr) { height: 10px; background: rgba(255,255,255,.1); } .qz-bars :global(.qz-tr span) { display: block; height: 100%; background: #8f7cff; transition: width .8s; }
+  .qz-bars :global(.gap .qz-tr span) { background: var(--amber); }
+  .qz-note { font-size: .875rem; color: #a9a3c4; }
+  .qz-form { margin-top: clamp(48px, 6vw, 88px); background: #fff; color: var(--ink); padding: clamp(24px, 4vw, 56px); display: grid; gap: var(--s6); }
+  @media (min-width: 1024px) { .qz-form { grid-template-columns: 5fr 6fr; } }
+  .qz-form, .qz-form :global(.h2) { --ink: #1a1530; --ink-2: #4a4560; color: #1a1530; }
+  .qz-form :global(.muted) { color: #4a4560; }
+  .qz-form .btn { background: var(--amber); color: #1a1530; border-color: var(--amber); }
+  .qz-form-h { display: grid; gap: var(--s3); align-content: start; }
+  .qz-fields { display: grid; gap: var(--s4); }
+  @media (min-width: 640px) { .qz-fields { grid-template-columns: 1fr 1fr; } .qz-fields .btn, .qz-msg { grid-column: 1 / -1; justify-self: start; } }
+  .qz-fields label { display: grid; gap: 6px; font-weight: 500; font-size: .9375rem; }
+  .qz-fields input { font: inherit; padding: 12px 14px; border: 1px solid #c9c4dd; border-radius: 4px; }
+  .qz-fields input:focus { outline: 2px solid var(--purple); border-color: var(--purple); }
+  .hp { position: absolute; left: -9999px; }
+  .qz-msg { color: var(--purple); font-weight: 500; }
+</style>

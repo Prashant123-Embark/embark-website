@@ -1,0 +1,170 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Arrow from '../../components/Arrow.astro';
+import Close from '../../components/Close.astro';
+import { PERSPECTIVES, REPORT, type Perspective } from '../../content/insights';
+import { fluidMid, insightArt } from '../../content/images';
+import ArticleChart from '../../components/ArticleChart.astro';
+export function getStaticPaths() { return PERSPECTIVES.map(p => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props as { p: Perspective };
+const others = [...PERSPECTIVES.filter(x => x !== p && x.topic === p.topic), ...PERSPECTIVES.filter(x => x !== p && x.topic !== p.topic)].slice(0, 2);
+let ex = 0;
+const exhibits = p.body.map(b => b.t === 'chart' ? ++ex : 0);
+const crumbs = [{ name: 'Insights', href: '/insights/' }, { name: p.title, href: `/insights/${p.slug}/` }];
+const date = new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.dek, datePublished: p.date, author: { '@type': 'Organization', name: 'Embark' }, publisher: { '@id': 'https://embark-growth.com/#organization' } }];
+---
+<Base title={p.metaTitle} description={p.metaDescription} crumbs={crumbs} schema={schema}>
+  <header class="ah" data-hero>
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <div class="ah-top mono" data-hero-fade><span>Embark · Insights</span><span>{p.tag}</span></div>
+      <div class="ah-in">
+        <div class="ah-copy">
+          <h1 class="ah-t" data-hero-split>{p.title}</h1>
+          <p class="ah-d" data-hero-fade>{p.dek}</p>
+          <p class="mono ah-by" data-hero-fade>By {p.author} · {date} · {p.read}</p>
+        </div>
+        <div class="ah-art" data-hero-fade><Image src={insightArt(p)} alt="" widths={[600, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" /></div>
+      </div>
+    </div>
+  </header>
+
+  <article class="section white art">
+    <div class="wrap art-in">
+      <aside class="art-side">
+        <p class="mono art-k">Topic</p><p>{p.tag}</p>
+        <p class="mono art-k">Written by</p><p>{p.author}</p>
+        <p class="mono art-k">Read</p><p>{p.read}</p>
+        <p class="flag">Draft for review</p>
+      </aside>
+      <div class="art-main">
+        <div class="listen" data-listen>
+          <button class="ls-play" type="button" data-ls-play aria-label="Listen to this article"><span class="ls-i" aria-hidden="true"></span></button>
+          <div class="ls-t"><strong data-ls-label>Listen to this article</strong><span class="mono">{p.read.replace('read', 'listen')} · read aloud by your browser</span></div>
+          <div class="ls-bar"><span data-ls-prog></span></div>
+          <button class="ls-sp mono" type="button" data-ls-speed>1x</button>
+          <p class="ls-no" hidden data-ls-no>Your browser does not support reading aloud.</p>
+        </div>
+        {p.keypoints && (
+          <section class="glance" aria-labelledby="glance-h">
+            <h2 id="glance-h" class="mono">At a glance</h2>
+            <ol role="list">{p.keypoints.map((k, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><p>{k}</p></li>)}</ol>
+          </section>
+        )}
+        <div class="prose" data-read>
+          {p.body.map((b, k) => b.t === 'p' ? <p class:list={{ first: k === 0 }}>{b.text}</p> : b.t === 'h2' ? <h2>{b.text}</h2> : b.t === 'quote' ? <blockquote>{b.text}</blockquote> : b.t === 'ul' ? <ul>{b.items.map(i => <li>{i}</li>)}</ul> : <ArticleChart c={b} n={exhibits[k]} />)}
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    const box = document.querySelector<HTMLElement>('[data-listen]');
+    const synth = window.speechSynthesis;
+    if (box) {
+      if (!synth) { box.querySelector<HTMLElement>('[data-ls-no]')!.hidden = false; box.querySelector<HTMLButtonElement>('[data-ls-play]')!.disabled = true; }
+      else {
+        const read = document.querySelector<HTMLElement>('[data-read]')!;
+        const parts: string[] = [document.querySelector('h1')?.textContent || ''];
+        read.querySelectorAll(':scope > p, :scope > h2, :scope > blockquote, :scope > ul li').forEach(el => parts.push(el.textContent || ''));
+        const prog = box.querySelector<HTMLElement>('[data-ls-prog]')!;
+        const label = box.querySelector<HTMLElement>('[data-ls-label]')!;
+        const speeds = [1, 1.25, 1.5, 0.75]; let si = 0; let idx = 0; let state: 'idle' | 'playing' | 'paused' = 'idle';
+        const voice = () => synth.getVoices().find(v => /en-GB/i.test(v.lang)) || synth.getVoices().find(v => /^en/i.test(v.lang));
+        const speak = () => {
+          if (idx >= parts.length) { state = 'idle'; idx = 0; box.classList.remove('on'); label.textContent = 'Listen again'; prog.style.width = '100%'; return; }
+          const u = new SpeechSynthesisUtterance(parts[idx]); const v = voice(); if (v) u.voice = v; u.rate = speeds[si];
+          u.onend = () => { if (state !== 'playing') return; idx++; prog.style.width = `${(idx / parts.length) * 100}%`; speak(); };
+          synth.speak(u);
+        };
+        box.querySelector('[data-ls-play]')!.addEventListener('click', () => {
+          if (state === 'playing') { state = 'paused'; synth.cancel(); box.classList.remove('on'); label.textContent = 'Resume listening'; }
+          else { state = 'playing'; box.classList.add('on'); label.textContent = 'Playing'; synth.cancel(); speak(); }
+        });
+        box.querySelector('[data-ls-speed]')!.addEventListener('click', e => {
+          si = (si + 1) % speeds.length; (e.currentTarget as HTMLElement).textContent = `${speeds[si]}x`;
+          if (state === 'playing') { synth.cancel(); speak(); }
+        });
+        window.addEventListener('pagehide', () => synth.cancel());
+      }
+    }
+  </script>
+
+  <section class="section light" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="rule-h"><h2 id="more-h" class="mono">More perspectives</h2><a class="go" href="/insights/">All insights <Arrow /></a></div>
+      <div class="mo">
+        {others.map(o => (
+          <a class="mo-a" href={`/insights/${o.slug}/`}>
+            <div class="mo-art"><Image src={insightArt(o)} alt="" widths={[500, 900]} sizes="(min-width: 900px) 30vw, 100vw" /></div>
+            <p class="label">{o.tag}</p>
+            <h3 class="h3">{o.title}</h3>
+            <p class="faint">{o.dek}</p>
+          </a>
+        ))}
+        <a class="mo-a mo-r" href={`/insights/${REPORT.slug}/`}>
+          <p class="label">{REPORT.status} · Research</p>
+          <h3 class="h2">{REPORT.name}</h3>
+          <p>{REPORT.line}</p>
+          <span class="go">Register for a copy <Arrow /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <Close title="Want to apply this to your business?" text="Tell us the market or the product you are weighing up, and we will tell you what we would look at first." />
+</Base>
+<style>
+  .ah { padding: calc(var(--header-h) + clamp(16px, 2vw, 32px)) 0 clamp(48px, 6vw, 88px); }
+  .ah-top { display: flex; justify-content: space-between; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--line-2); padding-bottom: var(--s3); margin-top: var(--s5); }
+  .ah-in { display: grid; gap: var(--s7); margin-top: clamp(32px, 4vw, 64px); align-items: end; }
+  @media (min-width: 1024px) { .ah-in { grid-template-columns: 7fr 5fr; gap: var(--s8); } }
+  .ah-copy { display: grid; gap: var(--s5); }
+  .ah-t { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem); font-weight: 420; letter-spacing: -0.05em; line-height: .98; max-width: 16ch; }
+  .ah-d { font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem); color: var(--ink-2); max-width: 40ch; line-height: 1.35; }
+  .ah-by { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .ah-art { aspect-ratio: 4 / 3; overflow: hidden; }
+  .ah-art :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .art-in { display: grid; gap: var(--s7); }
+  @media (min-width: 1024px) { .art-in { grid-template-columns: 3fr 7fr 2fr; } }
+  .art-side { display: grid; gap: 4px var(--s4); align-content: start; font-weight: 500; border-top: 2px solid var(--black); padding-top: var(--s4); }
+  @media (min-width: 1024px) { .art-side { position: sticky; top: calc(var(--header-h) + 32px); } }
+  .art-k { font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-top: var(--s3); font-weight: 400; }
+  .art-side .flag { justify-self: start; margin-top: var(--s5); }
+  .art-main { display: grid; gap: var(--s6); min-width: 0; }
+  .listen { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: 'b t s' 'p p p'; gap: 12px 16px; align-items: center; background: var(--midnight); color: #f4f2fb; padding: 16px 20px; }
+  .ls-play { grid-area: b; width: 52px; height: 52px; border-radius: 50%; background: var(--amber); border: 0; cursor: pointer; display: grid; place-items: center; }
+  .ls-i { width: 0; height: 0; border-left: 15px solid #1a1530; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+  .listen.on .ls-i { width: 14px; height: 16px; border: 0; margin: 0; border-left: 5px solid #1a1530; border-right: 5px solid #1a1530; }
+  .ls-t { grid-area: t; display: grid; gap: 2px; } .ls-t span { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: #a9a3c4; }
+  .ls-sp { grid-area: s; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.3); padding: 6px 12px; border-radius: 99px; cursor: pointer; }
+  .ls-bar { grid-area: p; height: 3px; background: rgba(255,255,255,.15); } .ls-bar span { display: block; height: 100%; width: 0; background: var(--amber); transition: width .4s; }
+  .ls-no { grid-column: 1 / -1; font-size: .875rem; color: #c4bfdc; }
+  .glance { border-top: 3px solid var(--black); padding-top: var(--s4); display: grid; gap: var(--s4); }
+  .glance h2 { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+  .glance ol { display: grid; gap: var(--s4); }
+  @media (min-width: 720px) { .glance ol { grid-template-columns: repeat(3, 1fr); } }
+  .glance li { display: grid; gap: 8px; align-content: start; border-left: 2px solid var(--purple); padding-left: var(--s3); font-size: 1.0625rem; line-height: 1.45; font-weight: 500; }
+  .glance li span { color: var(--purple); font-size: .75rem; }
+  .prose { font-size: 1.1875rem; line-height: 1.72; color: var(--ink-2); display: grid; gap: var(--s5); }
+  .prose .first::first-letter { float: left; font-size: 4.4em; line-height: .82; font-weight: 420; color: var(--purple); margin: .06em .1em 0 0; }
+  .prose h2 { font-size: var(--fs-h2); font-weight: 460; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); margin-top: var(--s5); }
+  .prose blockquote { border-left: 0; padding-left: 0; margin: var(--s5) 0; padding: var(--s6) 0; border-top: 3px solid var(--purple); border-bottom: 1px solid var(--line-2); font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 440; color: var(--ink); }
+  @media (min-width: 1024px) { .prose blockquote { margin-right: -30%; } }
+  .prose ul { padding-left: 1.1em; display: grid; gap: var(--s2); }
+  .prose li::marker { color: var(--purple); }
+  .rule-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s3); border-top: 3px solid var(--black); padding-top: var(--s3); margin-bottom: var(--s7); }
+  .rule-h h2 { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+  .mo { display: grid; gap: var(--s7); }
+  @media (min-width: 900px) { .mo { grid-template-columns: repeat(3, 1fr); } }
+  .mo-a { display: grid; gap: var(--s3); align-content: start; text-decoration: none; }
+  .mo-art { aspect-ratio: 3 / 2; overflow: hidden; background: var(--midnight); margin-bottom: var(--s2); }
+  .mo-art :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .mo-a:hover :global(img) { transform: scale(1.05); }
+  .mo-a:hover .h3 { color: var(--purple); }
+  .mo-r { background: var(--midnight); color: #f4f2fb; padding: clamp(24px, 3vw, 40px); justify-items: start; }
+  .mo-r p:not(.label) { color: #c4bfdc; }
+  .mo-r .go { color: #fff; }
+</style>

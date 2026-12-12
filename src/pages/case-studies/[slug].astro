@@ -1,0 +1,180 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Arrow from '../../components/Arrow.astro';
+import Close from '../../components/Close.astro';
+import Stats from '../../components/Stats.astro';
+import { CASES, servicesForCase, type CaseStudy } from '../../content/site';
+import { WORK, LOGOS } from '../../content/images';
+export function getStaticPaths() { return CASES.map(c => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props as { c: CaseStudy };
+const i = CASES.indexOf(c); const next = CASES[(i + 1) % CASES.length];
+const svcs = servicesForCase(c.slug);
+const crumbs = [{ name: 'Case studies', href: '/case-studies/' }, { name: c.client, href: `/case-studies/${c.slug}/` }];
+const [hero, ...gallery] = c.images;
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: c.headline, about: c.client, publisher: { '@id': 'https://embark-growth.com/#organization' } }];
+---
+<Base title={c.metaTitle} description={c.metaDescription} crumbs={crumbs} schema={schema}>
+  <section class="ch" data-hero aria-labelledby="ch-h">
+    <div class="wrap ch-in">
+      <div data-hero-fade><Breadcrumbs items={crumbs} /></div>
+      <div class="ch-main">
+        <p class="label" data-hero-fade>{c.client} · {c.sector} · {c.market}</p>
+        <h1 id="ch-h" class="hero-t ch-t" data-hero-split>{c.headline}</h1>
+        <p class="lead ch-sum" data-hero-fade>{c.summary}</p>
+        <p class="ch-svc" data-hero-fade><span class="label label--muted">Service lines</span>{svcs.map((s, k) => <>{k > 0 && <i> · </i>}<a href={`/what-we-do/#${s.slug}`}>{s.name}</a></>)}</p>
+      </div>
+    </div>
+  </section>
+  <div class="ch-media" data-clip><Image src={WORK[hero.file]} alt={hero.alt} widths={[800, 1280, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" data-parallax="8" /></div>
+
+  <section class="glance white" aria-label="At a glance">
+    <div class="wrap">
+      <dl class="gl">
+        <div><dt>Client</dt><dd>{c.client}</dd></div>
+        <div><dt>Sector</dt><dd>{c.sector}</dd></div>
+        <div><dt>Market</dt><dd>{c.market}</dd></div>
+        <div><dt>Service lines</dt><dd>{svcs.map((s, k) => <>{k > 0 && <br />}<a href={`/what-we-do/#${s.slug}`}>{s.name}</a></>)}</dd></div>
+        {c.results[0] && <div class="gl-r"><dt>{c.results[0].label}</dt><dd>{c.results[0].value}</dd></div>}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section white sit" aria-labelledby="sit-h">
+    <div class="wrap two">
+      <div class="sticky"><h2 id="sit-h" class="h2" data-split>The situation</h2></div>
+      <div class="sit-b">
+        <p class="lead" data-reveal>{c.challenge}</p>
+        {c.context && <p class="sit-p" data-reveal>{c.context}</p>}
+        {c.question && <blockquote class="q" data-reveal><span class="label">The question</span><p>{c.question}</p></blockquote>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="did-h">
+    <div class="wrap two">
+      <div class="sticky"><h2 id="did-h" class="h2" data-split>What we did</h2></div>
+      <div class="did">
+        <p class="lead" data-reveal>{c.approach}</p>
+        {c.steps && <ol role="list" class="did-steps">{c.steps.map((st, k) => <li data-reveal><span class="ds-n">0{k + 1}</span><div><span class="label">{st.label}</span><p>{st.text}</p></div></li>)}</ol>}
+        <p class="label label--muted did-l">What we delivered</p>
+        <ul role="list" class="ticks" data-stagger>{c.delivered.map(d => <li>{d}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white" aria-labelledby="r-h">
+    <div class="wrap">
+      <div class="sh-row">
+        <div><h2 id="r-h" class="h2" data-split>What changed</h2></div>
+        {c.logo && LOGOS[c.logo] && <div class="ch-logo" data-reveal><Image src={LOGOS[c.logo]} alt={c.client} height={64} densities={[1, 2]} /></div>}
+      </div>
+      <Stats items={c.results} note={[c.resultNote, c.period].filter(Boolean).join(' ')} cols={Math.min(c.results.length, 4)} />
+      {c.ratings && (
+        <div class="rt">
+          {c.ratings.map(r => (
+            <table class="rt-t">
+              <caption class="h3">{r.store}</caption>
+              <thead><tr><th scope="col">Market</th><th scope="col">Rating</th></tr></thead>
+              <tbody>{r.rows.map(([m, v]) => <tr><th scope="row">{m}</th><td><span class="rt-bar" style={`--v:${v / 5}`}></span>{v.toFixed(2)}</td></tr>)}</tbody>
+            </table>
+          ))}
+        </div>
+      )}
+      {c.scale && <div class="scale"><p class="label label--muted">The scale of the work</p><Stats items={c.scale} cols={5} /></div>}
+    </div>
+  </section>
+
+  {gallery.length > 0 && (
+    <section class="white gal" aria-label="Gallery">
+      <div class="wrap gallery">
+        {gallery.map(g => <div class="frame" data-wipe><Image src={WORK[g.file]} alt={g.alt} widths={[600, 1000, 1400]} sizes="(min-width: 768px) 50vw, 100vw" data-parallax="6" /></div>)}
+      </div>
+    </section>
+  )}
+
+  {c.takeaway && (
+    <section class="section light tk" aria-labelledby="tk-h">
+      <div class="wrap two">
+        <h2 id="tk-h" class="h2" data-split>What this shows</h2>
+        <div class="tk-b" data-reveal>
+          <p class="tk-p">{c.takeaway}</p>
+          <p class="tk-s">Facing a similar question? {svcs.map((s, k) => <>{k > 0 && ' or '}<a href={`/what-we-do/#${s.slug}`}>{s.name}</a></>)} is where we would start.</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section white nx" aria-label="Next case study">
+    <div class="wrap">
+      <a href={`/case-studies/${next.slug}/`} class="nx-a" data-cursor-label="Next">
+        <div class="nx-copy">
+          <span class="label">Next · {next.client}</span>
+          <span class="h2 nx-name">{next.headline}</span>
+          <span class="go">Read it <Arrow /></span>
+        </div>
+        <div class="frame nx-img"><Image src={WORK[next.images[0].file]} alt="" widths={[600, 1000]} sizes="(min-width: 900px) 35vw, 100vw" /></div>
+      </a>
+    </div>
+  </section>
+  <Close />
+</Base>
+<style>
+  .ch-in { display: grid; gap: var(--s8); padding-top: calc(var(--header-h) + 24px); padding-bottom: clamp(40px, 5vw, 72px); }
+  .ch-main { display: grid; gap: var(--s5); }
+  .ch-t { max-width: 16ch; font-size: clamp(2.5rem, 1.4rem + 4vw, 5rem); }
+  .ch-sum { max-width: 52ch; color: var(--ink-2); }
+  .ch-svc { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+  .ch-svc .label { margin-right: 8px; }
+  .ch-svc a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--lavender); }
+  .ch-svc i { font-style: normal; color: var(--ink-3); }
+  .ch-media { position: relative; z-index: 1; height: clamp(340px, 70vh, 780px); overflow: hidden; }
+  .ch-media :global(img) { width: 100%; height: 115%; object-fit: cover; }
+  .ch-logo :global(img) { height: 48px; width: auto; filter: grayscale(1) brightness(0); opacity: .7; }
+  .did { display: grid; gap: var(--s4); }
+  .scale { margin-top: var(--s8); display: grid; gap: var(--s4); }
+  .gal { padding-bottom: var(--section); }
+  .gallery { display: grid; gap: var(--s4); }
+  @media (min-width: 768px) { .gallery { grid-template-columns: 1fr 1fr; } }
+  .gallery .frame { aspect-ratio: 4 / 3; }
+  .en-p { margin-top: var(--s4); }
+  .rt { display: grid; gap: var(--s7); margin-top: var(--s8); }
+  @media (min-width: 900px) { .rt { grid-template-columns: 1fr 1fr; } }
+  .rt-t { width: 100%; border-collapse: collapse; }
+  .rt-t caption { text-align: left; margin-bottom: var(--s4); }
+  .rt-t th, .rt-t td { text-align: left; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .rt-t thead th { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .rt-t td { font-weight: 500; font-size: 1.125rem; display: flex; align-items: center; gap: var(--s4); }
+  .rt-bar { flex: 1; height: 4px; background: var(--line); position: relative; }
+  .rt-bar::after { content: ''; position: absolute; inset: 0; background: var(--purple); transform: scaleX(var(--v)); transform-origin: left; }
+  .nx { border-top: 1px solid var(--line); }
+  .nx-a { display: grid; gap: var(--s6); align-items: center; text-decoration: none; }
+  @media (min-width: 900px) { .nx-a { grid-template-columns: 1.4fr 1fr; gap: var(--s8); } }
+  .nx-copy { display: grid; gap: var(--s4); justify-items: start; }
+  .nx-name { max-width: 22ch; transition: color .4s; }
+  .nx-a:hover .nx-name { color: var(--purple); }
+  .nx-img { aspect-ratio: 4 / 3; }
+  .glance { border-bottom: 1px solid var(--line); }
+  .gl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+  @media (min-width: 1024px) { .gl { grid-template-columns: 1fr 1fr 1fr 1.6fr 1fr; } }
+  .gl div { display: grid; gap: var(--s2); align-content: start; padding: var(--s5) var(--s4) var(--s5) 0; border-top: 1px solid var(--line); }
+  @media (min-width: 1024px) { .gl div { border-top: 0; padding-block: clamp(28px, 3vw, 44px); } .gl div + div { border-left: 1px solid var(--line); padding-left: var(--s5); } }
+  .gl dt { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .gl dd { margin: 0; font-weight: 500; line-height: 1.4; }
+  .gl dd a { color: var(--ink); text-decoration-color: var(--purple); text-underline-offset: 3px; }
+  .gl-r dd { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 450; letter-spacing: -0.04em; color: var(--purple); line-height: 1; }
+  .sit-b { display: grid; gap: var(--s6); }
+  .sit-p { color: var(--ink-2); font-size: 1.0625rem; }
+  .q { margin: 0; padding: var(--s6) 0 0; border-top: 4px solid var(--purple); display: grid; gap: var(--s3); }
+  .q p { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); font-weight: 450; letter-spacing: -0.025em; line-height: 1.15; }
+  .did-steps { display: grid; border-top: 2px solid var(--black); margin: var(--s4) 0 var(--s6); }
+  .did-steps li { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--s4); padding-block: var(--s5); border-bottom: 1px solid var(--line-2); }
+  .did-steps li p { margin-top: var(--s2); font-size: 1.0625rem; }
+  .ds-n { font-size: 2rem; font-weight: 400; letter-spacing: -0.04em; color: var(--purple); line-height: 1; }
+  .did-l { margin-bottom: var(--s2); }
+  .tk-b { display: grid; gap: var(--s5); }
+  .tk-p { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); font-weight: 450; letter-spacing: -0.02em; line-height: 1.25; }
+  .tk-s { color: var(--ink-2); }
+  .tk-s a { color: var(--purple); }
+</style>

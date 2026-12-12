@@ -1,0 +1,52 @@
+{
+  "keypoints": [
+    "A licence lets you trade. It does not tell you who will buy.",
+    "Six commercial questions should be answered before stock, distributors or budgets are committed.",
+    "Desk research is the start. Evidence from the market itself turns a plan into a decision."
+  ],
+  "body": [
+    {"t":"p","text":"Every week, international brands arrive in the UAE. Company setup firms handle the licence, the bank account and the visas. Regulatory consultants register the products. Agencies are ready to run campaigns. And yet the most expensive question is often the one nobody owns."},
+    {"t":"quote","text":"Will this sell here, to whom, at what price, and through which channel?"},
+    {"t":"p","text":"That decision is where most of the money gets wasted. A brand signs a distributor before it knows whether shoppers want the product. It opens on a marketplace because a competitor did. It translates its home-market campaign and wonders why it does not land. None of these are foolish decisions on their own. They become expensive because they are made in the wrong order, before anyone has checked whether the basic commercial case holds in this market."},
+    {"t":"h2","text":"Why the commercial question falls between the cracks"},
+    {"t":"p","text":"Setting up in the Gulf involves a long list of practical tasks, and most of them have deadlines. Licences, product registration, labelling, warehousing and banking all have to be done, and they all feel urgent. Because they are concrete, they get managed. The commercial question feels softer, so it tends to be answered by assumption: the product sells well at home, the region is wealthy, the category is growing, so it will work here too."},
+    {"t":"p","text":"In our experience, that chain of reasoning is where trouble starts. A product can be excellent and still struggle because the price sits in the wrong place on the shelf, because the occasion it serves at home does not exist in the same way here, or because three regional competitors already own the space. None of that appears on a licence application."},
+    {"t":"h2","text":"Six questions before the first dirham"},
+    {"t":"ul","items":[
+      "Is there demand, and how big is it?",
+      "Who will buy, and what moment triggers the purchase?",
+      "How do we win against the brands already here?",
+      "What do we charge, and how do we say it in English and Arabic?",
+      "Which channel do we open first?",
+      "What will it cost, and what comes back?"
+    ]},
+    {"t":"p","text":"None of these are new questions. What is different now is how quickly they can be answered. Research that used to take months can be done in days. That frees the time for the part that still needs people: judgement, and evidence gathered in the market itself."},
+    {"t":"p","text":"It helps to be honest about which of the six you can already answer. Most brands have a reasonable view on the product and the competition. Far fewer can say with any confidence who will buy in Dubai or Riyadh, what triggers the purchase, or what it will cost to win a customer. Those gaps are usually where the risk sits."},
+    {"t":"chart","kind":"flow","title":"From assumption to decision","note":"A sequence we recommend. The time each step takes varies by category.","steps":[
+      {"label":"Desk research","text":"Map the category, competitors, channels and price points from public sources."},
+      {"label":"Field evidence","text":"Visit shelves, check marketplace pages and speak to retail buyers and distributors."},
+      {"label":"Live test","text":"Put the product or proposition in front of real shoppers and measure what they do."},
+      {"label":"Decision","text":"Go, adapt or stop, with numbers from this market behind the choice."}
+    ]},
+    {"t":"h2","text":"Desk research is the start, not the end"},
+    {"t":"p","text":"Anyone can now produce a market overview in an afternoon. What cannot be produced from a desk is what a retail buyer says in a meeting, what a store shelf looks like on a Thursday evening, or what a shopper in Riyadh actually clicks on. That first-hand evidence is what turns a plan into a decision."},
+    {"t":"p","text":"Desk research is good at describing a market. It tells you which brands are present, roughly what they charge and which channels they use. It is much weaker at telling you why shoppers choose one product over another, or whether a newcomer would get a hearing at all. For that, you need to go and look, and then to test."},
+    {"t":"p","text":"Field evidence does not have to be elaborate. Walking the aisles of a few hypermarkets and pharmacies, noting facings, prices and promotions, tells you a great deal. So does reading the reviews on Amazon.ae and Noon for the products you will sit next to, in both English and Arabic. A few conversations with buyers will show you what they worry about."},
+    {"t":"h2","text":"What evidence looks like in practice"},
+    {"t":"p","text":"Evidence is anything that comes from this market rather than from your home market or a general report. It is most useful when it can change a decision. Typical examples include:"},
+    {"t":"ul","items":[
+      "The real shelf and marketplace prices of the five or six products a shopper would compare you with.",
+      "What a buyer or distributor says they would need to see before taking on the line.",
+      "The cost of a click, a sign-up and a sale from a small, live advertising test.",
+      "Which message and which price point converted better, in English and in Arabic.",
+      "Which audience responded, and which one you assumed would respond but did not."
+    ]},
+    {"t":"p","text":"A common mistake is to gather evidence that confirms the plan rather than tests it. If the brief for a test is to prove the product will sell, it is not really a test. A useful exercise is to write down, before you start, what result would make you change course. If nothing would, the plan has already been decided and the research is decoration."},
+    {"t":"h2","text":"The cost of getting the order wrong"},
+    {"t":"p","text":"Most commitments in a market entry are hard to reverse. Exclusive distributor agreements can run for years. Packaging printed for one price point is difficult to change. Stock shipped into a bonded warehouse costs money every month it sits there. Contracts, registrations and regulations all apply and must be checked with qualified advisers, but none of them will tell you whether the commercial case works."},
+    {"t":"p","text":"Answering the commercial questions first changes how those commitments are made. A brand with evidence can negotiate distributor terms from a position of strength, choose a first channel deliberately, and set a launch budget against a realistic cost of acquiring a customer. A brand without it is negotiating on hope, and the other side of the table can usually tell."},
+    {"t":"h2","text":"Where to start"},
+    {"t":"p","text":"Take the six questions and score your confidence in each one honestly, from guesswork to evidence. For the weakest two or three, decide what you would need to see to feel confident, and the quickest, cheapest way to see it. Often that means a week of field work and a few weeks of live testing, not a large research project."},
+    {"t":"p","text":"Then sequence your commitments so that the irreversible ones come after the evidence, not before. Sign the distributor after the test. Print the packaging after the price is proven. Scale the budget after the first numbers come back. If you would like a second opinion on that sequence, we are always happy to talk it through."}
+  ]
+}

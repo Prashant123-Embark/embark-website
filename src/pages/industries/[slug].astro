@@ -1,0 +1,190 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import Close from '../../components/Close.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import { INDUSTRIES, CLIENT_NAMES, caseBySlug, serviceBySlug, type Industry } from '../../content/site';
+import { LOGOS, WORK, fluidMid, insightArt } from '../../content/images';
+import { PERSPECTIVES, REPORT, PULSE } from '../../content/insights';
+export function getStaticPaths() { return INDUSTRIES.map(i => ({ params: { slug: i.slug }, props: { ind: i } })); }
+const { ind } = Astro.props as { ind: Industry };
+const cases = ind.cases.map(caseBySlug);
+const svcs = ind.services.map(serviceBySlug);
+const crumbs = [{ name: 'Industries', href: '/industries/' }, { name: ind.name, href: `/industries/${ind.slug}/` }];
+const gesture = ind.fluid.l.includes('purple') ? 'arc-midnight-right' : ind.fluid.l.replace(/^l-/, '');
+const logos = (ind.logos || []).filter(l => LOGOS[l]);
+const others = INDUSTRIES.filter(i => i.slug !== ind.slug);
+const reads = (ind.insights || []).map(k => PERSPECTIVES.find(p => p.slug === k)).filter(Boolean) as typeof PERSPECTIVES;
+---
+<Base title={ind.metaTitle} description={ind.metaDescription} crumbs={crumbs}>
+  <PageHero label={`Industries · ${ind.name}`} title={ind.headline} lead={ind.intro} crumbs={crumbs} gesture={gesture} size="compact" />
+
+  {ind.image && WORK[ind.image] && (
+    <div class="white"><div class="wrap"><div class="frame ind-img" data-clip><Image src={WORK[ind.image]} alt="" widths={[800, 1400, 2000]} sizes="100vw" data-parallax="6" /></div></div></div>
+  )}
+
+  {ind.buyers && (
+    <section class="section white" aria-labelledby="b-h">
+      <div class="wrap two">
+        <h2 id="b-h" class="display" data-split>Who buys, and how</h2>
+        <p class="lead" data-reveal>{ind.buyers}</p>
+      </div>
+    </section>
+  )}
+
+  <section class="section white" aria-labelledby="m-h">
+    <div class="wrap two">
+      <div class="sticky"><h2 id="m-h" class="h2" data-split>What makes this sector hard</h2></div>
+      <ol role="list" class="rows">{ind.matters.map((m, n) => <li data-reveal><span class="r-n">0{n + 1}</span><span class="r-t">{m.title}</span><span class="r-d">{m.text}</span></li>)}</ol>
+    </div>
+  </section>
+
+  {ind.mistakes && (
+    <section class="section dark mk" aria-labelledby="mk-h">
+      <div class="wrap">
+        <h2 id="mk-h" class="h2" data-split>Where businesses in this sector lose money</h2>
+        <ol role="list" class="mk-l" data-stagger>{ind.mistakes.map((m, n) => <li><span class="mk-n">0{n + 1}</span><p>{m}</p></li>)}</ol>
+      </div>
+    </section>
+  )}
+
+  <section class="section light" aria-labelledby="s-h">
+    <div class="wrap">
+      <div class="hp-top">
+        <p class="label">Our services in {ind.name.toLowerCase()}</p>
+        <h2 id="s-h" class="display hp-h" data-split>What each service means for you</h2>
+      </div>
+      <ol role="list" class="sx">
+        {(ind.svc || []).map(h => { const sv = serviceBySlug(h.service); return (
+          <li class="sx-i" data-reveal>
+            <div class="sx-l">
+              <span class="sx-n">{sv.n}</span>
+              <p class="mono sx-s"><a href={`/what-we-do/#${sv.slug}`}>{sv.name}</a></p>
+              <h3 class="h3 sx-t">{h.title}</h3>
+            </div>
+            <div class="sx-r">
+              <p>{h.text}</p>
+              <ul role="list" class="sx-e">{h.examples.map(e => <li>{e}</li>)}</ul>
+            </div>
+          </li>
+        ); })}
+      </ol>
+      {ind.questions && (
+        <div class="qs">
+          <h3 class="h3">Questions we help you answer</h3>
+          <ul role="list" class="qs-l">{ind.questions.map(q => <li data-reveal>{q}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="section white" aria-labelledby="c-h">
+      <div class="wrap">
+        <div class="sh"><h2 id="c-h" class="h2" data-split>Our work in this sector</h2></div>
+        <ul role="list" class="grid3" data-stagger>{cases.map(c => <li><CaseCard c={c} /></li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  {others.length > 0 && (
+    <section class="section light" aria-labelledby="oi-h">
+      <div class="wrap">
+        <div class="rule-h"><h2 id="oi-h" class="h2">Other industries we work in</h2><a class="go" href="/industries/">All industries <Arrow /></a></div>
+        <ul role="list" class="oi">
+          {others.map(o => (
+            <li><a href={`/industries/${o.slug}/`}><span class="h3">{o.name}</span><span class="faint">{o.headline}</span><Arrow /></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section white" aria-labelledby="rd-h">
+    <div class="wrap">
+      <div class="rule-h"><h2 id="rd-h" class="mono">Read next</h2><a class="go" href="/insights/">All insights <Arrow /></a></div>
+      <div class="rd">
+        {reads.map(p => (
+          <a class="rd-a" href={`/insights/${p.slug}/`}>
+            <div class="rd-art"><Image src={insightArt(p)} alt="" widths={[500, 900]} sizes="(min-width: 900px) 25vw, 100vw" /></div>
+            <p class="label">{p.tag} · {p.read}</p>
+            <h3 class="h3">{p.title}</h3>
+            <p class="faint">{p.dek}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Close />
+</Base>
+<style>
+  .ind-img { aspect-ratio: 21 / 9; margin-top: calc(var(--section) * .5); }
+  @media (max-width: 767px) { .ind-img { aspect-ratio: 4 / 3; } }
+  .sl { padding: 0; border-top: 1px solid var(--line-2); }
+  .sl a { display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: var(--s4); padding-block: var(--s5); border-bottom: 1px solid var(--line); text-decoration: none; }
+  .sl b { display: block; font-size: var(--fs-h3); font-weight: 500; }
+  .sl em { font-style: normal; color: var(--ink-3); font-size: .9375rem; }
+  .sl a:hover b { color: var(--purple); }
+  .sl :global(svg) { width: 18px; }
+  .lg { display: grid; gap: var(--s5); }
+  .lg-l { display: flex; flex-wrap: wrap; gap: var(--s7); align-items: center; padding: 0; }
+  .lg-l :global(img) { height: 40px; width: auto; max-width: 160px; object-fit: contain; filter: grayscale(1) brightness(0); opacity: .6; }
+  .nw { max-width: 56ch; }
+  .nw a { color: var(--purple); }
+  .oi { display: grid; gap: 0 var(--s7); padding: 0; margin-top: var(--s4); }
+  @media (min-width: 900px) { .oi { grid-template-columns: repeat(2, 1fr); } }
+  .oi a { position: relative; display: grid; gap: var(--s2); padding: var(--s5) var(--s7) var(--s5) 0; border-bottom: 1px solid var(--line-2); text-decoration: none; }
+  .oi a :global(svg) { position: absolute; right: 0; top: 50%; width: 18px; margin-top: -9px; transition: transform .4s var(--ease-out); }
+  .oi a:hover .h3 { color: var(--purple); }
+  .oi a:hover :global(svg) { transform: translateX(4px); }
+  .rel { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s6); align-items: baseline; }
+  .rel ul { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); padding: 0; }
+  .rel a { font-weight: 500; text-decoration-color: rgba(87,65,214,.4); text-underline-offset: 4px; }
+  .rel a:hover { color: var(--purple); }
+  .mk-l { display: grid; gap: var(--s6); margin-top: var(--s7); }
+  @media (min-width: 720px) { .mk-l { grid-template-columns: repeat(2, 1fr); } } @media (min-width: 1100px) { .mk-l { grid-template-columns: repeat(4, 1fr); } }
+  .mk-l li { display: grid; gap: var(--s3); align-content: start; border-top: 1px solid var(--line-2); padding-top: var(--s4); }
+  .mk-n { font-size: 2.5rem; font-weight: 380; letter-spacing: -0.05em; color: var(--amber); line-height: 1; }
+  .mk-l p { font-size: 1.125rem; }
+  .hp-top { display: grid; gap: var(--s3); }
+  .sx { border-top: 2px solid var(--black); }
+  .sx-i { display: grid; gap: var(--s4) var(--s8); padding-block: clamp(28px, 3vw, 44px); border-bottom: 1px solid var(--line-2); }
+  @media (min-width: 1024px) { .sx-i { grid-template-columns: 5fr 7fr; } }
+  .sx-l { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--s4); align-content: start; }
+  .sx-n { grid-row: 1 / span 2; font-size: clamp(2.5rem, 1.8rem + 2vw, 3.5rem); font-weight: 380; letter-spacing: -0.05em; line-height: .9; color: var(--purple); }
+  .sx-s { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .sx-s a { text-decoration: none; } .sx-s a:hover { color: var(--purple); }
+  .sx-t { font-size: clamp(1.25rem, 1.05rem + .7vw, 1.625rem); line-height: 1.2; }
+  .sx-r { display: grid; gap: var(--s4); font-size: 1.0625rem; color: var(--ink-2); }
+  .sx-e { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sx-e li { background: #fff; color: var(--ink); border: 1px solid var(--line-2); padding: 6px 12px; border-radius: 99px; font-size: .875rem; font-weight: 500; }
+  .hp-h { margin-bottom: clamp(32px, 4vw, 56px); max-width: 18ch; }
+  .hp { display: grid; gap: var(--s5); }
+  @media (min-width: 900px) { .hp { grid-template-columns: repeat(3, 1fr); } }
+  .hp-i { display: grid; gap: var(--s3); align-content: start; background: #fff; padding: clamp(24px, 3vw, 36px); border-top: 4px solid var(--purple); }
+  .hp-n { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--purple); }
+  .hp-t { font-size: 1.0625rem; }
+  .qs { margin-top: clamp(40px, 5vw, 72px); display: grid; gap: var(--s5); }
+  @media (min-width: 1024px) { .qs { grid-template-columns: 1fr 2fr; gap: var(--s8); } }
+  .qs-l { display: grid; border-top: 1px solid var(--line-2); }
+  @media (min-width: 768px) { .qs-l { grid-template-columns: 1fr 1fr; column-gap: var(--s6); } }
+  .qs-l li { padding-block: var(--s4); border-bottom: 1px solid var(--line); font-size: 1.0625rem; font-weight: 500; }
+  .qs-l li::before { content: '“'; color: var(--purple); margin-right: 2px; }
+  .qs-l li::after { content: '”'; color: var(--purple); }
+  .rule-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s3); border-top: 3px solid var(--black); padding-top: var(--s3); margin-bottom: var(--s7); }
+  .rule-h h2 { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+  .rd { display: grid; gap: var(--s6); }
+  @media (min-width: 1024px) { .rd { grid-template-columns: repeat(4, 1fr); } }
+  .rd-a { display: grid; gap: var(--s3); align-content: start; text-decoration: none; }
+  .rd-art { aspect-ratio: 3 / 2; overflow: hidden; background: var(--midnight); margin-bottom: var(--s2); }
+  .rd-art :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .rd-a:hover :global(img) { transform: scale(1.05); }
+  .rd-a:hover .h3 { color: var(--purple); }
+  .rd-res { display: grid; gap: var(--s4); align-content: start; }
+  .rd-res a { display: grid; gap: var(--s2); text-decoration: none; background: var(--midnight); color: #f4f2fb; padding: var(--s5); }
+  .rd-res a p:not(.label) { color: #c4bfdc; font-size: .9375rem; }
+  .rd-res .label { color: var(--amber); }
+</style>

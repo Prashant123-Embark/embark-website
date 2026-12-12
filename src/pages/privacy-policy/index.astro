@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { SITE } from '../../content/site';
+const crumbs = [{ name: 'Privacy Policy', href: '/privacy-policy/' }];
+---
+<Base title="Privacy Policy | Embark" description="How Embark handles the personal information you share with us." crumbs={crumbs} noindex>
+  <PageHero label="Legal" title="Privacy policy" crumbs={crumbs} size="compact" />
+  <section class="section white pp" aria-label="Privacy policy">
+    <div class="wrap stack measure">
+      <p class="note mono small">The full privacy policy is being prepared and will be published here before launch. Until then, this page is not indexed by search engines.</p>
+      <h2 class="h3">Your enquiry</h2>
+      <p>When you contact us through this website, we receive the details you enter in the enquiry form: your name, company, work email, phone number, the area you need help with and your message. We use them to reply to your enquiry.</p>
+      <h2 class="h3">Analytics</h2>
+      <p>Analytics cookies are only used if you accept them in the cookie banner.</p>
+      <h2 class="h3">Who we are</h2>
+      <p>This website is operated by {SITE.legalName}, trading as Embark, Dubai, United Arab Emirates.</p>
+      <h2 class="h3">Questions</h2>
+      <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+<style> .note { border: 1px solid var(--line-2); padding: var(--s4); } .pp a { color: var(--lavender); }</style>
