@@ -8,9 +8,9 @@ import JS from '../../../content/eplus/script.js?raw';
 // Ported from the live Embark+ for Charities page (plus.embark-growth.com/charities). Pricing and the cost calculator are left out.
 const crumbs = [{ name: 'Embark+ for Charities', href: '/charity/embark-plus/' }];
 const faqs = [...BODY.matchAll(/<details><summary>(.*?)<span[^>]*><\/span><\/summary><div class="a"><p>(.*?)<\/p>/g)].map(m => ({ q: m[1], a: m[2].replace(/<[^>]+>/g, '') }));
-const schema = [faqSchema(faqs), { '@context': 'https://schema.org', '@type': 'Service', name: 'Embark+ for Charities', description: EPLUS.what, serviceType: 'Branded fundraising content creation', url: EPLUS.charitiesUrl, provider: { '@id': 'https://embark-growth.com/#organization' }, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' } }];
+const schema = [faqSchema(faqs), { '@context': 'https://schema.org', '@type': 'Service', name: 'Embark+ for Charities', description: EPLUS.what, serviceType: 'Branded donor growth content creation', url: EPLUS.charitiesUrl, provider: { '@id': 'https://embark-growth.com/#organization' }, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' } }];
 ---
-<CharityLayout title="Embark+ for Charities | Branded content studio for charities | Embark" description="Embark+ is a branded content studio for charities. Create fundraising content once, then adapt it for programmes, donation values, audiences, languages and markets." crumbs={crumbs} schema={schema} ctaLocation="charity_eplus">
+<CharityLayout title="Embark+ for Charities | Branded content studio for charities | Embark" description="Embark+ is a branded content studio for charities. Create donor growth content once, then adapt it for programmes, donation values, audiences, languages and markets." crumbs={crumbs} schema={schema} ctaLocation="charity_eplus">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:ital,wght@0,600;0,800;0,900;1,800&family=Cairo:wght@600;800;900&display=swap" />
   <Fragment set:html={`<style>${CSS}</style>`} />
   <div class="ep" id="top">

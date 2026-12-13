@@ -23,7 +23,7 @@ const org = {
   name: SITE.name, legalName: SITE.legalName, url: SITE.url, logo: `${SITE.url}/embark-logo-purple.png`,
   email: SITE.email, telephone: SITE.phone, slogan: SITE.strapline, description: `${SITE.name}, ${SITE.descriptor}. ${SITE.proposition}`, areaServed: ['AE', 'SA'],
   address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
-  knowsAbout: ['Market entry in the UAE and Saudi Arabia', 'Growth strategy', 'Demand generation', 'Performance marketing', 'Charity marketing', 'Fundraising strategy', 'Nonprofit digital marketing', 'Ramadan fundraising campaigns', 'Donor acquisition and retention', 'SEO and AI search visibility for charities'],
+  knowsAbout: ['Market entry in the UAE and Saudi Arabia', 'Growth strategy', 'Demand generation', 'Performance marketing', 'Charity marketing', 'Donor growth strategy', 'Nonprofit digital marketing', 'Ramadan donor growth campaigns', 'Donor acquisition and retention', 'SEO and AI search visibility for charities'],
   sameAs: SOCIAL.map(x => x.href).filter(Boolean),
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { '@id': `${SITE.url}/#organization` } };

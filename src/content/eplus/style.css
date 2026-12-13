@@ -1,7 +1,7 @@
 
 /* VOICE   Embark+ product site, charity edition: calm, numbers first, the product doing the talking.
    IDEA    One appeal, many versions. The calendar fills, the workflow runs as you scroll, the appeal changes market in front of you.
-   PICTURE The 60-second video up top, then a fundraising month filling with versions, the live workflow, and one appeal re-set for six markets.
+   PICTURE The 60-second video up top, then a giving month filling with versions, the live workflow, and one appeal re-set for six markets.
    COLOUR  Live Embark+ tokens: stage black #09080E, logo purple #5741D6, paper #F6F5FA, neon #E1FF04 used sparingly.
    TYPE    Sora display, Instrument Sans text, IBM Plex Mono labels (plus.embark-growth.com). Montserrat and Cairo only inside the creative. */
 .ep{
@@ -118,7 +118,7 @@
   .ep .h-play{padding:7px 14px 7px 7px;gap:10px}.ep .pb{width:42px;height:42px;box-shadow:0 0 0 6px rgba(225,255,4,.16)}.ep .pb svg{width:15px;height:15px}.ep .h-play b{font-size:13.5px}.ep .h-play small{font-size:11.5px}.ep .h-play .d{display:none}
 }
 
-/* ---------- Problem: a fundraising month filling up ---------- */
+/* ---------- Problem: a giving month filling up ---------- */
 .ep .problem{background:var(--paper);color:var(--fg-l);padding-block:120px 110px}
 .ep .pr-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:end}
 .ep .pr-head .body{color:var(--mute-l)}

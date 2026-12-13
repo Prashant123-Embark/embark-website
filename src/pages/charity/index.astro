@@ -11,13 +11,13 @@ import { PLAYBOOK, CHAPTERS } from '../../content/playbook';
 import { MATW_IMG, EPLUS_IMG } from '../../content/charity-images';
 import { WORK, fluidMid } from '../../content/images';
 const schema = [{
-  '@context': 'https://schema.org', '@type': 'Service', '@id': 'https://embark-growth.com/charity/#service', name: 'Embark for Charities', url: 'https://embark-growth.com/charity/', serviceType: 'Charity marketing and fundraising growth', alternateName: ['Charity marketing agency', 'Nonprofit digital marketing', 'Fundraising agency'], audience: { '@type': 'Audience', audienceType: 'Charities, non-profit organisations and Islamic charities' }, areaServed: ['United Kingdom', 'United States', 'Canada', 'Australia', 'Europe', 'United Arab Emirates', 'Saudi Arabia'], slogan: 'We understand fundraising. We help charities grow.',
+  '@context': 'https://schema.org', '@type': 'Service', '@id': 'https://embark-growth.com/charity/#service', name: 'Embark for Charities', url: 'https://embark-growth.com/charity/', serviceType: 'Charity marketing and donor growth', alternateName: ['Charity marketing agency', 'Nonprofit digital marketing', 'Donor growth agency'], audience: { '@type': 'Audience', audienceType: 'Charities, non-profit organisations and Islamic charities' }, areaServed: ['United Kingdom', 'United States', 'Canada', 'Australia', 'Europe', 'United Arab Emirates', 'Saudi Arabia'], slogan: 'We understand donor growth. We help charities grow.',
   provider: { '@id': 'https://embark-growth.com/#organization' }, description: CH.sub,
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Charity capabilities', itemListElement: CAPABILITIES.map(c => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, description: c.short } })) },
 }];
 
 ---
-<CharityLayout title="Charity Marketing Agency for Fundraising Growth | Embark for Charities" description="Charity marketing and fundraising growth team: fundraising strategy, paid media, social, content, SEO, AI search and donor trust. Free audit and growth plan." schema={schema} ctaLocation="charity_home_close">
+<CharityLayout title="Charity Marketing Agency for Donor Growth | Embark for Charities" description="Charity marketing and donor growth team: donor growth strategy, paid media, social, content, SEO, AI search and donor trust. Free audit and growth plan." schema={schema} ctaLocation="charity_home_close">
   <PageHero label="Embark for Charities" title={CH.hero} lead={CH.sub} gesture="loop-midnight-right">
     <div class="btns" data-hero-fade>
       <a class="btn" href="/charity/assessment/" data-magnetic data-track="charity_assessment_cta" data-track-location="charity_hero">Get your free audit and growth plan <Arrow /></a>
@@ -90,7 +90,7 @@ const schema = [{
           <li data-reveal><a href={`/charity/what-we-do/${c.slug}/`}><span class="mono cap-n">{c.n}</span><span class="cap-t">{c.name}</span><span class="cap-d">{c.short}</span><Arrow /></a></li>
         ))}
       </ol>
-      <p class="cap-note">Choose the full team, or the capabilities you are missing. Whatever the scope, the work is judged on what it raises and what it costs.</p>
+      <p class="cap-note">Choose the full team, or the capabilities you are missing. Whatever the scope, the work is judged on the donors it brings in and what it costs.</p>
     </div>
   </section>
 
@@ -120,7 +120,7 @@ const schema = [{
         <div class="btns" data-reveal><a class="btn" href="/charity/embark-plus/">Explore Embark+ <Arrow /></a></div>
       </div>
       <figure class="ep-vid" data-reveal>
-        <video src="/video/embark-plus-charities.mp4" poster="/video/hero-loop-poster.webp" muted loop playsinline autoplay controls preload="metadata" aria-label="Embark+ for Charities: fundraising creatives being produced in many versions"></video>
+        <video src="/video/embark-plus-charities.mp4" poster="/video/hero-loop-poster.webp" muted loop playsinline autoplay controls preload="metadata" aria-label="Embark+ for Charities: donor growth creatives being produced in many versions"></video>
         <figcaption class="mono">Embark+ for Charities</figcaption>
       </figure>
     </div>

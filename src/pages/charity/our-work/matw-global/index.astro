@@ -9,17 +9,17 @@ const crumbs = [{ name: 'MATW Project', href: '/charity/our-work/matw-global/' }
 const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `MATW Project: ${MATW.title}`, description: MATW.lead, author: { '@type': 'Organization', name: 'Embark' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, about: { '@type': 'NGO', name: 'MATW Project' } }];
 const work = [
   { t: 'Ramadan campaigns', d: 'We plan MATW\'s Ramadan rollout each year, from the campaign idea and phasing to the products that lead each week. Campaign lines have included Feel Allah\'s Blessings (2024), Give Like It\'s Your Last Ramadan (2025) and Together, We Will Provide (2026).' },
-  { t: 'Organic social in 15+ countries', d: 'Weekly content plans by market and platform, community management, and posts linked to live appeals and fundraisers.' },
+  { t: 'Organic social in 15+ countries', d: 'Weekly content plans by market and platform, community management, and posts linked to live appeals and supporter campaigns.' },
   { t: 'Campaign and product creative', d: 'Creative briefs for every giving product, from Zakat and Jummah giving to orphans, water and winter, each recognisably MATW.' },
-  { t: 'Paid fundraising', d: 'Spend planned around the giving calendar and reviewed every week, with regular meetings with Meta and TikTok.', stat: { v: '2x → 6x', l: 'Return on ad spend' } },
-  { t: 'Ambassadors and creators', d: 'We recruit, onboard and brief ambassadors in Australia, the UK and the USA, plan their content and set up their fundraisers.' },
+  { t: 'Paid donor acquisition', d: 'Spend planned around the giving calendar and reviewed every week, with regular meetings with Meta and TikTok.', stat: { v: '2x → 6x', l: 'Return on ad spend' } },
+  { t: 'Ambassadors and creators', d: 'We recruit, onboard and brief ambassadors in Australia, the UK and the USA, plan their content and set up their supporter campaigns.' },
   { t: 'Field stories and donor trust', d: 'Footage from the field turned into posts for each market, and explainers on topics such as Fidya, Zakat al-Fitr and Sadaqah Jariyah.' },
   { t: 'Search, website and app', d: 'SEO planning in every Ramadan brief, with donor journeys across the website, the Zakat calculator and the MATW app.' },
   { t: 'Content at scale with Embark+', d: 'Appeal creative adapted across donation values, languages, markets and formats, so each market gets content made for it.' },
 ];
 const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Europe'];
 ---
-<CharityLayout title="MATW Project Case Study: Islamic Charity Marketing Across 15+ Markets | Embark" description="How Embark runs marketing inside MATW Project across 15+ markets: Ramadan campaigns, organic social, ambassadors and paid fundraising from 2x to 6x ROAS." crumbs={crumbs} schema={schema} ctaTitle="Could your charity be raising more?" ctaLocation="charity_matw">
+<CharityLayout title="MATW Project Case Study: Islamic Charity Marketing Across 15+ Markets | Embark" description="How Embark runs marketing inside MATW Project across 15+ markets: Ramadan campaigns, organic social, ambassadors and paid donor acquisition from 2x to 6x ROAS." crumbs={crumbs} schema={schema} ctaTitle="Could your charity be growing more donors?" ctaLocation="charity_matw">
   <PageHero label={`Case study · ${MATW.name}`} title={MATW.title} crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="drift-midnight">
     <div class="mh-logo" data-hero-fade><Image src={M['matw-logo-white']} alt="MATW Project logo" width={88} height={86} /></div>
     <nav class="mh-toc mono" aria-label="On this page" data-hero-fade>
@@ -82,7 +82,7 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
       <figure class="map" data-reveal><Image src={M['markets-map']} alt="World map highlighting MATW's established and expanding donor markets" widths={[900, 1600]} sizes="(min-width: 1200px) 1100px, 100vw" /><figcaption class="mk-leg"><span><i class="d1"></i>Established: Australia and the UK</span><span><i class="d2"></i>Expanding: USA, Canada and Europe</span></figcaption></figure>
       <div class="mk-g">
         <ul role="list" class="mk-l">{markets.map(m => <li>{m}</li>)}<li class="mk-more">and more</li></ul>
-        <p class="mk-p">Each market gets its own growth plan and its own versions of the content, in the right currency, language and timing. Fundraising runs through MATW's own site and app, LaunchGood and JustGiving, with campaigns on Meta, Google, TikTok and Snapchat.</p>
+        <p class="mk-p">Each market gets its own growth plan and its own versions of the content, in the right currency, language and timing. Donor growth runs through MATW's own site and app, LaunchGood and JustGiving, with campaigns on Meta, Google, TikTok and Snapchat.</p>
       </div>
     </div>
   </section>
@@ -100,7 +100,7 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
           <div><dd>2x <span class="oc-ar">→</span> 6x</dd><dt>Return on ad spend</dt></div>
         </dl>
       </div>
-      <p class="oc-n">Donor, website traffic and donation figures compare Ramadan 2025 with Ramadan 2024. Return on ad spend is the improvement in paid fundraising over the period Embark has managed it. These are programme results, reported by Embark, and reflect the work of MATW's own teams, its field operations and Embark together.</p>
+      <p class="oc-n">Donor, website traffic and donation figures compare Ramadan 2025 with Ramadan 2024. Return on ad spend is the improvement in paid donor acquisition over the period Embark has managed it. These are programme results, reported by Embark, and reflect the work of MATW's own teams, its field operations and Embark together.</p>
     </div>
   </section>
 </CharityLayout>

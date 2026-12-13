@@ -8,20 +8,20 @@ export type CharityArticle = {
   next: { label: string; href: string; text: string };
 };
 
-export const CH_TOPICS = ['Fundraising performance', 'Ramadan', 'Trust', 'Brand', 'Organic growth', 'Content', 'Search', 'Donor relationships', 'Planning'];
+export const CH_TOPICS = ['Donor growth performance', 'Ramadan', 'Trust', 'Brand', 'Organic growth', 'Content', 'Search', 'Donor relationships', 'Planning'];
 
 const CH_ARTICLES_BASE: CharityArticle[] = [
   {
     slug: 'roi-vs-roas',
     title: 'ROI vs ROAS: what should charities actually measure?',
     dek: 'A campaign can look excellent in an ad dashboard and still be a poor use of donor money.',
-    topic: 'Fundraising performance', date: '2026-12-13', read: '6 min read', fluid: 'l-loop-midnight-right',
+    topic: 'Donor growth performance', date: '2026-12-13', read: '6 min read', fluid: 'l-loop-midnight-right',
     metaTitle: 'ROI vs ROAS for charities: what to measure | Embark for Charities',
-    metaDescription: 'Why return on ad spend is not the same as return on investment for charities, and the measures fundraising teams should use instead.',
+    metaDescription: 'Why return on ad spend is not the same as return on investment for charities, and the measures donor growth teams should use instead.',
     keypoints: ['ROAS tells you what an ad platform credits to an ad. ROI tells you what the charity gained after all its costs.', 'A first gift is rarely the full value of a donor. Measure what donors give over time.', 'Agree a small set of measures with finance before the campaign, not after.'],
     body: [
-      { t: 'p', text: 'Most paid fundraising reports lead with ROAS, return on ad spend. Spend 10,000 and record 40,000 in donations, and the report says 4x. It is a useful number. It is also the number most likely to mislead a charity\'s leadership.' },
-      { t: 'p', text: 'ROAS is calculated by the ad platform, using its own view of which ads deserve credit. It counts the donation on the day, not what that donor goes on to give. And it leaves out every other cost of raising the money: creative, staff, agency fees, platform fees, payment processing and the cost of looking after the donor afterwards.' },
+      { t: 'p', text: 'Most paid donor acquisition reports lead with ROAS, return on ad spend. Spend 10,000 and record 40,000 in donations, and the report says 4x. It is a useful number. It is also the number most likely to mislead a charity\'s leadership.' },
+      { t: 'p', text: 'ROAS is calculated by the ad platform, using its own view of which ads deserve credit. It counts the donation on the day, not what that donor goes on to give. And it leaves out every other cost of bringing in the donations: creative, staff, agency fees, platform fees, payment processing and the cost of looking after the donor afterwards.' },
       { t: 'h2', text: 'What each number tells you' },
       { t: 'chart', kind: 'compare', title: 'ROAS and ROI side by side', note: 'A comparison of definitions.', cols: ['', 'ROAS', 'ROI'], rows: [['The question', 'What did the ads bring in, according to the platform?', 'What did the charity gain for everything it spent?'], ['Costs counted', 'Media spend only', 'Media, creative, people, fees and donor care'], ['Income counted', 'Donations the platform credits to an ad', 'All income the activity generated, over a set period'], ['Best used for', 'Comparing ads, audiences and creative within a channel', 'Deciding how much to invest, and where']] },
       { t: 'p', text: 'Neither number is wrong. ROAS is the right tool for day-to-day optimisation: which creative, which audience, which price point. ROI is the right tool for decisions that leadership and trustees care about: how much to spend next Ramadan, whether to enter a new market, whether a channel is worth keeping.' },
@@ -30,27 +30,27 @@ const CH_ARTICLES_BASE: CharityArticle[] = [
       { t: 'quote', text: 'The question is not whether the ads worked. It is whether the money was well spent.' },
       { t: 'h2', text: 'A better set of measures' },
       { t: 'p', text: 'You do not need a complex model to do better. Agree a short list with your finance team before the campaign starts, and report on it every week.' },
-      { t: 'chart', kind: 'flow', title: 'Five measures worth tracking', note: 'Our recommended starting set.', steps: [{ label: 'Income raised', text: 'By appeal, market and channel.' }, { label: 'New donors', text: 'And the cost to recruit each one.' }, { label: 'Cost to raise', text: 'All costs divided by income.' }, { label: 'Second gift rate', text: 'How many give again within a set period.' }, { label: 'Value over time', text: 'What a donor gives in their first 12 months.' }] },
+      { t: 'chart', kind: 'flow', title: 'Five measures worth tracking', note: 'Our recommended starting set.', steps: [{ label: 'Donation income', text: 'By appeal, market and channel.' }, { label: 'New donors', text: 'And the cost to recruit each one.' }, { label: 'Cost per donor', text: 'All costs divided by new donors.' }, { label: 'Second gift rate', text: 'How many give again within a set period.' }, { label: 'Value over time', text: 'What a donor gives in their first 12 months.' }] },
       { t: 'p', text: 'Twelve months is a practical window for most charities: long enough to include the next big giving season, short enough to act on. Where regular giving matters, track how many monthly or weekly donors are still active after three and six months.' },
       { t: 'h2', text: 'Questions to ask your agency or team' },
       { t: 'ul', items: ['Which costs are included in the return you are reporting?', 'How many of these donors were new to us?', 'What did donors recruited in last Ramadan give in the following year?', 'If we cut this campaign, how much income do we think we would actually lose?', 'What would you change if we doubled the budget?'] },
-      { t: 'p', text: 'Good partners welcome these questions. They make the work better, and they make it easier to defend fundraising spend to trustees and donors who want to know their money is used responsibly.' },
+      { t: 'p', text: 'Good partners welcome these questions. They make the work better, and they make it easier to defend donor growth spend to trustees and donors who want to know their money is used responsibly.' },
     ],
-    next: { label: 'Performance and Fundraising ROI', href: '/charity/what-we-do/performance-roi/', text: 'How we plan and measure paid fundraising.' },
+    next: { label: 'Performance and Donor Growth ROI', href: '/charity/what-we-do/performance-roi/', text: 'How we plan and measure paid donor acquisition.' },
   },
   {
     slug: 'ramadan-starts-before-ramadan',
     title: 'Ramadan marketing starts before Ramadan: what charities should plan',
     dek: 'The decisions that shape Ramadan income are made in the autumn, not in the first week of the month.',
     topic: 'Ramadan', date: '2026-12-10', read: '7 min read', fluid: 'l-arc-midnight',
-    metaTitle: 'Ramadan fundraising planning for charities | Embark for Charities',
+    metaTitle: 'Ramadan donor growth planning for charities | Embark for Charities',
     metaDescription: 'What charities should plan before Ramadan begins: products, calendar, content, search, ambassadors and paid media, with a working timeline.',
     keypoints: ['Ramadan moves about eleven days earlier each year, so last year\'s plan cannot simply repeat.', 'Products, prices, pages and content need to be ready before the first night.', 'Plan each phase of the month separately. The last ten nights are a campaign in their own right.'],
     body: [
       { t: 'p', text: 'For many Muslim charities, Ramadan brings in a large share of the year\'s income in about thirty days. That makes it tempting to treat it as one big campaign that starts when the month does. In practice, the charities that do well in Ramadan have usually made their most important decisions three to five months earlier.' },
       { t: 'p', text: 'The Hijri calendar adds a further complication. Ramadan arrives about eleven days earlier each year, so it moves through the seasons, school holidays and financial years. Last year\'s timings, media costs and even weather-related appeals may not apply.' },
       { t: 'h2', text: 'What needs to be decided early' },
-      { t: 'ul', items: ['Which products and appeals you will lead with: Zakat, Iftar, food packs, Fidya, orphan sponsorship, water, Sadaqah Jariyah.', 'The price points for each, and which markets they apply to.', 'What last Ramadan taught you: which appeals, markets and days raised the most, and which did not.', 'The campaign idea that ties the month together, and how each product fits inside it.', 'Budgets by market and phase, including how much to hold back for the last ten nights.'] },
+      { t: 'ul', items: ['Which products and appeals you will lead with: Zakat, Iftar, food packs, Fidya, orphan sponsorship, water, Sadaqah Jariyah.', 'The price points for each, and which markets they apply to.', 'What last Ramadan taught you: which appeals, markets and days brought in the most, and which did not.', 'The campaign idea that ties the month together, and how each product fits inside it.', 'Budgets by market and phase, including how much to hold back for the last ten nights.'] },
       { t: 'h2', text: 'A working timeline' },
       { t: 'chart', kind: 'flow', title: 'Planning backwards from the first night', note: 'An indicative timeline. Adjust it to your charity\'s size and approval process.', steps: [{ label: '5 months out', text: 'Review last Ramadan. Set targets and priorities.' }, { label: '4 months', text: 'Agree products, prices and the campaign idea.' }, { label: '3 months', text: 'Brief creative, ambassadors and the website team.' }, { label: '6 weeks', text: 'Pages, calculators and content ready for review.' }, { label: '2 weeks', text: 'Warm-up content live. Paid media tested.' }] },
       { t: 'h2', text: 'Plan the month in phases' },
@@ -59,12 +59,12 @@ const CH_ARTICLES_BASE: CharityArticle[] = [
       { t: 'h2', text: 'Search and the website' },
       { t: 'p', text: 'Pages that answer Ramadan questions need to be live and indexed weeks before they are needed, because search engines take time to find and rank them. That includes a Zakat calculator that works well on a phone, clear pages for Fidya and Kaffarah, and an explanation of how you deliver each product. The same content helps AI assistants give accurate answers when donors ask them.' },
       { t: 'h2', text: 'Ambassadors and partners' },
-      { t: 'p', text: 'Ambassadors and creators need briefs, content plans and their fundraising pages set up before the month begins. A creator asked to post in the first week of Ramadan will often already be committed elsewhere.' },
+      { t: 'p', text: 'Ambassadors and creators need briefs, content plans and their giving pages set up before the month begins. A creator asked to post in the first week of Ramadan will often already be committed elsewhere.' },
       { t: 'quote', text: 'Ramadan rewards the charity that is ready on the first night, and still has something new to say on the twenty-seventh.' },
       { t: 'h2', text: 'After Eid' },
       { t: 'p', text: 'Plan the follow-up as carefully as the appeal. Thank donors, show them what their gifts delivered and invite them into giving that continues through the year. The review you write in the weeks after Eid is the first document of next year\'s plan.' },
     ],
-    next: { label: 'Fundraising Strategy and Planning', href: '/charity/what-we-do/fundraising-strategy/', text: 'How we plan Ramadan and the rest of the year.' },
+    next: { label: 'Donor Growth Strategy and Planning', href: '/charity/what-we-do/donor-growth-strategy/', text: 'How we plan Ramadan and the rest of the year.' },
   },
   {
     slug: 'donor-trust-beyond-the-donation-page',

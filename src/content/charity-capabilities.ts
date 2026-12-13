@@ -10,7 +10,7 @@ export type CapDeep = {
 };
 
 export const CAP_DEEP: Record<string, CapDeep> = {
-  'fundraising-strategy': {
+  'donor-growth-strategy': {
     signs: [
       'Each appeal is planned on its own, a few weeks before it launches.',
       'Ramadan planning starts in the new year, not months before.',
@@ -19,13 +19,13 @@ export const CAP_DEEP: Record<string, CapDeep> = {
     ],
     areas: [
       { t: 'Growth strategy', d: 'We start with where your income comes from today and where it could come from next. That means looking at products, markets, donor groups and channels side by side, then agreeing where the charity should focus.', points: ['Income review by product, market and channel', 'Donor groups and how each one gives', 'Priorities for the next 12 to 36 months'] },
-      { t: 'The annual calendar', d: 'The giving year has fixed moments and unplanned ones. We map Ramadan, Dhul Hijjah and Qurban, winter, year end and weekly giving, and leave room for emergencies, so every team knows what is coming and when.', points: ['A shared 12-month fundraising and marketing calendar', 'Lead times for creative, pages and approvals', 'An agreed process for emergency appeals'] },
+      { t: 'The annual calendar', d: 'The giving year has fixed moments and unplanned ones. We map Ramadan, Dhul Hijjah and Qurban, winter, year end and weekly giving, and leave room for emergencies, so every team knows what is coming and when.', points: ['A shared 12-month donor growth and marketing calendar', 'Lead times for creative, pages and approvals', 'An agreed process for emergency appeals'] },
       { t: 'Giving periods and campaigns', d: 'The biggest moments deserve the most preparation. We plan them backwards from the first day, phase the messages through the period and decide which products lead at each point.', points: ['Campaign ideas and phasing', 'Product and price-point plans', 'Briefs for creative, ambassadors, web and paid media'] },
-      { t: 'Budget and investment planning', d: 'We help you decide how much to put behind each period, market and channel, and how to judge whether it was worth it, so budget follows evidence rather than habit.', points: ['Budget split by period, market and channel', 'Expected returns and cost to raise', 'Quarterly reviews to move money where it works'] },
+      { t: 'Budget and investment planning', d: 'We help you decide how much to put behind each period, market and channel, and how to judge whether it was worth it, so budget follows evidence rather than habit.', points: ['Budget split by period, market and channel', 'Expected returns and cost per donor', 'Quarterly reviews to move money where it works'] },
     ],
     measures: [
       { t: 'Income against plan', d: 'By month, appeal, market and channel.' },
-      { t: 'Cost to raise', d: 'Everything spent, divided by what it raised.' },
+      { t: 'Cost per donor', d: 'Everything spent, divided by the donors it brought in.' },
       { t: 'Share of income by giving period', d: 'So you can see how dependent you are on one season.' },
       { t: 'Readiness', d: 'Whether pages, creative and teams were ready on time for each big moment.' },
     ],
@@ -35,7 +35,7 @@ export const CAP_DEEP: Record<string, CapDeep> = {
     faqs: [
       { q: 'How far ahead should we plan Ramadan?', a: 'Ideally four to five months. That leaves time to review last year, agree products and prices, brief creative and ambassadors, and have pages and calculators ready before donors start searching.' },
       { q: 'Can you work with the plan we already have?', a: 'Yes. Often the most useful thing is to test an existing plan against last year\'s results and tighten it, rather than start again.' },
-      { q: 'Who needs to be involved?', a: 'Usually your leadership, fundraising, programmes and finance. Programmes and finance matter because they decide what can be promised and delivered.' },
+      { q: 'Who needs to be involved?', a: 'Usually your leadership, donor growth, programmes and finance. Programmes and finance matter because they decide what can be promised and delivered.' },
     ],
   },
   'performance-roi': {
@@ -46,10 +46,10 @@ export const CAP_DEEP: Record<string, CapDeep> = {
       'Nobody can say what a new donor costs, or whether they give again.',
     ],
     areas: [
-      { t: 'Performance strategy', d: 'We agree what paid media is for: recruiting new donors, raising money in a giving period, or growing a market. Each goal needs different campaigns, budgets and measures.', points: ['Goals by period, market and product', 'Audience and channel plan', 'Agreed measures before any money is spent'] },
+      { t: 'Performance strategy', d: 'We agree what paid media is for: recruiting new donors, bringing in donors in a giving period, or growing a market. Each goal needs different campaigns, budgets and measures.', points: ['Goals by period, market and product', 'Audience and channel plan', 'Agreed measures before any money is spent'] },
       { t: 'Campaign planning and buying', d: 'We plan and run campaigns across Meta, Google, YouTube, TikTok and Snapchat, with budgets that rise and fall with the giving calendar.', points: ['Campaign structure and targeting', 'Creative testing by appeal and price point', 'Spend phased around Ramadan, Qurban, winter and year end'] },
       { t: 'Conversion and the donation journey', d: 'Paid media only works if the page converts. We look at landing pages, donation forms and payment steps on a phone, and fix what loses donors.', points: ['Landing page and form reviews', 'Testing donation values and defaults', 'Tracking set up properly across platforms'] },
-      { t: 'Measurement and reporting', d: 'We report on ROAS for day-to-day decisions and on ROI for the decisions leadership cares about, including what donors go on to give.', points: ['Weekly performance reviews', 'ROI and cost to raise by channel', 'Clear recommendations, not just dashboards'] },
+      { t: 'Measurement and reporting', d: 'We report on ROAS for day-to-day decisions and on ROI for the decisions leadership cares about, including what donors go on to give.', points: ['Weekly performance reviews', 'ROI and cost per donor by channel', 'Clear recommendations, not just dashboards'] },
     ],
     measures: [
       { t: 'ROAS', d: 'For comparing ads, audiences and creative within a channel.' },
@@ -75,7 +75,7 @@ export const CAP_DEEP: Record<string, CapDeep> = {
       'AI assistants give vague or wrong answers about your charity.',
     ],
     areas: [
-      { t: 'Organic social', d: 'We plan content every week by market and platform, so each audience sees posts that make sense where they live and how they give.', points: ['Weekly content plans by market', 'Platform-specific formats and timing', 'Links to live appeals and fundraisers'] },
+      { t: 'Organic social', d: 'We plan content every week by market and platform, so each audience sees posts that make sense where they live and how they give.', points: ['Weekly content plans by market', 'Platform-specific formats and timing', 'Links to live appeals and supporter campaigns'] },
       { t: 'Community management', d: 'Comments and messages are where donors ask the questions that decide whether they give. We make sure they get quick, accurate answers, and turn common questions into content.', points: ['Response guidelines and tone', 'Escalation routes to donor care', 'Questions logged and turned into content'] },
       { t: 'SEO', d: 'We research what donors search for through the year, from Zakat questions to specific appeals, and build or improve the pages that answer them.', points: ['Search research by period and market', 'Product and explainer pages', 'Technical checks on speed and structure'] },
       { t: 'AI search', d: 'More donors now ask AI assistants which charity to trust or how to calculate what they owe. We structure your key pages so those answers describe you accurately.', points: ['Clear, factual answers on key pages', 'Consistent information across the web', 'Regular checks of what assistants say'] },
@@ -90,7 +90,7 @@ export const CAP_DEEP: Record<string, CapDeep> = {
     articles: ['how-donors-search', 'ai-search-charity-visibility', 'grow-audience-without-more-paid-media', 'posting-more-does-not-grow-a-charity'],
     chapters: ['organic-social', 'search-visibility', 'paid-and-organic'],
     faqs: [
-      { q: 'Does organic social still raise money?', a: 'It rarely raises the most money directly, but it builds the audience and trust that make every paid campaign and appeal work harder.' },
+      { q: 'Does organic social still grow donors?', a: 'It rarely brings in the most donors directly, but it builds the audience and trust that make every paid campaign and appeal work harder.' },
       { q: 'What is AI search visibility?', a: 'Making sure that when donors ask tools such as ChatGPT, Gemini or Google\'s AI answers about your charity or cause, the answer is accurate and includes you.' },
       { q: 'Can you manage several countries?', a: 'Yes. We plan by market, with local versions where language, timing or giving habits differ.' },
     ],
@@ -103,19 +103,19 @@ export const CAP_DEEP: Record<string, CapDeep> = {
       'Testing creative feels like a luxury.',
     ],
     areas: [
-      { t: 'Fundraising creative', d: 'We produce the core creative for each appeal: static posts, carousels, stories and short video, built around one clear message and one clear ask.', points: ['Appeal concepts and headlines', 'Static and motion design', 'Short video edits from field footage'] },
+      { t: 'Donor growth creative', d: 'We produce the core creative for each appeal: static posts, carousels, stories and short video, built around one clear message and one clear ask.', points: ['Appeal concepts and headlines', 'Static and motion design', 'Short video edits from field footage'] },
       { t: 'Embark+, our branded content studio', d: 'Embark+ adapts approved creative across donation values, audiences, languages, markets and formats, so one brief becomes the full set of versions your channels need.', points: ['One brief, many versions', 'Your brand rules built in', 'Your team approves everything'] },
       { t: 'Market and language adaptation', d: 'Content works better when it reflects where donors live: currency, language, references and timing. We adapt for each market rather than simply translating.', points: ['Local currencies and donation values', 'Multiple languages, including voiceovers', 'Timing for each market\'s calendar'] },
-      { t: 'Production workflow', d: 'We set up a simple process from brief to approval, so content arrives on time and nothing goes live without sign-off.', points: ['Clear briefs and approval steps', 'Shared asset library', 'Planned around the fundraising calendar'] },
+      { t: 'Production workflow', d: 'We set up a simple process from brief to approval, so content arrives on time and nothing goes live without sign-off.', points: ['Clear briefs and approval steps', 'Shared asset library', 'Planned around the donor growth calendar'] },
     ],
     measures: [
       { t: 'Volume and speed', d: 'How many approved pieces, and how quickly.' },
-      { t: 'Creative performance', d: 'Which messages, formats and values raise most.' },
+      { t: 'Creative performance', d: 'Which messages, formats and values bring in the most donors.' },
       { t: 'Production cost', d: 'Per piece and per appeal.' },
       { t: 'Brand consistency', d: 'Checked at every approval.' },
     ],
     platforms: [{ name: 'Instagram', icon: 'instagram' }, { name: 'TikTok', icon: 'tiktok' }, { name: 'YouTube', icon: 'youtube' }, { name: 'Facebook', icon: 'facebook' }, { name: 'Snapchat', icon: 'snapchat' }],
-    articles: ['content-engine-year-round-fundraising', 'more-content-less-pressure', 'charity-brand-recognised-trusted-remembered'],
+    articles: ['content-engine-year-round-donor-growth', 'more-content-less-pressure', 'charity-brand-recognised-trusted-remembered'],
     chapters: ['content-operation', 'trusted-brand'],
     faqs: [
       { q: 'Is Embark+ just AI-generated content?', a: 'No. Embark+ speeds up concepts, design and adaptation, but people write the briefs, check the work and your team approves every piece before it is used.' },
@@ -154,29 +154,29 @@ export const CAP_DEEP: Record<string, CapDeep> = {
   'events-partnerships': {
     signs: [
       'Ambassadors post when they feel like it, not when appeals need them.',
-      'Fundraising platform pages are set up late or not at all.',
-      'Events raise awareness but you cannot see what they raised.',
+      'Giving platform pages are set up late or not at all.',
+      'Events raise awareness but you cannot see which donors they brought in.',
       'You rely on the same few voices to reach every community.',
     ],
     areas: [
-      { t: 'Ambassador and creator programmes', d: 'We find people who genuinely fit the charity, onboard them properly and plan their content around the calendar, so their audiences hear the right appeal at the right time.', points: ['Recruitment and onboarding', 'Campaign briefs for every period', 'Weekly content plans and fundraiser set-up'] },
-      { t: 'Fundraising platforms', d: 'Platforms such as LaunchGood and JustGiving reach donors where they already give. We plan which appeals belong there, set up pages and keep them current.', points: ['Platform strategy', 'Page set-up and updates', 'Supporter fundraisers'] },
-      { t: 'Events', d: 'From iftars to community fundraisers, we plan and promote events so they raise money and bring in new supporters, not just attendance.', points: ['Event promotion plans', 'Content before, during and after', 'Follow-up with attendees'] },
-      { t: 'Partner and community activation', d: 'Mosques, community groups and businesses can carry an appeal further than paid media. We help you plan and support those relationships.', points: ['Partner briefs and assets', 'Co-branded appeals', 'Tracking what each partner raises'] },
+      { t: 'Ambassador and creator programmes', d: 'We find people who genuinely fit the charity, onboard them properly and plan their content around the calendar, so their audiences hear the right appeal at the right time.', points: ['Recruitment and onboarding', 'Campaign briefs for every period', 'Weekly content plans and supporter campaign set-up'] },
+      { t: 'Giving platforms', d: 'Platforms such as LaunchGood and JustGiving reach donors where they already give. We plan which appeals belong there, set up pages and keep them current.', points: ['Platform strategy', 'Page set-up and updates', 'Supporter campaigns'] },
+      { t: 'Events', d: 'From iftars to community events, we plan and promote events so they bring in donations and new supporters, not just attendance.', points: ['Event promotion plans', 'Content before, during and after', 'Follow-up with attendees'] },
+      { t: 'Partner and community activation', d: 'Mosques, community groups and businesses can carry an appeal further than paid media. We help you plan and support those relationships.', points: ['Partner briefs and assets', 'Co-branded appeals', 'Tracking the donors each partner brings in'] },
     ],
     measures: [
-      { t: 'Raised per ambassador or partner', d: 'So effort goes where it pays back.' },
+      { t: 'Donors per ambassador or partner', d: 'So effort goes where it pays back.' },
       { t: 'New donors from partners', d: 'Supporters you would not otherwise reach.' },
       { t: 'Platform income', d: 'By appeal and page.' },
-      { t: 'Event return', d: 'What each event raised against its cost.' },
+      { t: 'Event return', d: 'What each event brought in against its cost.' },
     ],
     platforms: [{ name: 'LaunchGood' }, { name: 'JustGiving', icon: 'justgiving' }, { name: 'Instagram', icon: 'instagram' }, { name: 'TikTok', icon: 'tiktok' }, { name: 'YouTube', icon: 'youtube' }],
-    articles: ['ramadan-fundraising-calendar', 'relationships-beyond-seasonal-giving', 'grow-audience-without-more-paid-media'],
+    articles: ['ramadan-donor-growth-calendar', 'relationships-beyond-seasonal-giving', 'grow-audience-without-more-paid-media'],
     chapters: ['events-partnerships', 'giving-periods'],
     faqs: [
       { q: 'How do you choose ambassadors?', a: 'Fit first: people whose values and audience match the charity. Follower numbers matter less than trust and relevance.' },
       { q: 'Do ambassadors get paid?', a: 'That is your decision. Many support a charity voluntarily. Either way, they need clear briefs and support.' },
-      { q: 'Which fundraising platforms do you work with?', a: 'Mainly LaunchGood and JustGiving, and others where they suit your donors.' },
+      { q: 'Which giving platforms do you work with?', a: 'Mainly LaunchGood and JustGiving, and others where they suit your donors.' },
     ],
   },
 };

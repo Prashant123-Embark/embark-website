@@ -470,8 +470,8 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: 'charity-non-profit', name: 'Charity & non-profit', group: 'experience',
-    headline: 'Raising more, in more countries, without losing the message.',
-    intro: 'Charities that fundraise across several countries face a hard balance: each market needs its own language and tone, but the organisation needs one plan and one view of what is working. That is the model we built with MATW Project, and used to take it into new markets in Europe, the USA, Canada and Asia.',
+    headline: 'More donors, in more countries, without losing the message.',
+    intro: 'Charities that grow donors across several countries face a hard balance: each market needs its own language and tone, but the organisation needs one plan and one view of what is working. That is the model we built with MATW Project, and used to take it into new markets in Europe, the USA, Canada and Asia.',
     matters: [
       { title: 'Many markets, one organisation', text: 'Different time zones, platforms and giving habits, managed centrally.' },
       { title: 'Volume', text: 'Hundreds of creatives a month, made and approved quickly enough to respond to events.' },
@@ -480,8 +480,8 @@ export const INDUSTRIES: Industry[] = [
     buyers: "Donors give through many channels and in many countries, with giving concentrated around Ramadan and moments of crisis. Trust is everything: people want to know where their money goes, and they respond to stories told in their own language and context.",
     mistakes: ["Letting every country run its own approach with no shared view of what works.", "Planning each Ramadan from scratch instead of building on the last one.", "Producing too little content to respond quickly when events happen."],
     help: [
-      { service: "market-launch-execution", text: "We launch fundraising in new countries with one operating model: a shared plan, localised content and campaigns on the platforms donors use." },
-      { service: "growth-performance-management", text: "We run fundraising week by week with one view of results, moving budget to the countries, platforms and appeals that raise the most." },
+      { service: "market-launch-execution", text: "We launch donor growth in new countries with one operating model: a shared plan, localised content and campaigns on the platforms donors use." },
+      { service: "growth-performance-management", text: "We run donor growth week by week with one view of results, moving budget to the countries, platforms and appeals that bring in the most donors." },
       { service: "market-entry-strategy", text: "We assess which new countries are worth opening and what each will need." },
     ],
     questions: ["Which countries should we open next?", "How do we keep one message across many markets?", "How should this Ramadan build on the last?", "Where is each pound, dollar or dirham doing most good?"],
@@ -489,7 +489,7 @@ export const INDUSTRIES: Industry[] = [
     services: ['market-launch-execution', 'growth-performance-management'],
     cases: ['matw-project'], logos: ['matw'], fluid: { l: 'l-loop-midnight-right', p: 'p-loop-midnight' },
     metaTitle: 'Charity & Non-profit | Embark Growth Partners',
-    metaDescription: 'Launching and running fundraising across many countries from one model, as we do for MATW Project.',
+    metaDescription: 'Launching and running donor growth across many countries from one model, as we do for MATW Project.',
   },
   {
     slug: 'real-estate', name: 'Real estate', group: 'experience',
@@ -651,14 +651,14 @@ export const CASES: CaseStudy[] = [
   {
     slug: 'matw-project', client: 'MATW Project', sector: 'Charity', market: '16 markets', priority: true,
     headline: 'Helping MATW Project go global',
-    summary: 'One model for launching and running fundraising in 16 countries, and new markets in Europe, the USA, Canada and Asia.',
-    challenge: 'MATW Project raises funds in 16 markets, across six time zones and eight platforms. Its ambition is to grow as a global charity. But each country was working on its own, with its own approach and its own idea of what worked. To grow internationally, it needed one way of launching and running fundraising in every market, and a clear view of where each dirham and dollar did most good.',
+    summary: 'One model for launching and running donor growth in 16 countries, and new markets in Europe, the USA, Canada and Asia.',
+    challenge: 'MATW Project runs appeals in 16 markets, across six time zones and eight platforms. Its ambition is to grow as a global charity. But each country was working on its own, with its own approach and its own idea of what worked. To grow internationally, it needed one way of launching and running donor growth in every market, and a clear view of where each dirham and dollar did most good.',
     question: "How does a charity grow internationally without losing sight of what works?",
     takeaway: "Going global is an operating challenge as much as a marketing one. One model, one view of results and weekly decisions made growth across 16 markets manageable, and made it possible to open new ones.",
     approach: 'We built that model through two of our services, and used it to take MATW Project into new markets in Europe, the USA, Canada and Asia.',
     steps: [
       { label: 'Market Launch & Execution', text: 'One operating model for every market: a shared plan and calendar, localised content for each country, an ambassador network of more than 12 people, and campaigns across Meta, Google, Snapchat and TikTok, supplied with more than 300 creatives a month.' },
-      { label: 'Growth & Performance Management', text: 'We run it week to week with one view of results across every market. Budget moves to the countries, platforms and appeals that raise the most, and each Ramadan is planned on what the last one taught us.' },
+      { label: 'Growth & Performance Management', text: 'We run it week to week with one view of results across every market. Budget moves to the countries, platforms and appeals that bring in the most, and each Ramadan is planned on what the last one taught us.' },
     ],
     delivered: ['New markets launched in Europe, the USA, Canada and Asia', 'One operating model across 16 markets and six time zones', 'Content for 8 platforms, with 300+ creatives a month', 'A network of 12+ ambassadors'],
     scale: [{ value: '16', label: 'markets' }, { value: '6', label: 'time zones' }, { value: '8', label: 'platforms' }, { value: '300+', label: 'creatives a month' }, { value: '12+', label: 'ambassadors' }],
@@ -671,7 +671,7 @@ export const CASES: CaseStudy[] = [
     ],
     logo: 'matw',
     metaTitle: 'MATW Project: Helping a charity go global | Embark',
-    metaDescription: 'How Embark built one model for launching and running MATW Project\'s fundraising in 16 markets: +1,337% donors and +71% donations in Ramadan.',
+    metaDescription: 'How Embark built one model for launching and running MATW Project\'s donor growth in 16 markets: +1,337% donors and +71% donations in Ramadan.',
   },
   {
     slug: 'mardi-holding', client: 'Mardi Holding', sector: 'Real estate', market: 'GCC investors', priority: true,
@@ -933,7 +933,7 @@ export const NEED_OPTIONS = [
   'The GCC Brand Entry Report',
   'The GCC Consumer Pulse',
   'Working with Embark as a partner',
-  'Charity fundraising and growth',
+  'Charity donor growth',
   'Something else',
 ];
 

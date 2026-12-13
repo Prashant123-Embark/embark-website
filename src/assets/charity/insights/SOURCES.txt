@@ -2,7 +2,7 @@ Unsplash licence photos (https://unsplash.com/license)
 roi-vs-roas: https://images.unsplash.com/photo-1532629345422-7515f3d16bb6
 strong-roas-weak-strategy: https://images.unsplash.com/photo-1542627088-6603b66e5c54
 ramadan-starts-before-ramadan: https://images.unsplash.com/photo-1599059813005-11265ba4b4ce
-ramadan-fundraising-calendar: https://images.unsplash.com/photo-1628717341663-0007b0ee2597
+ramadan-donor-growth-calendar: https://images.unsplash.com/photo-1628717341663-0007b0ee2597
 donor-trust-beyond-the-donation-page: https://images.unsplash.com/photo-1710093072228-8c3129f27357
 everyday-transparency: https://images.unsplash.com/photo-1643321611132-15f7b8a63347
 how-donors-search: https://images.unsplash.com/photo-1593113630400-ea4288922497
@@ -11,7 +11,7 @@ strong-brand-not-just-appeals: https://images.unsplash.com/photo-1560220604-1985
 charity-brand-recognised-trusted-remembered: https://images.unsplash.com/photo-1778864875183-9a89ea0ac26f
 grow-audience-without-more-paid-media: https://images.unsplash.com/photo-1488521787991-ed7bbaae773c
 posting-more-does-not-grow-a-charity: https://images.unsplash.com/photo-1509099836639-18ba1795216d
-content-engine-year-round-fundraising: https://images.unsplash.com/photo-1593113598332-cd288d649433
+content-engine-year-round-donor-growth: https://images.unsplash.com/photo-1593113598332-cd288d649433
 more-content-less-pressure: https://images.unsplash.com/photo-1611637094926-17e04867da12
 donor-value-beyond-first-donation: https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca
 relationships-beyond-seasonal-giving: https://images.unsplash.com/photo-1727475805926-b731fa90dee3
