@@ -6,19 +6,18 @@ import { MATW } from '../../../../content/charity';
 import { MATW_IMG as M } from '../../../../content/charity-images';
 const crumbs = [{ name: 'MATW Global', href: '/charity/our-work/matw-global/' }];
 const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `MATW Global: ${MATW.title}`, description: MATW.lead, author: { '@type': 'Organization', name: 'Embark' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, about: { '@type': 'NGO', name: 'MATW Project' } }];
-const portfolio = [
-  { k: 'zakat-duty', l: 'Zakat' }, { k: 'jummah', l: 'Jummah' }, { k: 'orphans-gaza', l: 'Orphans' },
-  { k: 'al-radwan-masjid', l: 'Masjid' }, { k: 'winter', l: 'Winter' }, { k: 'clean-water', l: 'Clean water' },
+const work = [
+  { k: 'ramadan-2026-banner', t: 'Ramadan campaigns', d: 'We plan MATW\'s Ramadan rollout each year, from the campaign idea and phasing to the products that lead each week. Campaign lines have included Feel Allah\'s Blessings (2024), Give Like It\'s Your Last Ramadan (2025) and Together, We Will Provide (2026).', a: 'MATW Ramadan 2026 campaign banner', wide: true },
+  { k: 'ig-profile-2026', t: 'Organic social in 15+ countries', d: 'Weekly content plans by market and platform, community management, and posts linked to live appeals and fundraisers.', a: 'MATW Project Instagram profile, December 2026' },
+  { k: 'zakat-duty', t: 'Campaign and product creative', d: 'Creative briefs for every giving product, from Zakat and Jummah giving to orphans, water and winter, each recognisably MATW.', a: 'MATW Zakat campaign creative' },
+  { k: 'al-radwan-masjid', t: 'Ambassadors and creators', d: 'We recruit, onboard and brief ambassadors in Australia, the UK and the USA, plan their content and set up their fundraisers.', a: 'MATW appeal to help rebuild Al Radwan Masjid in Gaza' },
+  { k: 'proof-of-delivery', t: 'Field stories and donor trust', d: 'Footage from the field turned into posts for each market, and explainers on topics such as Fidya, Zakat al-Fitr and Sadaqah Jariyah.', a: 'MATW post showing proof of delivery in Gaza' },
+  { k: 'iftar-meal', t: 'Paid fundraising', d: 'Spend planned around the giving calendar and reviewed every week, with regular meetings with Meta and TikTok.', a: 'MATW Ramadan iftar meal appeal post' },
+  { k: 'zakat-calculator', t: 'Search, website and app', d: 'SEO planning in every Ramadan brief, with donor journeys across the website, the Zakat calculator and the MATW app.', a: 'Zakat calculator page on the MATW website', wide: true },
 ];
-const pricePosts = ['masjid-iftar', 'iftar-meal', 'fidya', 'ramadan-food-pack-post', 'give-today', 'ali-banat-shaban'];
-const campaigns = [
-  { y: '2024', k: 'feel-allahs-blessings', t: 'Feel Allah\'s Blessings', d: 'The Ramadan 2024 rollout, planned from February 2024.' },
-  { y: '2025', k: 'ramadan-2025-banner', t: 'Give Like It\'s Your Last Ramadan', d: 'Planned from the Ramadan 2025 brief, November 2024.' },
-  { y: '2026', k: 'ramadan-2026-banner', t: 'Together, We Will Provide', d: 'The Ramadan 2026 global rollout, November 2025.' },
-];
-const platforms = ['LaunchGood', 'JustGiving', 'Meta', 'Google', 'TikTok', 'Snapchat', 'Semrush'];
+const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Europe'];
 ---
-<CharityLayout title="MATW Global case study | Charity fundraising growth | Embark" description="How Embark works inside MATW Project's marketing: Ramadan planning, campaigns, organic social across 15+ countries, ambassadors, paid fundraising, search and donor journeys." crumbs={crumbs} schema={schema} ctaTitle="Could your charity be raising more?" ctaLocation="charity_matw">
+<CharityLayout title="MATW Global case study | Charity fundraising growth | Embark" description="How Embark works inside MATW Project's marketing: Ramadan campaigns, organic social across 15+ countries, ambassadors, field stories, paid fundraising and search." crumbs={crumbs} schema={schema} ctaTitle="Could your charity be raising more?" ctaLocation="charity_matw">
   <header class="mh">
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} />
@@ -26,303 +25,110 @@ const platforms = ['LaunchGood', 'JustGiving', 'Meta', 'Google', 'TikTok', 'Snap
         <div class="mh-copy">
           <div class="mh-logo"><Image src={M['matw-logo']} alt="MATW Project logo" width={72} height={72} /><p class="label">Case study · {MATW.name}</p></div>
           <h1 class="mh-t" data-hero-split>{MATW.title}</h1>
-          <p class="lead" data-hero-fade>{MATW.lead}</p>
-          <ul role="list" class="mh-scope" data-hero-fade>{MATW.scope.map(s => <li>{s}</li>)}</ul>
+          <nav class="mh-toc mono" aria-label="On this page" data-hero-fade>
+            <a href="#overview">01 Overview</a><a href="#work">02 What we have done</a><a href="#markets">03 Markets we manage</a><a href="#outcomes">04 Outcomes</a>
+          </nav>
         </div>
-        <div class="mh-img" data-hero-fade><Image src={M['food-pack-palestine']} alt="Children in Palestine holding a MATW Ramadan food pack" widths={[600, 1000]} sizes="(min-width: 1024px) 38vw, 100vw" loading="eager" /><p class="mono cap">Ramadan food packs, Palestine. Photo: MATW Project</p></div>
+        <div class="mh-img" data-hero-fade><Image src={M['food-pack-palestine']} alt="Children in Palestine with a MATW Ramadan food pack" widths={[600, 1000]} sizes="(min-width: 1024px) 38vw, 100vw" loading="eager" /></div>
       </div>
     </div>
   </header>
 
-  <!-- Context -->
-  <section class="section white" aria-labelledby="ctx-h">
-    <div class="wrap two">
-      <div class="sticky sh"><p class="label">The organisation</p><h2 id="ctx-h" class="display" data-split>Many ways to give, many markets, one Ramadan</h2></div>
-      <div class="prose-b" data-reveal>{MATW.context.map(t => <p class="lead">{t}</p>)}
-        <h3 class="h3 sub">The challenges</h3>
-        <ul role="list" class="dash">{MATW.challenges.map(c => <li>{c}</li>)}</ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Partnership -->
-  <section class="section mid" aria-labelledby="pt-h">
+  <section class="section white" id="overview" aria-labelledby="ov-h">
     <div class="wrap">
-      <p class="label">The partnership</p>
-      <h2 id="pt-h" class="display pt-t" data-split>Inside the marketing team, not waiting for a brief</h2>
-      <div class="pt-g">
-        <p class="lead" data-reveal>{MATW.partnership}</p>
-        <figure class="pt-dia" data-reveal aria-label="How Embark sits inside MATW">
-          <div class="pt-row pt-a">MATW leadership<em>Mission, targets, priorities</em></div>
-          <div class="pt-row pt-b">{['Programmes', 'Finance', 'Donor care', 'Field operations'].map(t => <span>{t}</span>)}</div>
-          <div class="pt-row pt-c">Marketing, with Embark inside the team<em>Plans, leads, briefs specialists, reports weekly</em></div>
-        </figure>
+      <p class="label">01 · Overview</p>
+      <h2 id="ov-h" class="display ov-t" data-split>An international charity, and a marketing team that works as one</h2>
+      <div class="ov">
+        <div class="ov-c" data-reveal>
+          <h3 class="h3">About MATW</h3>
+          <p>{MATW.lead}</p>
+          {MATW.context.map(t => <p>{t}</p>)}
+        </div>
+        <div class="ov-c" data-reveal>
+          <h3 class="h3">Our role</h3>
+          <p>{MATW.partnership}</p>
+          <ul role="list" class="chips">{MATW.scope.map(s => <li>{s}</li>)}</ul>
+        </div>
       </div>
-      <ol role="list" class="tl" data-stagger>{MATW.timeline.map(t => <li><span class="mono">{t.d}</span><p>{t.t}</p></li>)}</ol>
-      <p class="mono note-d">{MATW.timelineNote}</p>
     </div>
   </section>
 
-  <!-- Strategy and campaign planning -->
-  <section class="section white" aria-labelledby="st-h">
+  <section class="section light" id="work" aria-labelledby="wk-h">
     <div class="wrap">
-      <div class="sh sh--split"><p class="label">Fundraising strategy and campaign planning</p><h2 id="st-h" class="display" data-split>Starting from what donors already trusted</h2><p class="lead" data-reveal>While planning Ramadan 2024, we looked back at MATW's best-performing posts from 2021 to 2023 to see what donors already responded to. The plan built on that, and gave each giving product its own reason to give.</p></div>
-      <figure class="shot" data-reveal><Image src={M['top-posts-2021-2023']} alt="Slide from the Ramadan 2024 social brief showing MATW's top-performing posts from 2021 to 2023" widths={[800, 1300]} sizes="(min-width: 1200px) 1100px, 100vw" /><figcaption class="mono cap">Original slide from the Ramadan 2024 social brief, February 2024</figcaption></figure>
-      <h3 class="h3 sub">Three Ramadans, three campaign lines</h3>
-      <ol role="list" class="cmp" data-stagger>{campaigns.map(c => <li><Image src={M[c.k]} alt={`MATW Ramadan ${c.y} campaign banner: ${c.t}`} widths={[400, 700]} sizes="(min-width: 900px) 30vw, 100vw" /><span class="mono">Ramadan {c.y}</span><strong>{c.t}</strong><p>{c.d}</p></li>)}</ol>
-      <p class="mono note-d">Campaign lines from MATW's Ramadan year-on-year review. Creative: MATW, Ramadan 2024 to 2026. Embark planned the rollout each year.</p>
-      <div class="plan27" data-reveal>
-        <Image src={M['ramadan-2027-strategy']} alt="Cover of the Ramadan 2027 strategy for MATW leadership" widths={[500]} sizes="(min-width: 900px) 30vw, 100vw" />
-        <div><p class="label">Planning ahead</p><p class="lead">The Ramadan 2027 plan was built from what Ramadan 2026 showed, from competitor pages and from donor search research, and presented to MATW leadership in September 2026. It sets out which markets to protect and grow, which products lead at each point in the year, and where paid media peaks.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Brand and campaign development -->
-  <section class="section light" aria-labelledby="br-h">
-    <div class="wrap">
-      <div class="sh sh--split"><p class="label">Brand and campaign development</p><h2 id="br-h" class="display" data-split>Different reasons to give. One recognisable charity.</h2><p class="lead" data-reveal>Each campaign speaks to a different giving intention. All of them look and sound like MATW. Around each campaign sit product, price-point and story posts, each carrying one product and one price.</p></div>
-      <ul role="list" class="pf" data-stagger>{portfolio.map(p => <li><Image src={M[p.k]} alt={`MATW ${p.l} campaign creative`} widths={[400, 700]} sizes="(min-width: 900px) 30vw, 50vw" /><span class="mono">{p.l}</span></li>)}</ul>
-      <h3 class="h3 sub">Ramadan 2024: one product, one price per post</h3>
-      <ul role="list" class="pp" data-stagger>{pricePosts.map(k => <li><Image src={M[k]} alt={`MATW Ramadan 2024 post: ${k.replace(/-/g, ' ')}`} widths={[300, 500]} sizes="(min-width: 900px) 15vw, 33vw" /></li>)}</ul>
-      <p class="mono note-d">Creative: MATW. Ramadan 2024 examples from the February 2024 brief; other creatives from 2024 to 2026.</p>
-    </div>
-  </section>
-
-  <!-- Organic social -->
-  <section class="section white" aria-labelledby="og-h">
-    <div class="wrap og">
-      <div class="og-copy">
-        <p class="label">Organic social media and community</p>
-        <h2 id="og-h" class="display" data-split>An audience that keeps growing</h2>
-        <p class="lead" data-reveal>We plan MATW's organic social every week by market and platform, brief design and video, adapt content for each country, manage the community and link posts to live appeals and fundraisers.</p>
-        <dl class="og-stats" data-stagger>
-          <div><dd>662K <span>→</span> 1.1M</dd><dt>Instagram followers on @matw_project, as shown on the profile in February 2024 and December 2026</dt><p class="tag tag--ok">Documented</p></div>
-          <div><dd>153,730</dd><dt>Net new followers, January to May 2026. Growth was not uniform across markets.</dt><p class="tag">Embark-reported working figure</p></div>
-        </dl>
-      </div>
-      <div class="og-phones" data-reveal>
-        <figure><Image src={M['ig-profile-2024']} alt="MATW Project Instagram profile in February 2024" widths={[300, 520]} sizes="(min-width: 900px) 18vw, 45vw" /><figcaption class="mono cap">Feb 2024</figcaption></figure>
-        <figure><Image src={M['ig-profile-2026']} alt="MATW Project Instagram profile in December 2026" widths={[400, 710]} sizes="(min-width: 900px) 24vw, 55vw" /><figcaption class="mono cap">Dec 2026</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Ambassadors -->
-  <section class="section mid" aria-labelledby="am-h">
-    <div class="wrap am">
-      <div class="am-img" data-reveal><Image src={M['al-radwan-masjid']} alt="MATW creative for the appeal to rebuild Al Radwan Masjid in Gaza" widths={[500, 900]} sizes="(min-width: 1024px) 34vw, 100vw" /><Image src={M['launchgood-listing']} alt="LaunchGood listing for an ambassador's appeal to rebuild Al Radwan Masjid" widths={[665]} sizes="(min-width: 1024px) 34vw, 100vw" class="am-lg" /></div>
-      <div class="am-copy">
-        <p class="label">Ambassadors and creators</p>
-        <h2 id="am-h" class="display" data-split>Reaching people MATW would not otherwise reach</h2>
-        <p class="lead" data-reveal>We recruit and onboard MATW's ambassadors, brief them on every campaign, plan their content each week and set up their fundraisers. One example: an ambassador's LaunchGood appeal to help rebuild Al Radwan Masjid in Gaza.</p>
-        <p class="am-n" data-reveal><strong>12</strong> ambassadors in Australia, the UK and the USA <span class="tag">Embark-reported working figure</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Field stories -->
-  <section class="section white" aria-labelledby="fs-h">
-    <div class="wrap">
-      <div class="sh sh--split"><p class="label">Trust and donor communications</p><h2 id="fs-h" class="display" data-split>Taking stories from the field to donors</h2><p class="lead" data-reveal>Donors give again when they see what their last gift did. We turn field footage into short videos, photo stories and posts for each market, and write explainers that answer donors' questions, from Fidya to Zakat al-Fitr and Sadaqah Jariyah.</p></div>
-      <ul role="list" class="fs" data-stagger>
-        {[{ k: 'field-update', l: 'Field update' }, { k: 'proof-of-delivery', l: 'Proof of delivery' }, { k: 'beneficiary-story', l: 'Beneficiary story' }, { k: 'fidya', l: 'Explainer: Fidya' }].map(x => <li><Image src={M[x.k]} alt={`MATW ${x.l.toLowerCase()} post`} widths={[300, 500]} sizes="(min-width: 900px) 22vw, 45vw" /><span class="mono">{x.l}</span></li>)}
-      </ul>
-      <p class="mono note-d">MATW Instagram posts, captured 12 December 2026. Fidya post: Ramadan 2024.</p>
-    </div>
-  </section>
-
-  <!-- Paid -->
-  <section class="section light" aria-labelledby="pd-h">
-    <div class="wrap pd">
-      <div>
-        <p class="label">Paid fundraising</p>
-        <h2 id="pd-h" class="display" data-split>Making paid fundraising work harder</h2>
-        <ul role="list" class="dash" data-reveal>
-          <li>Plan spend around the giving calendar, not a flat monthly budget.</li>
-          <li>Shift budget towards the products and markets that perform.</li>
-          <li>Review results every week and act on them.</li>
-          <li>Meet Meta and TikTok every quarter.</li>
-        </ul>
-      </div>
-      <figure class="roas" data-reveal aria-label="Return on paid fundraising spend, before and after">
-        <div class="roas-bars"><div style="--h:50%"><span>3x</span><em>Before</em></div><div style="--h:100%"><span>6x</span><em>After</em></div></div>
-        <figcaption><strong>Return on paid fundraising spend doubled.</strong> <span class="tag">Embark-reported working figure</span><br /><span class="cap">The measurement period and method are being confirmed with MATW.</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Search -->
-  <section class="section white" aria-labelledby="se-h">
-    <div class="wrap">
-      <div class="sh sh--split"><p class="label">SEO and AI search</p><h2 id="se-h" class="display" data-split>Being found when donors search for answers</h2><p class="lead" data-reveal>SEO planning has been part of the Ramadan campaign brief since December 2023. Our Ramadan 2027 research showed how the donor's question changes through the month, and where MATW could be found more often.</p></div>
-      <figure class="shot" data-reveal><Image src={M['search-trends']} alt="Google Trends chart of weekly search interest in the UK and USA, December 2025 to March 2026" widths={[780]} sizes="(min-width: 900px) 780px, 100vw" /><figcaption class="mono cap">Google Trends, weekly search interest, UK and USA, Dec 2025 to Mar 2026. From our Ramadan 2027 research for MATW.</figcaption></figure>
-      <ol role="list" class="sj" data-stagger>
-        <li><span class="mono">Week one</span><strong>Choose a charity</strong></li>
-        <li><span class="mono">Last ten nights begin</span><strong>Work out what I owe</strong><p>"Zakat calculator" searches peak. Pages must be ready before then.</p></li>
-        <li><span class="mono">Brand searches peak</span><strong>Decide where to give</strong></li>
-        <li><span class="mono">Final week, 27th night</span><strong>Give in the last ten nights</strong></li>
+      <div class="sh sh--split"><p class="label">02 · What we have done</p><h2 id="wk-h" class="display" data-split>What we have done for MATW</h2><p class="lead" data-reveal>Strategy, campaigns and the weekly work across every channel, alongside MATW's own teams.</p></div>
+      <ol role="list" class="wk">
+        {work.map((w, i) => (
+          <li class:list={['wk-i', { 'wk-w': w.wide }]} data-reveal>
+            <div class="wk-img"><Image src={M[w.k]} alt={w.a} widths={w.wide ? [700, 1200] : [400, 700]} sizes={w.wide ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} /></div>
+            <div class="wk-c"><span class="mono">{String(i + 1).padStart(2, '0')}</span><h3 class="h3">{w.t}</h3><p>{w.d}</p></div>
+          </li>
+        ))}
       </ol>
-      <p class="sj-n">One gap the research found: MATW offers Sadaqah Jariyah, but few donors yet search for the two together. Next, we are preparing the same clear answers for AI assistants, where more donors now ask.</p>
     </div>
   </section>
 
-  <!-- Website and app -->
-  <section class="section light" aria-labelledby="wa-h">
-    <div class="wrap">
-      <div class="sh"><p class="label">Website and app donor journeys</p><h2 id="wa-h" class="display" data-split>Making it easier to give</h2></div>
-      <ul role="list" class="wa" data-stagger>
-        <li><Image src={M['zakat-calculator']} alt="Zakat calculator page on matwproject.org" widths={[600, 1000]} sizes="(min-width: 900px) 32vw, 100vw" /><strong>Zakat calculator</strong><p>On matwproject.org, ready for the moment donors work out what they owe.</p></li>
-        <li><Image src={M['sadaqah-jariyah-page']} alt="Sadaqah Jariyah appeal page on matwproject.org" widths={[600, 1000]} sizes="(min-width: 900px) 32vw, 100vw" /><strong>Sadaqah Jariyah appeals</strong><p>Pages for gifts that keep giving after the donation.</p></li>
-        <li><Image src={M['matw-app']} alt="MATW Project app on the App Store" widths={[600, 1000]} sizes="(min-width: 900px) 32vw, 100vw" /><strong>The MATW app</strong><p>Treated as a marketing channel in its own right. Rated 4.8 from 18 ratings on the App Store.</p></li>
-      </ul>
-      <p class="mono note-d">Screens captured 12 December 2026. Next: connecting these tools so a donor moves easily from their question to the calculation to the gift.</p>
-    </div>
-  </section>
-
-  <!-- Markets and platforms -->
-  <section class="section mid" aria-labelledby="mk-h">
+  <section class="section mid" id="markets" aria-labelledby="mk-h">
     <div class="wrap">
       <div class="mk-top">
-        <div><p class="label">Market development</p><h2 id="mk-h" class="display" data-split>Taking MATW to donors in new markets</h2></div>
-        <p class="mk-n"><strong>15+</strong> countries in our weekly content plans <span class="tag tag--ok">Documented</span></p>
+        <div><p class="label">03 · Markets we manage</p><h2 id="mk-h" class="display" data-split>One plan, many countries</h2></div>
+        <p class="mk-n"><strong>15+</strong> countries in our weekly content plans</p>
       </div>
       <figure class="map" data-reveal><Image src={M['markets-map']} alt="World map highlighting MATW's established and expanding donor markets" widths={[900, 1600]} sizes="(min-width: 1200px) 1100px, 100vw" /><figcaption class="mk-leg"><span><i class="d1"></i>Established: Australia and the UK</span><span><i class="d2"></i>Expanding: USA, Canada and Europe</span></figcaption></figure>
-      <p class="lead mk-l" data-reveal>We write a growth plan for each market, then adapt the content for each one.</p>
-      <div class="pl">
-        <p class="label">Platforms and relationships</p>
-        <ul role="list" class="pl-l">{platforms.map(p => <li>{p}</li>)}</ul>
-        <p class="cap">Fundraising routes: LaunchGood and JustGiving. Advertising and search: Meta, Google, TikTok, Snapchat and Semrush, with quarterly meetings with Meta and TikTok. These are platform relationships, not formal partnerships.</p>
+      <div class="mk-g">
+        <ul role="list" class="mk-l">{markets.map(m => <li>{m}</li>)}<li class="mk-more">and more</li></ul>
+        <p class="mk-p">Each market gets its own growth plan and its own versions of the content, in the right currency, language and timing. Fundraising runs through MATW's own site and app, LaunchGood and JustGiving, with campaigns on Meta, Google, TikTok and Snapchat.</p>
       </div>
     </div>
   </section>
 
-  <!-- Results -->
-  <section class="section white" aria-labelledby="rs-h">
+  <section class="section white" id="outcomes" aria-labelledby="oc-h">
     <div class="wrap">
-      <div class="sh"><p class="label">Results</p><h2 id="rs-h" class="display" data-split>What the work delivered, together with MATW's teams</h2></div>
-      <div class="rs">
-        <div class="rs-bars" data-reveal>
-          <p class="mono rs-k">Ramadan 2025 compared with Ramadan 2024 · Ramadan 2024 = 100</p>
-          {MATW.results.map(r => (
-            <div class="rs-row"><div class="rs-v"><strong>{r.v}</strong><span>{r.l}</span></div><div class="rs-tr"><i style="width:6.96%"></i><i class="b" style={`width:${Math.min(100, r.i / 1437 * 100)}%`}></i></div></div>
-          ))}
-          <p class="cap">{MATW.resultsNote}</p>
+      <div class="sh"><p class="label">04 · Outcomes</p><h2 id="oc-h" class="display" data-split>What the work has delivered, together with MATW's teams</h2></div>
+      <div class="oc">
+        <div class="oc-ig" data-reveal>
+          <p class="oc-big">662K <span>→</span> 1.1M</p>
+          <p>Instagram followers on @matw_project, February 2024 to December 2026, as shown on the profile.</p>
         </div>
-        <div class="rs-doc" data-reveal>
-          <p class="label">Documented</p>
-          <ul role="list" class="dash">
-            <li>Instagram audience from 662K (Feb 2024) to 1.1M (Dec 2026), as shown on the profile</li>
-            <li>15+ countries in weekly organic content plans</li>
-            <li>Ramadan briefs and rollouts for 2024, 2025 and 2026, and the 2027 strategy</li>
-            <li>MATW app rated 4.8 from 18 ratings</li>
-          </ul>
-          <p class="label">Working figures</p>
-          <ul role="list" class="dash">
-            <li>+1,337% donors, +143% website traffic, +71% charitable donations</li>
-            <li>Return on paid fundraising spend from 3x to 6x</li>
-            <li>153,730 net new followers, January to May 2026</li>
-            <li>12 ambassadors in Australia, the UK and the USA</li>
-          </ul>
-          <p class="cap">Working figures are reported by Embark and are being confirmed against source reports.</p>
-        </div>
+        <dl class="oc-g" data-stagger>
+          {MATW.results.map(r => <div><dd>{r.v}</dd><dt>{r.l}</dt></div>)}
+          <div><dd>15+</dd><dt>Countries in weekly plans</dt></div>
+        </dl>
       </div>
+      <p class="oc-n">Donor, website traffic and donation figures compare Ramadan 2025 with Ramadan 2024. They are programme results, reported by Embark, and reflect the work of MATW's own teams, its field operations and Embark together.</p>
     </div>
   </section>
 </CharityLayout>
 <style>
-  .cap { font-size: .75rem; color: var(--ink-3); line-height: 1.5; letter-spacing: .02em; }
-  .note-d { font-size: .6875rem; letter-spacing: .05em; color: var(--ink-3); margin-top: var(--s4); max-width: 90ch; line-height: 1.6; }
-  .tag { display: inline-block; font-family: var(--font-mono); font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; border: 1px solid currentColor; padding: 3px 7px; color: var(--purple); vertical-align: middle; }
-  .tag--ok { color: #1f7a4d; }
-  .mid { background: var(--midnight); color: #f4f2fb; }
-  .mid .label { color: var(--amber); } .mid .lead { color: #c4bfdc; } .mid .note-d, .mid .cap { color: #a9a3c4; } .mid .tag { color: var(--amber); } .mid .tag--ok { color: #7ee2a8; }
-  .sub { margin-top: clamp(40px, 5vw, 64px); margin-bottom: var(--s5); }
-  .dash { display: grid; gap: 10px; }
-  .dash li { padding-left: 22px; position: relative; } .dash li::before { content: ''; position: absolute; left: 0; top: .72em; width: 12px; height: 2px; background: var(--purple); }
-  .mid .dash li::before { background: var(--amber); }
-  .mh { background: var(--black, #090422); color: #fff; padding: calc(var(--s7)) 0 clamp(56px, 7vw, 104px); }
+  .mid { background: var(--midnight); color: #f4f2fb; } .mid .label { color: var(--amber); }
+  .mh { background: var(--black, #090422); color: #fff; padding: var(--s7) 0 clamp(56px, 7vw, 104px); }
   .mh-in { display: grid; gap: var(--s7); margin-top: var(--s6); align-items: end; }
   @media (min-width: 1024px) { .mh-in { grid-template-columns: 7fr 5fr; gap: var(--s8); } }
   .mh-copy { display: grid; gap: var(--s5); }
   .mh-logo { display: flex; align-items: center; gap: var(--s4); } .mh-logo :global(img) { border-radius: 50%; background: #fff; }
   .mh .label { color: var(--amber); }
   .mh-t { font-size: clamp(2.25rem, 1.2rem + 3.8vw, 4.75rem); font-weight: 440; letter-spacing: -0.045em; line-height: 1; max-width: 17ch; }
-  .mh .lead { color: #c4bfdc; }
-  .mh-scope { display: flex; flex-wrap: wrap; gap: 8px; }
-  .mh-scope li { font-size: .8125rem; border: 1px solid rgba(255,255,255,.3); padding: 6px 12px; border-radius: 99px; }
-  .mh-img { display: grid; gap: 8px; } .mh-img :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; } .mh-img .cap { color: #a9a3c4; }
-  .prose-b { display: grid; gap: var(--s4); }
-  .pt-t { max-width: 20ch; margin: var(--s3) 0 clamp(32px, 4vw, 56px); }
-  .pt-g { display: grid; gap: var(--s7); }
-  @media (min-width: 1024px) { .pt-g { grid-template-columns: 5fr 6fr; gap: var(--s8); align-items: start; } }
-  .pt-dia { margin: 0; display: grid; gap: 8px; }
-  .pt-row { padding: 16px 20px; font-weight: 600; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-  .pt-row em { font-style: normal; font-weight: 400; font-size: .875rem; color: #c4bfdc; }
-  .pt-a { border: 1px solid rgba(255,255,255,.3); }
-  .pt-b { padding: 0; gap: 8px; } .pt-b span { flex: 1 1 120px; text-align: center; padding: 14px; background: rgba(255,255,255,.07); font-weight: 400; font-size: .9375rem; }
-  .pt-c { background: var(--purple); } .pt-c em { color: #e4defc; }
-  .tl { display: grid; gap: 0; margin-top: clamp(48px, 6vw, 88px); border-top: 1px solid rgba(255,255,255,.2); }
-  @media (min-width: 900px) { .tl { grid-template-columns: repeat(8, 1fr); border-top: 0; } }
-  .tl li { padding: var(--s4) var(--s3) var(--s4) 0; border-bottom: 1px solid rgba(255,255,255,.12); display: grid; gap: 6px; align-content: start; }
-  @media (min-width: 900px) { .tl li { border-bottom: 0; border-top: 2px solid var(--amber); padding-top: var(--s4); } }
-  .tl .mono { color: var(--amber); font-size: .75rem; } .tl p { font-size: .9375rem; color: #e4e1f3; line-height: 1.4; }
-  .shot { margin: 0; display: grid; gap: 10px; } .shot :global(img) { width: 100%; height: auto; border: 1px solid var(--line-2); }
-  .cmp { display: grid; gap: var(--s6); }
-  @media (min-width: 900px) { .cmp { grid-template-columns: repeat(3, 1fr); } }
-  .cmp li { display: grid; gap: 8px; align-content: start; } .cmp :global(img) { width: 100%; height: auto; aspect-ratio: 352 / 170; object-fit: cover; }
-  .cmp .mono { color: var(--purple); font-size: .75rem; margin-top: 6px; } .cmp strong { font-size: 1.25rem; font-weight: 520; } .cmp p { color: var(--ink-2); }
-  .plan27 { display: grid; gap: var(--s6); margin-top: clamp(48px, 6vw, 80px); align-items: center; border-top: 2px solid var(--black); padding-top: var(--s6); }
-  @media (min-width: 900px) { .plan27 { grid-template-columns: 4fr 7fr; } }
-  .plan27 :global(img) { width: 100%; height: auto; border: 1px solid var(--line-2); }
-  .plan27 > div { display: grid; gap: var(--s3); }
-  .pf { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4); }
-  @media (min-width: 900px) { .pf { grid-template-columns: repeat(6, 1fr); } }
-  .pf li { display: grid; gap: 8px; } .pf :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-  .pf .mono, .fs .mono { font-size: .75rem; color: var(--ink-3); letter-spacing: .08em; text-transform: uppercase; }
-  .pp { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
-  @media (min-width: 900px) { .pp { grid-template-columns: repeat(6, 1fr); } }
-  .pp :global(img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-  .og { display: grid; gap: var(--s7); align-items: center; }
-  @media (min-width: 1024px) { .og { grid-template-columns: 6fr 5fr; gap: var(--s8); } }
-  .og-copy { display: grid; gap: var(--s4); }
-  .og-stats { display: grid; gap: var(--s5); margin-top: var(--s4); }
-  .og-stats div { border-top: 2px solid var(--black); padding-top: var(--s3); display: grid; gap: 6px; justify-items: start; }
-  .og-stats dd { margin: 0; font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.75rem); font-weight: 460; letter-spacing: -0.04em; line-height: 1; }
-  .og-stats dd span { color: var(--purple); } .og-stats dt { color: var(--ink-2); max-width: 46ch; }
-  .og-phones { display: flex; gap: var(--s4); align-items: end; justify-content: center; }
-  .og-phones figure { margin: 0; display: grid; gap: 8px; justify-items: center; }
-  .og-phones figure:first-child { width: 38%; } .og-phones figure:last-child { width: 58%; }
-  .og-phones :global(img) { width: 100%; height: auto; }
-  .am { display: grid; gap: var(--s7); align-items: center; }
-  @media (min-width: 1024px) { .am { grid-template-columns: 5fr 6fr; gap: var(--s8); } }
-  .am-img { display: grid; gap: var(--s3); } .am-img :global(img) { width: 100%; height: auto; }
-  .am-img :global(.am-lg) { background: #fff; padding: 10px; }
-  .am-copy { display: grid; gap: var(--s4); }
-  .am-n { font-size: 1.125rem; color: #e4e1f3; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
-  .am-n strong { font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4rem); font-weight: 460; color: #fff; line-height: 1; letter-spacing: -0.04em; }
-  .fs { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4); }
-  @media (min-width: 900px) { .fs { grid-template-columns: repeat(4, 1fr); } }
-  .fs li { display: grid; gap: 8px; } .fs :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-  .pd { display: grid; gap: var(--s7); align-items: center; }
-  @media (min-width: 1024px) { .pd { grid-template-columns: 1fr 1fr; gap: var(--s8); } }
-  .pd > div { display: grid; gap: var(--s5); }
-  .roas { margin: 0; display: grid; gap: var(--s4); }
-  .roas-bars { display: flex; gap: var(--s6); align-items: end; height: 280px; border-bottom: 2px solid var(--black); padding: 0 var(--s4); }
-  .roas-bars div { flex: 1; height: var(--h); background: var(--purple); position: relative; display: flex; align-items: start; justify-content: center; }
-  .roas-bars div:first-child { background: #b8aef0; }
-  .roas-bars span { color: #fff; font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); font-weight: 500; padding-top: 10px; letter-spacing: -0.03em; }
-  .roas-bars em { position: absolute; bottom: -28px; font-style: normal; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
-  .roas figcaption { margin-top: 28px; line-height: 1.7; }
-  .sj { display: grid; gap: var(--s4); margin-top: clamp(32px, 4vw, 56px); counter-reset: s; }
-  @media (min-width: 900px) { .sj { grid-template-columns: repeat(4, 1fr); } }
-  .sj li { border-top: 2px solid var(--purple); padding-top: var(--s3); display: grid; gap: 6px; align-content: start; }
-  .sj .mono { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--purple); } .sj strong { font-size: 1.25rem; font-weight: 520; } .sj p { color: var(--ink-2); font-size: .9375rem; }
-  .sj-n { margin-top: var(--s6); max-width: 70ch; color: var(--ink-2); font-size: 1.0625rem; }
-  .wa { display: grid; gap: var(--s6); }
-  @media (min-width: 900px) { .wa { grid-template-columns: repeat(3, 1fr); } }
-  .wa li { display: grid; gap: 8px; align-content: start; } .wa :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line-2); }
-  .wa strong { font-size: 1.25rem; font-weight: 520; margin-top: 6px; } .wa p { color: var(--ink-2); }
+  .mh-toc { display: flex; flex-wrap: wrap; gap: 8px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+  .mh-toc a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); padding: 8px 12px; border-radius: 99px; }
+  .mh-toc a:hover { border-color: var(--amber); color: var(--amber); }
+  .mh-img :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  section[id] { scroll-margin-top: calc(var(--header-h) + 64px); }
+  .ov-t { max-width: 22ch; margin: var(--s3) 0 clamp(40px, 5vw, 64px); }
+  .ov { display: grid; gap: var(--s7); }
+  @media (min-width: 1024px) { .ov { grid-template-columns: 1fr 1fr; gap: var(--s8); } }
+  .ov-c { display: grid; gap: var(--s4); align-content: start; border-top: 2px solid var(--black); padding-top: var(--s4); }
+  .ov-c p { color: var(--ink-2); font-size: 1.0625rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s2); }
+  .chips li { font-size: .875rem; background: var(--mist, #f1eefb); padding: 8px 14px; border-radius: 99px; }
+  .wk { display: grid; gap: var(--s5); }
+  @media (min-width: 900px) { .wk { grid-template-columns: repeat(3, 1fr); } .wk-w { grid-column: span 2; } }
+  .wk-i { background: var(--white); display: grid; grid-template-rows: auto 1fr; }
+  .wk-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--midnight); }
+  .wk-w .wk-img { aspect-ratio: auto; }
+  @media (min-width: 900px) { .wk-w .wk-img { aspect-ratio: 352 / 170; } }
+  .wk-img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .wk-c { padding: var(--s5); display: grid; gap: var(--s2); align-content: start; }
+  .wk-c .mono { color: var(--purple); font-size: .75rem; }
+  .wk-c p { color: var(--ink-2); }
   .mk-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s5); margin-bottom: var(--s6); }
   .mk-top .display { max-width: 16ch; margin-top: var(--s3); }
   .mk-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; color: #e4e1f3; max-width: 26ch; }
@@ -330,18 +136,22 @@ const platforms = ['LaunchGood', 'JustGiving', 'Meta', 'Google', 'TikTok', 'Snap
   .map { margin: 0; display: grid; gap: var(--s3); } .map :global(img) { width: 100%; height: auto; }
   .mk-leg { display: flex; flex-wrap: wrap; gap: var(--s5); font-size: .875rem; color: #c4bfdc; }
   .mk-leg i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; } .d1 { background: #5741d6; } .d2 { background: #b8aef0; }
-  .mk-l { margin-top: var(--s6); max-width: 64ch; }
-  .pl { margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid rgba(255,255,255,.2); padding-top: var(--s5); display: grid; gap: var(--s4); }
-  .pl-l { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); }
-  .pl-l li { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 500; letter-spacing: -0.02em; }
-  .pl .cap { max-width: 80ch; }
-  .rs { display: grid; gap: var(--s8); }
-  @media (min-width: 1024px) { .rs { grid-template-columns: 7fr 5fr; } }
-  .rs-bars { display: grid; gap: var(--s5); align-content: start; }
-  .rs-k { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
-  .rs-row { display: grid; gap: 10px; }
-  .rs-v { display: flex; align-items: baseline; gap: var(--s4); } .rs-v strong { font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem); font-weight: 460; letter-spacing: -0.04em; line-height: 1; } .rs-v span { color: var(--ink-2); font-size: 1.125rem; }
-  .rs-tr { display: grid; gap: 4px; } .rs-tr i { display: block; height: 10px; background: #d9d3f7; } .rs-tr i.b { background: var(--purple); }
-  .rs-doc { display: grid; gap: var(--s3); align-content: start; background: var(--mist, #f1eefb); padding: clamp(24px, 3vw, 40px); }
-  .rs-doc .label:not(:first-child) { margin-top: var(--s4); }
+  .mk-g { display: grid; gap: var(--s6); margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid rgba(255,255,255,.2); padding-top: var(--s5); }
+  @media (min-width: 900px) { .mk-g { grid-template-columns: 1fr 1fr; gap: var(--s8); } }
+  .mk-l { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); align-content: start; }
+  .mk-l li { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 500; letter-spacing: -0.02em; }
+  .mk-l .mk-more { color: #a9a3c4; font-weight: 400; }
+  .mk-p { color: #c4bfdc; font-size: 1.0625rem; }
+  .oc { display: grid; gap: var(--s7); align-items: start; }
+  @media (min-width: 1024px) { .oc { grid-template-columns: 5fr 7fr; gap: var(--s8); } }
+  .oc-ig { background: var(--purple); color: #fff; padding: clamp(28px, 4vw, 48px); display: grid; gap: var(--s4); }
+  .oc-big { font-size: clamp(3rem, 2rem + 3.6vw, 5.5rem); font-weight: 460; letter-spacing: -0.045em; line-height: 1; }
+  .oc-big span { color: var(--amber); }
+  .oc-ig p:not(.oc-big) { color: #e4defc; }
+  .oc-g { display: grid; gap: var(--s5); margin: 0; }
+  @media (min-width: 720px) { .oc-g { grid-template-columns: 1fr 1fr; } }
+  .oc-g div { border-top: 2px solid var(--black); padding-top: var(--s3); }
+  .oc-g dd { margin: 0; font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4rem); font-weight: 460; letter-spacing: -0.04em; line-height: 1; }
+  .oc-g dt { color: var(--ink-2); margin-top: 6px; font-size: 1.0625rem; }
+  .oc-n { margin-top: var(--s6); font-size: .8125rem; color: var(--ink-3); max-width: 80ch; line-height: 1.6; }
 </style>

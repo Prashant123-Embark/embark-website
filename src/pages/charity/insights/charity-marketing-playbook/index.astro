@@ -91,6 +91,10 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
   let saved = false;
   try { saved = sessionStorage.getItem(KEY) === '1' || localStorage.getItem(KEY) === '1'; } catch {}
   if (saved) unlock();
+  else if (location.hash) {
+    const t = document.getElementById(location.hash.slice(1));
+    if (t && rest.contains(t)) setTimeout(() => gate.scrollIntoView({ block: 'start' }), 300);
+  }
   // A locked chapter link scrolls to the gate until the Playbook is open.
   document.querySelectorAll<HTMLAnchorElement>('[data-toc]').forEach(a => a.addEventListener('click', e => {
     if (rest.hidden && a.closest('.lk')) { e.preventDefault(); gate.scrollIntoView({ behavior: 'smooth', block: 'start' }); (form.querySelector('input:not([tabindex])') as HTMLInputElement)?.focus({ preventScroll: true }); }

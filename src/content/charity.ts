@@ -6,7 +6,8 @@ export const CH = {
   base: '/charity/',
   name: 'Embark for Charities',
   proposition: 'We understand fundraising. We help charities grow.',
-  sub: 'We work alongside charity leaders and their teams to bring together the strategy, people and skills needed to raise more, reach more donors and keep them giving.',
+  sub: 'We understand fundraising. We are specialists who work alongside charity leaders and their teams, bringing the strategy, people and skills to raise more, reach more donors and keep them giving.',
+  hero: 'Every gift reaches someone in need.<br>We help charities raise more of them.',
   close: 'Your mission. Your ambition. The team to help you grow.',
 };
 
@@ -55,17 +56,19 @@ export const CH_HOME = {
       { t: 'From thinking to doing', d: 'We spot the opportunity, agree the plan with you and help deliver the work, then report on what it raised.' },
     ],
     note: 'We add to your team. We do not replace it.',
+    yours: ['Leadership and trustees', 'Programmes and field teams', 'Finance', 'Donor care', 'Your marketing team'],
+    ours: ['Fundraising strategy', 'Paid media and ROI', 'Organic social and community', 'Content studio and Embark+', 'SEO and AI search', 'Reporting and insight'],
   },
   challenges: {
     title: 'What makes charity growth hard',
-    lead: 'Most charity teams we meet are not short of ideas. They are short of time, people and a clear view of what is working.',
+    lead: 'Behind every appeal are people waiting for help, and behind every donation is someone trusting you to use it well. Most charity teams we meet are not short of commitment. They are short of time, people and a clear view of what is working.',
     items: [
-      { t: 'Fundraising pressure', d: 'Targets rise every year, and so does the need. The giving calendar does not move to suit the team.' },
-      { t: 'Finding new donors', d: 'Acquisition costs money, and the donors you recruit in a crisis or at Ramadan do not all come back.' },
-      { t: 'Trust', d: 'Donors want to see that their money arrived and what it did. They check before they give.' },
-      { t: 'Content demands', d: 'Every appeal needs versions for each platform, market, language and donation value.' },
-      { t: 'Being found', d: 'Donors search, scroll and ask AI assistants before they choose. Many charities do not show up.' },
-      { t: 'Internal capacity', d: 'Small teams are asked to plan, create, post, report and respond, all at once.' },
+      { t: 'The need keeps growing', d: 'Emergencies, hard winters and Ramadan arrive whether the team is ready or not, and every appeal has real families depending on it.' },
+      { t: 'Declining return on ad spend', d: 'For many charities, the same advertising budget now brings in less than it used to. Paid media on its own is no longer enough to grow.' },
+      { t: 'Earning and keeping trust', d: 'Donors want to see that their gift arrived and what it changed. Many give once and are not heard from again.' },
+      { t: 'So many versions to make', d: 'Each appeal needs content for every platform, market, language and donation value, and the moment will not wait.' },
+      { t: 'Being found', d: 'Donors search, scroll and ask AI assistants before they choose where to give. Many good charities do not appear.' },
+      { t: 'Small teams carrying a lot', d: 'A few people are asked to plan, create, post, report and answer donors, often all in the same week.' },
     ],
   },
   growth: {
@@ -216,7 +219,7 @@ export const EPLUS = {
   charitiesUrl: 'https://plus.embark-growth.com/charities/',
   line: 'More fundraising content. Less time. Less cost.',
   problem: 'One appeal can need dozens of versions: different donation values, audiences, languages and formats. Each version usually means more briefing, design and review time, and charity content teams are rarely large.',
-  what: 'Embark+ is our content creation platform for charities. You write the brief for an appeal once. Embark+ helps produce the concepts, headlines and designs, then adapts them for different programmes, donation values, audiences, markets and formats. Your team stays in control of the brand and approves everything.',
+  what: 'Embark+ is a branded content studio for charities. You write the brief for an appeal once. Embark+ helps produce the concepts, headlines and designs, then adapts them for different programmes, donation values, audiences, markets and formats. Your team stays in control of the brand and approves everything.',
   steps: [
     { t: 'Brief', d: 'Create a campaign brief for the appeal.' },
     { t: 'Concepts and headlines', d: 'Generate creative concepts and headlines.' },

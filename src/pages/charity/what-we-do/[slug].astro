@@ -4,17 +4,33 @@ import PageHero from '../../../components/PageHero.astro';
 import Arrow from '../../../components/Arrow.astro';
 import { CAPABILITIES, type Capability } from '../../../content/charity';
 import { CH_ARTICLES } from '../../../content/charity-insights';
-import { PLAYBOOK } from '../../../content/playbook';
+import { PLAYBOOK, CHAPTERS } from '../../../content/playbook';
+import { CAP_DEEP } from '../../../content/charity-capabilities';
+import Faq from '../../../components/Faq.astro';
+import { faqSchema } from '../../../content/site';
+import { fluidMid } from '../../../content/images';
+import { Image } from 'astro:assets';
+const icons = import.meta.glob<string>('../../../assets/platforms/*.svg', { eager: true, query: '?raw', import: 'default' });
+const icon = (k?: string) => k ? (icons[`../../../assets/platforms/${k}.svg`] || '').replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" fill="currentColor" ') : '';
 export function getStaticPaths() { return CAPABILITIES.map(c => ({ params: { slug: c.slug }, props: { c } })); }
 const { c } = Astro.props as { c: Capability };
 const crumbs = [{ name: 'What we do', href: '/charity/what-we-do/' }, { name: c.name, href: `/charity/what-we-do/${c.slug}/` }];
 const others = CAPABILITIES.filter(x => x.slug !== c.slug);
-const arts = CH_ARTICLES.filter(a => c.articles.includes(a.slug));
-const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: c.name, description: c.intro, serviceType: c.name, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' }, provider: { '@id': 'https://embark-growth.com/#organization' } }];
+const D = CAP_DEEP[c.slug];
+const arts = D.articles.map(k => CH_ARTICLES.find(a => a.slug === k)!).filter(Boolean);
+const chs = D.chapters.map(k => CHAPTERS.find(x => x.id === k)!).filter(Boolean);
+const schema = [faqSchema(D.faqs), { '@context': 'https://schema.org', '@type': 'Service', name: c.name, description: c.intro, serviceType: c.name, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' }, provider: { '@id': 'https://embark-growth.com/#organization' } }];
 const gestures = ['loop-midnight-right', 'arc-midnight-right', 'drift-midnight', 'loop-midnight-right', 'arc-midnight-right', 'drift-midnight'];
 ---
 <CharityLayout title={c.metaTitle} description={c.metaDescription} crumbs={crumbs} schema={schema} ctaLocation={`charity_cap_${c.slug}`}>
   <PageHero label={`Capability ${c.n}`} title={c.name} lead={c.intro} crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture={gestures[+c.n - 1]} size="compact" />
+
+  <section class="section light" aria-labelledby="sg-h">
+    <div class="wrap sg">
+      <div><p class="label">Is this you?</p><h2 id="sg-h" class="h2">You might need this if</h2></div>
+      <ul role="list" class="sg-l" data-stagger>{D.signs.map(t => <li><span aria-hidden="true">✓</span>{t}</li>)}</ul>
+    </div>
+  </section>
 
   <section class="section white" aria-labelledby="inc-h">
     <div class="wrap two">
@@ -30,6 +46,22 @@ const gestures = ['loop-midnight-right', 'arc-midnight-right', 'drift-midnight',
     </div>
   </section>
 
+  <section class="section white" aria-labelledby="ar-h">
+    <div class="wrap">
+      <div class="sh"><p class="label">In detail</p><h2 id="ar-h" class="display" data-split>What the work involves</h2></div>
+      <div class="ar">
+        {D.areas.map((x, n) => (
+          <article class="ar-i" data-reveal>
+            <span class="mono ar-n">{c.n}.{n + 1}</span>
+            <h3 class="h3">{x.t}</h3>
+            <p>{x.d}</p>
+            <ul role="list">{x.points.map(pt => <li>{pt}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section light" aria-labelledby="how-h">
     <div class="wrap">
       <div class="sh"><p class="label">How we work</p><h2 id="how-h" class="display" data-split>What we do, step by step</h2></div>
@@ -38,31 +70,58 @@ const gestures = ['loop-midnight-right', 'arc-midnight-right', 'drift-midnight',
     </div>
   </section>
 
+  <section class="section mid" aria-labelledby="ms-h">
+    <div class="wrap ms">
+      <div><p class="label">How we judge it</p><h2 id="ms-h" class="display" data-split>What we measure</h2><p class="ms-l">Every capability is judged on what it contributes to fundraising, not on activity.</p></div>
+      <dl class="ms-g" data-stagger>{D.measures.map(m => <div><dt>{m.t}</dt><dd>{m.d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="section white" aria-labelledby="pl-h">
+    <div class="wrap pl">
+      <div><p class="label">Platforms</p><h2 id="pl-h" class="h2">Platforms we work on</h2></div>
+      <ul role="list" class="pl-g">{D.platforms.map(x => <li>{x.icon ? <span class="pl-ic" set:html={icon(x.icon)} /> : <span class="pl-ic pl-tx" aria-hidden="true">{x.name.slice(0, 1)}</span>}<span>{x.name}</span></li>)}</ul>
+      <p class="pl-n">Logos show the platforms we plan and run this work on. They are not partner badges.</p>
+    </div>
+  </section>
+
   {c.matw && (
     <section class="section white" aria-labelledby="mw-h">
-      <div class="wrap mwp">
+      <div class="wrap"><div class="mwp">
         <p class="label">In practice</p>
         <h2 id="mw-h" class="h2">With MATW Global</h2>
         <p class="lead">{c.matw}</p>
         <a class="go" href="/charity/our-work/matw-global/">Explore our work with MATW <Arrow /></a>
-      </div>
+      </div></div>
     </section>
   )}
 
   <section class="section light" aria-labelledby="rel-h">
-    <div class="wrap rel">
-      <div>
-        <p class="label">Read more</p>
-        <h2 id="rel-h" class="h2">Related thinking</h2>
-        <ul role="list" class="rel-l">
-          {arts.map(a => <li><a href={`/charity/insights/${a.slug}/`}><span class="label">{a.topic}</span><span class="h3">{a.title}</span></a></li>)}
-          <li><a href={`/charity/insights/${PLAYBOOK.slug}/`}><span class="label">Free guide</span><span class="h3">{PLAYBOOK.title}</span></a></li>
-        </ul>
+    <div class="wrap">
+      <div class="sh-row"><div><p class="label">Read more</p><h2 id="rel-h" class="display" data-split>Related insights</h2></div><a class="go" href="/charity/insights/">Read our insights <Arrow /></a></div>
+      <div class="rl">
+        {arts.map(a => (
+          <a class="rl-a" href={`/charity/insights/${a.slug}/`}>
+            <div class="rl-art"><Image src={fluidMid(a.fluid)} alt="" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 100vw" /></div>
+            <span class="label">{a.topic}</span><span class="h3">{a.title}</span><span class="faint">{a.dek}</span>
+          </a>
+        ))}
+        <div class="rl-pb">
+          <p class="label">From the Charity Marketing Playbook</p>
+          <ul role="list">{chs.map(x => <li><a href={`/charity/insights/${PLAYBOOK.slug}/#${x.id}`}><span class="mono">Ch. {x.n}</span>{x.title}</a></li>)}</ul>
+          <a class="go" href={`/charity/insights/${PLAYBOOK.slug}/`}>Read the Playbook <Arrow /></a>
+        </div>
       </div>
-      <div>
-        <p class="label">Other capabilities</p>
-        <ul role="list" class="oth">{others.map(o => <li><a href={`/charity/what-we-do/${o.slug}/`}><span class="mono">{o.n}</span>{o.name}<Arrow /></a></li>)}</ul>
-      </div>
+    </div>
+  </section>
+
+  <Faq items={D.faqs} title="Common questions" tone="white" />
+
+  <section class="section light" aria-labelledby="oc-h">
+    <div class="wrap">
+      <p class="label">Other capabilities</p>
+      <h2 id="oc-h" class="sr-only">Other capabilities</h2>
+      <ul role="list" class="oth">{others.map(o => <li><a href={`/charity/what-we-do/${o.slug}/`}><span class="mono">{o.n}</span>{o.name}<span class="oth-d">{o.short}</span><Arrow /></a></li>)}</ul>
     </div>
   </section>
 </CharityLayout>
@@ -86,4 +145,50 @@ const gestures = ['loop-midnight-right', 'arc-midnight-right', 'drift-midnight',
   .oth .mono { color: var(--purple); font-size: .75rem; }
   .oth a :global(svg) { width: 16px; height: 16px; color: var(--purple); }
   .oth a:hover { color: var(--purple); }
+  .sg { display: grid; gap: var(--s6); }
+  @media (min-width: 1024px) { .sg { grid-template-columns: 4fr 7fr; gap: var(--s8); } }
+  .sg-l { display: grid; gap: var(--s3); }
+  @media (min-width: 720px) { .sg-l { grid-template-columns: 1fr 1fr; } }
+  .sg-l li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; background: var(--white); padding: var(--s4); font-size: 1.0625rem; line-height: 1.45; }
+  .sg-l span { color: var(--purple); font-weight: 700; }
+  .ar { display: grid; gap: 0; border-top: 2px solid var(--black); }
+  @media (min-width: 900px) { .ar { grid-template-columns: 1fr 1fr; } .ar-i:nth-child(odd) { border-right: 1px solid var(--line-2); padding-right: var(--s6); } .ar-i:nth-child(even) { padding-left: var(--s6); } }
+  .ar-i { display: grid; gap: var(--s3); align-content: start; padding: var(--s6) 0; border-bottom: 1px solid var(--line-2); }
+  .ar-n { color: var(--purple); font-size: .75rem; }
+  .ar-i p { color: var(--ink-2); font-size: 1.0625rem; }
+  .ar-i ul { display: grid; gap: 6px; margin-top: var(--s2); }
+  .ar-i li { padding-left: 20px; position: relative; font-size: .9375rem; }
+  .ar-i li::before { content: ''; position: absolute; left: 0; top: .7em; width: 10px; height: 2px; background: var(--purple); }
+  .mid { background: var(--midnight); color: #f4f2fb; } .mid .label { color: var(--amber); }
+  .ms { display: grid; gap: var(--s7); }
+  @media (min-width: 1024px) { .ms { grid-template-columns: 4fr 7fr; gap: var(--s8); } }
+  .ms-l { color: #c4bfdc; margin-top: var(--s4); max-width: 36ch; }
+  .ms-g { display: grid; gap: var(--s5); margin: 0; }
+  @media (min-width: 720px) { .ms-g { grid-template-columns: 1fr 1fr; } }
+  .ms-g div { border-top: 2px solid var(--amber); padding-top: var(--s3); }
+  .ms-g dt { font-size: 1.375rem; font-weight: 500; color: #fff; }
+  .ms-g dd { margin: 6px 0 0; color: #c4bfdc; }
+  .pl { display: grid; gap: var(--s5); }
+  .pl-g { display: flex; flex-wrap: wrap; gap: var(--s3); }
+  .pl-g li { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line-2); padding: 12px 18px; font-weight: 500; }
+  .pl-ic { display: inline-grid; place-items: center; width: 22px; height: 22px; color: var(--ink); }
+  .pl-ic :global(svg) { width: 22px; height: 22px; }
+  .pl-tx { background: var(--black); color: #fff; border-radius: 4px; font-size: .75rem; font-weight: 700; }
+  .pl-n { font-size: .8125rem; color: var(--ink-3); }
+  .sh-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4); margin-bottom: clamp(32px, 4vw, 56px); }
+  .rl { display: grid; gap: var(--s6); }
+  @media (min-width: 900px) { .rl { grid-template-columns: repeat(3, 1fr); } }
+  .rl-a { display: grid; gap: var(--s3); align-content: start; text-decoration: none; }
+  .rl-art { aspect-ratio: 3 / 2; overflow: hidden; background: var(--midnight); }
+  .rl-art :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .rl-a:hover :global(img) { transform: scale(1.05); } .rl-a:hover .h3 { color: var(--purple); }
+  .rl-pb { background: var(--midnight); color: #f4f2fb; padding: clamp(24px, 3vw, 36px); display: grid; gap: var(--s4); align-content: start; }
+  .rl-pb .label { color: var(--amber); }
+  .rl-pb ul { display: grid; }
+  .rl-pb li a { display: grid; grid-template-columns: 3.5rem 1fr; gap: 6px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.15); text-decoration: none; color: #fff; font-size: .9375rem; line-height: 1.35; }
+  .rl-pb li a:hover { color: var(--amber); }
+  .rl-pb .mono { color: var(--amber); font-size: .6875rem; padding-top: 3px; }
+  .rl-pb .go { color: #fff; justify-self: start; }
+  .oth-d { color: var(--ink-3); font-weight: 400; font-size: .9375rem; display: none; }
+  @media (min-width: 900px) { .oth a { grid-template-columns: 2.5rem 1fr 1.2fr auto !important; } .oth-d { display: block; } }
 </style>

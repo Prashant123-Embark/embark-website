@@ -13,10 +13,10 @@ const schema = [{
   provider: { '@id': 'https://embark-growth.com/#organization' }, description: CH.sub,
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Charity capabilities', itemListElement: CAPABILITIES.map(c => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, description: c.short } })) },
 }];
-const work = ['orphans-gaza', 'zakat-duty', 'masjid-iftar', 'winter'];
+
 ---
 <CharityLayout title="Embark for Charities | Fundraising growth for charities" description="We understand fundraising. We help charities grow. A plug-and-play team for fundraising strategy, paid media, organic social, content, donor trust and search. Free digital growth assessment." schema={schema} ctaLocation="charity_home_close">
-  <PageHero label="Embark for Charities" title="We understand fundraising.<br>We help charities grow." lead={CH.sub} gesture="loop-midnight-right">
+  <PageHero label="Embark for Charities" title={CH.hero} lead={CH.sub} gesture="loop-midnight-right">
     <div class="btns" data-hero-fade>
       <a class="btn" href="/charity/assessment/" data-magnetic data-track="charity_assessment_cta" data-track-location="charity_hero">Get your free assessment <Arrow /></a>
       <a class="btn btn--ghost ch-ghost" href="/charity/our-work/matw-global/">Explore our work</a>
@@ -26,19 +26,27 @@ const work = ['orphans-gaza', 'zakat-duty', 'masjid-iftar', 'winter'];
   <!-- 2. Plug and play -->
   <section class="section white pp" aria-labelledby="pp-h">
     <div class="wrap">
-      <p class="label">{H.plug.label}</p>
-      <h2 id="pp-h" class="pp-t" data-split>{H.plug.title}</h2>
-      <div class="pp-g">
-        <div class="pp-copy" data-reveal>{H.plug.text.map(t => <p class="lead">{t}</p>)}<p class="pp-note mono">{H.plug.note}</p></div>
-        <ol role="list" class="pp-pts">
-          {H.plug.points.map((p, i) => <li data-reveal><span class="mono">0{i + 1}</span><h3 class="h3">{p.t}</h3><p>{p.d}</p></li>)}
-        </ol>
+      <div class="pp-head">
+        <div><p class="label">{H.plug.label}</p><h2 id="pp-h" class="display" data-split>{H.plug.title}</h2></div>
+        <div class="pp-copy" data-reveal>{H.plug.text.map(t => <p>{t}</p>)}</div>
       </div>
-      <figure class="pp-dia" data-reveal aria-label="How Embark fits into a charity">
-        <div class="pp-row pp-lead"><span>Your leadership</span><em>Mission, targets and priorities</em></div>
-        <div class="pp-row pp-teams">{['Programmes', 'Finance', 'Donor care', 'Field operations', 'Marketing'].map(t => <span>{t}</span>)}</div>
-        <div class="pp-row pp-us"><span>Embark, inside the team</span><em>Plans the marketing, leads the work, brings in specialists and reports back</em></div>
+      <figure class="plug" data-reveal aria-label="Your charity's team, with Embark's specialists plugged in alongside">
+        <div class="plug-p plug-y">
+          <p class="mono">Your charity</p>
+          <ul role="list">{H.plug.yours.map(t => <li>{t}</li>)}</ul>
+          <p class="plug-k">Sets the direction and approves the work</p>
+        </div>
+        <div class="plug-c" aria-hidden="true"><span class="plug-line"></span><span class="plug-tag mono">Plugs in</span><span class="plug-line"></span></div>
+        <div class="plug-p plug-e">
+          <p class="mono">Embark specialists</p>
+          <ul role="list">{H.plug.ours.map(t => <li>{t}</li>)}</ul>
+          <p class="plug-k">Plans, delivers and reports back</p>
+        </div>
       </figure>
+      <ol role="list" class="pp-pts" data-stagger>
+        {H.plug.points.map((p, i) => <li><span class="pp-n">0{i + 1}</span><h3 class="h3">{p.t}</h3><p>{p.d}</p></li>)}
+      </ol>
+      <p class="pp-note">{H.plug.note}</p>
     </div>
   </section>
 
@@ -62,7 +70,7 @@ const work = ['orphans-gaza', 'zakat-duty', 'masjid-iftar', 'winter'];
   <!-- 5. Who we are -->
   <section class="section white who" aria-labelledby="who-h">
     <div class="wrap who-in">
-      <div class="who-img" data-reveal><Image src={WORK['matw-team-sharing-food-with-children'] || MATW_IMG['food-pack-palestine']} alt="MATW Project team members sharing food with children" widths={[600, 1000]} sizes="(min-width: 1024px) 45vw, 100vw" /><p class="mono who-cap">Photo: MATW Project</p></div>
+      <div class="who-img" data-reveal><Image src={WORK['matw-child-receiving-support']} alt="A young child smiling after receiving support from a MATW programme" widths={[600, 1000]} sizes="(min-width: 1024px) 45vw, 100vw" /></div>
       <div class="who-copy">
         <p class="label">Who we are</p>
         <h2 id="who-h" class="display" data-split>{H.who.title}</h2>
@@ -91,7 +99,10 @@ const work = ['orphans-gaza', 'zakat-duty', 'masjid-iftar', 'winter'];
         <div><p class="label">Our work · {MATW.name}</p><h2 id="mw-h" class="display" data-split>{MATW.title}</h2></div>
         <a class="go" href="/charity/our-work/matw-global/">Read the case study <Arrow /></a>
       </div>
-      <ul role="list" class="mw-strip" data-stagger>{work.map(w => <li><Image src={MATW_IMG[w]} alt={`MATW campaign creative: ${w.replace(/-/g, ' ')}`} widths={[400, 700]} sizes="(min-width: 900px) 22vw, 45vw" /></li>)}</ul>
+      <div class="mw-strip" data-stagger>
+        <figure><Image src={MATW_IMG['ramadan-2026-banner']} alt="MATW Ramadan 2026 campaign: Together, We Will Provide" widths={[600, 1100]} sizes="(min-width: 900px) 58vw, 100vw" /><figcaption class="mono">Ramadan 2026 campaign</figcaption></figure>
+        <figure><Image src={MATW_IMG['first-ramadan-2027']} alt="MATW post counting down to the first day of Ramadan 2027" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 100vw" /><figcaption class="mono">Ramadan 2027 countdown</figcaption></figure>
+      </div>
       <dl class="mw-res" data-stagger>{MATW.results.map(r => <div><dd>{r.v}</dd><dt>{r.l}</dt></div>)}</dl>
       <p class="mw-note mono">{MATW.resultsNote}</p>
     </div>
@@ -103,13 +114,14 @@ const work = ['orphans-gaza', 'zakat-duty', 'masjid-iftar', 'winter'];
       <div class="ep-copy">
         <p class="label">Embark+ for Charities</p>
         <h2 id="ep-h" class="display" data-split>{EPLUS.line}</h2>
-        <p class="lead" data-reveal>{EPLUS.problem}</p>
-        <p data-reveal>Embark+ is our content platform. Write the brief once, then adapt the creative for each appeal, donation value, market and format, with your team approving every piece.</p>
+        <p class="lead" data-reveal>Embark+ is a branded content studio for charities.</p>
+        <p data-reveal>{EPLUS.problem} With Embark+, you write the brief once and get the versions each appeal, donation value, market and format needs, in your brand, with your team approving every piece.</p>
         <div class="btns" data-reveal><a class="btn" href="/charity/embark-plus/">Explore Embark+ <Arrow /></a></div>
       </div>
-      <div class="ep-fan" data-reveal aria-hidden="true">
-        {['cr-orphan6', 'cr-zakat', 'cr-sudan'].map(k => <Image src={EPLUS_IMG[k]} alt="" widths={[400, 640]} sizes="(min-width: 1024px) 22vw, 40vw" />)}
-      </div>
+      <figure class="ep-vid" data-reveal>
+        <video src="/video/embark-plus-charities.mp4" poster="/video/hero-loop-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Embark+ for Charities: fundraising creatives being produced in many versions"></video>
+        <figcaption class="mono">Embark+ for Charities</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -129,22 +141,30 @@ const work = ['orphans-gaza', 'zakat-duty', 'masjid-iftar', 'winter'];
 </CharityLayout>
 <style>
   .ch-ghost { --fg: #fff !important; --bd: rgba(255,255,255,.4) !important; }
-  .pp-t { font-size: clamp(2.5rem, 1.2rem + 5vw, 6rem); font-weight: 460; letter-spacing: -0.045em; line-height: .98; max-width: 14ch; margin: var(--s4) 0 clamp(40px, 5vw, 72px); }
-  .pp-g { display: grid; gap: var(--s7); }
-  @media (min-width: 1024px) { .pp-g { grid-template-columns: 6fr 5fr; gap: var(--s9); } }
-  .pp-copy { display: grid; gap: var(--s4); align-content: start; }
-  .pp-note { font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: var(--purple); }
-  .pp-pts { display: grid; gap: var(--s5); }
-  .pp-pts li { display: grid; gap: 6px; border-left: 3px solid var(--purple); padding-left: var(--s4); }
-  .pp-pts .mono { font-size: .75rem; color: var(--purple); }
+  .pp-head { display: grid; gap: var(--s6); margin-bottom: clamp(40px, 5vw, 72px); }
+  @media (min-width: 1024px) { .pp-head { grid-template-columns: 6fr 5fr; gap: var(--s8); align-items: end; } }
+  .pp-head .display { margin-top: var(--s3); max-width: 14ch; }
+  .pp-copy { display: grid; gap: var(--s3); color: var(--ink-2); font-size: 1.0625rem; }
+  .plug { margin: 0; display: grid; gap: var(--s3); align-items: stretch; }
+  @media (min-width: 900px) { .plug { grid-template-columns: 1fr 120px 1fr; gap: 0; } }
+  .plug-p { padding: clamp(24px, 3vw, 40px); display: grid; gap: var(--s4); align-content: start; }
+  .plug-p .mono { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+  .plug-p ul { display: grid; gap: 0; }
+  .plug-p li { padding: 12px 0; border-top: 1px solid currentColor; border-color: var(--line-2); font-size: 1.0625rem; font-weight: 500; }
+  .plug-k { font-size: .9375rem; margin-top: auto; }
+  .plug-y { background: var(--mist, #f1eefb); } .plug-y .mono { color: var(--purple); } .plug-y .plug-k { color: var(--ink-3); }
+  .plug-e { background: var(--purple); color: #fff; } .plug-e .mono { color: #fff; opacity: .8; } .plug-e li { border-color: rgba(255,255,255,.25); } .plug-e .plug-k { color: #e4defc; }
+  .plug-c { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  @media (max-width: 899px) { .plug-c { flex-direction: column; height: 72px; } .plug-line { width: 2px !important; height: 100% !important; } }
+  .plug-line { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--purple) 0 8px, transparent 8px 14px); }
+  @media (max-width: 899px) { .plug-line { background: repeating-linear-gradient(180deg, var(--purple) 0 8px, transparent 8px 14px); } }
+  .plug-tag { font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--purple); background: var(--white); border: 1px solid var(--purple); border-radius: 99px; padding: 6px 10px; white-space: nowrap; }
+  .pp-pts { display: grid; gap: var(--s6); margin-top: clamp(48px, 6vw, 88px); }
+  @media (min-width: 900px) { .pp-pts { grid-template-columns: repeat(3, 1fr); } }
+  .pp-pts li { display: grid; gap: var(--s3); align-content: start; border-top: 2px solid var(--black); padding-top: var(--s4); }
+  .pp-n { font-size: clamp(2.5rem, 1.6rem + 2.4vw, 3.5rem); font-weight: 440; letter-spacing: -0.04em; line-height: 1; color: var(--purple); }
   .pp-pts p { color: var(--ink-2); }
-  .pp-dia { margin: clamp(56px, 7vw, 104px) 0 0; display: grid; gap: 10px; }
-  .pp-row { display: flex; flex-wrap: wrap; gap: 10px; }
-  .pp-lead, .pp-us { justify-content: space-between; align-items: baseline; padding: 18px 22px; }
-  .pp-lead { border: 1px solid var(--line-2); } .pp-lead span, .pp-us span { font-weight: 600; font-size: 1.125rem; }
-  .pp-row em { font-style: normal; color: var(--ink-3); font-size: .9375rem; }
-  .pp-teams span { flex: 1 1 140px; text-align: center; padding: 14px; background: var(--mist, #f1eefb); font-size: .9375rem; }
-  .pp-us { background: var(--purple); color: #fff; } .pp-us em { color: #e4defc; }
+  .pp-note { margin-top: var(--s6); font-size: 1.25rem; font-weight: 500; border-left: 3px solid var(--amber); padding-left: var(--s4); }
   .gl { background: var(--midnight); color: #f4f2fb; }
   .gl .label { color: var(--amber); }
   .gl-t { margin: var(--s3) 0 clamp(40px, 5vw, 72px); }
@@ -175,9 +195,12 @@ const work = ['orphans-gaza', 'zakat-duty', 'masjid-iftar', 'winter'];
   .mw .label { color: var(--amber); }
   .mw-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4); margin-bottom: clamp(40px, 5vw, 64px); }
   .mw-top .display { max-width: 18ch; margin-top: var(--s3); } .mw .go { color: #fff; }
-  .mw-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s3); }
-  @media (min-width: 900px) { .mw-strip { grid-template-columns: repeat(4, 1fr); } }
-  .mw-strip :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .mw-strip { display: grid; gap: var(--s4); }
+  @media (min-width: 900px) { .mw-strip { grid-template-columns: 2fr 1fr; align-items: end; } }
+  .mw-strip figure { margin: 0; display: grid; gap: 8px; }
+  .mw-strip :global(img) { width: 100%; height: auto; display: block; }
+  @media (min-width: 900px) { .mw-strip :global(img) { height: clamp(260px, 24vw, 360px); object-fit: cover; } }
+  .mw-strip figcaption { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: #a9a3c4; }
   .mw-res { display: grid; gap: var(--s5); margin-top: clamp(40px, 5vw, 64px); }
   @media (min-width: 720px) { .mw-res { grid-template-columns: repeat(3, 1fr); } }
   .mw-res div { border-top: 2px solid var(--amber); padding-top: var(--s3); }
@@ -188,11 +211,9 @@ const work = ['orphans-gaza', 'zakat-duty', 'masjid-iftar', 'winter'];
   @media (min-width: 1024px) { .ep-in { grid-template-columns: 6fr 5fr; gap: var(--s9); } }
   .ep-copy { display: grid; gap: var(--s4); justify-items: start; }
   .ep-copy p:not(.label):not(.lead) { color: var(--ink-2); max-width: 54ch; }
-  .ep-fan { position: relative; height: clamp(360px, 40vw, 520px); }
-  .ep-fan :global(img) { position: absolute; width: 56%; height: auto; box-shadow: 0 24px 60px rgba(9,4,34,.25); }
-  .ep-fan :global(img:nth-child(1)) { left: 0; top: 8%; transform: rotate(-6deg); }
-  .ep-fan :global(img:nth-child(2)) { left: 22%; top: 0; z-index: 2; }
-  .ep-fan :global(img:nth-child(3)) { right: 0; top: 10%; transform: rotate(6deg); }
+  .ep-vid { margin: 0; display: grid; gap: 8px; }
+  .ep-vid video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--midnight); display: block; box-shadow: 0 30px 60px -30px rgba(9,4,34,.5); }
+  .ep-vid figcaption { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
   .pbf { display: grid; gap: var(--s6); background: var(--midnight); color: #f4f2fb; padding: clamp(28px, 4vw, 56px); text-decoration: none; margin-bottom: clamp(40px, 5vw, 64px); }
   @media (min-width: 1024px) { .pbf { grid-template-columns: 6fr 5fr; gap: var(--s8); } }
   .pbf .label { color: var(--amber); }

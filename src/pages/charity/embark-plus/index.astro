@@ -13,7 +13,16 @@ const creatives = [
 const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Embark+ for Charities', description: EPLUS.what, serviceType: 'Fundraising content creation', url: EPLUS.charitiesUrl, provider: { '@id': 'https://embark-growth.com/#organization' }, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' } }];
 ---
 <CharityLayout title="Embark+ for Charities | Fundraising content at scale | Embark" description="Embark+ helps charities produce more fundraising content for more appeals, donation values, languages and markets, with less time and cost. Your team approves everything." crumbs={crumbs} schema={schema} ctaLocation="charity_eplus">
-  <PageHero label="Embark+ for Charities" title={EPLUS.line} lead="One appeal, many versions. Embark+ is how we help charities make the content that every appeal, market and platform needs." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="arc-midnight-right" size="compact" />
+  <PageHero label="Embark+ for Charities" title={EPLUS.line} lead="Embark+ is a branded content studio for charities. One appeal brief becomes the content every market, platform and donation value needs, in your brand." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="arc-midnight-right" size="compact" />
+
+  <section class="section white vid" aria-label="Embark+ for Charities video">
+    <div class="wrap">
+      <figure class="vid-f" data-reveal>
+        <video src="/video/embark-plus-charities.mp4" poster="/video/hero-loop-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Embark+ for Charities: fundraising creatives being produced in many versions"></video>
+        <figcaption class="mono">Embark+ for Charities</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section class="section white" aria-labelledby="pb-h">
     <div class="wrap pb">
@@ -129,4 +138,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'E
   .eg :global(.go-logo) { height: auto; }
   .gh-l { --fg: #fff; --bd: rgba(255,255,255,.4); }
   .go-b { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s3); }
+  .vid { padding-bottom: 0; }
+  .vid-f { margin: 0; display: grid; gap: 8px; }
+  .vid-f video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--midnight); display: block; }
+  .vid-f figcaption { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 </style>
