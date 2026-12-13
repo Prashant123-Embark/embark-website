@@ -22,7 +22,7 @@ export const GET: APIRoute = () => {
     '## Embark for Charities',
     `- [Embark for Charities](${u('/charity/')}): fundraising and growth support for charities. We understand fundraising. We help charities grow.`,
     ...CAPABILITIES.map(c => `- [${c.name}](${u('/charity/what-we-do/' + c.slug + '/')}): ${c.short}`),
-    `- [MATW Global case study](${u('/charity/our-work/matw-global/')})`,
+    `- [MATW Project case study](${u('/charity/our-work/matw-global/')})`,
     `- [Embark+ for Charities](${u('/charity/embark-plus/')}): fundraising content production for charities.`,
     `- [${ASSESSMENT.name}](${u('/charity/assessment/')}): free, no obligation.`,
     `- [${PLAYBOOK.title}](${u('/charity/insights/' + PLAYBOOK.slug + '/')}): ${PLAYBOOK.line}`,

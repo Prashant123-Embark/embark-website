@@ -4,8 +4,8 @@ import CharityLayout from '../../../../layouts/CharityLayout.astro';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
 import { MATW } from '../../../../content/charity';
 import { MATW_IMG as M } from '../../../../content/charity-images';
-const crumbs = [{ name: 'MATW Global', href: '/charity/our-work/matw-global/' }];
-const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `MATW Global: ${MATW.title}`, description: MATW.lead, author: { '@type': 'Organization', name: 'Embark' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, about: { '@type': 'NGO', name: 'MATW Project' } }];
+const crumbs = [{ name: 'MATW Project', href: '/charity/our-work/matw-global/' }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `MATW Project: ${MATW.title}`, description: MATW.lead, author: { '@type': 'Organization', name: 'Embark' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, about: { '@type': 'NGO', name: 'MATW Project' } }];
 const work = [
   { t: 'Ramadan campaigns', d: 'We plan MATW\'s Ramadan rollout each year, from the campaign idea and phasing to the products that lead each week. Campaign lines have included Feel Allah\'s Blessings (2024), Give Like It\'s Your Last Ramadan (2025) and Together, We Will Provide (2026).' },
   { t: 'Organic social in 15+ countries', d: 'Weekly content plans by market and platform, community management, and posts linked to live appeals and fundraisers.' },
@@ -18,7 +18,7 @@ const work = [
 ];
 const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Europe'];
 ---
-<CharityLayout title="MATW Global case study | Charity fundraising growth | Embark" description="How Embark works inside MATW Project's marketing: Ramadan campaigns, organic social across 15+ countries, ambassadors, field stories, paid fundraising and search." crumbs={crumbs} schema={schema} ctaTitle="Could your charity be raising more?" ctaLocation="charity_matw">
+<CharityLayout title="MATW Project case study | Charity fundraising growth | Embark" description="How Embark works inside MATW Project's marketing: Ramadan campaigns, organic social across 15+ countries, ambassadors, field stories, paid fundraising and search." crumbs={crumbs} schema={schema} ctaTitle="Could your charity be raising more?" ctaLocation="charity_matw">
   <header class="mh">
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} />
@@ -95,15 +95,15 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
       <div class="sh"><p class="label">04 · Outcomes</p><h2 id="oc-h" class="display" data-split>What the work has delivered, together with MATW's teams</h2></div>
       <div class="oc">
         <div class="oc-ig" data-reveal>
-          <p class="oc-big">662K <span>→</span> 1.1M</p>
-          <p>Instagram followers on @matw_project, February 2024 to December 2026, as shown on the profile.</p>
+          <p class="oc-big">2.1M</p>
+          <p>The global social media community we manage for MATW, across all markets and all platforms.</p>
         </div>
         <dl class="oc-g" data-stagger>
           {MATW.results.map(r => <div><dd>{r.v}</dd><dt>{r.l}</dt></div>)}
-          <div><dd>15+</dd><dt>Countries in weekly plans</dt></div>
+          <div><dd>2x <span class="oc-ar">→</span> 6x</dd><dt>Return on ad spend</dt></div>
         </dl>
       </div>
-      <p class="oc-n">Donor, website traffic and donation figures compare Ramadan 2025 with Ramadan 2024. They are programme results, reported by Embark, and reflect the work of MATW's own teams, its field operations and Embark together.</p>
+      <p class="oc-n">Donor, website traffic and donation figures compare Ramadan 2025 with Ramadan 2024. Return on ad spend is the improvement in paid fundraising over the period Embark has managed it. These are programme results, reported by Embark, and reflect the work of MATW's own teams, its field operations and Embark together.</p>
     </div>
   </section>
 </CharityLayout>
@@ -168,6 +168,7 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
   @media (min-width: 720px) { .oc-g { grid-template-columns: 1fr 1fr; } }
   .oc-g div { border-top: 2px solid var(--black); padding-top: var(--s3); }
   .oc-g dd { margin: 0; font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4rem); font-weight: 460; letter-spacing: -0.04em; line-height: 1; }
+  .oc-ar { color: var(--purple); }
   .oc-g dt { color: var(--ink-2); margin-top: 6px; font-size: 1.0625rem; }
   .oc-n { margin-top: var(--s6); font-size: .8125rem; color: var(--ink-3); max-width: 80ch; line-height: 1.6; }
   .role { background: var(--midnight); color: #f4f2fb; padding: clamp(24px, 3vw, 40px); display: grid; gap: var(--s4); align-content: start; }

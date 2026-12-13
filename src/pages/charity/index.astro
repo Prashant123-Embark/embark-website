@@ -1,4 +1,5 @@
 ---
+import teamImg from '../../assets/team.jpg';
 import { chArt } from '../../content/charity-art';
 import { Image } from 'astro:assets';
 import CharityLayout from '../../layouts/CharityLayout.astro';
@@ -71,7 +72,7 @@ const schema = [{
   <!-- 5. Who we are -->
   <section class="section white who" aria-labelledby="who-h">
     <div class="wrap who-in">
-      <div class="who-img" data-reveal><Image src={WORK['matw-child-receiving-support']} alt="A young child smiling after receiving support from a MATW programme" widths={[600, 1000]} sizes="(min-width: 1024px) 45vw, 100vw" /></div>
+      <div class="who-img" data-reveal><Image src={teamImg} alt="The Embark team in Dubai" widths={[700, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" /></div>
       <div class="who-copy">
         <p class="label">Who we are</p>
         <h2 id="who-h" class="display" data-split>{H.who.title}</h2>
@@ -168,20 +169,19 @@ const schema = [{
   .gl { background: var(--midnight); color: #f4f2fb; }
   .gl .label { color: var(--amber); }
   .gl-t { margin: var(--s3) 0 clamp(40px, 5vw, 72px); }
-  .gl-g { display: grid; gap: var(--s4); grid-template-columns: 1fr 1fr; }
+  .gl-g { display: grid; gap: var(--s5); grid-template-columns: 1fr; }
   @media (min-width: 900px) { .gl-g { grid-template-columns: repeat(4, 1fr); gap: var(--s5); align-items: end; } }
   .gl-g li { display: grid; gap: var(--s3); align-content: end; }
-  .gl-bar { height: 72px; position: relative; }
-  @media (min-width: 900px) { .gl-bar { height: calc(var(--h) * 2.6px); } }
+  .gl-bar { height: 44px; width: calc(var(--h) * 1%); position: relative; }
+  @media (min-width: 900px) { .gl-bar { width: auto; height: calc(var(--h) * 2.6px); } }
   .gl-bar::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(87,65,214,.9), rgba(87,65,214,.25)); border-top: 3px solid var(--amber); }
   .gl-bar span { position: absolute; left: 14px; top: 12px; color: #fff; font-size: .75rem; }
   .gl-w { font-size: clamp(1.5rem, 1rem + 1.8vw, 2.5rem); font-weight: 460; letter-spacing: -0.035em; line-height: 1; color: #fff; }
   .gl-g p { color: #c4bfdc; font-size: .9375rem; }
   .who-in { display: grid; gap: var(--s7); align-items: center; }
-  @media (min-width: 1024px) { .who-in { grid-template-columns: 4fr 7fr; gap: var(--s8); } }
+  @media (min-width: 1024px) { .who-in { grid-template-columns: 6fr 5fr; gap: var(--s8); } }
   .who-img { display: grid; gap: 8px; }
-  .who-img { max-width: 420px; }
-  .who-img :global(img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  .who-img :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
   .who-cap { font-size: .6875rem; color: var(--ink-3); letter-spacing: .08em; }
   .who-copy { display: grid; gap: var(--s4); }
   .cap { border-top: 1px solid var(--line-2); }

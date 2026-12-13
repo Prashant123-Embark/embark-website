@@ -14,7 +14,7 @@ export const CH = {
 export const CH_NAV = [
   { label: 'Overview', href: '/charity/' },
   { label: 'What we do', href: '/charity/what-we-do/' },
-  { label: 'MATW Global', href: '/charity/our-work/matw-global/' },
+  { label: 'MATW Project', href: '/charity/our-work/matw-global/' },
   { label: 'Embark+', href: '/charity/embark-plus/' },
   { label: 'Insights', href: '/charity/insights/' },
   { label: 'FAQs', href: '/charity/faqs/' },
@@ -177,7 +177,7 @@ export const CAPABILITIES: Capability[] = [
 
 /* ---------------- MATW case study ---------------- */
 export const MATW = {
-  name: 'MATW Global',
+  name: 'MATW Project',
   org: 'MATW Project',
   title: 'Working inside MATW\'s marketing to grow giving across markets',
   lead: 'MATW Project is an international Islamic charity founded by Ali Banat. It runs emergency relief, orphan care, water, food and masjid projects, and raises funds from donors in Australia, the UK, North America, Europe and Asia.',
