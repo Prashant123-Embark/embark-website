@@ -201,9 +201,9 @@ $('acc').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>
 const form=$('demoForm'),fst=$('f-status'),fbtn=$('f-submit'),ferr=$('f-err');
 const val=id=>$(id).value.trim(),EMAIL=/^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 function check(){let first=null;
-  [['f-name',v=>!!v],['f-email',v=>EMAIL.test(v)],['f-org',v=>!!v]].forEach(([id,ok])=>{const bad=!ok(val(id));$(id).closest('.fld').classList.toggle('bad',bad);
+  [['f-name',v=>!!v],['f-email',v=>EMAIL.test(v)],['f-org',v=>!!v],['f-country',v=>!!v]].forEach(([id,ok])=>{const bad=!ok(val(id));$(id).closest('.fld').classList.toggle('bad',bad);
     if(bad){$(id).setAttribute('aria-invalid','true');$(id).setAttribute('aria-describedby','f-err');first=first||$(id)}else{$(id).removeAttribute('aria-invalid');$(id).removeAttribute('aria-describedby')}});
-  ferr.textContent=first?'Please fill in your name, work email and charity.':'';if(first)first.focus();return !first}
+  ferr.textContent=first?'Please fill in your name, work email, organisation and country.':'';if(first)first.focus();return !first}
 form.querySelectorAll('.fld input').forEach(i=>i.addEventListener('input',()=>{if(i.closest('.fld').classList.contains('bad'))check()}));
 function say(kind,parts){fst.innerHTML='';const d=document.createElement('div');d.className='status '+kind;
   parts.forEach(p=>{if(typeof p==='string')d.appendChild(document.createTextNode(p));else{const a=document.createElement('a');a.href=p.a;a.textContent=p.t;d.appendChild(a)}});fst.appendChild(d)}
@@ -211,23 +211,23 @@ const MAIL={t:CONFIG.CONTACT_EMAIL,a:'mailto:'+CONFIG.CONTACT_EMAIL};
 let busy=false;
 form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;fst.innerHTML='';if(!check())return;
   if(val('f-hp')){say('ok',['Thank you.']);return}
-  const data={name:val('f-name'),email:val('f-email'),organisation:val('f-org'),job_title:val('f-job'),source:'embark-plus-charities',submittedAt:new Date().toISOString()};
+  const data={name:val('f-name'),email:val('f-email'),organisation:val('f-org'),job_title:val('f-job'),country:val('f-country'),phone:val('f-phone'),source:'embark-plus-charities',submittedAt:new Date().toISOString()};
   const hosted=/^https?:$/.test(location.protocol)&&!/claude|claudeusercontent/.test(location.hostname);
   if(hosted&&!CONFIG.LEAD_ENDPOINT){busy=true;fbtn.disabled=true;fbtn.textContent='Sending…';
     try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
       // On the hosted site (Netlify), enquiries go to Netlify Forms: Netlify dashboard > Forms > charity-demo
-      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'charity-demo',name:data.name,email:data.email,organisation:data.organisation,job_title:data.job_title}).toString(),signal:ac.signal});clearTimeout(t);if(!r.ok)throw new Error('http '+r.status);
-      say('ok',['Thanks, '+data.name+'. Your demo request has been sent. We will be in touch to arrange a time.']);form.reset();track('demo_form_submit',{status:'success',backend:'netlify'})}
+      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'charity-demo',name:data.name,email:data.email,organisation:data.organisation,job_title:data.job_title,country:data.country,phone:data.phone,origin_site:'embark-growth.com/charity/embark-plus',service:'Embark+ brand demo'}).toString(),signal:ac.signal});clearTimeout(t);if(!r.ok)throw new Error('http '+r.status);
+      say('ok',['Thanks, '+data.name+'. Thank you for getting in touch with Embark. Our team will review your requirements and contact you to arrange your demo.']);form.reset();track('demo_form_submit',{status:'success',backend:'netlify'})}
     catch(err){say('no',['Your request could not be sent. Please try again, or email ',MAIL,' to book your demo.']);track('demo_form_submit',{status:'error',backend:'netlify'})}
-    finally{busy=false;fbtn.disabled=false;fbtn.textContent='Show me Embark+'}
+    finally{busy=false;fbtn.disabled=false;fbtn.textContent='Request your brand demo'}
     return}
   if(!CONFIG.LEAD_ENDPOINT){say('no',['This form is not connected yet (integration placeholder: LEAD_ENDPOINT), so your request was not sent. Please email ',MAIL,' to book your demo.']);track('demo_form_submit',{status:'not_connected'});return}
   busy=true;fbtn.disabled=true;fbtn.textContent='Sending…';
   try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
-    const payload={name:data.name,email:data.email,company:data.organisation,role:data.job_title,website:'',started:String(EP_STARTED),need:'Embark+ for Charities demo',message:'Embark+ for Charities demo request. Organisation: '+data.organisation+(data.job_title?'. Job title: '+data.job_title:'')+'.'};const r=await fetch(CONFIG.LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:ac.signal});clearTimeout(t);if(r.status===404||r.status===405){say('no',['This preview is not connected to the form service, so nothing was sent. On the live site this request is emailed to the Embark team.']);return}if(!r.ok)throw new Error('http '+r.status);
-    say('ok',['Thanks, '+data.name+'. Your demo request has been sent. We will be in touch to arrange a time.']);form.reset();track('demo_form_submit',{status:'success'})}
+    const payload={name:data.name,email:data.email,company:data.organisation,role:data.job_title,website:'',started:String(EP_STARTED),need:'Embark+ brand demo',country:data.country,phone:data.phone,origin_site:'embark-growth.com/charity/embark-plus',origin_page:location.pathname,service:'Embark+ brand demo',message:'Embark+ for Charities demo request. Organisation: '+data.organisation+(data.job_title?'. Job title: '+data.job_title:'')+'.'};const r=await fetch(CONFIG.LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:ac.signal});clearTimeout(t);if(r.status===404||r.status===405){say('no',['This preview is not connected to the form service, so nothing was sent. On the live site this request is emailed to the Embark team.']);return}if(!r.ok)throw new Error('http '+r.status);
+    say('ok',['Thanks, '+data.name+'. Thank you for getting in touch with Embark. Our team will review your requirements and contact you to arrange your demo.']);form.reset();track('demo_form_submit',{status:'success'})}
   catch(err){say('no',['Your request could not be sent. Please try again, or email ',MAIL,' to book your demo.']);track('demo_form_submit',{status:'error'})}
-  finally{busy=false;fbtn.disabled=false;fbtn.textContent='Show me Embark+'}});
+  finally{busy=false;fbtn.disabled=false;fbtn.textContent='Request your brand demo'}});
 
 /* ---------- sticky mobile CTA ---------- */
 const mcta=$('mcta');let pastHero=false,atDemo=false,inWf=false;

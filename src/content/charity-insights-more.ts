@@ -25,7 +25,7 @@ export const CH_ARTICLES_MORE: CharityArticle[] = [
       { t: 'ul', items: ['Total donations, by appeal and market.', 'Number of new donors, and the cost to recruit each one.', 'The share of donors who give a second time within a set period.', 'Cost per donor, using all costs rather than media alone.', 'Progress against the programme targets the strategy set.'] },
       { t: 'p', text: 'This gives leadership and trustees a fairer picture, and it gives donor growth teams permission to make decisions that are right for the charity even when they lower a single ratio for a while.' },
     ],
-    next: CAP('performance-roi', 'Performance and Donor Growth ROI', 'How we plan and measure paid donor acquisition.'),
+    next: CAP('digital-marketing-performance', 'Digital Marketing & Performance', 'How we plan and assess digital campaigns.'),
   },
   {
     slug: 'ramadan-donor-growth-calendar',
@@ -49,7 +49,7 @@ export const CH_ARTICLES_MORE: CharityArticle[] = [
       { t: 'h2', text: 'Do not stop at Eid' },
       { t: 'p', text: 'The weeks after Ramadan are when donors decide whether they will hear from the charity again. A clear thank you, an update on what their gift has done, and an invitation to give regularly can turn a seasonal donor into a year-round supporter.' },
     ],
-    next: CAP('donor-growth-strategy', 'Donor Growth Strategy and Planning', 'How we plan Ramadan and other giving seasons.'),
+    next: CAP('strategy-growth-advisory', 'Strategy & Growth Advisory', 'How we plan Ramadan and other giving seasons.'),
   },
   {
     slug: 'everyday-transparency',
@@ -70,7 +70,7 @@ export const CH_ARTICLES_MORE: CharityArticle[] = [
       { t: 'chart', kind: 'flow', title: 'Building transparency into the content plan', note: 'A simple routine.', steps: [{ label: 'Collect', text: 'Agree what the field team captures and when.' }, { label: 'Check', text: 'Confirm facts, consent and dignity before use.' }, { label: 'Share', text: 'Plan a regular slot in social and email.' }, { label: 'Link', text: 'Connect updates back to the original appeal.' }] },
       { t: 'p', text: 'The key is a routine that the field, programme and marketing teams all understand. Once updates arrive in a predictable way, they become part of the content plan rather than an extra job.' },
     ],
-    next: CAP('trust-communications', 'Trust and Donor Communications', 'How we help charities show where donations go.'),
+    next: CAP('audience-engagement-impact', 'Audience Engagement & Impact Communications', 'How we help charities communicate their impact.'),
   },
   {
     slug: 'strong-brand-not-just-appeals',
@@ -91,7 +91,7 @@ export const CH_ARTICLES_MORE: CharityArticle[] = [
       { t: 'h2', text: 'Where to begin' },
       { t: 'p', text: 'Start by agreeing what the charity stands for in one or two sentences, how it sounds, and the few visual elements that should appear on everything. Then apply them consistently across appeals, markets and channels. Brand is built through repetition, and that takes discipline more than budget.' },
     ],
-    next: CAP('donor-growth-strategy', 'Donor Growth Strategy and Planning', 'How brand fits into a charity growth plan.'),
+    next: CAP('strategy-growth-advisory', 'Strategy & Growth Advisory', 'How brand fits into a charity growth plan.'),
   },
   {
     slug: 'charity-brand-recognised-trusted-remembered',
@@ -113,7 +113,7 @@ export const CH_ARTICLES_MORE: CharityArticle[] = [
       { t: 'quote', text: 'Guidelines only work when they are easier to follow than to ignore.' },
       { t: 'p', text: 'Templates and shared asset libraries make a large difference. When the right logo, colours and layouts are already in the files teams use, consistency stops depending on memory.' },
     ],
-    next: CAP('content-studio', 'Content Studio and Embark+', 'How we keep content on brand across markets.'),
+    next: CAP('creative-content-production', 'Creative & Content Production', 'How we keep content on brand across markets.'),
   },
   {
     slug: 'grow-audience-without-more-paid-media',
@@ -178,7 +178,7 @@ export const CH_ARTICLES_MORE: CharityArticle[] = [
       { t: 'h2', text: 'Roles and approvals' },
       { t: 'ul', items: ['Name an owner for the content plan.', 'Agree who approves what, and how quickly.', 'Set a regular slot for field teams to share material.', 'Keep a shared library of approved assets.'] },
     ],
-    next: CAP('content-studio', 'Content Studio and Embark+', 'How we build content engines for charities.'),
+    next: CAP('creative-content-production', 'Creative & Content Production', 'How we build content engines for charities.'),
   },
   {
     slug: 'more-content-less-pressure',
@@ -241,7 +241,7 @@ export const CH_ARTICLES_MORE: CharityArticle[] = [
       { t: 'h2', text: 'What to measure' },
       { t: 'ul', items: ['The share of new donors who give a second time within a set period.', 'What donors give in their first 12 months.', 'How many choose regular giving, and how long they stay.', 'Which appeals and channels recruit donors who stay longest.'] },
     ],
-    next: CAP('trust-communications', 'Trust and Donor Communications', 'How we help charities keep donors giving.'),
+    next: CAP('audience-engagement-impact', 'Audience Engagement & Impact Communications', 'How we help charities keep supporters engaged.'),
   },
   {
     slug: 'relationships-beyond-seasonal-giving',
@@ -262,7 +262,7 @@ export const CH_ARTICLES_MORE: CharityArticle[] = [
       { t: 'h2', text: 'Keep it manageable' },
       { t: 'p', text: 'A simple year-round plan, with a few planned touchpoints each month, is enough for most charities to start. The aim is to be consistently present, not constantly asking.' },
     ],
-    next: CAP('trust-communications', 'Trust and Donor Communications', 'How we plan year-round donor communications.'),
+    next: CAP('audience-engagement-impact', 'Audience Engagement & Impact Communications', 'How we plan year-round supporter communications.'),
   },
   {
     slug: 'year-round-charity-marketing-calendar',
@@ -284,7 +284,7 @@ export const CH_ARTICLES_MORE: CharityArticle[] = [
       { t: 'h2', text: 'What to include for each entry' },
       { t: 'ul', items: ['The goal and the audience.', 'The message and the programme it supports.', 'Markets, channels and formats.', 'Owner, deadlines and approvals.', 'How success will be measured.'] },
     ],
-    next: CAP('donor-growth-strategy', 'Donor Growth Strategy and Planning', 'How we build annual plans with charities.'),
+    next: CAP('strategy-growth-advisory', 'Strategy & Growth Advisory', 'How we build annual plans with charities.'),
   },
   {
     slug: 'annual-digital-growth-plan',
@@ -303,8 +303,8 @@ export const CH_ARTICLES_MORE: CharityArticle[] = [
       { t: 'quote', text: 'A plan nobody reads is not a plan. Keep it short enough to use.' },
       { t: 'h2', text: 'Keep it alive' },
       { t: 'p', text: 'The plan should be reviewed each quarter. Markets change, costs rise and new opportunities appear. A short, regular review keeps the plan useful and gives leadership a clear view of progress.' },
-      { t: 'p', text: 'If you would like an outside view of where your charity stands today, our free Charity Digital Audit and Growth Plan is a practical place to start.' },
+      { t: 'p', text: 'If you would like an outside view of where your charity stands today, our Complimentary Charity Marketing Audit is a practical place to start.' },
     ],
-    next: { label: 'Charity Digital Audit and Growth Plan', href: '/charity/assessment/', text: 'A free audit of your digital donor growth, with a growth plan.' },
+    next: { label: 'Complimentary Charity Marketing Audit', href: '/charity/assessment/', text: 'A complimentary review of your charity\'s digital marketing presence.' },
   },
 ];

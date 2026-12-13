@@ -20,7 +20,7 @@ import st3 from '../assets/stages/3-entry.jpg';
 import st4 from '../assets/stages/4-demand.jpg';
 import st5 from '../assets/stages/5-launch.jpg';
 import st6 from '../assets/stages/6-growth.jpg';
-import { FAQ_HOME, faqSchema } from '../content/site';
+import { FAQ_HOME, faqSchema, MATW_DISCLAIMER } from '../content/site';
 import { SITE, DOORS, PILLARS, SERVICES, INTELLIGENCE, INDUSTRIES, CASES, caseBySlug } from '../content/site';
 import { PERSPECTIVES, REPORT } from '../content/insights';
 import { WORK, fluidMid, insightArt } from '../content/images';
@@ -52,14 +52,15 @@ const rest = CASES.filter(c => c.slug !== 'matw-project');
     <div class="wrap hero-in">
       <p class="label" data-hero-fade>Embark · {SITE.descriptor}.</p>
       <h1 id="hero-title" class="hero-t hero-title" data-hero-split>Make growth make&nbsp;sense.</h1>
-      <p class="lead hero-lead" data-hero-fade>We help ambitious businesses and charities identify opportunities, make better decisions and turn them into measurable growth.</p>
+      <p class="lead hero-lead" data-hero-fade>We help businesses and charities make better growth decisions and turn them into measurable results.</p>
+      <p class="hero-sub" data-hero-fade>From market intelligence, financial modelling and market entry to marketing strategy, technology and execution, we bring together the expertise businesses need to grow with greater clarity, confidence and efficiency.</p>
       <div class="btns" data-hero-fade>
-        <a class="btn" href="/contact/" data-magnetic data-track="cta_talk_to_us" data-track-location="hero">Talk to us <Arrow /></a>
-        <a class="btn btn--ghost" href="/readiness-score/" data-track="cta_readiness" data-track-location="hero">Get your Readiness Score</a>
+        <a class="btn" href="/contact/" data-magnetic data-track="cta_talk_to_us" data-track-location="hero">Let's discuss your growth <Arrow /></a>
+        <a class="btn btn--ghost" href="/readiness-score/" data-track="cta_readiness" data-track-location="hero">Get your free Readiness Score</a>
       </div>
       <ul role="list" class="hero-aud" data-hero-fade aria-label="Who we work with">
         <li><a class="ha" href="/what-we-do/" data-track="hero_audience" data-track-location="businesses"><span class="mono ha-k">For businesses</span><span class="ha-t">Growth in the UAE and Saudi Arabia</span><span class="ha-s">Market entry, new products and stalled sales</span><span class="ha-go">Explore our services <Arrow /></span></a></li>
-        <li><a class="ha" href="/charity/" data-track="hero_audience" data-track-location="charities"><span class="mono ha-k">For charities</span><span class="ha-t">We understand donor growth. We help charities grow.</span><span class="ha-s">Start with a free Charity Digital Audit and Growth Plan</span><span class="ha-go">Embark for Charities <Arrow /></span></a></li>
+        <li><a class="ha" href="/charity/" data-track="hero_audience" data-track-location="charities"><span class="mono ha-k">For charities</span><span class="ha-t">Your specialist marketing and growth partner</span><span class="ha-s">Start with a complimentary marketing audit</span><span class="ha-go">Embark for Charities <Arrow /></span></a></li>
       </ul>
     </div>
   </section>
@@ -115,12 +116,13 @@ const rest = CASES.filter(c => c.slug !== 'matw-project');
       </div>
       <div class="feat-body">
         <p class="label">Featured · {matw.client}</p>
-        <h2 id="feat-h" class="display" data-split>{matw.headline}</h2>
-        <p class="lead" data-reveal>MATW Project runs appeals in 16 markets across six time zones. To grow internationally, it needed one way of launching and running its donor growth in every country, and one view of what was working. We built and run that model through our Market Launch & Execution and Growth & Performance Management services, and used it to take MATW Project into new markets in Europe, the USA, Canada and Asia.</p>
+        <h2 id="feat-h" class="display" data-split>Supporting MATW Project's international growth</h2>
+        <p class="lead" data-reveal>Over a five-year engagement, Embark worked alongside MATW Project's internal teams to support its international marketing operations. Our contribution covered market expansion, digital strategy, organic growth, creative production, performance analysis and scalable marketing processes across multiple international markets. This experience helped shape Embark's specialist approach to charity marketing and growth.</p>
         <dl class="feat-stats" data-stagger>
           {matw.results.map(r => <div><dt>{r.label}</dt><dd data-count={r.value}>{r.value}</dd></div>)}
         </dl>
         {matw.period && <p class="mono faint small">{matw.period}</p>}
+        <p class="feat-note small faint">{MATW_DISCLAIMER}</p>
         <a class="go" href={`/case-studies/${matw.slug}/`}>Read how we did it <Arrow /></a>
       </div>
     </div>
@@ -190,7 +192,7 @@ const rest = CASES.filter(c => c.slug !== 'matw-project');
     </div>
   </section>
 
-  <section class="dp-sec white" aria-label="Data and platforms we work with">
+  <section class="dp-sec white" aria-label="Research, data and digital intelligence sources">
     <DataPlatforms ticker />
   </section>
 
@@ -236,6 +238,8 @@ const rest = CASES.filter(c => c.slug !== 'matw-project');
   .hero-title { max-width: 11ch; }
   .hero-lead { max-width: 50ch; }
   .hero-in .btns { margin-top: var(--s3); }
+  .hero-sub { color: #c4bfdc; max-width: 62ch; font-size: 1rem; line-height: 1.6; margin-top: calc(-1 * var(--s2)); }
+  .feat-note { max-width: 60ch; line-height: 1.5; }
   .hero-aud { display: grid; gap: 12px; width: 100%; max-width: 760px; margin-top: var(--s4); }
   @media (min-width: 700px) { .hero-aud { grid-template-columns: 1fr 1fr; } }
   .ha { display: grid; gap: 6px; height: 100%; padding: 18px 20px; text-decoration: none; color: #fff; background: rgba(9,4,34,.55); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px); transition: border-color .3s, background .3s; }
@@ -262,10 +266,11 @@ const rest = CASES.filter(c => c.slug !== 'matw-project');
 
   .doors-h { margin-bottom: clamp(40px, 5vw, 72px); }
   .doors { display: grid; gap: var(--s7); }
-  @media (min-width: 1024px) { .doors { grid-template-columns: 1fr 1fr; gap: var(--s9); } }
+  @media (min-width: 700px) { .doors { grid-template-columns: 1fr 1fr; gap: var(--s7) var(--s6); } }
+  @media (min-width: 1200px) { .doors { grid-template-columns: repeat(4, 1fr); gap: var(--s6); } }
   .door { display: grid; gap: var(--s4); align-content: start; justify-items: start; border-top: 2px solid var(--black); padding-top: var(--s4); }
   .door-n { font-size: .75rem; color: var(--purple); }
-  .door-t { font-size: var(--fs-h2); font-weight: 460; letter-spacing: -0.03em; line-height: 1.05; max-width: 14ch; }
+  .door-t { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 460; letter-spacing: -0.03em; line-height: 1.05; max-width: 14ch; }
   .door-d { color: var(--ink-2); font-size: 1.0625rem; max-width: 50ch; }
   .st { background: var(--midnight); color: #f4f2fb; }
   .st-top { display: grid; gap: var(--s5); margin-bottom: clamp(48px, 6vw, 96px); }

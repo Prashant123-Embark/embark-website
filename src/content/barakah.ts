@@ -6,8 +6,9 @@ export const BARAKAH = {
   email: 'faisal@barakahgiving.co',
   phone: '+971 55 861 3070',
   whatsapp: 'https://wa.me/971558613070',
-  title: 'Your company’s giving office, without the headcount.',
-  lead: 'Barakah turns your zakat, Ramadan, Qurbani and CSR giving into one planned programme. We route it through the UAE’s official giving channels, keep it compliant on tax and zakat, prove it to your board and Majra, and tell the story well.',
+  title: 'Make corporate giving more meaningful.',
+  lead: 'Barakah helps businesses develop a structured and thoughtful approach to corporate giving, community impact and social responsibility. From annual giving strategies and programme evaluation to impact reporting and stakeholder communications, we help organisations make more informed decisions about their charitable commitments.',
+  lead2: 'A dedicated advisory service for businesses that want their giving to be purposeful, organised and measurable.',
   promise: 'Every dirham goes straight from you to the official channels. We are paid a fixed fee, never a cut.',
   video: '', // TODO: Barakah explainer film. Placeholder shows until supplied.
   what: {
@@ -99,11 +100,25 @@ export const BARAKAH = {
     { q: 'Do you only work in Ramadan?', a: 'No. We plan the whole year: Ramadan, Eid al-Adha and Qurbani, back to school, winter appeals, emergencies and year-end reporting.' },
     { q: 'Is our information confidential?', a: 'Yes. We work from what you choose to share, and anyone who sees your accounts, including our partner firm, signs an NDA with you first.' },
   ],
+  // Actions 24 and 25: publish only after UAE legal approval (see LEGAL_APPROVED in site.ts).
+  model: { t: 'Independent advisory. Direct giving.', d: 'Barakah provides strategic advisory, planning, coordination and communications support. Charitable contributions are made directly by participating businesses through appropriately authorised charitable organisations and channels. Barakah does not receive, hold, pool or distribute charitable donations. Our professional fees relate to agreed advisory and associated services.' },
+  advice: 'Where specialist legal, tax, accounting or religious guidance is required, clients should obtain advice from appropriately qualified and authorised professionals. Barakah\'s advisory services do not constitute legal, tax, financial or religious advice. All recommendations and activities remain subject to applicable laws, regulations and relevant professional guidance.',
+  deliverables: {
+    title: 'From good intentions to a structured giving programme.',
+    lead: 'Depending on your organisation\'s requirements, Barakah\'s advisory engagement can include:',
+    items: ['Annual corporate giving strategy', 'Giving calendar and budget planning', 'Community impact objectives', 'Programme and organisation evaluation', 'Internal stakeholder communications', 'Impact reporting frameworks', 'Annual giving reports', 'CSR and community engagement planning'],
+    close: 'Every engagement is tailored to your organisation\'s priorities, governance requirements and available resources.',
+    samples: [
+      { t: 'Annual giving plan', d: 'Objectives, causes, calendar and budget for the year, on one page.' },
+      { t: 'Impact dashboard', d: 'Commitments, delivery and outcomes in one view for leadership.' },
+      { t: 'Annual giving and impact report', d: 'What was given, through which channels, and what it achieved.' },
+    ],
+  },
   disclaimer: 'Barakah is an advisory firm. It does not collect, hold or distribute donations or zakat. Tax and legal points are general information; confirm with your own advisers.',
 };
 
 export const BRANDS = [
   { name: 'Embark', line: 'Growth consultancy for the UAE and Saudi Arabia', href: '/' },
   { name: 'Embark+', line: 'Content creation for charities', href: '/charity/embark-plus/' },
-  { name: 'Barakah', line: 'Corporate giving advisory for UAE companies', href: '/barakah/' },
+  { name: 'Barakah', line: 'Corporate giving strategy and advisory', href: '/barakah/' },
 ];

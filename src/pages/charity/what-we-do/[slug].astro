@@ -24,7 +24,7 @@ const schema = [faqSchema(D.faqs), { '@context': 'https://schema.org', '@type': 
 const gestures = ['loop-midnight-right', 'arc-midnight-right', 'drift-midnight', 'loop-midnight-right', 'arc-midnight-right', 'drift-midnight'];
 ---
 <CharityLayout title={c.metaTitle} description={c.metaDescription} crumbs={crumbs} schema={schema} ctaLocation={`charity_cap_${c.slug}`}>
-  <PageHero label={`Capability ${c.n}`} title={c.name} lead={c.intro} crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture={gestures[+c.n - 1]} size="compact" />
+  <PageHero label={`Service pillar ${c.n}`} title={c.name} lead={c.intro} crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture={gestures[+c.n - 1]} size="compact" />
 
   <section class="section light" aria-labelledby="sg-h">
     <div class="wrap sg">
@@ -73,7 +73,7 @@ const gestures = ['loop-midnight-right', 'arc-midnight-right', 'drift-midnight',
 
   <section class="section mid" aria-labelledby="ms-h">
     <div class="wrap ms">
-      <div><p class="label">How we judge it</p><h2 id="ms-h" class="display" data-split>What we measure</h2><p class="ms-l">Every capability is judged on what it contributes to donor growth, not on activity.</p></div>
+      <div><p class="label">How we judge it</p><h2 id="ms-h" class="display" data-split>What we measure</h2><p class="ms-l">Every service pillar is judged on what it contributes to your objectives, not on activity.</p></div>
       <dl class="ms-g" data-stagger>{D.measures.map(m => <div><dt>{m.t}</dt><dd>{m.d}</dd></div>)}</dl>
     </div>
   </section>

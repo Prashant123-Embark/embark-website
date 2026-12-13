@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Arrow from './Arrow.astro';
 import Social from './Social.astro';
-import { SITE, SERVICES, AI_SERVICE, INDUSTRIES } from '../content/site';
+import { SITE, SERVICES, AI_SERVICE, INDUSTRIES, LEGAL_APPROVED, OPERATIONAL_SCOPE } from '../content/site';
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
@@ -49,6 +49,7 @@ const year = new Date().getFullYear();
         </ul>
       </div>
     </div>
+    {LEGAL_APPROVED && <div class="ftr-scope">{OPERATIONAL_SCOPE.map(t => <p>{t}</p>)}</div>}
     <div class="ftr-base">
       <p>&copy; {year} Embark. All rights reserved.</p>
       <p>UAE · Saudi Arabia</p>
@@ -57,6 +58,7 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 <style>
+  .ftr-scope { display: grid; gap: 6px; padding-top: var(--s5); margin-top: var(--s5); border-top: 1px solid rgba(255,255,255,.12); font-size: .75rem; line-height: 1.55; color: #a9a3c4; max-width: 110ch; }
   .ftr { border-top: 1px solid var(--line); background: rgba(9,4,34,.85); padding-block: clamp(56px, 7vw, 104px) var(--s6); }
   .ftr-cols { display: grid; gap: var(--s7) var(--s6); padding-bottom: var(--s8); grid-template-columns: 1fr 1fr; }
   .ftr-brand { grid-column: 1 / -1; display: grid; gap: var(--s5); align-content: start; --logo-w: 140px; }

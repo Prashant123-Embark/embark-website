@@ -5,23 +5,25 @@ import { Image } from 'astro:assets';
 import CharityLayout from '../../layouts/CharityLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Arrow from '../../components/Arrow.astro';
-import { CH, CH_HOME as H, CAPABILITIES, MATW, EPLUS } from '../../content/charity';
+import { CH, CH_HOME as H, CAPABILITIES, MATW, EPLUS, RAMADAN, INTL_MARKETS } from '../../content/charity';
+import { WHITE_PAPERS, wpCover } from '../../content/whitepapers';
 import { CH_ARTICLES } from '../../content/charity-insights';
 import { PLAYBOOK, CHAPTERS } from '../../content/playbook';
 import { MATW_IMG, EPLUS_IMG } from '../../content/charity-images';
 import { WORK, fluidMid } from '../../content/images';
 const schema = [{
-  '@context': 'https://schema.org', '@type': 'Service', '@id': 'https://embark-growth.com/charity/#service', name: 'Embark for Charities', url: 'https://embark-growth.com/charity/', serviceType: 'Charity marketing and donor growth', alternateName: ['Charity marketing agency', 'Nonprofit digital marketing', 'Donor growth agency'], audience: { '@type': 'Audience', audienceType: 'Charities, non-profit organisations and Islamic charities' }, areaServed: ['United Kingdom', 'United States', 'Canada', 'Australia', 'Europe', 'United Arab Emirates', 'Saudi Arabia'], slogan: 'We understand donor growth. We help charities grow.',
+  '@context': 'https://schema.org', '@type': 'Service', '@id': 'https://embark-growth.com/charity/#service', name: 'Embark for Charities', url: 'https://embark-growth.com/charity/', serviceType: CH.category, alternateName: ['Islamic charity marketing consultancy', 'Charity marketing and growth consultancy', 'Digital marketing for charities'], audience: { '@type': 'Audience', audienceType: 'Charities, non-profit organisations and Islamic charities' }, areaServed: ['Australia', 'United Kingdom', 'United States', 'Canada', 'Europe', 'Middle East', 'Southeast Asia'], slogan: CH.tagline,
   provider: { '@id': 'https://embark-growth.com/#organization' }, description: CH.sub,
-  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Charity capabilities', itemListElement: CAPABILITIES.map(c => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, description: c.short } })) },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Charity marketing services', itemListElement: CAPABILITIES.map(c => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, description: c.short } })) },
 }];
 
 ---
-<CharityLayout title="Charity Marketing Agency for Donor Growth | Embark for Charities" description="Charity marketing and donor growth team: donor growth strategy, paid media, social, content, SEO, AI search and donor trust. Free audit and growth plan." schema={schema} ctaLocation="charity_home_close">
-  <PageHero label="Embark for Charities" title={CH.hero} lead={CH.sub} gesture="loop-midnight-right">
+<CharityLayout title="Islamic Charity Marketing & Growth Consultancy | Embark" description="Specialist marketing consultancy for Islamic charities. Five years of experience across strategy, communications, digital marketing, audience engagement and technology." schema={schema} ctaLocation="charity_home_close">
+  <PageHero label={`${CH.name} · ${CH.proposition}`} title={CH.hero} lead={CH.sub} gesture="loop-midnight-right">
+    {CH.more.map(t => <p class="ch-more" data-hero-fade>{t}</p>)}
     <div class="btns" data-hero-fade>
-      <a class="btn" href="/charity/assessment/" data-magnetic data-track="charity_assessment_cta" data-track-location="charity_hero">Get your free audit and growth plan <Arrow /></a>
-      <a class="btn btn--ghost ch-ghost" href="/charity/our-work/matw-global/">Explore our work</a>
+      <a class="btn" href="/charity/assessment/" data-magnetic data-track="charity_assessment_cta" data-track-location="charity_hero">Request a marketing assessment <Arrow /></a>
+      <a class="btn btn--ghost ch-ghost" href="/charity/our-work/matw-global/">Explore our experience</a>
     </div>
   </PageHero>
 
@@ -84,13 +86,28 @@ const schema = [{
   <!-- 6. What we do -->
   <section class="section light" aria-labelledby="wd-h">
     <div class="wrap">
-      <div class="sh-row"><div><p class="label">What we do</p><h2 id="wd-h" class="display" data-split>Six capabilities, planned as one</h2></div><a class="go" href="/charity/what-we-do/">How they connect <Arrow /></a></div>
+      <div class="sh-row"><div><p class="label">What we do</p><h2 id="wd-h" class="display" data-split>Six service pillars, planned as one</h2></div><a class="go" href="/charity/what-we-do/">How they connect <Arrow /></a></div>
       <ol role="list" class="cap">
         {CAPABILITIES.map(c => (
           <li data-reveal><a href={`/charity/what-we-do/${c.slug}/`}><span class="mono cap-n">{c.n}</span><span class="cap-t">{c.name}</span><span class="cap-d">{c.short}</span><Arrow /></a></li>
         ))}
       </ol>
-      <p class="cap-note">Choose the full team, or the capabilities you are missing. Whatever the scope, the work is judged on the donors it brings in and what it costs.</p>
+      <p class="cap-note">Engage us for a specific requirement, or bring in a dedicated team that works across all six.</p>
+    </div>
+  </section>
+
+  <!-- 6b. Ramadan 2027 -->
+  <section class="section white rm" aria-labelledby="rm-h">
+    <div class="wrap rm-in">
+      <div>
+        <p class="label rm-l">{RAMADAN.label}</p>
+        <h2 id="rm-h" class="display" data-split>{RAMADAN.title}</h2>
+      </div>
+      <div class="rm-copy" data-reveal>
+        <p class="lead">{RAMADAN.intro[0]}</p>
+        <p>{RAMADAN.intro[1]}</p>
+        <div class="btns"><a class="btn btn--amber" href="/charity/ramadan-2027/" data-track="ramadan_cta" data-track-location="charity_home">Explore Ramadan 2027 readiness <Arrow /></a></div>
+      </div>
     </div>
   </section>
 
@@ -98,14 +115,29 @@ const schema = [{
   <section class="section mw" aria-labelledby="mw-h">
     <div class="wrap">
       <div class="mw-top">
-        <div><p class="label">Our work · {MATW.name}</p><h2 id="mw-h" class="display" data-split>{MATW.title}</h2></div>
+        <div><p class="label">Our experience · {MATW.name}</p><h2 id="mw-h" class="display" data-split>{MATW.title}</h2></div>
         <a class="go" href="/charity/our-work/matw-global/">Read the case study <Arrow /></a>
       </div>
+      <p class="mw-cred" data-reveal>{MATW.credentials}</p>
       <div class="mw-g">
         <figure class="mw-img" data-reveal><Image src={MATW_IMG['matw-zakat-2026']} alt="MATW Zakat 2026 campaign: a girl in Gaza holding a Zakat distribution card" widths={[640, 1200, 1920]} sizes="(min-width: 900px) 640px, 100vw" /><figcaption class="mono">MATW Zakat campaign, 2026</figcaption></figure>
         <dl class="mw-res" data-stagger>{MATW.results.map(r => <div><dd>{r.v}</dd><dt>{r.l}</dt></div>)}</dl>
       </div>
       <p class="mw-note mono">{MATW.resultsNote}</p>
+      <p class="mw-disc">{MATW.disclaimer}</p>
+    </div>
+  </section>
+
+  <!-- 7b. International experience -->
+  <section class="section light ix" aria-labelledby="ix-h">
+    <div class="wrap two">
+      <div><p class="label">Where we have worked</p><h2 id="ix-h" class="display" data-split>International experience. Local understanding.</h2></div>
+      <div class="ix-copy" data-reveal>
+        <p class="lead">Islamic donor communities differ across markets, cultures, languages and giving behaviours. A marketing strategy that works in one country may not deliver the same results in another.</p>
+        <p>We help charity teams adapt their messaging, content, channel strategy and marketing operations to the audiences they serve, while maintaining a consistent brand and central marketing approach.</p>
+        <ul role="list" class="ix-l">{INTL_MARKETS.map(m => <li>{m}</li>)}</ul>
+        <p class="ix-n mono">Markets where we have delivered marketing work. Embark's office is in Dubai.</p>
+      </div>
     </div>
   </section>
 
@@ -120,7 +152,7 @@ const schema = [{
         <div class="btns" data-reveal><a class="btn" href="/charity/embark-plus/">Explore Embark+ <Arrow /></a></div>
       </div>
       <figure class="ep-vid" data-reveal>
-        <video src="/video/embark-plus-charities.mp4" poster="/video/hero-loop-poster.webp" muted loop playsinline autoplay controls preload="metadata" aria-label="Embark+ for Charities: donor growth creatives being produced in many versions"></video>
+        <video src="/video/embark-plus-charities.mp4" poster="/video/hero-loop-poster.webp" muted loop playsinline autoplay controls preload="metadata" aria-label="Embark+ for Charities: campaign creatives being produced in many versions"></video>
         <figcaption class="mono">Embark+ for Charities</figcaption>
       </figure>
     </div>
@@ -134,6 +166,15 @@ const schema = [{
         <div class="pbf-l"><p class="label">Free guide · {CHAPTERS.length} chapters</p><h3 class="pbf-t">{PLAYBOOK.title}</h3><p>{PLAYBOOK.line}</p><span class="btn pbf-b">Read the Playbook <Arrow /></span></div>
         <ol role="list" class="pbf-c">{CHAPTERS.slice(0, 7).map(c => <li><span class="mono">{c.n}</span>{c.title}</li>)}<li class="pbf-more mono">+ {CHAPTERS.length - 7} more chapters</li></ol>
       </a>
+      <div class="wpb" data-reveal>
+        <div>
+          <p class="label">Embark Charity Insights</p>
+          <h3 class="wpb-t">Practical perspectives built from experience.</h3>
+          <p>Explore our series of white papers and practical guides addressing the challenges faced by Islamic charities, from marketing efficiency and audience engagement to impact communication, Ramadan readiness and sustainable growth. Developed by the Embark team, these publications bring together practical observations, operating experience and recommendations designed to help charity leaders make more informed marketing decisions.</p>
+          <a class="btn btn--amber" href="/charity/insights/white-papers/" data-track="wp_cta" data-track-location="charity_home">Explore our white papers <Arrow /></a>
+        </div>
+        <div class="wpb-c" aria-hidden="true">{WHITE_PAPERS.slice(0, 4).map(p => <Image src={wpCover(p)} alt="" widths={[240, 480]} sizes="160px" />)}</div>
+      </div>
       <ul role="list" class="art-l">
         {CH_ARTICLES.slice(0, 3).map(a => <li data-reveal><a href={`/charity/insights/${a.slug}/`}><div class="art-img"><Image src={chArt(a)} alt={chAlt(a)} widths={[400, 700]} sizes="(min-width: 900px) 30vw, 80vw" /></div><div class="art-c"><span class="label">{a.topic}</span><span class="h3">{a.title}</span><span class="faint">{a.dek}</span><span class="art-go">Read article <Arrow /></span></div></a></li>)}
       </ul>
@@ -252,4 +293,26 @@ const schema = [{
     .cap li { border: 0 !important; } .cap { border: 0 !important; }
     .who-img { max-width: 100%; } .who-img :global(img) { aspect-ratio: 16 / 10; }
   }
+  .ch-more { color: #c4bfdc; max-width: 60ch; font-size: 1rem; line-height: 1.6; }
+  .rm-in { display: grid; gap: var(--s6); }
+  @media (min-width: 1024px) { .rm-in { grid-template-columns: 5fr 6fr; gap: var(--s8); align-items: end; } }
+  .rm-l { color: var(--purple); }
+  .rm-in .display { margin-top: var(--s3); max-width: 16ch; }
+  .rm-copy { display: grid; gap: var(--s4); color: var(--ink-2); }
+  .rm-copy .lead { color: var(--ink); }
+  .mw-cred { max-width: 72ch; color: #d9d4ef; font-size: 1.0625rem; line-height: 1.65; margin-bottom: clamp(32px, 4vw, 56px); }
+  .mw-disc { margin-top: var(--s3); max-width: 90ch; font-size: .8125rem; line-height: 1.6; color: #a9a3c4; }
+  .ix-copy { display: grid; gap: var(--s4); color: var(--ink-2); }
+  .ix-copy .lead { color: var(--ink); }
+  .ix-l { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s2); }
+  .ix-l li { padding: 10px 16px; border-radius: 99px; background: #fff; border: 1px solid var(--line-2); font-weight: 500; font-size: .9375rem; }
+  .ix-n { font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .wpb { display: grid; gap: var(--s5); margin-top: clamp(40px, 5vw, 64px); padding: clamp(24px, 3vw, 40px); background: var(--midnight); color: #f4f2fb; }
+  @media (min-width: 1024px) { .wpb { grid-template-columns: 5fr 6fr; align-items: center; gap: var(--s7); } }
+  .wpb .label { color: var(--amber); }
+  .wpb-t { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 460; letter-spacing: -0.03em; line-height: 1.05; margin: var(--s3) 0; }
+  .wpb p { color: #c4bfdc; }
+  .wpb-c { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .wpb-c :global(img) { width: 100%; height: auto; display: block; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  .wpb .btn { margin-top: var(--s4); }
 </style>

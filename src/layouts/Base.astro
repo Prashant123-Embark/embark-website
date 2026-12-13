@@ -115,6 +115,12 @@ const gtm = ANALYTICS.gtmId, ga = ANALYTICS.ga4Id;
     document.addEventListener('click', (e) => {
       const a = (e.target as HTMLElement).closest('[data-track]') as HTMLElement | null;
       if (a) (window as any).embarkTrack?.(a.dataset.track, { location: a.dataset.trackLocation || location.pathname, href: a.getAttribute('href') });
+      // Phone, WhatsApp and file downloads are tracked everywhere without personal data (Implementation Brief action 32).
+      const l = (e.target as HTMLElement).closest('a[href]') as HTMLAnchorElement | null;
+      if (!l || l.hasAttribute('data-track')) return;
+      const h = l.getAttribute('href') || '';
+      const ev = h.startsWith('tel:') ? 'phone_click' : /wa\.me|whatsapp/.test(h) ? 'whatsapp_click' : /\.pdf($|\?)/i.test(h) || l.hasAttribute('download') ? 'file_download' : '';
+      if (ev) (window as any).embarkTrack?.(ev, { location: location.pathname, file: ev === 'file_download' ? h.split('/').pop() : undefined });
     });
 
     const c = document.querySelector('[data-consent]') as HTMLElement | null;

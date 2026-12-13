@@ -4,6 +4,8 @@ import CharityLayout from '../../../../layouts/CharityLayout.astro';
 import PageHero from '../../../../components/PageHero.astro';
 import Arrow from '../../../../components/Arrow.astro';
 import { WHITE_PAPERS, wpCover, wpFile, type WhitePaper } from '../../../../content/whitepapers';
+import { PRIVACY_LINE } from '../../../../content/site';
+import { WP_DISCLAIMER } from '../../../../content/charity';
 export function getStaticPaths() { return WHITE_PAPERS.map(p => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: WhitePaper };
 const url = `https://embark-growth.com/charity/insights/white-papers/${p.slug}/`;
@@ -15,7 +17,7 @@ const desc = `${p.sub}. A free white paper for charity leaders from Embark for C
 ---
 <CharityLayout title={`${p.title}: Free White Paper | Embark for Charities`} description={desc} crumbs={crumbs} schema={schema} ogImage={og.src} ctaLocation="charity_whitepaper">
   <article>
-    <PageHero label={`White paper · ${p.topic}`} title={p.title} lead={p.sub} crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="drift-midnight" size="compact">
+    <PageHero label={`White paper · ${p.topic}`} title={p.title} lead={p.sub} crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="loop-midnight-right" size="compact">
       <p class="mono wh-meta" data-hero-fade>PDF · {p.pages} pages · Free download</p>
       <a class="btn btn--purple" href="#get" data-hero-fade>Get the white paper <Arrow /></a>
     </PageHero>
@@ -35,6 +37,7 @@ const desc = `${p.sub}. A free white paper for charity leaders from Embark for C
             <h2 class="h3 wb-h">Inside the paper</h2>
             <ul role="list" class="wb-toc">{p.contents.map(c => <li>{c}</li>)}</ul>
           </>}
+          <p class="wb-disc"><strong>Disclaimer.</strong> {WP_DISCLAIMER}</p>
         </div>
 
         <aside class="gate" id="get" aria-labelledby="gate-h" data-gate data-slug={p.slug}>
@@ -46,13 +49,17 @@ const desc = `${p.sub}. A free white paper for charity leaders from Embark for C
               <div class="hp" aria-hidden="true"><label for="g-website">Leave this field empty</label><input id="g-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
               <input type="hidden" name="started" value="" data-started />
               <input type="hidden" name="need" value="White paper download" />
+              <input type="hidden" name="origin_site" value="embark-growth.com/charity" />
+              <input type="hidden" name="origin_page" value={`/charity/insights/white-papers/${p.slug}/`} />
+              <input type="hidden" name="service" value={p.title} />
               <input type="hidden" name="message" value="" data-msg />
               <div class="f"><label for="g-name">Name *</label><input id="g-name" name="name" type="text" autocomplete="name" required maxlength="120" /><p class="err" hidden>Please tell us your name.</p></div>
               <div class="f"><label for="g-email">Work email *</label><input id="g-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" /><p class="err" hidden>Please enter a valid email address, like name@charity.org.</p></div>
               <div class="f"><label for="g-company">Organisation *</label><input id="g-company" name="company" type="text" autocomplete="organization" required maxlength="160" /><p class="err" hidden>Please tell us your organisation.</p></div>
               <div class="f"><label for="g-role">Role *</label><input id="g-role" name="role" type="text" autocomplete="organization-title" required maxlength="120" /><p class="err" hidden>Please tell us your role.</p></div>
               <div class="f"><label for="g-country">Country *</label><input id="g-country" name="country" type="text" autocomplete="country-name" required maxlength="80" /><p class="err" hidden>Please tell us your country.</p></div>
-              <div class="f f-c"><label class="chk"><input id="g-consent" name="consent" type="checkbox" required /> <span>I agree that Embark can use these details to send me this paper and related insights. I can unsubscribe at any time. See our <a href="/privacy-policy/">privacy policy</a>.</span></label><p class="err" hidden>Please tick to continue.</p></div>
+              <label class="chk chk-opt"><input id="g-optin" name="optin" type="checkbox" /> <span>Optional: send me related insights from Embark. I can unsubscribe at any time.</span></label>
+              <p class="gate-pv">{PRIVACY_LINE} <a href="/privacy-policy/">Privacy Policy</a>.</p>
               <button class="btn" type="submit" data-gate-submit>Download the white paper <Arrow /></button>
               <p class="gate-st" role="status" aria-live="polite" data-gate-status></p>
             </form>
@@ -97,6 +104,7 @@ const desc = `${p.sub}. A free white paper for charity leaders from Embark for C
     const status = form.querySelector<HTMLElement>('[data-gate-status]')!;
     const submit = form.querySelector<HTMLButtonElement>('[data-gate-submit]')!;
     const fields = Array.from(form.querySelectorAll<HTMLInputElement>('.f input'));
+    const optin = form.querySelector<HTMLInputElement>('#g-optin')!;
     const check = (f: HTMLInputElement) => {
       const bad = f.type === 'checkbox' ? !f.checked : (!f.value.trim() || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.value.trim())));
       const err = f.closest('.f')!.querySelector<HTMLElement>('.err')!; err.hidden = !bad; f.setAttribute('aria-invalid', String(bad)); return !bad;
@@ -107,7 +115,7 @@ const desc = `${p.sub}. A free white paper for charity leaders from Embark for C
       const bad = fields.filter(f => !check(f));
       if (bad.length) { bad[0].focus(); return; }
       const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
-      (form.querySelector('[data-msg]') as HTMLInputElement).value = `White paper download: ${document.title.split(':')[0]}.\nRole: ${v('role')}\nCountry: ${v('country')}\nConsent to receive related insights: yes`;
+      (form.querySelector('[data-msg]') as HTMLInputElement).value = `White paper download: ${document.title.split(':')[0]}.\nRole: ${v('role')}\nCountry: ${v('country')}\nOpted in to related insights: ${optin.checked ? 'yes' : 'no'}`;
       submit.disabled = true; status.textContent = 'Sending...';
       try {
         const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
@@ -152,6 +160,8 @@ const desc = `${p.sub}. A free white paper for charity leaders from Embark for C
   .gate input[type="text"], .gate input[type="email"] { font: inherit; font-size: 1rem; padding: 11px 14px; border: 1px solid rgba(255,255,255,.3); background: #fff; color: var(--ink); border-radius: 0; width: 100%; }
   .gate input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   .gate .chk { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; font-weight: 400; font-size: .8125rem; color: #c4bfdc; line-height: 1.5; }
+  .gate-pv { font-size: .75rem; line-height: 1.5; color: #a9a3c4; } .gate-pv a { color: #fff; }
+  .wb-disc { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line-2); font-size: .8125rem; line-height: 1.6; color: var(--ink-3); max-width: 70ch; }
   .gate .chk input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--amber); }
   .gate [aria-invalid="true"] { border-color: #ffb4a8; }
   .gate .err { color: #ffb4a8; font-size: .875rem; }

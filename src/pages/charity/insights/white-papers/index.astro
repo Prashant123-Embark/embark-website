@@ -8,7 +8,7 @@ const crumbs = [{ name: 'Insights', href: '/charity/insights/' }, { name: 'White
 const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Charity marketing white papers', url: 'https://embark-growth.com/charity/insights/white-papers/', hasPart: WHITE_PAPERS.map(p => ({ '@type': 'Report', name: p.title, alternativeHeadline: p.sub, url: `https://embark-growth.com/charity/insights/white-papers/${p.slug}/`, isAccessibleForFree: false, publisher: { '@id': 'https://embark-growth.com/#organization' } })) }];
 ---
 <CharityLayout title="Charity Marketing White Papers: Ramadan, Donor Trust and Measurement | Embark for Charities" description="Free white papers for charity leaders on Ramadan giving, donor trust, marketing effectiveness beyond ROAS, digital readiness, AI and UAE charity communications." crumbs={crumbs} schema={schema} ctaLocation="charity_whitepapers">
-  <PageHero label="White papers" title="Evidence and frameworks for charity leaders" lead="Fourteen practical papers on Ramadan giving, donor trust, measurement, digital readiness and responsible communications. Each one is free to download." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="drift-midnight" size="compact" />
+  <PageHero label="White papers" title="Evidence and frameworks for charity leaders" lead="Fourteen practical papers on Ramadan giving, donor trust, measurement, digital readiness and responsible communications. Each one is free to download." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="loop-midnight-right" size="compact" />
 
   <section class="section white" aria-labelledby="wp-h">
     <div class="wrap">

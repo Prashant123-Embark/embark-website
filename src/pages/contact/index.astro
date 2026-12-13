@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Arrow from '../../components/Arrow.astro';
-import { SITE, NEED_OPTIONS } from '../../content/site';
+import { SITE, NEED_OPTIONS, COUNTRIES, THANK_YOU, PRIVACY_LINE } from '../../content/site';
 const OPTIONS = NEED_OPTIONS;
 const NEXT = [
   'We read your message and reply by email to arrange a first conversation.',
@@ -40,24 +40,30 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url:
           <p class="small muted">All fields marked * are required.</p>
           <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
           <input type="hidden" name="started" value="" data-started />
-          <div class="f"><label for="name">Name *</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="name-err" /><p class="err" id="name-err" hidden>Please tell us your name.</p></div>
-          <div class="f"><label for="company">Company *</label><input id="company" name="company" type="text" autocomplete="organization" required maxlength="160" aria-describedby="company-err" /><p class="err" id="company-err" hidden>Please tell us which company you're with.</p></div>
+          <input type="hidden" name="origin_site" value="embark-growth.com" />
+          <input type="hidden" name="origin_page" value="" data-origin />
+          <input type="hidden" name="service" value="" data-service />
+          <div class="f"><label for="name">Full name *</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="name-err" /><p class="err" id="name-err" hidden>Please tell us your name.</p></div>
+          <div class="f"><label for="company">Organisation *</label><input id="company" name="company" type="text" autocomplete="organization" required maxlength="160" aria-describedby="company-err" /><p class="err" id="company-err" hidden>Please tell us which organisation you're with.</p></div>
           <div class="f2">
             <div class="f"><label for="email">Work email *</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="email-err" /><p class="err" id="email-err" hidden>Please enter a valid email address, like name@company.com.</p></div>
-            <div class="f"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" pattern="[0-9+()\- ]{6,40}" aria-describedby="phone-err" /><p class="err" id="phone-err" hidden>Please use digits, spaces, + or brackets only.</p></div>
+            <div class="f"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" pattern="[0-9+()\- ]{6,40}" aria-describedby="phone-err" /><p class="err" id="phone-err" hidden>Please use digits, spaces, + or brackets only.</p></div>
           </div>
-          <div class="f"><label for="need">What would you like to talk about? *</label>
+          <div class="f"><label for="country">Country *</label>
+            <select id="country" name="country" required aria-describedby="country-err"><option value="">Choose one</option>{COUNTRIES.map(o => <option>{o}</option>)}</select>
+            <p class="err" id="country-err" hidden>Please choose your country.</p></div>
+          <div class="f"><label for="need">Area of interest *</label>
             <select id="need" name="need" required aria-describedby="need-err"><option value="">Choose one</option>{OPTIONS.map(o => <option>{o}</option>)}</select>
             <p class="err" id="need-err" hidden>Please choose the closest option.</p></div>
-          <div class="f"><label for="message">What is going on? *</label><textarea id="message" name="message" rows="6" required minlength="20" maxlength="4000" aria-describedby="message-err msg-hint"></textarea><p class="small muted" id="msg-hint">A few sentences is plenty: what you sell, where you sell it today and what you would like to change.</p><p class="err" id="message-err" hidden>Please add a little more detail (at least 20 characters).</p></div>
-          <p class="small muted">We'll use these details only to reply to your enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+          <div class="f"><label for="message">Additional information</label><textarea id="message" name="message" rows="5" maxlength="4000" aria-describedby="msg-hint"></textarea><p class="small muted" id="msg-hint">Optional. A few sentences on your objectives is plenty.</p></div>
+          <p class="small muted">{PRIVACY_LINE} <a href="/privacy-policy/">Privacy Policy</a>.</p>
           <button class="btn" type="submit" data-submit>Send <Arrow /></button>
           <div class="status" role="status" aria-live="polite" tabindex="-1" data-status hidden></div>
         </form>
         <div class="done white" data-done hidden tabindex="-1">
           <p class="label">Enquiry received</p>
           <h2 class="h2">Thank you. We will be in touch.</h2>
-          <p class="muted">Your message has reached our team. We'll reply to the email address you gave us.</p>
+          <p class="muted">{THANK_YOU}</p>
           <a class="btn btn--ghost" href="/case-studies/">See our work while you wait <Arrow /></a>
         </div>
       </div>
@@ -74,9 +80,12 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url:
   const form = document.querySelector('[data-form]') as HTMLFormElement | null;
   if (form) {
     const pre = new URLSearchParams(location.search).get('need');
-    const map: Record<string, string> = { report: 'The GCC Brand Entry Report', pulse: 'The GCC Consumer Pulse', partner: 'Working with Embark as a partner', readiness: 'My free Readiness Score', charity: 'Charity donor growth' };
+    const map: Record<string, string> = { report: 'The GCC Brand Entry Report', pulse: 'The GCC Consumer Pulse', partner: 'Working with Embark as a partner', readiness: 'My free Readiness Score', charity: 'Charity marketing and growth', ramadan: 'Ramadan 2027 readiness consultation', eplus: 'Embark+ brand demo', barakah: 'Barakah corporate giving consultation', efficiency: 'Making marketing more efficient' };
     if (pre && map[pre]) (form.elements.namedItem('need') as HTMLSelectElement).value = map[pre];
     const started = form.querySelector('[data-started]') as HTMLInputElement; started.value = String(Date.now());
+    const ref = document.referrer && new URL(document.referrer).origin === location.origin ? new URL(document.referrer).pathname : '';
+    (form.querySelector('[data-origin]') as HTMLInputElement).value = (ref || location.pathname) + location.search;
+    (form.querySelector('[data-service]') as HTMLInputElement).value = pre || '';
     const status = form.querySelector('[data-status]') as HTMLElement;
     const submit = form.querySelector('[data-submit]') as HTMLButtonElement;
     const done = document.querySelector('[data-done]') as HTMLElement;
@@ -98,7 +107,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url:
         const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || 'failed');
-        (window as any).embarkTrack?.('generate_lead', { form: 'contact', need: (form.elements.namedItem('need') as HTMLSelectElement).value });
+        (window as any).embarkTrack?.('generate_lead', { form: 'contact', need: (form.elements.namedItem('need') as HTMLSelectElement).value, service: pre || '' });
         form.hidden = true; done.hidden = false; done.focus();
       } catch (err) {
         status.hidden = false; status.className = 'status status--err';

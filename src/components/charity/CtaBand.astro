@@ -8,12 +8,12 @@ const { title = ASSESSMENT.headline, text = ASSESSMENT.text, location = 'band' }
 <section class="cband" aria-labelledby="cband-h">
   <FluidShape gesture="l-loop-midnight-right" class="cband-shape" pos="100% 50%" />
   <div class="wrap cband-in">
-    <p class="label">Free {ASSESSMENT.name}</p>
+    <p class="label">{ASSESSMENT.name}</p>
     <h2 id="cband-h" class="display" data-split>{title}</h2>
     <p class="lead" data-reveal>{text}</p>
     <p class="cband-free mono" data-reveal>{ASSESSMENT.free}</p>
     <div class="btns" data-reveal>
-      <a class="btn" href="/charity/assessment/" data-magnetic data-track="charity_assessment_cta" data-track-location={location}>Get your free audit and growth plan <Arrow /></a>
+      <a class="btn" href="/charity/assessment/" data-magnetic data-track="charity_assessment_cta" data-track-location={location}>Request your complimentary marketing audit <Arrow /></a>
       <a class="btn btn--ghost cband-ghost" href="/contact/?need=charity">Talk to our charity team</a>
     </div>
   </div>

@@ -545,3 +545,13 @@
 }
 
 .ep .nav,.ep #mobileMenu,.ep .mobile-menu{display:none!important}
+
+.ep .clar{padding:clamp(72px,9vw,128px) 0;border-top:1px solid var(--line-d)}
+.ep .clar-grid{display:grid;gap:clamp(40px,5vw,72px)}
+@media (min-width:900px){.ep .clar-grid{grid-template-columns:1fr 1fr}}
+.ep .clar-i{display:grid;gap:18px;align-content:start;justify-items:start}
+.ep .clar-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--neon)}
+.ep .clar .sec-h{font-size:clamp(28px,3.2vw,40px)}
+.ep .contact{display:grid;gap:10px}
+.ep .f-pv{font-size:12.5px;line-height:1.5;color:var(--mute-d)}
+.ep .f-pv a{color:inherit;text-decoration:underline}

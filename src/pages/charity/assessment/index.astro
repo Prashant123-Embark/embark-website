@@ -3,10 +3,10 @@ import CharityLayout from '../../../layouts/CharityLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import AssessmentForm from '../../../components/charity/AssessmentForm.astro';
 import { ASSESSMENT } from '../../../content/charity';
-const crumbs = [{ name: 'Free audit and growth plan', href: '/charity/assessment/' }];
-const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: ASSESSMENT.name, description: ASSESSMENT.text, serviceType: 'Charity digital marketing audit and growth plan', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP', description: 'Free, with no obligation' }, provider: { '@id': 'https://embark-growth.com/#organization' }, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' } }];
+const crumbs = [{ name: 'Complimentary marketing audit', href: '/charity/assessment/' }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: ASSESSMENT.name, description: ASSESSMENT.text, serviceType: 'Charity digital marketing audit', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP', description: 'Free, with no obligation' }, provider: { '@id': 'https://embark-growth.com/#organization' }, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' } }];
 ---
-<CharityLayout title="Free Charity Digital Marketing Audit and Growth Plan | Embark for Charities" description="A free charity digital marketing audit and growth plan. We review your website, donation journey, SEO, AI search, social, content and paid media, then set out what to do first." crumbs={crumbs} schema={schema} cta={false}>
+<CharityLayout title="Complimentary Charity Marketing Audit | Embark for Charities" description="A complimentary review of your charity's digital marketing presence: website, search and AI search, social, brand, content and impact communication. Prioritised recommendations and a consultation." crumbs={crumbs} schema={schema} cta={false}>
   <header class="ah">
     <div class="wrap ah-in">
       <div class="ah-copy">
@@ -23,7 +23,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: AS
 
   <section class="section white" aria-labelledby="ar-h">
     <div class="wrap two">
-      <div class="sticky"><p class="label">What we look at</p><h2 id="ar-h" class="display" data-split>Eight areas, seen the way a donor sees them</h2></div>
+      <div class="sticky"><p class="label">What we look at</p><h2 id="ar-h" class="display" data-split>Seven areas, seen from the outside</h2></div>
       <ol role="list" class="ar" data-stagger>
         {ASSESSMENT.areas.map((a, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><strong>{a.t}</strong><p>{a.d}</p></li>)}
       </ol>
@@ -32,9 +32,9 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: AS
 
   <section class="section mid" aria-labelledby="rc-h">
     <div class="wrap rc">
-      <div><p class="label">What you receive</p><h2 id="rc-h" class="display" data-split>A clear picture, and a short list of what to do first</h2></div>
+      <div><p class="label">What you receive</p><h2 id="rc-h" class="display" data-split>A prioritised overview, and a conversation about what to do first</h2></div>
       <ol role="list" class="rc-l" data-stagger>{ASSESSMENT.receive.map((r, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{r}</li>)}</ol>
-      <a class="btn" href="#request">Get your free audit and growth plan</a>
+      <a class="btn" href="#request">Request your complimentary marketing audit</a>
     </div>
   </section>
 </CharityLayout>
@@ -56,7 +56,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: AS
   .rc { display: grid; gap: var(--s6); justify-items: start; }
   .rc .display { max-width: 20ch; margin-top: var(--s3); }
   .rc-l { display: grid; gap: var(--s3); width: 100%; }
-  @media (min-width: 900px) { .rc-l { grid-template-columns: repeat(5, 1fr); } }
+  @media (min-width: 900px) { .rc-l { grid-template-columns: repeat(3, 1fr); } }
   .rc-l li { border-top: 2px solid var(--amber); padding-top: var(--s3); font-size: 1.125rem; display: grid; gap: 8px; }
   .rc-l .mono { color: var(--amber); font-size: .75rem; }
 </style>

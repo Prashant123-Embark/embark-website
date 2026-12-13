@@ -6,16 +6,16 @@ import { CAPABILITIES } from '../../../content/charity';
 const crumbs = [{ name: 'What we do', href: '/charity/what-we-do/' }];
 const schema = CAPABILITIES.map(c => ({ '@context': 'https://schema.org', '@type': 'Service', name: c.name, description: c.intro, serviceType: c.name, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' }, provider: { '@id': 'https://embark-growth.com/#organization' }, url: `https://embark-growth.com/charity/what-we-do/${c.slug}/` }));
 ---
-<CharityLayout title="Charity Digital Marketing and Donor Growth Services | Embark for Charities" description="Charity digital marketing services: donor growth strategy, paid media and donor growth ROI, organic social and SEO, content and Embark+, donor trust, and events and partnerships." crumbs={crumbs} schema={schema} ctaLocation="charity_capabilities">
+<CharityLayout title="Charity Marketing Services: Six Service Pillars | Embark for Charities" description="Strategy and growth advisory, digital marketing and performance, organic growth and visibility, creative and content production, audience engagement and impact communications, and marketing technology and operations." crumbs={crumbs} schema={schema} ctaLocation="charity_capabilities">
   <PageHero label="What we do" title="Strategy and execution, planned as one" lead="We bring strategy, content, social media, search and performance together, so the work is planned and delivered as one. Take the full team, or the capabilities you are missing." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="arc-midnight-right" size="compact" />
 
   <section class="section white" aria-labelledby="con-h">
     <div class="wrap two">
       <div class="sticky sh"><p class="label">How it connects</p><h2 id="con-h" class="display" data-split>One plan feeds everything else</h2></div>
       <div class="con" data-reveal>
-        <p class="lead">Each capability is useful on its own. They work better together. The donor growth plan decides what every other team works on and when. Content and donor stories feed paid and organic channels. Search and social build the audience that paid media then converts. And every part is measured against the same question: what did it bring in, and what did it cost?</p>
-        <figure class="hub" aria-label="How the six capabilities connect">
-          <div class="hub-c"><span>Your targets</span><em>ROI across everything</em></div>
+        <p class="lead">Each service pillar is useful on its own. They work better together. The marketing plan decides what every other team works on and when. Content and impact stories feed paid and organic channels. Search and social build the audience that digital media then reaches again. And every part is measured against the same question: what did it achieve, and what did it cost?</p>
+        <figure class="hub" aria-label="How the six service pillars connect">
+          <div class="hub-c"><span>Your targets</span><em>Effectiveness across everything</em></div>
           <ol role="list">{CAPABILITIES.map(c => <li><a href={`#${c.slug}`}><span class="mono">{c.n}</span>{c.name}</a></li>)}</ol>
         </figure>
       </div>
@@ -29,7 +29,7 @@ const schema = CAPABILITIES.map(c => ({ '@context': 'https://schema.org', '@type
           <p class="mono cp-n">{c.n} / 06</p>
           <h2 id={`${c.slug}-h`} class="display" data-split>{c.name}</h2>
           <p class="lead" data-reveal>{c.intro}</p>
-          <a class="go" href={`/charity/what-we-do/${c.slug}/`}>More on {c.name.split(' and ')[0].toLowerCase()} <Arrow /></a>
+          <a class="go" href={`/charity/what-we-do/${c.slug}/`}>More on {c.name.split(' & ')[0].toLowerCase()} <Arrow /></a>
         </div>
         <ul role="list" class="cp-l" data-stagger>{c.items.map(x => <li>{x}</li>)}</ul>
       </div>
@@ -38,11 +38,11 @@ const schema = CAPABILITIES.map(c => ({ '@context': 'https://schema.org', '@type
 
   <section class="section white" aria-labelledby="sc-h">
     <div class="wrap">
-      <div class="sh sh--split"><p class="label">Scope · Plug and play</p><h2 id="sc-h" class="display" data-split>Plug in the team you need, when you need it</h2><p class="lead" data-reveal>You do not have to hire six specialists to grow. Plug our team into yours: all six capabilities, the two or three you are missing, or extra hands for Ramadan. We join your planning and reporting, and the scope changes as your needs do.</p></div>
+      <div class="sh sh--split"><p class="label">Scope · Plug and play</p><h2 id="sc-h" class="display" data-split>Plug in the team you need, when you need it</h2><p class="lead" data-reveal>You do not have to hire six specialists to grow. Plug our team into yours: all six service pillars, the two or three you are missing, or extra hands for Ramadan. We join your planning and reporting, and the scope changes as your needs do.</p></div>
       <ol role="list" class="pm" data-stagger>
-        <li><span class="mono">Option 1</span><h3 class="h3">The full team</h3><p>We plan and run most of your digital donor growth across all six capabilities, working to your leadership.</p><ul role="list"><li>All six capabilities</li><li>Weekly reporting</li><li>One plan for the year</li></ul></li>
-        <li><span class="mono">Option 2</span><h3 class="h3">Fill the gaps</h3><p>Your in-house team keeps what it does well, and we plug in the specialist skills it does not have.</p><ul role="list"><li>Choose the capabilities you need</li><li>Works alongside your people</li><li>Shared plans and approvals</li></ul></li>
-        <li><span class="mono">Option 3</span><h3 class="h3">Extra capacity</h3><p>More hands for the moments that matter most, from Ramadan and Qurban to winter and emergency appeals.</p><ul role="list"><li>Planned ahead of each period</li><li>Scales up, then back down</li><li>Same brand, same standards</li></ul></li>
+        <li><span class="mono">Option 1</span><h3 class="h3">The full team</h3><p>We plan and run most of your charity marketing across all six service pillars, working to your leadership.</p><ul role="list"><li>All six service pillars</li><li>Weekly reporting</li><li>One plan for the year</li></ul></li>
+        <li><span class="mono">Option 2</span><h3 class="h3">Fill the gaps</h3><p>Your in-house team keeps what it does well, and we plug in the specialist skills it does not have.</p><ul role="list"><li>Choose the pillars you need</li><li>Works alongside your people</li><li>Shared plans and approvals</li></ul></li>
+        <li><span class="mono">Option 3</span><h3 class="h3">Extra capacity</h3><p>More hands for the moments that matter most, from Ramadan and Qurban to winter and emergencies.</p><ul role="list"><li>Planned ahead of each period</li><li>Scales up, then back down</li><li>Same brand, same standards</li></ul></li>
       </ol>
       <div class="pm-rules" data-reveal>
         <p><strong>Ready to integrate.</strong> We work inside your structures and approval processes.</p>

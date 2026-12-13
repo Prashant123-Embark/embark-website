@@ -23,6 +23,17 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/company/embarkgrowth/',
 };
 
+/* Legal approval gate (Implementation Brief actions 17, 24, 25 and 33). Copy for these actions is
+   built and ready, but only renders when this is set to true after UAE legal counsel approves it. */
+export const LEGAL_APPROVED = false;
+
+/* Action 17: operational scope statement for the footer. Publish only if accurate and approved. */
+export const OPERATIONAL_SCOPE = [
+  'Embark is an independent marketing, communications and growth consultancy providing professional services to organisations, including charitable and non-profit institutions.',
+  'Embark is not a charitable organisation and does not receive, hold, administer or distribute charitable donations. Charitable activities and donation-related operations remain the responsibility of the relevant authorised organisations.',
+  'All engagements are subject to applicable laws, regulatory requirements, necessary approvals and agreed contractual scopes of work.',
+];
+
 export const NAV = [
   { label: 'Services', href: '/what-we-do/' },
   { label: 'Intelligence', href: '/what-we-do/intelligence/' },
@@ -43,16 +54,29 @@ export const SOCIAL: { name: 'LinkedIn' | 'Instagram' | 'Facebook' | 'TikTok'; h
   { name: 'TikTok', href: 'https://www.tiktok.com/@embarkgrowth' },
 ];
 
+/* Results disclaimer for MATW Project figures (Implementation Brief, action 13). */
+export const MATW_DISCLAIMER = 'The results presented reflect the collective efforts of MATW Project, its internal teams, field operations and external partners, including Embark. Figures are based on available programme and campaign reporting and should not be interpreted as outcomes attributable solely to Embark or as a guarantee of future performance.';
+
 export const DOORS = [
   {
-    key: 'entering', label: 'Entering the UAE or Saudi Arabia',
-    text: 'You have a product that sells elsewhere and a lot of advice about the Gulf, much of it from people selling you something. Before you sign a distributor or ship stock, we find out who will buy, at what price and through which channel. Then we help you launch.',
-    href: '/what-we-do/#market-readiness-opportunity', cta: 'Planning an entry',
+    key: 'entering', label: 'Enter a new market',
+    text: 'Understand the opportunity, validate demand and enter the UAE or Saudi Arabia with a commercially sound strategy.',
+    href: '/what-we-do/#market-readiness-opportunity', cta: 'Explore market entry',
   },
   {
-    key: 'growing', label: 'Already established in the region',
-    text: 'You have customers, revenue and a team here. What you need now is a clear view of what is working, what is not and what to do next. That might be a new product, a channel that has gone quiet, or taking a UAE business into Saudi Arabia.',
-    href: '/what-we-do/#growth-performance-management', cta: 'Planning the next stage',
+    key: 'growing', label: 'Grow your existing business',
+    text: 'Identify new revenue opportunities, improve marketing efficiency and build a sustainable growth plan.',
+    href: '/what-we-do/#growth-performance-management', cta: 'Explore business growth',
+  },
+  {
+    key: 'charity', label: 'Grow your charity',
+    text: 'Access specialist charity marketing expertise, technology and an experienced execution team without building everything internally.',
+    href: '/charity/', cta: 'Explore Embark for Charities',
+  },
+  {
+    key: 'efficiency', label: 'Make marketing more efficient',
+    text: 'Reduce operational costs, improve content production and use technology to deliver more with your existing resources.',
+    href: '/what-we-do/#ai-strategy-implementation', cta: 'Explore marketing efficiency',
   },
 ];
 
@@ -480,8 +504,8 @@ export const INDUSTRIES: Industry[] = [
     buyers: "Donors give through many channels and in many countries, with giving concentrated around Ramadan and moments of crisis. Trust is everything: people want to know where their money goes, and they respond to stories told in their own language and context.",
     mistakes: ["Letting every country run its own approach with no shared view of what works.", "Planning each Ramadan from scratch instead of building on the last one.", "Producing too little content to respond quickly when events happen."],
     help: [
-      { service: "market-launch-execution", text: "We launch donor growth in new countries with one operating model: a shared plan, localised content and campaigns on the platforms donors use." },
-      { service: "growth-performance-management", text: "We run donor growth week by week with one view of results, moving budget to the countries, platforms and appeals that bring in the most donors." },
+      { service: "market-launch-execution", text: "We launched marketing in new countries with one operating model: a shared plan, localised content and campaigns on the platforms supporters use." },
+      { service: "growth-performance-management", text: "We ran marketing week by week with one view of results, moving budget to the countries, platforms and campaigns that performed best." },
       { service: "market-entry-strategy", text: "We assess which new countries are worth opening and what each will need." },
     ],
     questions: ["Which countries should we open next?", "How do we keep one message across many markets?", "How should this Ramadan build on the last?", "Where is each pound, dollar or dirham doing most good?"],
@@ -489,7 +513,7 @@ export const INDUSTRIES: Industry[] = [
     services: ['market-launch-execution', 'growth-performance-management'],
     cases: ['matw-project'], logos: ['matw'], fluid: { l: 'l-loop-midnight-right', p: 'p-loop-midnight' },
     metaTitle: 'Charity & Non-profit | Embark Growth Partners',
-    metaDescription: 'Launching and running donor growth across many countries from one model, as we do for MATW Project.',
+    metaDescription: 'Charity marketing across many countries from one model, drawing on five years alongside MATW Project\'s teams.',
   },
   {
     slug: 'real-estate', name: 'Real estate', group: 'experience',
@@ -650,28 +674,29 @@ export type CaseStudy = {
 export const CASES: CaseStudy[] = [
   {
     slug: 'matw-project', client: 'MATW Project', sector: 'Charity', market: '16 markets', priority: true,
-    headline: 'Helping MATW Project go global',
-    summary: 'One model for launching and running donor growth in 16 countries, and new markets in Europe, the USA, Canada and Asia.',
+    headline: 'Supporting MATW Project\'s international growth',
+    summary: 'A five-year engagement alongside MATW Project\'s internal teams, supporting international marketing across 16 markets and new markets in Europe, the USA, Canada and Asia.',
     challenge: 'MATW Project runs appeals in 16 markets, across six time zones and eight platforms. Its ambition is to grow as a global charity. But each country was working on its own, with its own approach and its own idea of what worked. To grow internationally, it needed one way of launching and running donor growth in every market, and a clear view of where each dirham and dollar did most good.',
     question: "How does a charity grow internationally without losing sight of what works?",
     takeaway: "Going global is an operating challenge as much as a marketing one. One model, one view of results and weekly decisions made growth across 16 markets manageable, and made it possible to open new ones.",
-    approach: 'We built that model through two of our services, and used it to take MATW Project into new markets in Europe, the USA, Canada and Asia.',
+    approach: 'Over a five-year engagement, Embark worked alongside MATW Project\'s internal teams to support its international marketing operations, through two of our services, including expansion into new markets in Europe, the USA, Canada and Asia.',
     steps: [
       { label: 'Market Launch & Execution', text: 'One operating model for every market: a shared plan and calendar, localised content for each country, an ambassador network of more than 12 people, and campaigns across Meta, Google, Snapchat and TikTok, supplied with more than 300 creatives a month.' },
-      { label: 'Growth & Performance Management', text: 'We run it week to week with one view of results across every market. Budget moves to the countries, platforms and appeals that bring in the most, and each Ramadan is planned on what the last one taught us.' },
+      { label: 'Growth & Performance Management', text: 'We ran it week to week with one view of results across every market. Budget moved to the countries, platforms and campaigns that performed best, and each Ramadan was planned on what the last one taught us.' },
     ],
     delivered: ['New markets launched in Europe, the USA, Canada and Asia', 'One operating model across 16 markets and six time zones', 'Content for 8 platforms, with 300+ creatives a month', 'A network of 12+ ambassadors'],
     scale: [{ value: '16', label: 'markets' }, { value: '6', label: 'time zones' }, { value: '8', label: 'platforms' }, { value: '300+', label: 'creatives a month' }, { value: '12+', label: 'ambassadors' }],
     results: [{ value: '+1,337%', label: 'donors' }, { value: '+143%', label: 'website traffic' }, { value: '+71%', label: 'donations' }],
-    period: 'Ramadan, year on year.', // TODO: confirm the comparison period with MATW Project
+    resultNote: MATW_DISCLAIMER,
+    period: 'Ramadan 2025 compared with Ramadan 2024.', // TODO: confirm the comparison period with MATW Project
     services: ['market-launch-execution', 'growth-performance-management'],
     images: [
       { file: 'matw-children-ramadan-food-pack', alt: 'Children holding a MATW Project Ramadan food pack' },
       { file: 'matw-child-receiving-support', alt: 'A child receiving support from MATW Project' },
     ],
     logo: 'matw',
-    metaTitle: 'MATW Project: Helping a charity go global | Embark',
-    metaDescription: 'How Embark built one model for launching and running MATW Project\'s donor growth in 16 markets: +1,337% donors and +71% donations in Ramadan.',
+    metaTitle: 'MATW Project: Supporting international growth | Embark',
+    metaDescription: 'How Embark worked alongside MATW Project\'s internal teams for five years to support its international marketing operations across 16 markets.',
   },
   {
     slug: 'mardi-holding', client: 'Mardi Holding', sector: 'Real estate', market: 'GCC investors', priority: true,
@@ -929,13 +954,20 @@ export const NEED_OPTIONS = [
   'Moving from the UAE into Saudi Arabia',
   'Launching a new product or category',
   'Testing demand before a big commitment',
+  'Making marketing more efficient',
   'My free Readiness Score',
   'The GCC Brand Entry Report',
   'The GCC Consumer Pulse',
+  'Charity marketing and growth',
+  'Ramadan 2027 readiness consultation',
+  'Embark+ brand demo',
+  'Barakah corporate giving consultation',
   'Working with Embark as a partner',
-  'Charity donor growth',
   'Something else',
 ];
+export const COUNTRIES = ['United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Kuwait', 'Bahrain', 'Oman', 'United Kingdom', 'United States', 'Canada', 'Australia', 'Europe (other)', 'Asia (other)', 'Africa', 'Other'];
+export const THANK_YOU = 'Thank you for getting in touch with Embark. Our team will review your requirements and contact you to arrange an introductory conversation. We look forward to understanding your organisation and exploring how we can support your objectives.';
+export const PRIVACY_LINE = 'By submitting this form, you agree that Embark may use the information provided to respond to your enquiry in accordance with our';
 
 /* Readiness Score: scored by a consultant, not software. TODO: questions and scoring model to be agreed with Faisal. */
 /* Sector copy lives in content/industries/<slug>.json */
@@ -959,12 +991,11 @@ export const servicesForCase = (slug: string) => caseBySlug(slug).services.map(s
 
 /* Questions people ask, answered from the facts on this site. Used for the FAQ blocks and FAQPage schema. */
 export const FAQ_HOME: { q: string; a: string }[] = [
-  { q: 'What does Embark do?', a: `Embark is a growth consultancy based in ${SITE.city}. ${SITE.proposition}` },
-  { q: 'Which markets does Embark work in?', a: 'We work with businesses in the UAE and Saudi Arabia, and with brands from abroad that want to enter the Gulf.' },
-  { q: 'What services does Embark offer?', a: `Six services: ${[...SERVICES, AI_SERVICE].map(s => s.name).join(', ')}.` },
-  { q: 'Do I have to use every service?', a: 'No. Each service ends with a clear answer, so you can start at any one of them and only move on when the evidence is there.' },
-  { q: 'Where should I start?', a: 'Take the free Readiness Score. It takes about three minutes and shows where your business stands before you spend on anything else.' },
-  { q: 'Which industries does Embark work in?', a: `We concentrate on consumer brands (${INDUSTRIES.filter(i => i.group === 'consumer').map(i => i.name.toLowerCase()).join(', ')}) and have long-standing clients in ${INDUSTRIES.filter(i => i.group !== 'consumer').map(i => i.name.toLowerCase()).join(', ')}.` },
+  { q: 'What does Embark do?', a: 'Embark is a growth consultancy combining market intelligence, commercial strategy, marketing, technology and execution.' },
+  { q: 'Which markets does Embark work in?', a: 'Our business growth consultancy focuses on the UAE and Saudi Arabia. Our specialist charity practice draws on experience across Australia, the UK, North America, the Middle East and Asia.' },
+  { q: 'Do you provide consultancy or execution?', a: 'Both. Clients can engage us for strategic requirements, project-based execution or ongoing specialist support.' },
+  { q: 'Can we work with Embark without replacing our existing marketing team?', a: 'Yes. Our teams complement existing capabilities and work within established processes.' },
+  { q: 'How do we get started?', a: 'Start with an introductory consultation. We will discuss your objectives and recommend an appropriate engagement.' },
 ];
 export const FAQ_SERVICES: { q: string; a: string }[] = [...SERVICES, AI_SERVICE].map(s => ({
   q: `How long does ${s.name} take?`,

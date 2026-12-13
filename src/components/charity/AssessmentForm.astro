@@ -3,6 +3,7 @@
 // (Resend email or webhook, configured in Netlify), so no new integration is needed.
 import Arrow from '../Arrow.astro';
 import { ASSESSMENT } from '../../content/charity';
+import { PRIVACY_LINE, THANK_YOU } from '../../content/site';
 interface Props { tone?: 'light' | 'dark'; id?: string }
 const { tone = 'light', id = 'af' } = Astro.props;
 ---
@@ -11,6 +12,9 @@ const { tone = 'light', id = 'af' } = Astro.props;
     <div class="hp" aria-hidden="true"><label for={`${id}-website`}>Leave this field empty</label><input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" /></div>
     <input type="hidden" name="started" value="" data-started />
     <input type="hidden" name="need" value={ASSESSMENT.name} />
+    <input type="hidden" name="origin_site" value="embark-growth.com/charity" />
+    <input type="hidden" name="service" value="Complimentary charity marketing audit" />
+    <input type="hidden" name="country" value="" data-country />
     <input type="hidden" name="message" value="" data-msg />
     <div class="af-g">
       <div class="f"><label for={`${id}-charity`}>Charity name *</label><input id={`${id}-charity`} name="company" type="text" autocomplete="organization" required maxlength="160" /><p class="err" hidden>Please tell us the charity's name.</p></div>
@@ -21,14 +25,14 @@ const { tone = 'light', id = 'af' } = Astro.props;
         <select id={`${id}-market`} name="market" required><option value="">Where do most of your donors live?</option>{ASSESSMENT.markets.map(m => <option>{m}</option>)}</select>
         <p class="err" hidden>Please choose your main market.</p></div>
     </div>
-    <p class="small af-pv">We will use these details only to prepare your audit and growth plan and contact you about it. See our <a href="/privacy-policy/">privacy policy</a>.</p>
-    <button class="btn" type="submit" data-af-submit>Get your free audit and growth plan <Arrow /></button>
+    <p class="small af-pv">{PRIVACY_LINE} <a href="/privacy-policy/">Privacy Policy</a>.</p>
+    <button class="btn" type="submit" data-af-submit>Request your complimentary marketing audit <Arrow /></button>
     <p class="af-st" role="status" aria-live="polite" data-af-status></p>
   </form>
   <div class="af-done white" hidden tabindex="-1" data-af-done>
     <p class="label">Request received</p>
     <h3 class="h2">Thank you. We will be in touch.</h3>
-    <p>Someone from our charity team will contact you to confirm the details and agree a time to talk the audit and plan through.</p>
+    <p>{THANK_YOU}</p>
   </div>
 </div>
 
@@ -51,7 +55,8 @@ const { tone = 'light', id = 'af' } = Astro.props;
       const bad = fields.filter(f => !check(f));
       if (bad.length) { bad[0].focus(); return; }
       const g = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
-      (form.querySelector('[data-msg]') as HTMLInputElement).value = `Request for a free Charity Digital Audit and Growth Plan. Website: ${g('site')}. Primary market: ${g('market')}. Page: ${location.pathname}`;
+      (form.querySelector('[data-country]') as HTMLInputElement).value = g('market');
+      (form.querySelector('[data-msg]') as HTMLInputElement).value = `Request for a Complimentary Charity Marketing Audit. Website: ${g('site')}. Primary market: ${g('market')}. Page: ${location.pathname}`;
       submit.disabled = true; status.textContent = 'Sending...';
       try {
         const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });

@@ -36,7 +36,7 @@ const CH_ARTICLES_BASE: CharityArticle[] = [
       { t: 'ul', items: ['Which costs are included in the return you are reporting?', 'How many of these donors were new to us?', 'What did donors recruited in last Ramadan give in the following year?', 'If we cut this campaign, how much income do we think we would actually lose?', 'What would you change if we doubled the budget?'] },
       { t: 'p', text: 'Good partners welcome these questions. They make the work better, and they make it easier to defend donor growth spend to trustees and donors who want to know their money is used responsibly.' },
     ],
-    next: { label: 'Performance and Donor Growth ROI', href: '/charity/what-we-do/performance-roi/', text: 'How we plan and measure paid donor acquisition.' },
+    next: { label: 'Digital Marketing & Performance', href: '/charity/what-we-do/digital-marketing-performance/', text: 'How we plan and assess digital campaigns.' },
   },
   {
     slug: 'ramadan-starts-before-ramadan',
@@ -64,7 +64,7 @@ const CH_ARTICLES_BASE: CharityArticle[] = [
       { t: 'h2', text: 'After Eid' },
       { t: 'p', text: 'Plan the follow-up as carefully as the appeal. Thank donors, show them what their gifts delivered and invite them into giving that continues through the year. The review you write in the weeks after Eid is the first document of next year\'s plan.' },
     ],
-    next: { label: 'Donor Growth Strategy and Planning', href: '/charity/what-we-do/donor-growth-strategy/', text: 'How we plan Ramadan and the rest of the year.' },
+    next: { label: 'Strategy & Growth Advisory', href: '/charity/what-we-do/strategy-growth-advisory/', text: 'How we plan Ramadan and the rest of the year.' },
   },
   {
     slug: 'donor-trust-beyond-the-donation-page',
@@ -89,7 +89,7 @@ const CH_ARTICLES_BASE: CharityArticle[] = [
       { t: 'h2', text: 'Questions for your team' },
       { t: 'ul', items: ['What does a new donor find when they search our name today?', 'How long does it take a field update to reach our social channels?', 'Who answers comments and messages, and how quickly?', 'What does a donor hear from us between their first and second gift?'] },
     ],
-    next: { label: 'Trust and Donor Communications', href: '/charity/what-we-do/trust-communications/', text: 'How we help charities report back and keep donors.' },
+    next: { label: 'Audience Engagement & Impact Communications', href: '/charity/what-we-do/audience-engagement-impact/', text: 'How we help charities report back and keep supporters engaged.' },
   },
   {
     slug: 'how-donors-search',

@@ -8,22 +8,22 @@ import { MATW_IMG as M } from '../../../../content/charity-images';
 const crumbs = [{ name: 'MATW Project', href: '/charity/our-work/matw-global/' }];
 const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `MATW Project: ${MATW.title}`, description: MATW.lead, author: { '@type': 'Organization', name: 'Embark' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, about: { '@type': 'NGO', name: 'MATW Project' } }];
 const work = [
-  { t: 'Ramadan campaigns', d: 'We plan MATW\'s Ramadan rollout each year, from the campaign idea and phasing to the products that lead each week. Campaign lines have included Feel Allah\'s Blessings (2024), Give Like It\'s Your Last Ramadan (2025) and Together, We Will Provide (2026).' },
-  { t: 'Organic social in 15+ countries', d: 'Weekly content plans by market and platform, community management, and posts linked to live appeals and supporter campaigns.' },
+  { t: 'Ramadan campaigns', d: 'We planned MATW Project\'s Ramadan rollout each year, from the campaign idea and phasing to the products that lead each week. Campaign lines have included Feel Allah\'s Blessings (2024), Give Like It\'s Your Last Ramadan (2025) and Together, We Will Provide (2026).' },
+  { t: 'Organic social in 15+ countries', d: 'Weekly content plans by market and platform, community management, and posts linked to live campaigns.' },
   { t: 'Campaign and product creative', d: 'Creative briefs for every giving product, from Zakat and Jummah giving to orphans, water and winter, each recognisably MATW.' },
-  { t: 'Paid donor acquisition', d: 'Spend planned around the giving calendar and reviewed every week, with regular meetings with Meta and TikTok.', stat: { v: '2x → 6x', l: 'Return on ad spend' } },
-  { t: 'Ambassadors and creators', d: 'We recruit, onboard and brief ambassadors in Australia, the UK and the USA, plan their content and set up their supporter campaigns.' },
+  { t: 'Digital marketing and performance', d: 'Spend planned around the giving calendar and reviewed every week, with regular meetings with Meta and TikTok.', stat: { v: '2x → 6x', l: 'Return on ad spend' } },
+  { t: 'Ambassadors and creators', d: 'We recruited, onboarded and briefed ambassadors in Australia, the UK and the USA, and planned their content.' },
   { t: 'Field stories and donor trust', d: 'Footage from the field turned into posts for each market, and explainers on topics such as Fidya, Zakat al-Fitr and Sadaqah Jariyah.' },
   { t: 'Search, website and app', d: 'SEO planning in every Ramadan brief, with donor journeys across the website, the Zakat calculator and the MATW app.' },
-  { t: 'Content at scale with Embark+', d: 'Appeal creative adapted across donation values, languages, markets and formats, so each market gets content made for it.' },
+  { t: 'Content at scale with Embark+', d: 'Campaign creative adapted across languages, markets and formats, so each market gets content made for it.' },
 ];
 const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Europe'];
 ---
-<CharityLayout title="MATW Project Case Study: Islamic Charity Marketing Across 15+ Markets | Embark" description="How Embark runs marketing inside MATW Project across 15+ markets: Ramadan campaigns, organic social, ambassadors and paid donor acquisition from 2x to 6x ROAS." crumbs={crumbs} schema={schema} ctaTitle="Could your charity be growing more donors?" ctaLocation="charity_matw">
+<CharityLayout title="MATW Project: Five Years of Islamic Charity Marketing | Embark" description="How Embark spent five years alongside MATW Project's teams across 15+ markets: Ramadan campaign planning, organic social, ambassadors, creative and digital performance." crumbs={crumbs} schema={schema} ctaTitle="Could your charity be reaching more people?" ctaLocation="charity_matw">
   <PageHero label={`Case study · ${MATW.name}`} title={MATW.title} crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="drift-midnight">
     <div class="mh-logo" data-hero-fade><Image src={M['matw-logo-white']} alt="MATW Project logo" width={88} height={86} /></div>
     <nav class="mh-toc mono" aria-label="On this page" data-hero-fade>
-      <a href="#overview">01 Overview</a><a href="#work">02 What we have done</a><a href="#markets">03 Markets we manage</a><a href="#outcomes">04 Outcomes</a>
+      <a href="#overview">01 Overview</a><a href="#work">02 What we did</a><a href="#markets">03 Markets we supported</a><a href="#outcomes">04 Outcomes</a>
     </nav>
   </PageHero>
   <section class="mh-band" aria-label="MATW campaign">
@@ -35,7 +35,8 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
   <section class="section white" id="overview" aria-labelledby="ov-h">
     <div class="wrap">
       <p class="label">01 · Overview</p>
-      <h2 id="ov-h" class="display ov-t" data-split>An international charity, and a marketing team that works as one</h2>
+      <h2 id="ov-h" class="display ov-t" data-split>An international charity, and a marketing team that worked as one</h2>
+      <p class="lead ov-cred" data-reveal>{MATW.credentials}</p>
       <div class="ov">
         <div class="ov-c" data-reveal>
           <h3 class="h3">About MATW</h3>
@@ -46,9 +47,9 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
           <h3 class="h3">Our role</h3>
           <p>{MATW.partnership}</p>
           <figure class="role-d" aria-label="How Embark sits inside MATW">
-            <div class="rd rd-a"><strong>MATW leadership</strong><span>Sets the direction</span></div>
+            <div class="rd rd-a"><strong>MATW leadership</strong><span>Set the direction</span></div>
             <div class="rd-t">{['Programmes', 'Finance', 'Donor care', 'Field operations'].map(t => <span>{t}</span>)}</div>
-            <div class="rd rd-e"><strong>Marketing, with Embark inside the team</strong><span>Plans, delivers, reports weekly</span></div>
+            <div class="rd rd-e"><strong>Marketing, with Embark inside the team</strong><span>Planned, delivered, reported weekly</span></div>
           </figure>
           <ul role="list" class="chips">{MATW.scope.map(x => <li>{x}</li>)}</ul>
         </div>
@@ -58,7 +59,7 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
 
   <section class="section light" id="work" aria-labelledby="wk-h">
     <div class="wrap">
-      <div class="sh sh--split"><p class="label">02 · What we have done</p><h2 id="wk-h" class="display" data-split>What we have done for MATW</h2><p class="lead" data-reveal>Strategy, campaigns and the weekly work across every channel, alongside MATW's own teams.</p></div>
+      <div class="sh sh--split"><p class="label">02 · What we did</p><h2 id="wk-h" class="display" data-split>What we did with MATW Project</h2><p class="lead" data-reveal>Strategy, campaigns and the weekly work across every channel, alongside MATW's own teams.</p></div>
       <ol role="list" class="wk">
         {work.slice(0, 4).map((w, i) => <li class="wk-i" data-reveal><span class="mono">{String(i + 1).padStart(2, '0')}</span><div><h3 class="h3">{w.t}</h3><p>{w.d}</p></div>{w.stat && <p class="wk-s"><strong>{w.stat.v}</strong><span>{w.stat.l}</span><em>Embark-reported</em></p>}</li>)}
       </ol>
@@ -76,31 +77,31 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
   <section class="section mid" id="markets" aria-labelledby="mk-h">
     <div class="wrap">
       <div class="mk-top">
-        <div><p class="label">03 · Markets we manage</p><h2 id="mk-h" class="display" data-split>One plan, many countries</h2></div>
+        <div><p class="label">03 · Markets we supported</p><h2 id="mk-h" class="display" data-split>One plan, many countries</h2></div>
         <p class="mk-n"><strong>15+</strong> countries in our weekly content plans</p>
       </div>
       <figure class="map" data-reveal><Image src={M['markets-map']} alt="World map highlighting MATW's established and expanding donor markets" widths={[900, 1600]} sizes="(min-width: 1200px) 1100px, 100vw" /><figcaption class="mk-leg"><span><i class="d1"></i>Established: Australia and the UK</span><span><i class="d2"></i>Expanding: USA, Canada and Europe</span></figcaption></figure>
       <div class="mk-g">
         <ul role="list" class="mk-l">{markets.map(m => <li>{m}</li>)}<li class="mk-more">and more</li></ul>
-        <p class="mk-p">Each market gets its own growth plan and its own versions of the content, in the right currency, language and timing. Donor growth runs through MATW's own site and app, LaunchGood and JustGiving, with campaigns on Meta, Google, TikTok and Snapchat.</p>
+        <p class="mk-p">Each market had its own growth plan and its own versions of the content, in the right currency, language and timing. Campaigns ran on Meta, Google, TikTok and Snapchat, pointing to MATW Project's own website and app.</p>
       </div>
     </div>
   </section>
 
   <section class="section white" id="outcomes" aria-labelledby="oc-h">
     <div class="wrap">
-      <div class="sh"><p class="label">04 · Outcomes</p><h2 id="oc-h" class="display" data-split>What the work has delivered, together with MATW's teams</h2></div>
+      <div class="sh"><p class="label">04 · Outcomes</p><h2 id="oc-h" class="display" data-split>Programme results, achieved together with MATW Project's teams</h2></div>
       <div class="oc">
         <div class="oc-ig" data-reveal>
           <p class="oc-big">2.1M</p>
-          <p>The global social media community we manage for MATW, across all markets and all platforms.</p>
+          <p>The global social media community we managed for MATW Project, across all markets and all platforms.</p>
         </div>
         <dl class="oc-g" data-stagger>
           {MATW.results.map(r => <div><dd>{r.v}</dd><dt>{r.l}</dt></div>)}
           <div><dd>2x <span class="oc-ar">→</span> 6x</dd><dt>Return on ad spend</dt></div>
         </dl>
       </div>
-      <p class="oc-n">Donor, website traffic and donation figures compare Ramadan 2025 with Ramadan 2024. Return on ad spend is the improvement in paid donor acquisition over the period Embark has managed it. These are programme results, reported by Embark, and reflect the work of MATW's own teams, its field operations and Embark together.</p>
+      <p class="oc-n">Donor, website traffic and donation figures compare Ramadan 2025 with Ramadan 2024. Return on ad spend is the improvement in paid media over the period Embark managed it. {MATW.disclaimer}</p>
     </div>
   </section>
 </CharityLayout>
@@ -179,4 +180,5 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
   .rd-t span { background: rgba(255,255,255,.08); text-align: center; padding: 10px 6px; font-size: .8125rem; }
   .rd-e { background: var(--purple); } .rd-e span { color: #e4defc; }
   .role .chips li { background: rgba(255,255,255,.1); color: #fff; }
+  .ov-cred { max-width: 64ch; margin: var(--s4) 0 var(--s6); color: var(--ink-2); }
 </style>

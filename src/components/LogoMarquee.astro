@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { LOGOS } from '../content/images';
 import { CLIENT_NAMES, LOGO_ORDER } from '../content/site';
 interface Props { label?: string }
-const { label = 'Some of the businesses we work with in the UAE and GCC' } = Astro.props;
+const { label = 'Brands and organisations we have worked with' } = Astro.props;
 const logos = LOGO_ORDER.filter(l => LOGOS[l]);
 ---
 <section class="lm white" aria-label={label}>

@@ -14,7 +14,7 @@ const [lead, ...rest] = CH_ARTICLES;
 const used = new Set(CH_ARTICLES.map(a => a.topic));
 const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Embark for Charities insights', hasPart: [{ '@type': 'Article', headline: PLAYBOOK.title, url: `https://embark-growth.com/charity/insights/${PLAYBOOK.slug}/` }, ...CH_ARTICLES.map(a => ({ '@type': 'Article', headline: a.title, url: `https://embark-growth.com/charity/insights/${a.slug}/` }))] }];
 ---
-<CharityLayout title="Charity Marketing and Donor Growth Insights | Embark for Charities" description="Practical charity marketing advice on donor growth ROI, Ramadan campaigns, donor trust, brand, SEO and AI search, content and planning, plus the free Charity Marketing Playbook." crumbs={crumbs} schema={schema} ctaLocation="charity_insights">
+<CharityLayout title="Charity Marketing Insights and White Papers | Embark for Charities" description="Practical charity marketing advice on donor growth ROI, Ramadan campaigns, donor trust, brand, SEO and AI search, content and planning, plus the free Charity Marketing Playbook." crumbs={crumbs} schema={schema} ctaLocation="charity_insights">
   <PageHero label="Insights" title="Practical thinking for people who grow donors" lead="What we have learned about donor growth, donor trust, content and growth, written for charity leaders and the teams who do the work." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="drift-midnight" size="compact" />
 
   <section class="section white" aria-labelledby="pb-h">
