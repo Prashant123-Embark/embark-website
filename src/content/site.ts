@@ -11,7 +11,7 @@ export const SITE = {
   url: 'https://embark-growth.com',
   descriptor: 'Growth Partners',
   strapline: 'Make growth make sense.',
-  proposition: 'We help businesses in the UAE and Saudi Arabia decide where to put their money next, and then we do the work with them.',
+  proposition: 'We help ambitious businesses and charities identify opportunities, make better decisions and turn them into measurable growth.',
   belief: 'Growth should never be left to guesswork.',
   email: 'prashant@embark.media', // TODO: confirm the public contact address
   phone: '+971 50 345 9871',
@@ -977,7 +977,7 @@ export const faqSchema = (items: { q: string; a: string }[]) => ({
 
 /* Careers. Mission and roles drafted for Prashant's review. */
 export const CAREERS = {
-  who: 'Embark is a growth consultancy based in Dubai. We help businesses in the UAE and Saudi Arabia decide where to put their money next, and then we do the work with them. Our services define what we deliver. Our intelligence shapes how we deliver it. Our people turn it into commercial outcomes.',
+  who: 'Embark is a growth consultancy based in Dubai. We help ambitious businesses and charities identify opportunities, make better decisions and turn them into measurable growth. Our services define what we deliver. Our intelligence shapes how we deliver it. Our people turn it into commercial outcomes.',
   why: 'Setup firms handle the licence. Agencies run the ads. The commercial plan between the two, the part that decides whether a business actually grows, is often nobody\'s job. We exist to own that part: to find the evidence, make the call and stay accountable for the result.',
   mission: 'To help businesses in the UAE and Saudi Arabia grow on evidence, not guesswork, and to stay accountable for the result.',
   work: [
