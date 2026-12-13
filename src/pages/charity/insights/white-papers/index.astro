@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import CharityLayout from '../../../../layouts/CharityLayout.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import Arrow from '../../../../components/Arrow.astro';
+import { WHITE_PAPERS, WP_TOPICS, wpCover } from '../../../../content/whitepapers';
+const crumbs = [{ name: 'Insights', href: '/charity/insights/' }, { name: 'White papers', href: '/charity/insights/white-papers/' }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Charity marketing white papers', url: 'https://embark-growth.com/charity/insights/white-papers/', hasPart: WHITE_PAPERS.map(p => ({ '@type': 'Report', name: p.title, alternativeHeadline: p.sub, url: `https://embark-growth.com/charity/insights/white-papers/${p.slug}/`, isAccessibleForFree: false, publisher: { '@id': 'https://embark-growth.com/#organization' } })) }];
+---
+<CharityLayout title="Charity Marketing White Papers: Ramadan, Donor Trust and Measurement | Embark for Charities" description="Free white papers for charity leaders on Ramadan giving, donor trust, marketing effectiveness beyond ROAS, digital readiness, AI and UAE charity communications." crumbs={crumbs} schema={schema} ctaLocation="charity_whitepapers">
+  <PageHero label="White papers" title="Evidence and frameworks for charity leaders" lead="Fourteen practical papers on Ramadan giving, donor trust, measurement, digital readiness and responsible communications. Each one is free to download." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="drift-midnight" size="compact" />
+
+  <section class="section white" aria-labelledby="wp-h">
+    <div class="wrap">
+      <div class="rule-h"><h2 id="wp-h" class="mono">{WHITE_PAPERS.length} white papers</h2>
+        <ul role="list" class="tp" aria-label="Filter by topic">
+          <li><button type="button" class="tp-b" aria-pressed="true" data-topic="">All</button></li>
+          {WP_TOPICS.map(t => <li><button type="button" class="tp-b" aria-pressed="false" data-topic={t}>{t}</button></li>)}
+        </ul>
+      </div>
+      <ul role="list" class="wpl" data-list>
+        {WHITE_PAPERS.map(p => (
+          <li data-t={p.topic}><a href={`/charity/insights/white-papers/${p.slug}/`}>
+            <div class="wpl-c"><Image src={wpCover(p)} alt={`Cover of ${p.title}`} widths={[300, 520]} sizes="(min-width: 900px) 22vw, 45vw" /></div>
+            <p class="label">{p.topic}</p>
+            <h3 class="h3">{p.title}</h3>
+            <p class="faint">{p.sub}</p>
+            <p class="mono meta">PDF · {p.pages} pages</p>
+            <span class="ar-go">Get the paper <Arrow /></span>
+          </a></li>
+        ))}
+      </ul>
+      <p class="empty" hidden data-empty>No papers in this topic yet.</p>
+    </div>
+  </section>
+</CharityLayout>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.tp-b');
+  const items = document.querySelectorAll<HTMLElement>('[data-list] [data-t]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  btns.forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.topic || '';
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    let n = 0;
+    items.forEach(i => { const show = !t || i.dataset.t === t; i.hidden = !show; if (show) n++; });
+    empty.hidden = n > 0;
+  }));
+</script>
+<style>
+  .rule-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s4); border-top: 3px solid var(--black); padding-top: var(--s3); margin-bottom: var(--s7); }
+  .rule-h h2 { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+  .tp { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tp-b { font: inherit; font-size: .8125rem; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line-2); background: transparent; cursor: pointer; color: var(--ink); }
+  .tp-b[aria-pressed="true"] { background: var(--black); color: #fff; border-color: var(--black); }
+  .ar { display: grid; gap: var(--s7); }
+  .wpl { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s7) var(--s5); grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 900px) { .wpl { grid-template-columns: repeat(4, 1fr); } }
+  .wpl li[hidden] { display: none; }
+  .wpl a { display: grid; gap: 8px; text-decoration: none; color: inherit; align-content: start; }
+  .wpl-c { aspect-ratio: 210 / 297; overflow: hidden; background: var(--midnight); box-shadow: 0 24px 48px -28px rgba(9,4,34,.55); transition: transform .5s var(--ease-out); margin-bottom: var(--s2); }
+  .wpl-c img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .wpl a:hover .wpl-c { transform: translateY(-6px); }
+  .wpl .h3 { font-size: 1.125rem; line-height: 1.3; }
+  .wpl .faint { font-size: .9375rem; }
+  .meta { font-size: .75rem; letter-spacing: .08em; color: var(--ink-3); }
+  .ar-go { display: inline-flex; gap: 8px; align-items: center; font-weight: 500; color: var(--purple); font-size: .9375rem; }
+  .empty { margin-top: var(--s5); }
+  .ar-go :global(svg) { width: 16px; height: 16px; flex: none; }
+</style>

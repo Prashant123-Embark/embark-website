@@ -31,3 +31,9 @@
   to = "https://embark-growth.com/:splat"
   status = 301
   force = true
+
+# Gated white paper PDFs: keep them out of search results
+[[headers]]
+  for = "/downloads/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

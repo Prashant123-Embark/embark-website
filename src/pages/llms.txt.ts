@@ -4,6 +4,7 @@ import { PERSPECTIVES } from '../content/insights';
 import { CAPABILITIES, ASSESSMENT, CH_FAQ } from '../content/charity';
 import { CH_ARTICLES } from '../content/charity-insights';
 import { PLAYBOOK } from '../content/playbook';
+import { WHITE_PAPERS } from '../content/whitepapers';
 
 const u = (p: string) => new URL(p, SITE.url).href;
 export const GET: APIRoute = () => {
@@ -32,6 +33,8 @@ export const GET: APIRoute = () => {
     `- [${PLAYBOOK.title}](${u('/charity/insights/' + PLAYBOOK.slug + '/')}): ${PLAYBOOK.line}`,
     `- [Charity marketing insights](${u('/charity/insights/')})`,
     ...CH_ARTICLES.map(a => `- [${a.title}](${u('/charity/insights/' + a.slug + '/')}): ${a.dek} Key points: ${a.keypoints.join(' ')}`),
+    `- [Charity marketing white papers](${u('/charity/insights/white-papers/')}): ${WHITE_PAPERS.length} free PDF white papers for charity leaders (download after a short form).`,
+    ...WHITE_PAPERS.map(w => `- [${w.title}](${u('/charity/insights/white-papers/' + w.slug + '/')}): ${w.sub}. ${w.summary}`),
     `- [Charity FAQs](${u('/charity/faqs/')})`,
     '',
     '### Charity marketing questions',

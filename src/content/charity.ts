@@ -17,6 +17,7 @@ export const CH_NAV = [
   { label: 'MATW Project', href: '/charity/our-work/matw-global/' },
   { label: 'Embark+', href: '/charity/embark-plus/' },
   { label: 'Insights', href: '/charity/insights/' },
+  { label: 'White papers', href: '/charity/insights/white-papers/' },
   { label: 'FAQs', href: '/charity/faqs/' },
 ];
 

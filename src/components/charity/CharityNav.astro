@@ -1,7 +1,7 @@
 ---
 import { CH_NAV } from '../../content/charity';
 const path = Astro.url.pathname;
-const active = (href: string) => href === '/charity/' ? path === '/charity/' : path.startsWith(href);
+const active = (href: string) => href === '/charity/' ? path === '/charity/' : href === '/charity/insights/' ? path.startsWith(href) && !path.startsWith('/charity/insights/white-papers/') : path.startsWith(href);
 ---
 <nav class="csub" aria-label="Embark for Charities" data-csub>
   <div class="wrap csub-in">

@@ -7,6 +7,7 @@ import Arrow from '../../../components/Arrow.astro';
 import { CH_ARTICLES, CH_TOPICS } from '../../../content/charity-insights';
 import { PLAYBOOK, CHAPTERS } from '../../../content/playbook';
 import { fluidMid } from '../../../content/images';
+import { WHITE_PAPERS, wpCover } from '../../../content/whitepapers';
 const crumbs = [{ name: 'Insights', href: '/charity/insights/' }];
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const [lead, ...rest] = CH_ARTICLES;
@@ -32,6 +33,20 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
           <span class="btn btn--purple">Read the Playbook <Arrow /></span>
         </div>
       </a>
+    </div>
+  </section>
+
+  <section class="section white wpb-s" aria-labelledby="wpb-h">
+    <div class="wrap">
+      <div class="rule-h"><h2 id="wpb-h" class="mono">White papers</h2><a class="ar-go" href="/charity/insights/white-papers/">See all {WHITE_PAPERS.length} white papers <Arrow /></a></div>
+      <ul role="list" class="wpb">
+        {WHITE_PAPERS.slice(0, 4).map(p => (
+          <li><a href={`/charity/insights/white-papers/${p.slug}/`}>
+            <div class="wpb-c"><Image src={wpCover(p)} alt={`Cover of ${p.title}`} widths={[300, 520]} sizes="(min-width: 900px) 22vw, 45vw" /></div>
+            <p class="label">{p.topic}</p><h3 class="h3">{p.title}</h3><p class="mono meta">Free PDF · {p.pages} pages</p>
+          </a></li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -75,6 +90,14 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   }));
 </script>
 <style>
+  .wpb { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s6) var(--s5); grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 900px) { .wpb { grid-template-columns: repeat(4, 1fr); } }
+  .wpb a { display: grid; gap: 8px; text-decoration: none; color: inherit; }
+  .wpb-c { aspect-ratio: 210 / 297; overflow: hidden; box-shadow: 0 24px 48px -28px rgba(9,4,34,.55); transition: transform .5s var(--ease-out); margin-bottom: var(--s2); }
+  .wpb-c img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .wpb a:hover .wpb-c { transform: translateY(-6px); }
+  .wpb .h3 { font-size: 1.0625rem; line-height: 1.3; }
+
   .pb { display: grid; gap: var(--s7); text-decoration: none; color: inherit; align-items: center; }
   @media (min-width: 1024px) { .pb { grid-template-columns: 5fr 7fr; gap: var(--s8); } }
   .pb-cover { aspect-ratio: 3 / 4; background: var(--midnight); color: #fff; padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(9,4,34,.5); transition: transform .6s var(--ease-out); }

@@ -1,0 +1,523 @@
+[
+ {
+  "slug": "ramadan-giving-intelligence-2027",
+  "n": "01",
+  "title": "Ramadan Giving Intelligence 2027",
+  "sub": "Faith, trust and the digital donor journey",
+  "summary": "Answer religious eligibility, programme allocation and payment questions before Ramadan. Test content and journeys locally.",
+  "points": [
+   [
+    "Prepare",
+    "Audit local giving patterns and programme capacity."
+   ],
+   [
+    "Educate",
+    "Explain eligibility and publish adviser-reviewed information."
+   ],
+   [
+    "Verify",
+    "Make programme evidence and payment details easy to find."
+   ],
+   [
+    "Support",
+    "Test mobile journeys and prepare support for peak periods."
+   ],
+   [
+    "Steward",
+    "Acknowledge supporters and report verified outcomes."
+   ]
+  ],
+  "contents": [
+   "The evidence at a glance",
+   "Understanding the giving journey",
+   "The Ramadan operating calendar",
+   "Four markets, four local contexts",
+   "Build a Ramadan intelligence dashboard",
+   "From seasonal visibility to lasting trust",
+   "Islamic giving: intention to fulfilment"
+  ],
+  "pages": 10,
+  "topic": "Ramadan"
+ },
+ {
+  "slug": "beyond-roas-charity-marketing-effectiveness",
+  "n": "02",
+  "title": "Beyond ROAS",
+  "sub": "The charity growth and marketing effectiveness framework",
+  "summary": "Mobile visits do not automatically translate into equivalent receipts. Test checkout, programme clarity and payment success before expanding media.",
+  "points": [
+   [
+    "Discover",
+    "Build organic discovery and useful programme content."
+   ],
+   [
+    "Inform",
+    "Explain the mission with evidence and clarity."
+   ],
+   [
+    "Convert",
+    "Remove avoidable friction in approved digital journeys."
+   ],
+   [
+    "Retain",
+    "Develop consented, respectful supporter relationships."
+   ],
+   [
+    "Measure",
+    "Reconcile costs and receipts; test incremental outcomes."
+   ]
+  ],
+  "contents": [
+   "The evidence at a glance",
+   "The Embark growth framework",
+   "Measure value beyond ROAS",
+   "The conversion opportunity",
+   "The economics of conversion",
+   "Make every channel work harder",
+   "A 90-day transformation roadmap",
+   "Investment decisions beyond media"
+  ],
+  "pages": 10,
+  "topic": "Measurement"
+ },
+ {
+  "slug": "true-cost-of-donor-acquisition",
+  "n": "09",
+  "title": "The True Cost of Donor Acquisition",
+  "sub": "Beyond the advertising dashboard",
+  "summary": "Track reconciled receipts, unique donors and acquisition costs together. A growing revenue total is not proof of sustainable acquisition.",
+  "points": [
+   [
+    "Define",
+    "Agree what qualifies as a new donor."
+   ],
+   [
+    "Allocate",
+    "Include relevant media, creative, agency and technology costs."
+   ],
+   [
+    "Reconcile",
+    "Deduplicate and reconcile transactions."
+   ],
+   [
+    "Compare",
+    "Compare cohorts, restrictions and time horizons."
+   ],
+   [
+    "Improve",
+    "Test interventions against incremental outcomes."
+   ]
+  ],
+  "contents": [
+   "The evidence at a glance",
+   "Define a fully loaded cost",
+   "Understand cohort payback",
+   "From insight to execution",
+   "Cohort economics worksheet"
+  ],
+  "pages": 8,
+  "topic": "Measurement"
+ },
+ {
+  "slug": "psychology-of-donor-trust",
+  "n": "04",
+  "title": "The Psychology of Donor Trust",
+  "sub": "Evidence, clarity and consistency",
+  "summary": "Make registration, programme evidence and reporting easy to find. Test comprehension rather than emotional pressure.",
+  "points": [
+   [
+    "Identity",
+    "Make registration and organisational identity visible."
+   ],
+   [
+    "Evidence",
+    "Use verified programme information and dignified imagery."
+   ],
+   [
+    "Clarity",
+    "Explain restrictions, costs and intended outcomes."
+   ],
+   [
+    "Consent",
+    "Respect privacy and communication preferences."
+   ],
+   [
+    "Continuity",
+    "Report progress consistently after engagement."
+   ]
+  ],
+  "contents": [
+   "The evidence at a glance",
+   "Clarity reduces uncertainty",
+   "Consistency across touchpoints",
+   "From insight to execution",
+   "Trust evidence audit"
+  ],
+  "pages": 8,
+  "topic": "Donor trust"
+ },
+ {
+  "slug": "impact-of-giving-trust-lifelong-generosity",
+  "n": "",
+  "title": "The Impact of Giving",
+  "sub": "Building trust and a lifelong culture of Islamic generosity",
+  "summary": "From religious intention to verified outcomes: a practical system for impact measurement, ethical storytelling, digital communications and donor stewardship.",
+  "points": [],
+  "contents": [
+   "Trust is earned after the gift",
+   "Different gifts, different proof",
+   "Measure change, not just activity",
+   "Show the journey of a gift",
+   "Creative formats that make impact tangible",
+   "Choose channels by donor need",
+   "Make stewardship a standard practice",
+   "Encourage a habit of giving, without pressure",
+   "The Embark impact operating model",
+   "Measure trust and accountability"
+  ],
+  "pages": 11,
+  "topic": "Donor trust"
+ },
+ {
+  "slug": "last-ten-nights-ramadan-donor-journeys",
+  "n": "06",
+  "title": "The Last Ten Nights",
+  "sub": "Understanding Ramadan donor journeys",
+  "summary": "Use actual historical hourly data to plan staffing and capacity. Keep payment paths resilient and religious information accurate.",
+  "points": [
+   [
+    "Forecast",
+    "Use local historical data to estimate demand."
+   ],
+   [
+    "Prepare",
+    "Validate programme capacity and payment readiness."
+   ],
+   [
+    "Monitor",
+    "Track errors, uptime and approved messaging."
+   ],
+   [
+    "Support",
+    "Provide responsive donor service and clear deadlines."
+   ],
+   [
+    "Review",
+    "Review settled receipts and operational lessons."
+   ]
+  ],
+  "contents": [
+   "The evidence at a glance",
+   "Plan for different intentions",
+   "Protect the journey under load",
+   "From insight to execution",
+   "Peak-period operations"
+  ],
+  "pages": 8,
+  "topic": "Ramadan"
+ },
+ {
+  "slug": "ramadan-content-communications-playbook",
+  "n": "05",
+  "title": "The Ramadan Content and Communications Playbook",
+  "sub": "Scale content through systems",
+  "summary": "Create searchable explainers and share approved fact sheets with community partners. Localise language and currency.",
+  "points": [
+   [
+    "Plan",
+    "Create a programme and audience content matrix."
+   ],
+   [
+    "Produce",
+    "Build reusable formats and approved source assets."
+   ],
+   [
+    "Review",
+    "Check claims, rights and required permissions."
+   ],
+   [
+    "Distribute",
+    "Localise channel formats and publication timing."
+   ],
+   [
+    "Learn",
+    "Review engagement quality and update weak content."
+   ]
+  ],
+  "contents": [
+   "The evidence at a glance",
+   "Build a programme-first message system",
+   "Localise without fragmenting the brand",
+   "From insight to execution",
+   "Content production matrix"
+  ],
+  "pages": 8,
+  "topic": "Ramadan"
+ },
+ {
+  "slug": "beyond-ramadan-year-round-donor-relationships",
+  "n": "07",
+  "title": "Beyond Ramadan",
+  "sub": "Building year-round donor relationships",
+  "summary": "Build consented cohorts and track second gifts. Revenue concentration can obscure declining donor participation.",
+  "points": [
+   [
+    "Thank",
+    "Acknowledge supporters promptly."
+   ],
+   [
+    "Inform",
+    "Share verified progress and programme context."
+   ],
+   [
+    "Listen",
+    "Collect feedback and honour preferences."
+   ],
+   [
+    "Engage",
+    "Offer appropriate, consented ongoing updates."
+   ],
+   [
+    "Evaluate",
+    "Measure cohort retention and satisfaction."
+   ]
+  ],
+  "contents": [
+   "The evidence at a glance",
+   "Understand the new supporter cohort",
+   "Make recurring relationships transparent",
+   "From insight to execution",
+   "Annual stewardship calendar"
+  ],
+  "pages": 8,
+  "topic": "Ramadan"
+ },
+ {
+  "slug": "digital-readiness-framework-islamic-charities",
+  "n": "03",
+  "title": "The Digital Readiness Framework for Islamic Charities",
+  "sub": "Before buying more traffic, make the journey ready",
+  "summary": "Validate mobile and desktop experiences separately. Track actual failed payments and resolve critical defects before launch.",
+  "points": [
+   [
+    "Discovery",
+    "Map high-intent queries to accurate programme pages."
+   ],
+   [
+    "Accessibility",
+    "Test mobile, keyboard and low-bandwidth experiences."
+   ],
+   [
+    "Reliability",
+    "Check payment success and incident response."
+   ],
+   [
+    "Measurement",
+    "Reconcile transactions and analytics."
+   ],
+   [
+    "Ownership",
+    "Assign an owner and review date to critical fixes."
+   ]
+  ],
+  "contents": [
+   "The evidence at a glance",
+   "Discovery and programme architecture",
+   "Data and reliability",
+   "From insight to execution",
+   "100-point digital readiness assessment"
+  ],
+  "pages": 8,
+  "topic": "Digital"
+ },
+ {
+  "slug": "digital-transformation-playbook-charities",
+  "n": "10",
+  "title": "The Digital Transformation Playbook for Charities",
+  "sub": "A leadership operating model",
+  "summary": "Connect search, content, payment and CRM data to finance. Set accountable owners and prioritise the biggest operational constraints.",
+  "points": [
+   [
+    "Assess",
+    "Map current platforms, workflows and risks."
+   ],
+   [
+    "Prioritise",
+    "Rank changes by mission value and feasibility."
+   ],
+   [
+    "Integrate",
+    "Connect data and systems with appropriate controls."
+   ],
+   [
+    "Enable",
+    "Train teams and assign accountable owners."
+   ],
+   [
+    "Govern",
+    "Track outcomes, security and continuous improvement."
+   ]
+  ],
+  "contents": [
+   "The evidence at a glance",
+   "Start with organisational outcomes",
+   "Prioritise in stages",
+   "From insight to execution",
+   "Technology architecture and roadmap"
+  ],
+  "pages": 8,
+  "topic": "Digital"
+ },
+ {
+  "slug": "ai-future-of-charity-marketing",
+  "n": "08",
+  "title": "AI and the Future of Charity Marketing",
+  "sub": "Improve capacity without outsourcing accountability",
+  "summary": "Monitor changing discovery behaviour, publish useful answers, and pilot AI-assisted workflows with verified source material and human review.",
+  "points": [
+   [
+    "Select",
+    "Choose low-risk, clearly defined use cases."
+   ],
+   [
+    "Protect",
+    "Keep sensitive and confidential data out of unapproved tools."
+   ],
+   [
+    "Draft",
+    "Use AI to support drafting, not invent evidence."
+   ],
+   [
+    "Verify",
+    "Check claims, bias, accuracy and rights."
+   ],
+   [
+    "Approve",
+    "Keep a human accountable for release."
+   ]
+  ],
+  "contents": [
+   "The evidence at a glance",
+   "Start with low-risk workflows",
+   "Keep imagery and claims authentic",
+   "From insight to execution",
+   "AI pilot business case"
+  ],
+  "pages": 8,
+  "topic": "AI"
+ },
+ {
+  "slug": "responsible-charity-communications-uae",
+  "n": "01",
+  "title": "Responsible Charity Communications in the UAE",
+  "sub": "A governance-first framework for marketing and communications leaders",
+  "summary": "The purpose and substance of communication matter more than its label. A corporate update, paid advertisement or social post may require approvals if it invites donations. Licensed status does not automatically authorize every activity or channel.",
+  "points": [
+   [
+    "Classify",
+    "Determine whether the activity involves regulated donation promotion."
+   ],
+   [
+    "Check scope",
+    "Confirm agency licence, jurisdiction and permitted services."
+   ],
+   [
+    "Review",
+    "Escalate overseas or uncertain activities to qualified counsel."
+   ],
+   [
+    "Approve",
+    "Obtain charity and authority approvals where applicable."
+   ],
+   [
+    "Archive",
+    "Retain approved versions and stop if scope changes."
+   ]
+  ],
+  "contents": [
+   "The regulatory boundary",
+   "A changing regulatory landscape",
+   "From brief to publication",
+   "A defensible agency relationship",
+   "Communications approval register"
+  ],
+  "pages": 7,
+  "topic": "UAE"
+ },
+ {
+  "slug": "digital-trust-technology-uae-charities",
+  "n": "03",
+  "title": "Digital Trust and Technology in UAE Charities",
+  "sub": "Designing transparent, secure and accessible digital services",
+  "summary": "IACAD reported more than AED 530 million collected via licensed digital channels and over 30,000 transactions in Dubai in H1 2026. These are reported totals, not a market-wide conversion benchmark.",
+  "points": [
+   [
+    "Verify",
+    "Make official identity and approved channels easy to verify."
+   ],
+   [
+    "Design",
+    "Build accessible institutional information journeys."
+   ],
+   [
+    "Protect",
+    "Review data access, privacy and security controls."
+   ],
+   [
+    "Test",
+    "Test reliability and accessibility on real devices."
+   ],
+   [
+    "Govern",
+    "Retain charity oversight and confirm permitted integration scope."
+   ]
+  ],
+  "contents": [
+   "Digital philanthropy in context",
+   "Verification by design",
+   "Secure and accessible journeys",
+   "Data protection and accountability",
+   "Digital governance assessment"
+  ],
+  "pages": 7,
+  "topic": "UAE"
+ },
+ {
+  "slug": "impact-transparency-marketing-effectiveness-uae",
+  "n": "04",
+  "title": "Impact, Transparency and Marketing Effectiveness",
+  "sub": "A responsible measurement framework for UAE charity leaders",
+  "summary": "The December 2026 announcement describes annual reporting that combines donation amounts, expenditure, costs and impact indicators. The final legal text and effective date require confirmation.",
+  "points": [
+   [
+    "Define",
+    "Agree institutional communication and impact objectives."
+   ],
+   [
+    "Verify",
+    "Confirm claims with programme and finance owners."
+   ],
+   [
+    "Report",
+    "Report verified outcomes and expenditure transparently."
+   ],
+   [
+    "Review",
+    "Review compliance, complaints and approval records."
+   ],
+   [
+    "Improve",
+    "Prioritise improvements without unauthorised solicitation."
+   ]
+  ],
+  "contents": [
+   "Measure what matters",
+   "A balanced leadership scorecard",
+   "Illustrative efficiency model",
+   "Reporting with integrity",
+   "Board-level impact dashboard"
+  ],
+  "pages": 7,
+  "topic": "UAE"
+ }
+]
