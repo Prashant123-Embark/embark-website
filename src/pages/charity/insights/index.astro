@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import CharityLayout from '../../../layouts/CharityLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Arrow from '../../../components/Arrow.astro';
-import { CH_ARTICLES, CH_TOPICS, CH_ROADMAP } from '../../../content/charity-insights';
+import { CH_ARTICLES, CH_TOPICS } from '../../../content/charity-insights';
 import { PLAYBOOK, CHAPTERS } from '../../../content/playbook';
 import { fluidMid } from '../../../content/images';
 const crumbs = [{ name: 'Insights', href: '/charity/insights/' }];
@@ -45,28 +45,21 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
       <div class="ar" data-list>
         <a class="ar-lead" href={`/charity/insights/${lead.slug}/`} data-t={lead.topic}>
           <div class="ar-art"><Image src={fluidMid(lead.fluid)} alt="" widths={[700, 1200]} sizes="(min-width: 900px) 55vw, 100vw" /></div>
-          <div class="ar-c"><p class="label">{lead.topic}</p><h3 class="h2">{lead.title}</h3><p class="faint">{lead.dek}</p><p class="mono meta">{fmt(lead.date)} · {lead.read}</p></div>
+          <div class="ar-c"><p class="label">{lead.topic}</p><h3 class="h2">{lead.title}</h3><p class="faint">{lead.dek}</p><p class="mono meta">{fmt(lead.date)} · {lead.read}</p><span class="ar-go">Read article <Arrow /></span></div>
         </a>
         <ul role="list" class="ar-list">
           {rest.map(a => (
             <li data-t={a.topic}><a href={`/charity/insights/${a.slug}/`}>
-              <p class="label">{a.topic}</p><h3 class="h3">{a.title}</h3><p class="faint">{a.dek}</p><p class="mono meta">{fmt(a.date)} · {a.read}</p>
+              <div class="ar-th"><Image src={fluidMid(a.fluid)} alt="" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 80vw" /></div>
+              <div class="ar-b"><p class="label">{a.topic}</p><h3 class="h3">{a.title}</h3><p class="faint">{a.dek}</p><p class="mono meta">{fmt(a.date)} · {a.read}</p><span class="ar-go">Read article <Arrow /></span></div>
             </a></li>
           ))}
         </ul>
       </div>
-      <p class="empty" hidden data-empty>No articles in this topic yet. It is in the editorial plan below.</p>
+      <p class="empty" hidden data-empty>No articles in this topic yet. Please choose another topic.</p>
     </div>
   </section>
 
-  <section class="section white" aria-labelledby="rm-h">
-    <div class="wrap two">
-      <div class="sticky"><p class="label">In the editorial plan</p><h2 id="rm-h" class="display">What we are writing next</h2><p class="lead">These pieces are in progress. If one would help your team now, ask us and we will talk it through with you.</p></div>
-      <dl class="rm">
-        {CH_ROADMAP.map(r => <div><dt class="mono">{r.topic}</dt>{r.titles.map(t => <dd>{t}</dd>)}</div>)}
-      </dl>
-    </div>
-  </section>
 </CharityLayout>
 <script>
   const btns = document.querySelectorAll<HTMLButtonElement>('.tp-b');
@@ -100,7 +93,6 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   .tp-b { font: inherit; font-size: .8125rem; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line-2); background: transparent; cursor: pointer; color: var(--ink); }
   .tp-b[aria-pressed="true"] { background: var(--black); color: #fff; border-color: var(--black); }
   .ar { display: grid; gap: var(--s7); }
-  @media (min-width: 1024px) { .ar { grid-template-columns: 7fr 5fr; } }
   .ar-lead { display: grid; gap: var(--s4); text-decoration: none; align-content: start; }
   .ar-lead[hidden], .ar-list li[hidden] { display: none; }
   .ar-art { aspect-ratio: 16 / 10; overflow: hidden; background: var(--midnight); }
@@ -113,9 +105,20 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   .ar-list a:hover .h3, .ar-lead:hover .h2 { color: var(--purple); }
   .meta { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
   .empty { color: var(--ink-2); margin-top: var(--s4); }
-  .rm { display: grid; gap: 0; }
-  .rm div { border-top: 1px solid var(--line-2); padding: var(--s4) 0; display: grid; gap: 6px; }
-  @media (min-width: 900px) { .rm div { grid-template-columns: 1fr 2fr; gap: 6px var(--s5); } .rm dd { grid-column: 2; } }
-  .rm dt { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--purple); }
-  .rm dd { margin: 0; color: var(--ink); font-size: 1.0625rem; }
+  .ar { display: grid; gap: var(--s7); }
+  .ar-lead { grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .ar-lead { grid-template-columns: 7fr 5fr; align-items: center; gap: var(--s7); } }
+  .ar-list { grid-template-columns: 1fr; gap: var(--s5); }
+  @media (min-width: 700px) { .ar-list { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .ar-list { grid-template-columns: repeat(3, 1fr); } }
+  .ar-list a { display: grid; grid-template-rows: auto 1fr; height: 100%; background: var(--white); text-decoration: none; padding: 0; border: 0; transition: transform .4s var(--ease-out), box-shadow .4s; }
+  .ar-list li:first-child a { padding: 0; }
+  .ar-list a:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(11,6,36,.12); }
+  .ar-th { aspect-ratio: 16 / 9; overflow: hidden; background: var(--midnight); }
+  .ar-th :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ar-b { display: grid; gap: 8px; padding: var(--s5); align-content: start; }
+  .ar-go { display: inline-flex; align-items: center; gap: 8px; color: var(--purple); font-weight: 500; font-size: .9375rem; margin-top: var(--s2); }
+  .ar-list a:hover .ar-go, .ar-lead:hover .ar-go { gap: 12px; }
+  .ar-go { justify-self: start; white-space: nowrap; }
+  .ar-go :global(svg) { width: 16px; height: 16px; flex: none; }
 </style>

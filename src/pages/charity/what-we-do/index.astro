@@ -37,11 +37,17 @@ const schema = CAPABILITIES.map(c => ({ '@context': 'https://schema.org', '@type
   ))}
 
   <section class="section white" aria-labelledby="sc-h">
-    <div class="wrap two">
-      <div class="sh"><p class="label">Scope</p><h2 id="sc-h" class="display" data-split>The full team, or the gaps</h2></div>
-      <div class="sc" data-reveal>
-        <p class="lead">Some charities ask us to run most of their digital fundraising. Others have a strong in-house team and need one or two specialist skills, or extra capacity for Ramadan. We agree the scope with you, join your planning and reporting, and change it as your needs change.</p>
-        <p>Whatever the scope, your leadership keeps the direction, the brand and the decisions. We are responsible for the work we agree to do, and we report on it every week.</p>
+    <div class="wrap">
+      <div class="sh sh--split"><p class="label">Scope · Plug and play</p><h2 id="sc-h" class="display" data-split>Plug in the team you need, when you need it</h2><p class="lead" data-reveal>You do not have to hire six specialists to grow. Plug our team into yours: all six capabilities, the two or three you are missing, or extra hands for Ramadan. We join your planning and reporting, and the scope changes as your needs do.</p></div>
+      <ol role="list" class="pm" data-stagger>
+        <li><span class="mono">Option 1</span><h3 class="h3">The full team</h3><p>We plan and run most of your digital fundraising across all six capabilities, working to your leadership.</p><ul role="list"><li>All six capabilities</li><li>Weekly reporting</li><li>One plan for the year</li></ul></li>
+        <li><span class="mono">Option 2</span><h3 class="h3">Fill the gaps</h3><p>Your in-house team keeps what it does well, and we plug in the specialist skills it does not have.</p><ul role="list"><li>Choose the capabilities you need</li><li>Works alongside your people</li><li>Shared plans and approvals</li></ul></li>
+        <li><span class="mono">Option 3</span><h3 class="h3">Extra capacity</h3><p>More hands for the moments that matter most, from Ramadan and Qurban to winter and emergency appeals.</p><ul role="list"><li>Planned ahead of each period</li><li>Scales up, then back down</li><li>Same brand, same standards</li></ul></li>
+      </ol>
+      <div class="pm-rules" data-reveal>
+        <p><strong>Ready to integrate.</strong> We work inside your structures and approval processes.</p>
+        <p><strong>Your leadership leads.</strong> You keep the direction, the brand and the decisions.</p>
+        <p><strong>We report every week.</strong> We are responsible for the work we agree to do.</p>
       </div>
     </div>
   </section>
@@ -63,4 +69,16 @@ const schema = CAPABILITIES.map(c => ({ '@context': 'https://schema.org', '@type
   .cp-l { border-top: 2px solid var(--black); }
   .cp-l li { padding: 14px 0; border-bottom: 1px solid var(--line-2); font-size: 1.0625rem; }
   .sc { display: grid; gap: var(--s4); } .sc p:not(.lead) { color: var(--ink-2); }
+  .pm { display: grid; gap: var(--s4); }
+  @media (min-width: 900px) { .pm { grid-template-columns: repeat(3, 1fr); } }
+  .pm > li { display: grid; gap: var(--s3); align-content: start; padding: clamp(24px, 3vw, 36px); background: var(--mist, #f1eefb); }
+  .pm > li:nth-child(2) { background: var(--purple); color: #fff; } .pm > li:nth-child(2) p, .pm > li:nth-child(2) li { color: #e4defc; } .pm > li:nth-child(2) .mono { color: #fff; }
+  .pm .mono { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--purple); }
+  .pm p { color: var(--ink-2); }
+  .pm ul { display: grid; gap: 6px; margin-top: var(--s2); border-top: 1px solid currentColor; border-color: rgba(127,127,160,.3); padding-top: var(--s3); }
+  .pm ul li { font-size: .9375rem; font-weight: 500; }
+  .pm-rules { display: grid; gap: var(--s4); margin-top: var(--s6); }
+  @media (min-width: 900px) { .pm-rules { grid-template-columns: repeat(3, 1fr); } }
+  .pm-rules p { border-left: 3px solid var(--amber); padding-left: var(--s4); color: var(--ink-2); }
+  .pm-rules strong { color: var(--ink); display: block; }
 </style>

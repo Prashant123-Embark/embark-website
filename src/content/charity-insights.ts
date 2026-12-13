@@ -1,5 +1,6 @@
 // Embark for Charities insights. Drafts for review. No client figures are used in these articles.
 import type { Block } from './insights';
+import { CH_ARTICLES_MORE } from './charity-insights-more';
 
 export type CharityArticle = {
   slug: string; title: string; dek: string; topic: string; date: string; read: string; fluid: string;
@@ -9,7 +10,7 @@ export type CharityArticle = {
 
 export const CH_TOPICS = ['Fundraising performance', 'Ramadan', 'Trust', 'Brand', 'Organic growth', 'Content', 'Search', 'Donor relationships', 'Planning'];
 
-export const CH_ARTICLES: CharityArticle[] = [
+const CH_ARTICLES_BASE: CharityArticle[] = [
   {
     slug: 'roi-vs-roas',
     title: 'ROI vs ROAS: what should charities actually measure?',
@@ -117,15 +118,4 @@ export const CH_ARTICLES: CharityArticle[] = [
   },
 ];
 
-/* Editorial roadmap: topics planned but not yet published. */
-export const CH_ROADMAP: { topic: string; titles: string[] }[] = [
-  { topic: 'Fundraising performance', titles: ['Why a strong ROAS does not always mean a successful fundraising strategy'] },
-  { topic: 'Ramadan', titles: ['How to build a Ramadan fundraising calendar that works'] },
-  { topic: 'Trust', titles: ['Why transparency needs to be part of everyday donor communications'] },
-  { topic: 'Brand', titles: ['Why charities need a strong brand, not just strong appeals', 'Building a charity brand that people recognise, trust and remember'] },
-  { topic: 'Organic growth', titles: ['How charities can grow an audience without increasing paid media spend', 'Why posting more content does not necessarily grow a charity'] },
-  { topic: 'Content', titles: ['How to build a content engine for year-round fundraising', 'Producing more fundraising content without increasing operational pressure'] },
-  { topic: 'Search', titles: ['What AI search means for charity visibility and fundraising'] },
-  { topic: 'Donor relationships', titles: ['The value of a donor beyond their first donation', 'How to build stronger relationships beyond seasonal giving'] },
-  { topic: 'Planning', titles: ['How to build a year-round charity marketing calendar', 'What a charity\'s annual digital growth plan should include'] },
-];
+export const CH_ARTICLES: CharityArticle[] = [...CH_ARTICLES_BASE, ...CH_ARTICLES_MORE];

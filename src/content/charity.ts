@@ -6,8 +6,8 @@ export const CH = {
   base: '/charity/',
   name: 'Embark for Charities',
   proposition: 'We understand fundraising. We help charities grow.',
-  sub: 'We understand fundraising. We are specialists who work alongside charity leaders and their teams, bringing the strategy, people and skills to raise more, reach more donors and keep them giving.',
-  hero: 'Every gift reaches someone in need.<br>We help charities raise more of them.',
+  sub: 'We understand fundraising. We are specialists who work alongside charity leaders and their teams, bringing the strategy, people and skills to raise more, reach more donors and help the community.',
+  hero: 'Every donation reaches someone in need.<br>We help charities raise more of them.',
   close: 'Your mission. Your ambition. The team to help you grow.',
 };
 

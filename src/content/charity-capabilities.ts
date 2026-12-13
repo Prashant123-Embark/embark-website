@@ -30,7 +30,7 @@ export const CAP_DEEP: Record<string, CapDeep> = {
       { t: 'Readiness', d: 'Whether pages, creative and teams were ready on time for each big moment.' },
     ],
     platforms: [{ name: 'Google Analytics', icon: 'googleanalytics' }, { name: 'Google Trends', icon: 'google' }, { name: 'Semrush', icon: 'semrush' }, { name: 'Meta', icon: 'meta' }],
-    articles: ['ramadan-starts-before-ramadan', 'roi-vs-roas'],
+    articles: ['ramadan-starts-before-ramadan', 'annual-digital-growth-plan', 'year-round-charity-marketing-calendar', 'strong-brand-not-just-appeals'],
     chapters: ['strategy-calendar', 'giving-periods', 'measure-decide'],
     faqs: [
       { q: 'How far ahead should we plan Ramadan?', a: 'Ideally four to five months. That leaves time to review last year, agree products and prices, brief creative and ambassadors, and have pages and calculators ready before donors start searching.' },
@@ -59,7 +59,7 @@ export const CAP_DEEP: Record<string, CapDeep> = {
       { t: 'Conversion rate', d: 'From landing page to completed gift.' },
     ],
     platforms: [{ name: 'Meta', icon: 'meta' }, { name: 'Google Ads', icon: 'googleads' }, { name: 'YouTube', icon: 'youtube' }, { name: 'TikTok', icon: 'tiktok' }, { name: 'Snapchat', icon: 'snapchat' }, { name: 'Google Analytics', icon: 'googleanalytics' }],
-    articles: ['roi-vs-roas', 'how-donors-search'],
+    articles: ['roi-vs-roas', 'strong-roas-weak-strategy', 'donor-value-beyond-first-donation'],
     chapters: ['paid-and-organic', 'roi-roas', 'measure-decide'],
     faqs: [
       { q: 'Why is our return on ad spend falling?', a: 'Common reasons include rising ad costs, tired creative, audiences that have been reached many times, and tracking that no longer sees every gift. We look at each before recommending changes.' },
@@ -87,7 +87,7 @@ export const CAP_DEEP: Record<string, CapDeep> = {
       { t: 'Response time', d: 'How quickly donors get answers.' },
     ],
     platforms: [{ name: 'Instagram', icon: 'instagram' }, { name: 'Facebook', icon: 'facebook' }, { name: 'TikTok', icon: 'tiktok' }, { name: 'YouTube', icon: 'youtube' }, { name: 'Snapchat', icon: 'snapchat' }, { name: 'Google Search Console', icon: 'googlesearchconsole' }, { name: 'Semrush', icon: 'semrush' }],
-    articles: ['how-donors-search', 'donor-trust-beyond-the-donation-page'],
+    articles: ['how-donors-search', 'ai-search-charity-visibility', 'grow-audience-without-more-paid-media', 'posting-more-does-not-grow-a-charity'],
     chapters: ['organic-social', 'search-visibility', 'paid-and-organic'],
     faqs: [
       { q: 'Does organic social still raise money?', a: 'It rarely raises the most money directly, but it builds the audience and trust that make every paid campaign and appeal work harder.' },
@@ -115,7 +115,7 @@ export const CAP_DEEP: Record<string, CapDeep> = {
       { t: 'Brand consistency', d: 'Checked at every approval.' },
     ],
     platforms: [{ name: 'Instagram', icon: 'instagram' }, { name: 'TikTok', icon: 'tiktok' }, { name: 'YouTube', icon: 'youtube' }, { name: 'Facebook', icon: 'facebook' }, { name: 'Snapchat', icon: 'snapchat' }],
-    articles: ['ramadan-starts-before-ramadan', 'donor-trust-beyond-the-donation-page'],
+    articles: ['content-engine-year-round-fundraising', 'more-content-less-pressure', 'charity-brand-recognised-trusted-remembered'],
     chapters: ['content-operation', 'trusted-brand'],
     faqs: [
       { q: 'Is Embark+ just AI-generated content?', a: 'No. Embark+ speeds up concepts, design and adaptation, but people write the briefs, check the work and your team approves every piece before it is used.' },
@@ -143,7 +143,7 @@ export const CAP_DEEP: Record<string, CapDeep> = {
       { t: 'Donor questions', d: 'Fewer repeats, faster answers.' },
     ],
     platforms: [{ name: 'Instagram', icon: 'instagram' }, { name: 'Facebook', icon: 'facebook' }, { name: 'YouTube', icon: 'youtube' }, { name: 'WhatsApp', icon: 'whatsapp' }],
-    articles: ['donor-trust-beyond-the-donation-page', 'how-donors-search'],
+    articles: ['everyday-transparency', 'donor-trust-beyond-the-donation-page', 'relationships-beyond-seasonal-giving'],
     chapters: ['donor-trust', 'trusted-brand'],
     faqs: [
       { q: 'How often should we report back to donors?', a: 'More often than most charities do. Short, regular updates showing delivery usually do more for trust than a long annual report.' },
@@ -171,7 +171,7 @@ export const CAP_DEEP: Record<string, CapDeep> = {
       { t: 'Event return', d: 'What each event raised against its cost.' },
     ],
     platforms: [{ name: 'LaunchGood' }, { name: 'JustGiving', icon: 'justgiving' }, { name: 'Instagram', icon: 'instagram' }, { name: 'TikTok', icon: 'tiktok' }, { name: 'YouTube', icon: 'youtube' }],
-    articles: ['ramadan-starts-before-ramadan', 'donor-trust-beyond-the-donation-page'],
+    articles: ['ramadan-fundraising-calendar', 'relationships-beyond-seasonal-giving', 'grow-audience-without-more-paid-media'],
     chapters: ['events-partnerships', 'giving-periods'],
     faqs: [
       { q: 'How do you choose ambassadors?', a: 'Fit first: people whose values and audience match the charity. Follower numbers matter less than trust and relevance.' },

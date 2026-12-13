@@ -7,13 +7,14 @@ import { MATW_IMG as M } from '../../../../content/charity-images';
 const crumbs = [{ name: 'MATW Global', href: '/charity/our-work/matw-global/' }];
 const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `MATW Global: ${MATW.title}`, description: MATW.lead, author: { '@type': 'Organization', name: 'Embark' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, about: { '@type': 'NGO', name: 'MATW Project' } }];
 const work = [
-  { k: 'ramadan-2026-banner', t: 'Ramadan campaigns', d: 'We plan MATW\'s Ramadan rollout each year, from the campaign idea and phasing to the products that lead each week. Campaign lines have included Feel Allah\'s Blessings (2024), Give Like It\'s Your Last Ramadan (2025) and Together, We Will Provide (2026).', a: 'MATW Ramadan 2026 campaign banner', wide: true },
-  { k: 'ig-profile-2026', t: 'Organic social in 15+ countries', d: 'Weekly content plans by market and platform, community management, and posts linked to live appeals and fundraisers.', a: 'MATW Project Instagram profile, December 2026' },
-  { k: 'zakat-duty', t: 'Campaign and product creative', d: 'Creative briefs for every giving product, from Zakat and Jummah giving to orphans, water and winter, each recognisably MATW.', a: 'MATW Zakat campaign creative' },
-  { k: 'al-radwan-masjid', t: 'Ambassadors and creators', d: 'We recruit, onboard and brief ambassadors in Australia, the UK and the USA, plan their content and set up their fundraisers.', a: 'MATW appeal to help rebuild Al Radwan Masjid in Gaza' },
-  { k: 'proof-of-delivery', t: 'Field stories and donor trust', d: 'Footage from the field turned into posts for each market, and explainers on topics such as Fidya, Zakat al-Fitr and Sadaqah Jariyah.', a: 'MATW post showing proof of delivery in Gaza' },
-  { k: 'iftar-meal', t: 'Paid fundraising', d: 'Spend planned around the giving calendar and reviewed every week, with regular meetings with Meta and TikTok.', a: 'MATW Ramadan iftar meal appeal post' },
-  { k: 'zakat-calculator', t: 'Search, website and app', d: 'SEO planning in every Ramadan brief, with donor journeys across the website, the Zakat calculator and the MATW app.', a: 'Zakat calculator page on the MATW website', wide: true },
+  { t: 'Ramadan campaigns', d: 'We plan MATW\'s Ramadan rollout each year, from the campaign idea and phasing to the products that lead each week. Campaign lines have included Feel Allah\'s Blessings (2024), Give Like It\'s Your Last Ramadan (2025) and Together, We Will Provide (2026).' },
+  { t: 'Organic social in 15+ countries', d: 'Weekly content plans by market and platform, community management, and posts linked to live appeals and fundraisers.' },
+  { t: 'Campaign and product creative', d: 'Creative briefs for every giving product, from Zakat and Jummah giving to orphans, water and winter, each recognisably MATW.' },
+  { t: 'Paid fundraising', d: 'Spend planned around the giving calendar and reviewed every week, with regular meetings with Meta and TikTok.', stat: { v: '2x → 6x', l: 'Return on ad spend' } },
+  { t: 'Ambassadors and creators', d: 'We recruit, onboard and brief ambassadors in Australia, the UK and the USA, plan their content and set up their fundraisers.' },
+  { t: 'Field stories and donor trust', d: 'Footage from the field turned into posts for each market, and explainers on topics such as Fidya, Zakat al-Fitr and Sadaqah Jariyah.' },
+  { t: 'Search, website and app', d: 'SEO planning in every Ramadan brief, with donor journeys across the website, the Zakat calculator and the MATW app.' },
+  { t: 'Content at scale with Embark+', d: 'Appeal creative adapted across donation values, languages, markets and formats, so each market gets content made for it.' },
 ];
 const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Europe'];
 ---
@@ -23,7 +24,7 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
       <Breadcrumbs items={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} />
       <div class="mh-in">
         <div class="mh-copy">
-          <div class="mh-logo"><Image src={M['matw-logo']} alt="MATW Project logo" width={72} height={72} /><p class="label">Case study · {MATW.name}</p></div>
+          <div class="mh-logo"><Image src={M['matw-logo']} alt="MATW Project logo" width={112} height={110} /><p class="label">Case study · {MATW.name}</p></div>
           <h1 class="mh-t" data-hero-split>{MATW.title}</h1>
           <nav class="mh-toc mono" aria-label="On this page" data-hero-fade>
             <a href="#overview">01 Overview</a><a href="#work">02 What we have done</a><a href="#markets">03 Markets we manage</a><a href="#outcomes">04 Outcomes</a>
@@ -44,10 +45,15 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
           <p>{MATW.lead}</p>
           {MATW.context.map(t => <p>{t}</p>)}
         </div>
-        <div class="ov-c" data-reveal>
+        <div class="role" data-reveal>
           <h3 class="h3">Our role</h3>
           <p>{MATW.partnership}</p>
-          <ul role="list" class="chips">{MATW.scope.map(s => <li>{s}</li>)}</ul>
+          <figure class="role-d" aria-label="How Embark sits inside MATW">
+            <div class="rd rd-a"><strong>MATW leadership</strong><span>Sets the direction</span></div>
+            <div class="rd-t">{['Programmes', 'Finance', 'Donor care', 'Field operations'].map(t => <span>{t}</span>)}</div>
+            <div class="rd rd-e"><strong>Marketing, with Embark inside the team</strong><span>Plans, delivers, reports weekly</span></div>
+          </figure>
+          <ul role="list" class="chips">{MATW.scope.map(x => <li>{x}</li>)}</ul>
         </div>
       </div>
     </div>
@@ -57,12 +63,15 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
     <div class="wrap">
       <div class="sh sh--split"><p class="label">02 · What we have done</p><h2 id="wk-h" class="display" data-split>What we have done for MATW</h2><p class="lead" data-reveal>Strategy, campaigns and the weekly work across every channel, alongside MATW's own teams.</p></div>
       <ol role="list" class="wk">
-        {work.map((w, i) => (
-          <li class:list={['wk-i', { 'wk-w': w.wide }]} data-reveal>
-            <div class="wk-img"><Image src={M[w.k]} alt={w.a} widths={w.wide ? [700, 1200] : [400, 700]} sizes={w.wide ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} /></div>
-            <div class="wk-c"><span class="mono">{String(i + 1).padStart(2, '0')}</span><h3 class="h3">{w.t}</h3><p>{w.d}</p></div>
-          </li>
-        ))}
+        {work.slice(0, 4).map((w, i) => <li class="wk-i" data-reveal><span class="mono">{String(i + 1).padStart(2, '0')}</span><div><h3 class="h3">{w.t}</h3><p>{w.d}</p></div>{w.stat && <p class="wk-s"><strong>{w.stat.v}</strong><span>{w.stat.l}</span><em>Embark-reported</em></p>}</li>)}
+      </ol>
+      <figure class="brk" data-reveal>
+        <Image src={M['ramadan-2026-banner-hd']} alt="MATW Ramadan 2026 campaign: Together, We Will Provide" widths={[600, 1056]} sizes="(min-width: 900px) 50vw, 100vw" />
+        <Image src={M['proof-of-delivery']} alt="MATW post showing proof of delivery in Gaza" widths={[400, 700]} sizes="(min-width: 900px) 25vw, 50vw" />
+        <Image src={M['al-radwan-masjid']} alt="MATW appeal to help rebuild Al Radwan Masjid in Gaza" widths={[400, 700]} sizes="(min-width: 900px) 25vw, 50vw" />
+      </figure>
+      <ol role="list" class="wk" start="5">
+        {work.slice(4).map((w, i) => <li class="wk-i" data-reveal><span class="mono">{String(i + 5).padStart(2, '0')}</span><div><h3 class="h3">{w.t}</h3><p>{w.d}</p></div></li>)}
       </ol>
     </div>
   </section>
@@ -102,15 +111,17 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
   .mid { background: var(--midnight); color: #f4f2fb; } .mid .label { color: var(--amber); }
   .mh { background: var(--black, #090422); color: #fff; padding: var(--s7) 0 clamp(56px, 7vw, 104px); }
   .mh-in { display: grid; gap: var(--s7); margin-top: var(--s6); align-items: end; }
-  @media (min-width: 1024px) { .mh-in { grid-template-columns: 7fr 5fr; gap: var(--s8); } }
+  @media (min-width: 1024px) { .mh-in { grid-template-columns: 8fr 4fr; gap: var(--s8); } }
   .mh-copy { display: grid; gap: var(--s5); }
-  .mh-logo { display: flex; align-items: center; gap: var(--s4); } .mh-logo :global(img) { border-radius: 50%; background: #fff; }
+  .mh-logo { display: flex; align-items: center; gap: var(--s4); } .mh-logo :global(img) { height: auto; }
   .mh .label { color: var(--amber); }
   .mh-t { font-size: clamp(2.25rem, 1.2rem + 3.8vw, 4.75rem); font-weight: 440; letter-spacing: -0.045em; line-height: 1; max-width: 17ch; }
   .mh-toc { display: flex; flex-wrap: wrap; gap: 8px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
   .mh-toc a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); padding: 8px 12px; border-radius: 99px; }
   .mh-toc a:hover { border-color: var(--amber); color: var(--amber); }
+  .mh-img { max-width: 340px; justify-self: end; width: 100%; }
   .mh-img :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  @media (max-width: 1023px) { .mh-img { justify-self: start; max-width: 100%; } .mh-img :global(img) { aspect-ratio: 16 / 10; } }
   section[id] { scroll-margin-top: calc(var(--header-h) + 64px); }
   .ov-t { max-width: 22ch; margin: var(--s3) 0 clamp(40px, 5vw, 64px); }
   .ov { display: grid; gap: var(--s7); }
@@ -119,16 +130,20 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
   .ov-c p { color: var(--ink-2); font-size: 1.0625rem; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s2); }
   .chips li { font-size: .875rem; background: var(--mist, #f1eefb); padding: 8px 14px; border-radius: 99px; }
-  .wk { display: grid; gap: var(--s5); }
-  @media (min-width: 900px) { .wk { grid-template-columns: repeat(3, 1fr); } .wk-w { grid-column: span 2; } }
-  .wk-i { background: var(--white); display: grid; grid-template-rows: auto 1fr; }
-  .wk-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--midnight); }
-  .wk-w .wk-img { aspect-ratio: auto; }
-  @media (min-width: 900px) { .wk-w .wk-img { aspect-ratio: 352 / 170; } }
-  .wk-img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .wk-c { padding: var(--s5); display: grid; gap: var(--s2); align-content: start; }
-  .wk-c .mono { color: var(--purple); font-size: .75rem; }
-  .wk-c p { color: var(--ink-2); }
+  .wk { display: grid; gap: 0; border-top: 2px solid var(--black); }
+  @media (min-width: 900px) { .wk { grid-template-columns: 1fr 1fr; column-gap: var(--s7); } }
+  .wk-i { display: grid; grid-template-columns: 3rem 1fr; gap: var(--s3); padding: var(--s5) 0; border-bottom: 1px solid var(--line-2); align-content: start; }
+  .wk-i .mono { color: var(--purple); font-size: .75rem; padding-top: 6px; }
+  .wk-i p { color: var(--ink-2); margin-top: 6px; }
+  .wk-s { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; background: var(--midnight); color: #c4bfdc; padding: 14px 18px; margin-top: 4px; }
+  .wk-s strong { font-size: 2rem; font-weight: 460; color: #fff; letter-spacing: -0.03em; }
+  .wk-s span { color: #e4e0f5; font-size: 1rem; }
+  .wk-s em { font-style: normal; font-family: var(--font-mono); font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }
+  .brk { margin: clamp(40px, 5vw, 64px) 0; display: grid; gap: var(--s3); grid-template-columns: 1fr 1fr; }
+  @media (min-width: 900px) { .brk { grid-template-columns: 2fr 1fr 1fr; } }
+  .brk :global(img) { width: 100%; height: clamp(180px, 20vw, 300px); object-fit: cover; display: block; }
+  .brk :global(img:first-child) { grid-column: 1 / -1; }
+  @media (min-width: 900px) { .brk :global(img:first-child) { grid-column: auto; } }
   .mk-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s5); margin-bottom: var(--s6); }
   .mk-top .display { max-width: 16ch; margin-top: var(--s3); }
   .mk-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; color: #e4e1f3; max-width: 26ch; }
@@ -154,4 +169,15 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
   .oc-g dd { margin: 0; font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4rem); font-weight: 460; letter-spacing: -0.04em; line-height: 1; }
   .oc-g dt { color: var(--ink-2); margin-top: 6px; font-size: 1.0625rem; }
   .oc-n { margin-top: var(--s6); font-size: .8125rem; color: var(--ink-3); max-width: 80ch; line-height: 1.6; }
+  .role { background: var(--midnight); color: #f4f2fb; padding: clamp(24px, 3vw, 40px); display: grid; gap: var(--s4); align-content: start; }
+  .role p { color: #c4bfdc; font-size: 1.0625rem; }
+  .role-d { margin: var(--s2) 0 0; display: grid; gap: 8px; }
+  .rd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 14px 16px; }
+  .rd span { font-size: .875rem; color: #c4bfdc; }
+  .rd-a { border: 1px solid rgba(255,255,255,.3); }
+  .rd-t { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 600px) { .rd-t { grid-template-columns: repeat(4, 1fr); } }
+  .rd-t span { background: rgba(255,255,255,.08); text-align: center; padding: 10px 6px; font-size: .8125rem; }
+  .rd-e { background: var(--purple); } .rd-e span { color: #e4defc; }
+  .role .chips li { background: rgba(255,255,255,.1); color: #fff; }
 </style>
