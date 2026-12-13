@@ -27,6 +27,7 @@ export const NAV = [
   { label: 'Services', href: '/what-we-do/' },
   { label: 'Intelligence', href: '/what-we-do/intelligence/' },
   { label: 'Industries', href: '/industries/' },
+  { label: 'Charities', href: '/charity/' },
   { label: 'Work', href: '/case-studies/' },
   { label: 'Insights', href: '/insights/' },
   { label: 'About', href: '/about/' },
