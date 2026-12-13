@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import CharityLayout from '../../../../layouts/CharityLayout.astro';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import PageHero from '../../../../components/PageHero.astro';
 import { MATW } from '../../../../content/charity';
 import { MATW_IMG as M } from '../../../../content/charity-images';
 const crumbs = [{ name: 'MATW Project', href: '/charity/our-work/matw-global/' }];
@@ -18,22 +19,18 @@ const work = [
 ];
 const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Europe'];
 ---
-<CharityLayout title="MATW Project case study | Charity fundraising growth | Embark" description="How Embark works inside MATW Project's marketing: Ramadan campaigns, organic social across 15+ countries, ambassadors, field stories, paid fundraising and search." crumbs={crumbs} schema={schema} ctaTitle="Could your charity be raising more?" ctaLocation="charity_matw">
-  <header class="mh">
+<CharityLayout title="MATW Project Case Study: Islamic Charity Marketing Across 15+ Markets | Embark" description="How Embark runs marketing inside MATW Project across 15+ markets: Ramadan campaigns, organic social, ambassadors and paid fundraising from 2x to 6x ROAS." crumbs={crumbs} schema={schema} ctaTitle="Could your charity be raising more?" ctaLocation="charity_matw">
+  <PageHero label={`Case study · ${MATW.name}`} title={MATW.title} crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="drift-midnight">
+    <div class="mh-logo" data-hero-fade><Image src={M['matw-logo-white']} alt="MATW Project logo" width={88} height={86} /></div>
+    <nav class="mh-toc mono" aria-label="On this page" data-hero-fade>
+      <a href="#overview">01 Overview</a><a href="#work">02 What we have done</a><a href="#markets">03 Markets we manage</a><a href="#outcomes">04 Outcomes</a>
+    </nav>
+  </PageHero>
+  <section class="mh-band" aria-label="MATW campaign">
     <div class="wrap">
-      <Breadcrumbs items={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} />
-      <div class="mh-in">
-        <div class="mh-copy">
-          <div class="mh-logo"><Image src={M['matw-logo-white']} alt="MATW Project logo" width={104} height={101} /><p class="label">Case study · {MATW.name}</p></div>
-          <h1 class="mh-t" data-hero-split>{MATW.title}</h1>
-          <nav class="mh-toc mono" aria-label="On this page" data-hero-fade>
-            <a href="#overview">01 Overview</a><a href="#work">02 What we have done</a><a href="#markets">03 Markets we manage</a><a href="#outcomes">04 Outcomes</a>
-          </nav>
-        </div>
-        <figure class="mh-img" data-hero-fade><Image src={M['matw-zakat-2026']} alt="MATW Zakat 2026 campaign: a girl in Gaza holding a Zakat distribution card" widths={[800, 1400, 1920]} sizes="(min-width: 1280px) 1200px, 100vw" loading="eager" /><figcaption class="mono">MATW Zakat campaign, 2026</figcaption></figure>
-      </div>
+      <figure class="mh-img" data-reveal><Image src={M['matw-zakat-2026']} alt="MATW Zakat 2026 campaign: a girl in Gaza holding a Zakat distribution card" widths={[800, 1400, 1920]} sizes="(min-width: 1280px) 1200px, 100vw" /><figcaption class="mono">MATW Zakat campaign, 2026</figcaption></figure>
     </div>
-  </header>
+  </section>
 
   <section class="section white" id="overview" aria-labelledby="ov-h">
     <div class="wrap">
@@ -109,7 +106,7 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
 </CharityLayout>
 <style>
   .mid { background: var(--midnight); color: #f4f2fb; } .mid .label { color: var(--amber); }
-  .mh { background: var(--black, #090422); color: #fff; padding: var(--s7) 0 clamp(56px, 7vw, 104px); }
+  .mh-band { padding: 0 0 clamp(56px, 7vw, 104px); }
   .mh-in { display: grid; gap: var(--s7); margin-top: var(--s6); align-items: end; }
   
   .mh-copy { display: grid; gap: var(--s5); }

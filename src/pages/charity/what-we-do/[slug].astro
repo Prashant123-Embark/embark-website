@@ -1,5 +1,5 @@
 ---
-import { chArt } from '../../../content/charity-art';
+import { chArt, chAlt } from '../../../content/charity-art';
 import CharityLayout from '../../../layouts/CharityLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Arrow from '../../../components/Arrow.astro';
@@ -20,7 +20,7 @@ const others = CAPABILITIES.filter(x => x.slug !== c.slug);
 const D = CAP_DEEP[c.slug];
 const arts = D.articles.map(k => CH_ARTICLES.find(a => a.slug === k)!).filter(Boolean);
 const chs = D.chapters.map(k => CHAPTERS.find(x => x.id === k)!).filter(Boolean);
-const schema = [faqSchema(D.faqs), { '@context': 'https://schema.org', '@type': 'Service', name: c.name, description: c.intro, serviceType: c.name, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' }, provider: { '@id': 'https://embark-growth.com/#organization' } }];
+const schema = [faqSchema(D.faqs), { '@context': 'https://schema.org', '@type': 'Service', name: c.name, description: c.intro, serviceType: c.name, url: `https://embark-growth.com/charity/what-we-do/${c.slug}/`, isRelatedTo: { '@id': 'https://embark-growth.com/charity/#service' }, areaServed: ['United Kingdom', 'United States', 'Canada', 'Australia', 'Europe', 'United Arab Emirates', 'Saudi Arabia'], audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' }, provider: { '@id': 'https://embark-growth.com/#organization' } }];
 const gestures = ['loop-midnight-right', 'arc-midnight-right', 'drift-midnight', 'loop-midnight-right', 'arc-midnight-right', 'drift-midnight'];
 ---
 <CharityLayout title={c.metaTitle} description={c.metaDescription} crumbs={crumbs} schema={schema} ctaLocation={`charity_cap_${c.slug}`}>
@@ -82,7 +82,6 @@ const gestures = ['loop-midnight-right', 'arc-midnight-right', 'drift-midnight',
     <div class="wrap pl">
       <div><p class="label">Platforms</p><h2 id="pl-h" class="h2">Platforms we work on</h2></div>
       <ul role="list" class="pl-g">{D.platforms.map(x => <li>{x.icon ? <span class="pl-ic" set:html={icon(x.icon)} /> : <span class="pl-ic pl-tx" aria-hidden="true">{x.name.slice(0, 1)}</span>}<span>{x.name}</span></li>)}</ul>
-      <p class="pl-n">Logos show the platforms we plan and run this work on. They are not partner badges.</p>
     </div>
   </section>
 
@@ -103,7 +102,7 @@ const gestures = ['loop-midnight-right', 'arc-midnight-right', 'drift-midnight',
       <div class="rl">
         {arts.map(a => (
           <a class="rl-a" href={`/charity/insights/${a.slug}/`}>
-            <div class="rl-art"><Image src={chArt(a)} alt="" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 100vw" /></div>
+            <div class="rl-art"><Image src={chArt(a)} alt={chAlt(a)} widths={[400, 700]} sizes="(min-width: 900px) 30vw, 100vw" /></div>
             <span class="label">{a.topic}</span><span class="h3">{a.title}</span><span class="faint">{a.dek}</span>
           </a>
         ))}

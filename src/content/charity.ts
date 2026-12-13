@@ -22,9 +22,9 @@ export const CH_NAV = [
 
 /* ---------------- Free assessment ---------------- */
 export const ASSESSMENT = {
-  name: 'Charity Digital Growth Assessment',
-  headline: 'Are you making the most of your digital presence?',
-  text: 'Your charity could be missing opportunities to attract donors, grow its audience and build trust online. We will assess your current digital footprint, identify gaps and highlight opportunities to improve your reach and fundraising potential.',
+  name: 'Charity Digital Audit and Growth Plan',
+  headline: 'A free audit of your digital fundraising, and a plan to grow it',
+  text: 'Your charity could be missing donors, income and trust online without knowing where. We audit your website, donation journey, search, AI search, social media, content, brand and paid acquisition the way a donor experiences them, then give you a prioritised growth plan: what to fix, what to build and what to do first.',
   free: 'It is free, and there is no obligation to work with us afterwards.',
   areas: [
     { t: 'Website and donation journey', d: 'How easily a donor gets from a page to a completed gift, on a phone as well as a laptop.' },
@@ -36,8 +36,8 @@ export const ASSESSMENT = {
     { t: 'Digital acquisition', d: 'How paid media is planned, measured and judged against what it raises.' },
     { t: 'How the channels connect', d: 'Whether social, search, email, website and paid media point to the same appeal at the same time.' },
   ],
-  receive: ['Where you stand today', 'What is already working', 'Where opportunities are being missed', 'What could be improved', 'Which actions to take first'],
-  how: 'One of our team reviews your channels, looks at them the way a donor would, and writes up what we find. You get a practical document and a call to talk it through. It is not an automated scan.',
+  receive: ['An audit of where you stand today', 'What is already working', 'Where donors and income are being missed', 'A prioritised growth plan for the next stage', 'The first actions to take, and why'],
+  how: 'One of our team reviews your channels, looks at them the way a donor would, and writes up the audit and a growth plan. You get a practical document and a call to talk it through. It is not an automated scan.',
   markets: ['United Kingdom', 'United States', 'Canada', 'Australia', 'UAE', 'Saudi Arabia', 'Europe', 'Several markets', 'Other'],
 };
 
@@ -260,8 +260,8 @@ export const CH_FAQ = [
   { q: 'Can you support multiple countries and languages?', a: 'Yes. Our weekly content plans for MATW cover more than 15 countries. We adapt content for each market, and we work with native speakers for languages that need it.' },
   { q: 'Do you plan and manage fundraising events?', a: 'We plan event strategy and promotion, and set up the fundraising pages that sit behind events. We work with your team or specialist partners on the event itself.' },
   { q: 'Can you improve our Google and AI search visibility?', a: 'We can improve the things that affect it: the pages you have, how they answer donors\' questions, how they are structured and how often you are cited elsewhere. No one can guarantee rankings or what an AI assistant will say, and we will not pretend otherwise.' },
-  { q: 'What does an engagement with Embark look like?', a: 'It usually starts with the free assessment and a conversation about your targets. We then propose a scope, which might be a full team or a few specific capabilities, agree how we will report, and start with the priorities that matter most this quarter.' },
-  { q: 'What is included in the free digital growth assessment?', a: 'We review your website and donation journey, organic and AI search visibility, social media, content, brand and reputation, paid acquisition and how your channels connect. You receive a written assessment of where you stand, what is working, what is being missed and what to do first, and a call to discuss it. There is no obligation to work with us.' },
+  { q: 'What does an engagement with Embark look like?', a: 'It usually starts with the free audit and growth plan and a conversation about your targets. We then propose a scope, which might be a full team or a few specific capabilities, agree how we will report, and start with the priorities that matter most this quarter.' },
+  { q: 'What is included in the free audit and growth plan?', a: 'We audit your website and donation journey, organic and AI search visibility, social media, content, brand and reputation, paid acquisition and how your channels connect. You receive a written audit of where you stand, what is working and what is being missed, a prioritised growth plan with the first actions to take, and a call to discuss it. There is no obligation to work with us.' },
   { q: 'What is the Charity Marketing Playbook?', a: 'A practical guide for charity leaders and their teams on planning, fundraising, communicating and growing. It covers brand, the annual calendar, Ramadan, ROI, organic social, content, donor trust, search, partnerships, measurement and team structure.' },
   { q: 'Is the Charity Marketing Playbook free?', a: 'Yes. The first sections are open to everyone. To read the rest, we ask for your name, work email, charity and role. Agreeing to marketing emails is optional.' },
 ];

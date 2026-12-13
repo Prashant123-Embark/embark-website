@@ -3,10 +3,10 @@ import CharityLayout from '../../../layouts/CharityLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import AssessmentForm from '../../../components/charity/AssessmentForm.astro';
 import { ASSESSMENT } from '../../../content/charity';
-const crumbs = [{ name: 'Free assessment', href: '/charity/assessment/' }];
-const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: ASSESSMENT.name, description: ASSESSMENT.text, serviceType: 'Charity digital assessment', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP', description: 'Free, with no obligation' }, provider: { '@id': 'https://embark-growth.com/#organization' }, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' } }];
+const crumbs = [{ name: 'Free audit and growth plan', href: '/charity/assessment/' }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: ASSESSMENT.name, description: ASSESSMENT.text, serviceType: 'Charity digital marketing audit and growth plan', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP', description: 'Free, with no obligation' }, provider: { '@id': 'https://embark-growth.com/#organization' }, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' } }];
 ---
-<CharityLayout title="Free Charity Digital Growth Assessment | Embark for Charities" description="A free, no-obligation review of your charity's website, donation journey, search, AI search, social media, content, brand and paid acquisition, written up by our team." crumbs={crumbs} schema={schema} cta={false}>
+<CharityLayout title="Free Charity Digital Marketing Audit and Growth Plan | Embark for Charities" description="A free charity digital marketing audit and growth plan. We review your website, donation journey, SEO, AI search, social, content and paid media, then set out what to do first." crumbs={crumbs} schema={schema} cta={false}>
   <header class="ah">
     <div class="wrap ah-in">
       <div class="ah-copy">
@@ -34,7 +34,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: AS
     <div class="wrap rc">
       <div><p class="label">What you receive</p><h2 id="rc-h" class="display" data-split>A clear picture, and a short list of what to do first</h2></div>
       <ol role="list" class="rc-l" data-stagger>{ASSESSMENT.receive.map((r, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{r}</li>)}</ol>
-      <a class="btn" href="#request">Get your free assessment</a>
+      <a class="btn" href="#request">Get your free audit and growth plan</a>
     </div>
   </section>
 </CharityLayout>

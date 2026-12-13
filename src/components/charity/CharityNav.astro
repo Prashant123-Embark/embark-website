@@ -9,7 +9,7 @@ const active = (href: string) => href === '/charity/' ? path === '/charity/' : p
     <ul role="list" class="csub-l">
       {CH_NAV.map(i => <li><a href={i.href} aria-current={active(i.href) ? 'page' : undefined}>{i.label}</a></li>)}
     </ul>
-    <a class="csub-cta" href="/charity/assessment/" data-track="charity_assessment_cta" data-track-location="subnav">Get your free assessment</a>
+    <a class="csub-cta" href="/charity/assessment/" data-track="charity_assessment_cta" data-track-location="subnav">Get your free audit and growth plan</a>
   </div>
 </nav>
 <style>

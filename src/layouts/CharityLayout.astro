@@ -2,11 +2,11 @@
 import Base from './Base.astro';
 import CharityNav from '../components/charity/CharityNav.astro';
 import CtaBand from '../components/charity/CtaBand.astro';
-interface Props { title: string; description: string; crumbs?: { name: string; href: string }[]; schema?: object[]; cta?: boolean; ctaTitle?: string; ctaText?: string; ctaLocation?: string }
-const { title, description, crumbs = [], schema = [], cta = true, ctaTitle, ctaText, ctaLocation } = Astro.props;
+interface Props { title: string; description: string; ogImage?: string; crumbs?: { name: string; href: string }[]; schema?: object[]; cta?: boolean; ctaTitle?: string; ctaText?: string; ctaLocation?: string }
+const { title, description, ogImage, crumbs = [], schema = [], cta = true, ctaTitle, ctaText, ctaLocation } = Astro.props;
 const allCrumbs = [{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs.filter(c => c.href !== '/charity/')];
 ---
-<Base title={title} description={description} crumbs={allCrumbs} schema={schema}>
+<Base title={title} description={description} ogImage={ogImage} crumbs={allCrumbs} schema={schema}>
   <div class="ch-root">
     <CharityNav />
     <slot />

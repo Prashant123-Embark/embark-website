@@ -217,7 +217,7 @@ export const CHAPTERS: Chapter[] = [
       { t: 'p', text: 'The best arrangements feel like one team. The charity sets direction and keeps ownership of the mission and the brand. The external team brings skills and capacity, joins the planning and answers for the results it is responsible for.' },
       { t: 'check', title: 'Team checklist', items: ['We know which skills we have and which we lack.', 'Someone in-house owns the plan and the brand.', 'External partners join our planning and reporting.', 'Responsibilities are written down and agreed.'] },
       { t: 'questions', items: ['Which skill gap costs us the most today?', 'Where are we paying for work no one owns?', 'If we added one capability next quarter, which would make the biggest difference?'] },
-      { t: 'p', text: 'If it would help to have an outside view of where your charity stands, our free Charity Digital Growth Assessment looks at your website, search, social, content, brand and paid acquisition, and sets out what we would prioritise.' },
+      { t: 'p', text: 'If it would help to have an outside view of where your charity stands, our free Charity Digital Audit and Growth Plan looks at your website, search, social, content, brand and paid acquisition, and sets out what we would prioritise.' },
     ],
   },
 ];

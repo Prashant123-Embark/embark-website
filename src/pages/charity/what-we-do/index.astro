@@ -6,7 +6,7 @@ import { CAPABILITIES } from '../../../content/charity';
 const crumbs = [{ name: 'What we do', href: '/charity/what-we-do/' }];
 const schema = CAPABILITIES.map(c => ({ '@context': 'https://schema.org', '@type': 'Service', name: c.name, description: c.intro, serviceType: c.name, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' }, provider: { '@id': 'https://embark-growth.com/#organization' }, url: `https://embark-growth.com/charity/what-we-do/${c.slug}/` }));
 ---
-<CharityLayout title="What we do for charities | Embark for Charities" description="Six connected capabilities for charity growth: fundraising strategy, performance and ROI, organic growth, content and Embark+, donor trust, and events and partnerships." crumbs={crumbs} schema={schema} ctaLocation="charity_capabilities">
+<CharityLayout title="Charity Digital Marketing and Fundraising Services | Embark for Charities" description="Charity digital marketing services: fundraising strategy, paid media and fundraising ROI, organic social and SEO, content and Embark+, donor trust, and events and partnerships." crumbs={crumbs} schema={schema} ctaLocation="charity_capabilities">
   <PageHero label="What we do" title="Strategy and execution, planned as one" lead="We bring strategy, content, social media, search and performance together, so the work is planned and delivered as one. Take the full team, or the capabilities you are missing." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="arc-midnight-right" size="compact" />
 
   <section class="section white" aria-labelledby="con-h">

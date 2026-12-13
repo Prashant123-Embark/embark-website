@@ -6,7 +6,7 @@ import { CH_FAQ } from '../../../content/charity';
 import { faqSchema } from '../../../content/site';
 const crumbs = [{ name: 'FAQs', href: '/charity/faqs/' }];
 ---
-<CharityLayout title="Charity FAQs | Working with Embark for Charities" description="Straight answers on how Embark works with charities: what we do, how the team fits with yours, the free assessment, Embark+, measurement, markets and getting started." crumbs={crumbs} schema={[faqSchema(CH_FAQ)]} ctaLocation="charity_faqs">
+<CharityLayout title="Charity Marketing FAQs | Working with Embark for Charities" description="Straight answers on how Embark works with charities: what we do, how the team fits with yours, the free audit and growth plan, Embark+, measurement, markets and getting started." crumbs={crumbs} schema={[faqSchema(CH_FAQ)]} ctaLocation="charity_faqs">
   <PageHero label="FAQs" title="Questions charities ask us" lead="Straight answers about how we work, what it involves and what we will not promise." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="loop-midnight-right" size="compact" />
   <Faq items={CH_FAQ} title="Working with us" tone="white" />
 </CharityLayout>

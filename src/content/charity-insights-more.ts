@@ -303,8 +303,8 @@ export const CH_ARTICLES_MORE: CharityArticle[] = [
       { t: 'quote', text: 'A plan nobody reads is not a plan. Keep it short enough to use.' },
       { t: 'h2', text: 'Keep it alive' },
       { t: 'p', text: 'The plan should be reviewed each quarter. Markets change, costs rise and new opportunities appear. A short, regular review keeps the plan useful and gives leadership a clear view of progress.' },
-      { t: 'p', text: 'If you would like an outside view of where your charity stands today, our free Charity Digital Growth Assessment is a practical place to start.' },
+      { t: 'p', text: 'If you would like an outside view of where your charity stands today, our free Charity Digital Audit and Growth Plan is a practical place to start.' },
     ],
-    next: { label: 'Charity Digital Growth Assessment', href: '/charity/assessment/', text: 'A free review of your digital fundraising.' },
+    next: { label: 'Charity Digital Audit and Growth Plan', href: '/charity/assessment/', text: 'A free audit of your digital fundraising, with a growth plan.' },
   },
 ];

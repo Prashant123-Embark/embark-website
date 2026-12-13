@@ -1,6 +1,6 @@
 ---
 import teamImg from '../../assets/team.jpg';
-import { chArt } from '../../content/charity-art';
+import { chArt, chAlt } from '../../content/charity-art';
 import { Image } from 'astro:assets';
 import CharityLayout from '../../layouts/CharityLayout.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -11,16 +11,16 @@ import { PLAYBOOK, CHAPTERS } from '../../content/playbook';
 import { MATW_IMG, EPLUS_IMG } from '../../content/charity-images';
 import { WORK, fluidMid } from '../../content/images';
 const schema = [{
-  '@context': 'https://schema.org', '@type': 'Service', name: 'Embark for Charities', serviceType: 'Charity fundraising and digital growth',
+  '@context': 'https://schema.org', '@type': 'Service', '@id': 'https://embark-growth.com/charity/#service', name: 'Embark for Charities', url: 'https://embark-growth.com/charity/', serviceType: 'Charity marketing and fundraising growth', alternateName: ['Charity marketing agency', 'Nonprofit digital marketing', 'Fundraising agency'], audience: { '@type': 'Audience', audienceType: 'Charities, non-profit organisations and Islamic charities' }, areaServed: ['United Kingdom', 'United States', 'Canada', 'Australia', 'Europe', 'United Arab Emirates', 'Saudi Arabia'], slogan: 'We understand fundraising. We help charities grow.',
   provider: { '@id': 'https://embark-growth.com/#organization' }, description: CH.sub,
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Charity capabilities', itemListElement: CAPABILITIES.map(c => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, description: c.short } })) },
 }];
 
 ---
-<CharityLayout title="Embark for Charities | Fundraising growth for charities" description="We understand fundraising. We help charities grow. A plug-and-play team for fundraising strategy, paid media, organic social, content, donor trust and search. Free digital growth assessment." schema={schema} ctaLocation="charity_home_close">
+<CharityLayout title="Charity Marketing Agency for Fundraising Growth | Embark for Charities" description="Charity marketing and fundraising growth team: fundraising strategy, paid media, social, content, SEO, AI search and donor trust. Free audit and growth plan." schema={schema} ctaLocation="charity_home_close">
   <PageHero label="Embark for Charities" title={CH.hero} lead={CH.sub} gesture="loop-midnight-right">
     <div class="btns" data-hero-fade>
-      <a class="btn" href="/charity/assessment/" data-magnetic data-track="charity_assessment_cta" data-track-location="charity_hero">Get your free assessment <Arrow /></a>
+      <a class="btn" href="/charity/assessment/" data-magnetic data-track="charity_assessment_cta" data-track-location="charity_hero">Get your free audit and growth plan <Arrow /></a>
       <a class="btn btn--ghost ch-ghost" href="/charity/our-work/matw-global/">Explore our work</a>
     </div>
   </PageHero>
@@ -135,7 +135,7 @@ const schema = [{
         <ol role="list" class="pbf-c">{CHAPTERS.slice(0, 7).map(c => <li><span class="mono">{c.n}</span>{c.title}</li>)}<li class="pbf-more mono">+ {CHAPTERS.length - 7} more chapters</li></ol>
       </a>
       <ul role="list" class="art-l">
-        {CH_ARTICLES.slice(0, 3).map(a => <li data-reveal><a href={`/charity/insights/${a.slug}/`}><div class="art-img"><Image src={chArt(a)} alt="" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 80vw" /></div><div class="art-c"><span class="label">{a.topic}</span><span class="h3">{a.title}</span><span class="faint">{a.dek}</span><span class="art-go">Read article <Arrow /></span></div></a></li>)}
+        {CH_ARTICLES.slice(0, 3).map(a => <li data-reveal><a href={`/charity/insights/${a.slug}/`}><div class="art-img"><Image src={chArt(a)} alt={chAlt(a)} widths={[400, 700]} sizes="(min-width: 900px) 30vw, 80vw" /></div><div class="art-c"><span class="label">{a.topic}</span><span class="h3">{a.title}</span><span class="faint">{a.dek}</span><span class="art-go">Read article <Arrow /></span></div></a></li>)}
       </ul>
     </div>
   </section>

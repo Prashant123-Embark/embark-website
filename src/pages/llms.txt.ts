@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SITE, SERVICES, AI_SERVICE, INDUSTRIES, CASES, LEADERSHIP, FAQ_HOME } from '../content/site';
 import { PERSPECTIVES } from '../content/insights';
-import { CAPABILITIES, ASSESSMENT } from '../content/charity';
+import { CAPABILITIES, ASSESSMENT, CH_FAQ } from '../content/charity';
 import { CH_ARTICLES } from '../content/charity-insights';
 import { PLAYBOOK } from '../content/playbook';
 
@@ -20,14 +20,22 @@ export const GET: APIRoute = () => {
     `- [Intelligence](${u('/what-we-do/intelligence/')}): the data and tools Embark uses to test a recommendation before a client spends on it.`,
     '',
     '## Embark for Charities',
-    `- [Embark for Charities](${u('/charity/')}): fundraising and growth support for charities. We understand fundraising. We help charities grow.`,
+    '',
+    '> Embark for Charities is the charity marketing and fundraising growth practice of Embark. We understand fundraising. We help charities grow. It works as a plug-and-play team for charities and Islamic charities in the United Kingdom, United States, Canada, Australia, Europe and the GCC, covering fundraising strategy, paid media judged on fundraising ROI, organic social, SEO and AI search, content (including the Embark+ branded content studio), donor trust and events and partnerships.',
+    '',
+    `- [Embark for Charities](${u('/charity/')}): charity marketing agency and fundraising growth team.`,
+    `- [What we do for charities](${u('/charity/what-we-do/')}): six connected capabilities, taken as a full team or one at a time.`,
     ...CAPABILITIES.map(c => `- [${c.name}](${u('/charity/what-we-do/' + c.slug + '/')}): ${c.short}`),
-    `- [MATW Project case study](${u('/charity/our-work/matw-global/')})`,
-    `- [Embark+ for Charities](${u('/charity/embark-plus/')}): fundraising content production for charities.`,
-    `- [${ASSESSMENT.name}](${u('/charity/assessment/')}): free, no obligation.`,
+    `- [MATW Project case study](${u('/charity/our-work/matw-global/')}): Embark works inside the marketing of MATW Project, an international Islamic charity, across 15+ markets. Embark-reported figures: donors +1,337%, website traffic +143% and charitable donations +71% (Ramadan 2025 vs Ramadan 2024); return on ad spend improved from 2x to 6x; a 2.1M global social media community managed across all markets and platforms.`,
+    `- [Embark+ for Charities](${u('/charity/embark-plus/')}): a branded content studio for charities. Create fundraising content once and adapt it for programmes, donation values, audiences, languages and markets.`,
+    `- [${ASSESSMENT.name}](${u('/charity/assessment/')}): free, no obligation. An audit of a charity's website, donation journey, SEO, AI search, social media, content, brand and paid acquisition, with a prioritised growth plan.`,
     `- [${PLAYBOOK.title}](${u('/charity/insights/' + PLAYBOOK.slug + '/')}): ${PLAYBOOK.line}`,
-    ...CH_ARTICLES.map(a => `- [${a.title}](${u('/charity/insights/' + a.slug + '/')})`),
+    `- [Charity marketing insights](${u('/charity/insights/')})`,
+    ...CH_ARTICLES.map(a => `- [${a.title}](${u('/charity/insights/' + a.slug + '/')}): ${a.dek} Key points: ${a.keypoints.join(' ')}`),
     `- [Charity FAQs](${u('/charity/faqs/')})`,
+    '',
+    '### Charity marketing questions',
+    ...CH_FAQ.flatMap((f: any) => [`#### ${f.q}`, f.a, '']),
     '',
     '## Industries',
     ...INDUSTRIES.map(i => `- [${i.name}](${u('/industries/' + i.slug + '/')})`),

@@ -1,5 +1,6 @@
 ---
-import { chArt } from '../../../content/charity-art';
+import { chArt, chAlt } from '../../../content/charity-art';
+import { getImage } from 'astro:assets';
 import { Image } from 'astro:assets';
 import CharityLayout from '../../../layouts/CharityLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
@@ -15,9 +16,11 @@ let ex = 0;
 const exhibits = a.body.map(b => b.t === 'chart' ? ++ex : 0);
 const crumbs = [{ name: 'Insights', href: '/charity/insights/' }, { name: a.title, href: `/charity/insights/${a.slug}/` }];
 const date = new Date(a.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.dek, datePublished: a.date, articleSection: a.topic, author: { '@type': 'Organization', name: 'Embark' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, mainEntityOfPage: `https://embark-growth.com/charity/insights/${a.slug}/` }];
+const og = await getImage({ src: chArt(a), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const url = `https://embark-growth.com/charity/insights/${a.slug}/`;
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.metaDescription, image: new URL(og.src, 'https://embark-growth.com').href, datePublished: a.date, dateModified: a.date, inLanguage: 'en-GB', articleSection: a.topic, keywords: ['charity marketing', 'fundraising', a.topic.toLowerCase(), 'nonprofit digital marketing'].join(', '), about: [{ '@type': 'Thing', name: 'Charity marketing' }, { '@type': 'Thing', name: a.topic }], abstract: a.keypoints.join(' '), author: { '@type': 'Organization', name: 'Embark for Charities', url: 'https://embark-growth.com/charity/' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, isPartOf: { '@type': 'CollectionPage', name: 'Embark for Charities insights', url: 'https://embark-growth.com/charity/insights/' }, mainEntityOfPage: url }];
 ---
-<CharityLayout title={a.metaTitle} description={a.metaDescription} crumbs={crumbs} schema={schema} ctaLocation={`charity_article_${a.slug}`}>
+<CharityLayout title={a.metaTitle} description={a.metaDescription} ogImage={og.src} crumbs={crumbs} schema={schema} ctaLocation={`charity_article_${a.slug}`}>
   <header class="ah">
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} />
@@ -28,7 +31,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
           <p class="ah-d" data-hero-fade>{a.dek}</p>
           <p class="mono ah-by" data-hero-fade>Embark · {date} · {a.read}</p>
         </div>
-        <div class="ah-art" data-hero-fade><Image src={chArt(a)} alt="" widths={[600, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" /></div>
+        <div class="ah-art" data-hero-fade><Image src={chArt(a)} alt={chAlt(a)} widths={[600, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" /></div>
       </div>
     </div>
   </header>
@@ -69,7 +72,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
         </a>
         {others.map(o => (
           <a class="mo-a" href={`/charity/insights/${o.slug}/`}>
-            <div class="mo-art"><Image src={chArt(o)} alt="" widths={[500, 900]} sizes="(min-width: 900px) 30vw, 100vw" /></div>
+            <div class="mo-art"><Image src={chArt(o)} alt={chAlt(o)} widths={[500, 900]} sizes="(min-width: 900px) 30vw, 100vw" /></div>
             <p class="label">{o.topic}</p>
             <h3 class="h3">{o.title}</h3>
             <p class="faint">{o.dek}</p>
