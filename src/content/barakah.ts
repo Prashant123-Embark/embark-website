@@ -104,6 +104,6 @@ export const BARAKAH = {
 
 export const BRANDS = [
   { name: 'Embark', line: 'Growth consultancy for the UAE and Saudi Arabia', href: '/' },
-  { name: 'Embark+', line: 'Visit the Embark+ site', href: 'https://plus.embark-growth.com', external: true },
+  { name: 'Embark+', line: 'Content creation for charities', href: '/charity/embark-plus/' },
   { name: 'Barakah', line: 'Corporate giving advisory for UAE companies', href: '/barakah/' },
 ];

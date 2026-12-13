@@ -17,7 +17,7 @@ export const SITE = {
   phone: '+971 50 345 9871',
   phoneHref: '+971503459871',
   city: 'Dubai, United Arab Emirates',
-  embarkPlusUrl: 'https://plus.embark-growth.com',
+  embarkPlusUrl: '/charity/embark-plus/',
   embarkPlusVideo: 'https://plus.embark-growth.com/video/embark-overview.mp4',
   masterVideo: '', // TODO: master brand video for the home page. Placeholder shows until supplied.
   linkedin: 'https://www.linkedin.com/company/embarkgrowth/',

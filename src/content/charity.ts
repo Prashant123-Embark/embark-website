@@ -215,8 +215,8 @@ export const MATW = {
 
 /* ---------------- Embark+ ---------------- */
 export const EPLUS = {
-  url: 'https://plus.embark-growth.com',
-  charitiesUrl: 'https://plus.embark-growth.com/charities/',
+  url: '/charity/embark-plus/',
+  charitiesUrl: '/charity/embark-plus/',
   line: 'More donor growth content. Less time. Less cost.',
   problem: 'One appeal can need dozens of versions: different donation values, audiences, languages and formats. Each version usually means more briefing, design and review time, and charity content teams are rarely large.',
   what: 'Embark+ is a branded content studio for charities. You write the brief for an appeal once. Embark+ helps produce the concepts, headlines and designs, then adapts them for different programmes, donation values, audiences, markets and formats. Your team stays in control of the brand and approves everything.',
@@ -256,7 +256,7 @@ export const CH_FAQ = [
   { q: 'How do you measure ROI and donor growth performance?', a: 'We agree the measures with you at the start. Usually that means donation income, new donors, cost per donor and how donors give over time, alongside platform figures such as ROAS. We report weekly and explain what we are changing as a result.' },
   { q: 'Can you help reduce our dependence on paid media?', a: 'We can help you build the organic side: social, search, ambassadors and donor communications. That takes time, and paid media usually still has a role, but a stronger organic presence makes each paid campaign work harder.' },
   { q: 'Do you provide content creation and design?', a: 'Yes. Our content studio produces static and video creative, and Embark+ helps us adapt it across appeals, markets, languages and donation values.' },
-  { q: 'What is Embark+ for Charities?', a: 'Embark+ is our content creation platform. You brief an appeal once and it helps produce and adapt donor growth creative for different programmes, audiences, markets and formats, with your team approving everything. You can explore it at plus.embark-growth.com.' },
+  { q: 'What is Embark+ for Charities?', a: 'Embark+ is our content creation platform. You brief an appeal once and it helps produce and adapt donor growth creative for different programmes, audiences, markets and formats, with your team approving everything. You can see how it works on the Embark+ for Charities page.' },
   { q: 'Can you support multiple countries and languages?', a: 'Yes. Our weekly content plans for MATW cover more than 15 countries. We adapt content for each market, and we work with native speakers for languages that need it.' },
   { q: 'Do you plan and manage donor events?', a: 'We plan event strategy and promotion, and set up the giving pages that sit behind events. We work with your team or specialist partners on the event itself.' },
   { q: 'Can you improve our Google and AI search visibility?', a: 'We can improve the things that affect it: the pages you have, how they answer donors\' questions, how they are structured and how often you are cited elsewhere. No one can guarantee rankings or what an AI assistant will say, and we will not pretend otherwise.' },
