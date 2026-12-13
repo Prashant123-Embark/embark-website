@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import CharityLayout from '../../../layouts/CharityLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Arrow from '../../../components/Arrow.astro';
+import { CH_ARTICLES, CH_TOPICS, CH_ROADMAP } from '../../../content/charity-insights';
+import { PLAYBOOK, CHAPTERS } from '../../../content/playbook';
+import { fluidMid } from '../../../content/images';
+const crumbs = [{ name: 'Insights', href: '/charity/insights/' }];
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const [lead, ...rest] = CH_ARTICLES;
+const used = new Set(CH_ARTICLES.map(a => a.topic));
+const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Embark for Charities insights', hasPart: [{ '@type': 'Article', headline: PLAYBOOK.title, url: `https://embark-growth.com/charity/insights/${PLAYBOOK.slug}/` }, ...CH_ARTICLES.map(a => ({ '@type': 'Article', headline: a.title, url: `https://embark-growth.com/charity/insights/${a.slug}/` }))] }];
+---
+<CharityLayout title="Charity marketing insights | Embark for Charities" description="Practical thinking for charity leaders on fundraising performance, Ramadan, donor trust, search, content and planning, plus the free Charity Marketing Playbook." crumbs={crumbs} schema={schema} ctaLocation="charity_insights">
+  <PageHero label="Insights" title="Practical thinking for people who raise money" lead="What we have learned about fundraising, donor trust, content and growth, written for charity leaders and the teams who do the work." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="drift-midnight" size="compact" />
+
+  <section class="section white" aria-labelledby="pb-h">
+    <div class="wrap">
+      <a class="pb" href={`/charity/insights/${PLAYBOOK.slug}/`}>
+        <div class="pb-cover" aria-hidden="true">
+          <span class="mono">Embark for Charities</span>
+          <strong>The Charity<br />Marketing<br />Playbook</strong>
+          <span class="mono">{CHAPTERS.length} chapters · {PLAYBOOK.read}</span>
+        </div>
+        <div class="pb-copy">
+          <p class="label">Free guide</p>
+          <h2 id="pb-h" class="display">{PLAYBOOK.title}</h2>
+          <p class="lead">{PLAYBOOK.line}</p>
+          <ol role="list" class="pb-ch">{CHAPTERS.map(c => <li><span class="mono">{c.n}</span>{c.title}</li>)}</ol>
+          <span class="btn btn--purple">Read the Playbook <Arrow /></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="ar-h">
+    <div class="wrap">
+      <div class="rule-h"><h2 id="ar-h" class="mono">Articles</h2>
+        <ul role="list" class="tp" aria-label="Filter by topic">
+          <li><button type="button" class="tp-b" aria-pressed="true" data-topic="">All</button></li>
+          {CH_TOPICS.filter(t => used.has(t)).map(t => <li><button type="button" class="tp-b" aria-pressed="false" data-topic={t}>{t}</button></li>)}
+        </ul>
+      </div>
+      <div class="ar" data-list>
+        <a class="ar-lead" href={`/charity/insights/${lead.slug}/`} data-t={lead.topic}>
+          <div class="ar-art"><Image src={fluidMid(lead.fluid)} alt="" widths={[700, 1200]} sizes="(min-width: 900px) 55vw, 100vw" /></div>
+          <div class="ar-c"><p class="label">{lead.topic}</p><h3 class="h2">{lead.title}</h3><p class="faint">{lead.dek}</p><p class="mono meta">{fmt(lead.date)} · {lead.read}</p></div>
+        </a>
+        <ul role="list" class="ar-list">
+          {rest.map(a => (
+            <li data-t={a.topic}><a href={`/charity/insights/${a.slug}/`}>
+              <p class="label">{a.topic}</p><h3 class="h3">{a.title}</h3><p class="faint">{a.dek}</p><p class="mono meta">{fmt(a.date)} · {a.read}</p>
+            </a></li>
+          ))}
+        </ul>
+      </div>
+      <p class="empty" hidden data-empty>No articles in this topic yet. It is in the editorial plan below.</p>
+    </div>
+  </section>
+
+  <section class="section white" aria-labelledby="rm-h">
+    <div class="wrap two">
+      <div class="sticky"><p class="label">In the editorial plan</p><h2 id="rm-h" class="display">What we are writing next</h2><p class="lead">These pieces are in progress. If one would help your team now, ask us and we will talk it through with you.</p></div>
+      <dl class="rm">
+        {CH_ROADMAP.map(r => <div><dt class="mono">{r.topic}</dt>{r.titles.map(t => <dd>{t}</dd>)}</div>)}
+      </dl>
+    </div>
+  </section>
+</CharityLayout>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.tp-b');
+  const items = document.querySelectorAll<HTMLElement>('[data-list] [data-t]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  btns.forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.topic || '';
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    let n = 0;
+    items.forEach(i => { const show = !t || i.dataset.t === t; i.hidden = !show; if (show) n++; });
+    empty.hidden = n > 0;
+  }));
+</script>
+<style>
+  .pb { display: grid; gap: var(--s7); text-decoration: none; color: inherit; align-items: center; }
+  @media (min-width: 1024px) { .pb { grid-template-columns: 5fr 7fr; gap: var(--s8); } }
+  .pb-cover { aspect-ratio: 3 / 4; background: var(--midnight); color: #fff; padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(9,4,34,.5); transition: transform .6s var(--ease-out); }
+  .pb:hover .pb-cover { transform: translateY(-6px) rotate(-1deg); }
+  .pb-cover::after { content: ''; position: absolute; right: -30%; bottom: -20%; width: 90%; aspect-ratio: 1; border: 2px solid var(--amber); border-radius: 50%; opacity: .7; }
+  .pb-cover::before { content: ''; position: absolute; right: -10%; bottom: -35%; width: 80%; aspect-ratio: 1; border: 2px solid var(--purple); border-radius: 50%; }
+  .pb-cover .mono { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); position: relative; z-index: 1; }
+  .pb-cover strong { font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem); font-weight: 440; letter-spacing: -0.045em; line-height: .98; position: relative; z-index: 1; }
+  .pb-copy { display: grid; gap: var(--s4); justify-items: start; }
+  .pb-ch { columns: 2; column-gap: var(--s6); font-size: .9375rem; color: var(--ink-2); margin: var(--s3) 0; width: 100%; }
+  @media (max-width: 640px) { .pb-ch { columns: 1; } }
+  .pb-ch li { break-inside: avoid; padding: 7px 0; border-top: 1px solid var(--line-2); display: flex; gap: 10px; }
+  .pb-ch .mono { color: var(--purple); font-size: .75rem; padding-top: 3px; }
+  .rule-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s4); border-top: 3px solid var(--black); padding-top: var(--s3); margin-bottom: var(--s7); }
+  .rule-h h2 { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+  .tp { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tp-b { font: inherit; font-size: .8125rem; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line-2); background: transparent; cursor: pointer; color: var(--ink); }
+  .tp-b[aria-pressed="true"] { background: var(--black); color: #fff; border-color: var(--black); }
+  .ar { display: grid; gap: var(--s7); }
+  @media (min-width: 1024px) { .ar { grid-template-columns: 7fr 5fr; } }
+  .ar-lead { display: grid; gap: var(--s4); text-decoration: none; align-content: start; }
+  .ar-lead[hidden], .ar-list li[hidden] { display: none; }
+  .ar-art { aspect-ratio: 16 / 10; overflow: hidden; background: var(--midnight); }
+  .ar-art :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .ar-lead:hover :global(img) { transform: scale(1.04); }
+  .ar-c { display: grid; gap: var(--s3); }
+  .ar-list { display: grid; align-content: start; }
+  .ar-list a { display: grid; gap: 8px; padding: var(--s5) 0; border-top: 1px solid var(--line-2); text-decoration: none; }
+  .ar-list li:first-child a { border-top: 0; padding-top: 0; }
+  .ar-list a:hover .h3, .ar-lead:hover .h2 { color: var(--purple); }
+  .meta { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .empty { color: var(--ink-2); margin-top: var(--s4); }
+  .rm { display: grid; gap: 0; }
+  .rm div { border-top: 1px solid var(--line-2); padding: var(--s4) 0; display: grid; gap: 6px; }
+  @media (min-width: 900px) { .rm div { grid-template-columns: 1fr 2fr; gap: 6px var(--s5); } .rm dd { grid-column: 2; } }
+  .rm dt { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--purple); }
+  .rm dd { margin: 0; color: var(--ink); font-size: 1.0625rem; }
+</style>

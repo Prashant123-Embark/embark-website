@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import CharityLayout from '../../../layouts/CharityLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Arrow from '../../../components/Arrow.astro';
+import { EPLUS } from '../../../content/charity';
+import { EPLUS_IMG as E } from '../../../content/charity-images';
+const crumbs = [{ name: 'Embark+ for Charities', href: '/charity/embark-plus/' }];
+const creatives = [
+  { k: 'cr-orphan2', a: 'Orphan sponsorship appeal post' }, { k: 'cr-zakat', a: 'Zakat appeal post' }, { k: 'cr-sudan', a: 'Sudan emergency appeal post' },
+  { k: 'cr-orphan3', a: 'Orphan sponsorship appeal, second variation' }, { k: 'cr-cad65', a: 'Appeal post adapted with a Canadian dollar donation value' }, { k: 'cr-orphan6', a: 'Orphan sponsorship appeal, third variation' },
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Embark+ for Charities', description: EPLUS.what, serviceType: 'Fundraising content creation', url: EPLUS.charitiesUrl, provider: { '@id': 'https://embark-growth.com/#organization' }, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' } }];
+---
+<CharityLayout title="Embark+ for Charities | Fundraising content at scale | Embark" description="Embark+ helps charities produce more fundraising content for more appeals, donation values, languages and markets, with less time and cost. Your team approves everything." crumbs={crumbs} schema={schema} ctaLocation="charity_eplus">
+  <PageHero label="Embark+ for Charities" title={EPLUS.line} lead="One appeal, many versions. Embark+ is how we help charities make the content that every appeal, market and platform needs." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="arc-midnight-right" size="compact" />
+
+  <section class="section white" aria-labelledby="pb-h">
+    <div class="wrap pb">
+      <div>
+        <p class="label">The problem</p>
+        <h2 id="pb-h" class="display" data-split>Every appeal needs more versions than your team can make</h2>
+        <p class="lead" data-reveal>{EPLUS.problem}</p>
+      </div>
+      <figure class="mult" data-reveal aria-label="One appeal multiplied into many versions">
+        <div class="mult-1"><span class="mono">1 appeal</span></div>
+        <div class="mult-x">
+          {['Donation values', 'Audiences', 'Languages', 'Markets', 'Formats'].map(t => <span>× {t}</span>)}
+        </div>
+        <div class="mult-n"><strong>Dozens of pieces</strong><em>each needing a brief, a design and a review</em></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="wh-h">
+    <div class="wrap two">
+      <div class="sticky"><p class="label">What it is</p><h2 id="wh-h" class="display" data-split>Brief it once. Adapt it everywhere.</h2></div>
+      <div class="wh" data-reveal>
+        <p class="lead">{EPLUS.what}</p>
+        <p class="wh-f"><strong>Formats.</strong> {EPLUS.formats}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mid" aria-labelledby="st-h">
+    <div class="wrap">
+      <p class="label">How it works</p>
+      <h2 id="st-h" class="display st-t" data-split>Six steps from brief to approved content</h2>
+      <ol role="list" class="st" data-stagger>
+        {EPLUS.steps.map((s, i) => <li><span class="mono">0{i + 1}</span><strong>{s.t}</strong><p>{s.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section white" aria-labelledby="cr-h">
+    <div class="wrap">
+      <div class="sh sh--split"><p class="label">Real creatives</p><h2 id="cr-h" class="display" data-split>Many appeals, many versions, one brand</h2><p class="lead" data-reveal>These were produced with Embark+ for one charity: different appeals, different donation values and different markets, all recognisably from the same organisation.</p></div>
+      <ul role="list" class="cr" data-stagger>
+        {creatives.map(c => <li><Image src={E[c.k]} alt={`Embark+ creative: ${c.a}`} widths={[320, 560]} sizes="(min-width: 900px) 30vw, 50vw" /></li>)}
+      </ul>
+      <p class="mono note-d">{EPLUS.creativesNote}</p>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="rs-h">
+    <div class="wrap">
+      <div class="sh"><p class="label">Reported results</p><h2 id="rs-h" class="display" data-split>What it has meant in practice</h2></div>
+      <dl class="rs" data-stagger>
+        {EPLUS.stats.map(s => <div><dd>{s.v}</dd><dt>{s.l}</dt></div>)}
+      </dl>
+      <p class="mono note-d">{EPLUS.statsNote}</p>
+    </div>
+  </section>
+
+  <section class="section white" aria-labelledby="tm-h">
+    <div class="wrap two">
+      <div class="sticky"><p class="label">Who it helps</p><h2 id="tm-h" class="display" data-split>Built for the teams that make appeals happen</h2></div>
+      <ul role="list" class="tm" data-stagger>
+        {EPLUS.teams.map(t => <li><strong>{t.t}</strong><p>{t.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section mid eg" aria-labelledby="go-h">
+    <div class="wrap go-in">
+      <Image src={E['logo-white-neon']} alt="Embark+ logo" width={180} class="go-logo" />
+      <h2 id="go-h" class="display" data-split>See Embark+ for Charities in detail</h2>
+      <p class="lead">The Embark+ site shows the workflow, formats and more examples. If you would rather talk it through, we can look at the content your appeals need and how Embark+ would fit with your team.</p>
+      <div class="go-b">
+        <a class="btn" href={EPLUS.charitiesUrl} rel="noopener" target="_blank" data-track="eplus_out">Explore Embark+ for Charities <Arrow /></a>
+        <a class="btn btn--ghost gh-l" href="/contact/?need=charity">Speak to Embark about a content solution</a>
+      </div>
+    </div>
+  </section>
+</CharityLayout>
+<style>
+  .note-d { font-size: .6875rem; letter-spacing: .05em; color: var(--ink-3); margin-top: var(--s5); max-width: 90ch; line-height: 1.6; }
+  .mid { background: var(--midnight); color: #f4f2fb; } .mid .label { color: var(--amber); } .mid .lead { color: #c4bfdc; }
+  .pb { display: grid; gap: var(--s7); align-items: center; }
+  @media (min-width: 1024px) { .pb { grid-template-columns: 6fr 5fr; gap: var(--s8); } }
+  .pb > div { display: grid; gap: var(--s4); }
+  .mult { margin: 0; display: grid; gap: 10px; }
+  .mult-1 { background: var(--purple); color: #fff; padding: 18px 22px; font-size: 1.125rem; }
+  .mult-x { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .mult-x span { border: 1px solid var(--line-2); padding: 12px 14px; font-size: .9375rem; }
+  .mult-n { background: var(--black, #090422); color: #fff; padding: 18px 22px; display: grid; gap: 4px; }
+  .mult-n strong { font-size: 1.5rem; font-weight: 500; } .mult-n em { font-style: normal; color: #c4bfdc; }
+  .wh { display: grid; gap: var(--s5); } .wh-f { color: var(--ink-2); font-size: 1.0625rem; border-top: 1px solid var(--line-2); padding-top: var(--s4); }
+  .st-t { max-width: 18ch; margin: var(--s3) 0 clamp(40px, 5vw, 64px); }
+  .st { display: grid; gap: var(--s4); }
+  @media (min-width: 700px) { .st { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1200px) { .st { grid-template-columns: repeat(6, 1fr); } }
+  .st li { border-top: 2px solid var(--amber); padding-top: var(--s4); display: grid; gap: 8px; align-content: start; }
+  .st .mono { color: var(--amber); font-size: .75rem; } .st strong { font-size: 1.25rem; font-weight: 520; } .st p { color: #c4bfdc; font-size: .9375rem; }
+  .cr { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4); }
+  @media (min-width: 900px) { .cr { grid-template-columns: repeat(3, 1fr); } }
+  .cr li:nth-child(3n+2) { transform: translateY(clamp(0px, 3vw, 40px)); }
+  @media (max-width: 899px) { .cr li:nth-child(3n+2) { transform: none; } }
+  .cr :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .rs { display: grid; gap: var(--s6); }
+  @media (min-width: 900px) { .rs { grid-template-columns: repeat(3, 1fr); } }
+  .rs div { border-top: 2px solid var(--black); padding-top: var(--s4); display: grid; gap: 8px; }
+  .rs dd { margin: 0; font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem); font-weight: 460; letter-spacing: -0.04em; line-height: 1; color: var(--purple); }
+  .rs dt { color: var(--ink-2); font-size: 1.0625rem; max-width: 30ch; }
+  .tm { display: grid; gap: 0; } .tm li { border-top: 1px solid var(--line-2); padding: var(--s5) 0; display: grid; gap: 6px; }
+  @media (min-width: 900px) { .tm li { grid-template-columns: 2fr 3fr; gap: var(--s6); } }
+  .tm strong { font-size: 1.25rem; font-weight: 520; } .tm p { color: var(--ink-2); }
+  .go-in { display: grid; gap: var(--s5); justify-items: start; max-width: 860px; }
+  .eg :global(.go-logo) { height: auto; }
+  .gh-l { --fg: #fff; --bd: rgba(255,255,255,.4); }
+  .go-b { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s3); }
+</style>

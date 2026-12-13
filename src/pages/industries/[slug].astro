@@ -25,6 +25,14 @@ const reads = (ind.insights || []).map(k => PERSPECTIVES.find(p => p.slug === k)
     <div class="white"><div class="wrap"><div class="frame ind-img" data-clip><Image src={WORK[ind.image]} alt="" widths={[800, 1400, 2000]} sizes="100vw" data-parallax="6" /></div></div></div>
   )}
 
+  {ind.slug === 'charity-non-profit' && (
+    <aside class="white"><div class="wrap"><a class="ch-link" href="/charity/" data-track="charity_section" data-track-location="industry_charity">
+      <span class="label">Embark for Charities</span>
+      <strong>We have a dedicated section for charities: our capabilities, the MATW Global case study, Embark+ for Charities, the Charity Marketing Playbook and a free Charity Digital Growth Assessment.</strong>
+      <span class="go">Visit Embark for Charities <Arrow /></span>
+    </a></div></aside>
+  )}
+
   {ind.buyers && (
     <section class="section white" aria-labelledby="b-h">
       <div class="wrap two">
@@ -187,4 +195,6 @@ const reads = (ind.insights || []).map(k => PERSPECTIVES.find(p => p.slug === k)
   .rd-res a { display: grid; gap: var(--s2); text-decoration: none; background: var(--midnight); color: #f4f2fb; padding: var(--s5); }
   .rd-res a p:not(.label) { color: #c4bfdc; font-size: .9375rem; }
   .rd-res .label { color: var(--amber); }
+  .ch-link { display: grid; gap: var(--s3); justify-items: start; background: var(--midnight); color: #f4f2fb; padding: clamp(24px, 3vw, 40px); text-decoration: none; margin-top: var(--s6); }
+  .ch-link .label { color: var(--amber); } .ch-link strong { font-size: clamp(1.125rem, 1rem + .5vw, 1.5rem); font-weight: 460; max-width: 60ch; line-height: 1.35; } .ch-link .go { color: #fff; }
 </style>

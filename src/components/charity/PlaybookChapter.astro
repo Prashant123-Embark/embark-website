@@ -1,0 +1,59 @@
+---
+import type { Chapter } from '../../content/playbook';
+interface Props { c: Chapter }
+const { c } = Astro.props;
+---
+<section class="chp" id={c.id} aria-labelledby={`${c.id}-h`}>
+  <p class="chp-n mono">Chapter {c.n}</p>
+  <h2 id={`${c.id}-h`} class="chp-t">{c.title}</h2>
+  <p class="chp-s">{c.summary}</p>
+  <div class="chp-b">
+    {c.body.map(b =>
+      b.t === 'p' ? <p>{b.text}</p> :
+      b.t === 'h3' ? <h3>{b.text}</h3> :
+      b.t === 'ul' ? <ul>{b.items.map(i => <li>{i}</li>)}</ul> :
+      b.t === 'note' ? <p class="pnote">{b.text}</p> :
+      b.t === 'check' ? (
+        <div class="pcheck"><p class="mono">Checklist</p><h4>{b.title}</h4><ul role="list">{b.items.map(i => <li><span aria-hidden="true"></span>{i}</li>)}</ul></div>
+      ) :
+      b.t === 'questions' ? (
+        <div class="pq"><p class="mono">Questions for your team</p><ol role="list">{b.items.map(i => <li>{i}</li>)}</ol></div>
+      ) : (
+        <figure class="ptab"><figcaption class="mono">{b.title}</figcaption>
+          <div class="ptab-s" tabindex="0" role="region" aria-label={b.title}><table>
+            <thead><tr>{b.cols.map(h => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>{b.rows.map(r => <tr>{r.map((cell, i) => i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody>
+          </table></div>
+        </figure>
+      )
+    )}
+  </div>
+</section>
+<style>
+  .chp { padding-top: clamp(40px, 5vw, 72px); scroll-margin-top: calc(var(--header-h) + 72px); }
+  .chp + :global(.chp) { border-top: 1px solid var(--line-2); margin-top: clamp(40px, 5vw, 72px); }
+  .chp-n { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--purple); }
+  .chp-t { font-size: clamp(1.875rem, 1.2rem + 2.2vw, 3rem); font-weight: 450; letter-spacing: -0.04em; line-height: 1.05; margin-top: var(--s3); max-width: 22ch; }
+  .chp-s { font-size: 1.25rem; color: var(--ink-2); margin-top: var(--s3); max-width: 52ch; line-height: 1.4; }
+  .chp-b { display: grid; gap: var(--s5); margin-top: var(--s6); font-size: 1.125rem; line-height: 1.7; color: var(--ink-2); }
+  .chp-b h3 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); margin-top: var(--s4); line-height: 1.2; }
+  .chp-b > ul { padding-left: 1.1em; display: grid; gap: var(--s2); } .chp-b > ul li::marker { color: var(--purple); }
+  .pnote { border-left: 3px solid var(--amber); padding-left: var(--s4); color: var(--ink); }
+  .pcheck { background: var(--mist, #f1eefb); padding: clamp(20px, 3vw, 32px); display: grid; gap: var(--s3); }
+  .pcheck .mono, .pq .mono, .ptab .mono { font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--purple); }
+  .pcheck h4 { font-size: 1.25rem; font-weight: 520; color: var(--ink); }
+  .pcheck ul { display: grid; gap: 10px; }
+  .pcheck li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 1.0625rem; line-height: 1.5; }
+  .pcheck li span { width: 18px; height: 18px; border: 2px solid var(--purple); margin-top: 4px; }
+  .pq { background: var(--midnight); color: #f4f2fb; padding: clamp(20px, 3vw, 32px); display: grid; gap: var(--s3); }
+  .pq .mono { color: var(--amber); }
+  .pq ol { display: grid; gap: 12px; counter-reset: q; }
+  .pq li { counter-increment: q; display: grid; grid-template-columns: 32px 1fr; font-size: 1.125rem; line-height: 1.45; color: #fff; }
+  .pq li::before { content: counter(q, decimal-leading-zero); font-family: var(--font-mono); font-size: .75rem; color: var(--amber); padding-top: 5px; }
+  .ptab { margin: 0; display: grid; gap: var(--s3); }
+  .ptab-s { overflow-x: auto; }
+  .ptab table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; min-width: 520px; }
+  .ptab th, .ptab td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-top: 1px solid var(--line-2); }
+  .ptab thead th { border-top: 2px solid var(--black); font-weight: 600; color: var(--ink); font-size: .875rem; }
+  .ptab tbody th { font-weight: 600; color: var(--ink); width: 26%; }
+</style>

@@ -74,7 +74,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url:
   const form = document.querySelector('[data-form]') as HTMLFormElement | null;
   if (form) {
     const pre = new URLSearchParams(location.search).get('need');
-    const map: Record<string, string> = { report: 'The GCC Brand Entry Report', pulse: 'The GCC Consumer Pulse', partner: 'Working with Embark as a partner', readiness: 'My free Readiness Score' };
+    const map: Record<string, string> = { report: 'The GCC Brand Entry Report', pulse: 'The GCC Consumer Pulse', partner: 'Working with Embark as a partner', readiness: 'My free Readiness Score', charity: 'Charity fundraising and growth' };
     if (pre && map[pre]) (form.elements.namedItem('need') as HTMLSelectElement).value = map[pre];
     const started = form.querySelector('[data-started]') as HTMLInputElement; started.value = String(Date.now());
     const status = form.querySelector('[data-status]') as HTMLElement;

@@ -1,0 +1,89 @@
+---
+// Free Charity Digital Growth Assessment enquiry. Posts to the site's existing contact function
+// (Resend email or webhook, configured in Netlify), so no new integration is needed.
+import Arrow from '../Arrow.astro';
+import { ASSESSMENT } from '../../content/charity';
+interface Props { tone?: 'light' | 'dark'; id?: string }
+const { tone = 'light', id = 'af' } = Astro.props;
+---
+<div class:list={['af', `af--${tone}`]}>
+  <form class="af-f white" action="/.netlify/functions/contact" method="post" novalidate data-af>
+    <div class="hp" aria-hidden="true"><label for={`${id}-website`}>Leave this field empty</label><input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+    <input type="hidden" name="started" value="" data-started />
+    <input type="hidden" name="need" value={ASSESSMENT.name} />
+    <input type="hidden" name="message" value="" data-msg />
+    <div class="af-g">
+      <div class="f"><label for={`${id}-charity`}>Charity name *</label><input id={`${id}-charity`} name="company" type="text" autocomplete="organization" required maxlength="160" /><p class="err" hidden>Please tell us the charity's name.</p></div>
+      <div class="f"><label for={`${id}-url`}>Website *</label><input id={`${id}-url`} name="site" type="text" inputmode="url" placeholder="yourcharity.org" required maxlength="200" data-kind="url" /><p class="err" hidden>Please enter your website address.</p></div>
+      <div class="f"><label for={`${id}-name`}>Your name *</label><input id={`${id}-name`} name="name" type="text" autocomplete="name" required maxlength="120" /><p class="err" hidden>Please tell us your name.</p></div>
+      <div class="f"><label for={`${id}-email`}>Work email *</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" data-kind="email" /><p class="err" hidden>Please enter a valid email address, like name@charity.org.</p></div>
+      <div class="f af-wide"><label for={`${id}-market`}>Primary market *</label>
+        <select id={`${id}-market`} name="market" required><option value="">Where do most of your donors live?</option>{ASSESSMENT.markets.map(m => <option>{m}</option>)}</select>
+        <p class="err" hidden>Please choose your main market.</p></div>
+    </div>
+    <p class="small af-pv">We will use these details only to prepare your assessment and contact you about it. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+    <button class="btn" type="submit" data-af-submit>Get your free assessment <Arrow /></button>
+    <p class="af-st" role="status" aria-live="polite" data-af-status></p>
+  </form>
+  <div class="af-done white" hidden tabindex="-1" data-af-done>
+    <p class="label">Request received</p>
+    <h3 class="h2">Thank you. We will be in touch.</h3>
+    <p>Someone from our charity team will contact you to confirm the details and agree a time to talk the assessment through.</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-af]').forEach(form => {
+    (form.querySelector('[data-started]') as HTMLInputElement).value = String(Date.now());
+    const root = form.parentElement!;
+    const status = form.querySelector<HTMLElement>('[data-af-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-af-submit]')!;
+    const done = root.querySelector<HTMLElement>('[data-af-done]')!;
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('.af-g input, .af-g select'));
+    const check = (f: HTMLInputElement | HTMLSelectElement) => {
+      const v = f.value.trim(); const k = f.dataset.kind;
+      const ok = !!v && (k !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) && (k !== 'url' || /^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(v));
+      f.closest('.f')!.querySelector<HTMLElement>('.err')!.hidden = ok; f.setAttribute('aria-invalid', String(!ok)); return ok;
+    };
+    fields.forEach(f => f.addEventListener('blur', () => { if (f.value) check(f); }));
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const bad = fields.filter(f => !check(f));
+      if (bad.length) { bad[0].focus(); return; }
+      const g = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+      (form.querySelector('[data-msg]') as HTMLInputElement).value = `Request for a free Charity Digital Growth Assessment. Website: ${g('site')}. Primary market: ${g('market')}. Page: ${location.pathname}`;
+      submit.disabled = true; status.textContent = 'Sending...';
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+        if (res.status === 404 || res.status === 405) throw new Error('preview');
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error('send');
+        (window as any).embarkTrack?.('generate_lead', { form: 'charity_assessment', market: g('market') });
+        form.hidden = true; done.hidden = false; done.focus();
+      } catch (err) {
+        status.textContent = (err as Error).message === 'preview'
+          ? 'This preview is not connected to the form service, so nothing was sent. On the live site this request is emailed to the Embark team.'
+          : 'Sorry, we could not send your request just now. Please try again in a moment, or email prashant@embark.media.';
+        submit.disabled = false;
+      }
+    });
+  });
+</script>
+<style>
+  .af-f { display: grid; gap: var(--s5); background: #fff; color: var(--ink); padding: clamp(24px, 4vw, 44px); }
+  .af-g { display: grid; gap: var(--s4); }
+  @media (min-width: 720px) { .af-g { grid-template-columns: 1fr 1fr; } .af-wide { grid-column: 1 / -1; } }
+  .af .f { display: grid; gap: 6px; }
+  .af label { font-size: .875rem; font-weight: 500; }
+  .af input, .af select { font: inherit; font-size: 1rem; padding: 12px 14px; border: 1px solid var(--line-2); background: #fff; color: var(--ink); border-radius: 0; width: 100%; }
+  .af input:focus-visible, .af select:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+  .af [aria-invalid="true"] { border-color: #b42318; }
+  .af .err { color: #b42318; font-size: .875rem; }
+  .af-pv { color: var(--ink-3); } .af-pv a { color: var(--purple); }
+  .af .btn { justify-self: start; --bg: var(--midnight); --fg: #fff; --bd: var(--midnight); }
+  .af .btn[disabled] { opacity: .7; cursor: progress; }
+  .af-st { font-size: .9375rem; color: #b42318; min-height: 1.2em; }
+  .af-done { background: #fff; color: var(--ink); padding: clamp(24px, 4vw, 44px); display: grid; gap: var(--s4); }
+  .af-done[hidden] { display: none; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+</style>

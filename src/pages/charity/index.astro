@@ -1,0 +1,212 @@
+---
+import { Image } from 'astro:assets';
+import CharityLayout from '../../layouts/CharityLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import { CH, CH_HOME as H, CAPABILITIES, MATW, EPLUS } from '../../content/charity';
+import { CH_ARTICLES } from '../../content/charity-insights';
+import { PLAYBOOK, CHAPTERS } from '../../content/playbook';
+import { MATW_IMG, EPLUS_IMG } from '../../content/charity-images';
+import { WORK } from '../../content/images';
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Service', name: 'Embark for Charities', serviceType: 'Charity fundraising and digital growth',
+  provider: { '@id': 'https://embark-growth.com/#organization' }, description: CH.sub,
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Charity capabilities', itemListElement: CAPABILITIES.map(c => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, description: c.short } })) },
+}];
+const work = ['orphans-gaza', 'zakat-duty', 'masjid-iftar', 'winter'];
+---
+<CharityLayout title="Embark for Charities | Fundraising growth for charities" description="We understand fundraising. We help charities grow. A plug-and-play team for fundraising strategy, paid media, organic social, content, donor trust and search. Free digital growth assessment." schema={schema} ctaLocation="charity_home_close">
+  <PageHero label="Embark for Charities" title="We understand fundraising.<br>We help charities grow." lead={CH.sub} gesture="loop-midnight-right">
+    <div class="btns" data-hero-fade>
+      <a class="btn" href="/charity/assessment/" data-magnetic data-track="charity_assessment_cta" data-track-location="charity_hero">Get your free assessment <Arrow /></a>
+      <a class="btn btn--ghost ch-ghost" href="/charity/our-work/matw-global/">Explore our work</a>
+    </div>
+  </PageHero>
+
+  <!-- 2. Plug and play -->
+  <section class="section white pp" aria-labelledby="pp-h">
+    <div class="wrap">
+      <p class="label">{H.plug.label}</p>
+      <h2 id="pp-h" class="pp-t" data-split>{H.plug.title}</h2>
+      <div class="pp-g">
+        <div class="pp-copy" data-reveal>{H.plug.text.map(t => <p class="lead">{t}</p>)}<p class="pp-note mono">{H.plug.note}</p></div>
+        <ol role="list" class="pp-pts">
+          {H.plug.points.map((p, i) => <li data-reveal><span class="mono">0{i + 1}</span><h3 class="h3">{p.t}</h3><p>{p.d}</p></li>)}
+        </ol>
+      </div>
+      <figure class="pp-dia" data-reveal aria-label="How Embark fits into a charity">
+        <div class="pp-row pp-lead"><span>Your leadership</span><em>Mission, targets and priorities</em></div>
+        <div class="pp-row pp-teams">{['Programmes', 'Finance', 'Donor care', 'Field operations', 'Marketing'].map(t => <span>{t}</span>)}</div>
+        <div class="pp-row pp-us"><span>Embark, inside the team</span><em>Plans the marketing, leads the work, brings in specialists and reports back</em></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Challenges -->
+  <section class="section light" aria-labelledby="chg-h">
+    <div class="wrap two">
+      <div class="sticky sh"><p class="label">The challenge</p><h2 id="chg-h" class="display" data-split>{H.challenges.title}</h2><p class="lead" data-reveal>{H.challenges.lead}</p></div>
+      <ol role="list" class="rows">{H.challenges.items.map((c, n) => <li data-reveal><span class="r-n">0{n + 1}</span><span class="r-t">{c.t}</span><span class="r-d">{c.d}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <!-- 4. What growth looks like -->
+  <section class="section gl" aria-labelledby="gl-h">
+    <div class="wrap">
+      <p class="label">The goal</p>
+      <h2 id="gl-h" class="display gl-t" data-split>{H.growth.title}</h2>
+      <ul role="list" class="gl-g" data-stagger>{H.growth.items.map(g => <li><span class="gl-w">{g.t}</span><p>{g.d}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <!-- 5. Who we are -->
+  <section class="section white who" aria-labelledby="who-h">
+    <div class="wrap who-in">
+      <div class="who-img" data-reveal><Image src={WORK['matw-team-sharing-food-with-children'] || MATW_IMG['food-pack-palestine']} alt="MATW Project team members sharing food with children" widths={[600, 1000]} sizes="(min-width: 1024px) 45vw, 100vw" /><p class="mono who-cap">Photo: MATW Project</p></div>
+      <div class="who-copy">
+        <p class="label">Who we are</p>
+        <h2 id="who-h" class="display" data-split>{H.who.title}</h2>
+        {H.who.text.map(t => <p class="lead" data-reveal>{t}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. What we do -->
+  <section class="section light" aria-labelledby="wd-h">
+    <div class="wrap">
+      <div class="sh-row"><div><p class="label">What we do</p><h2 id="wd-h" class="display" data-split>Six capabilities, planned as one</h2></div><a class="go" href="/charity/what-we-do/">How they connect <Arrow /></a></div>
+      <ol role="list" class="cap">
+        {CAPABILITIES.map(c => (
+          <li data-reveal><a href={`/charity/what-we-do/${c.slug}/`}><span class="mono cap-n">{c.n}</span><span class="cap-t">{c.name}</span><span class="cap-d">{c.short}</span><Arrow /></a></li>
+        ))}
+      </ol>
+      <p class="cap-note">Choose the full team, or the capabilities you are missing. Whatever the scope, the work is judged on what it raises and what it costs.</p>
+    </div>
+  </section>
+
+  <!-- 7. MATW -->
+  <section class="section mw" aria-labelledby="mw-h">
+    <div class="wrap">
+      <div class="mw-top">
+        <div><p class="label">Our work · {MATW.name}</p><h2 id="mw-h" class="display" data-split>{MATW.title}</h2></div>
+        <a class="go" href="/charity/our-work/matw-global/">Read the case study <Arrow /></a>
+      </div>
+      <ul role="list" class="mw-strip" data-stagger>{work.map(w => <li><Image src={MATW_IMG[w]} alt={`MATW campaign creative: ${w.replace(/-/g, ' ')}`} widths={[400, 700]} sizes="(min-width: 900px) 22vw, 45vw" /></li>)}</ul>
+      <dl class="mw-res" data-stagger>{MATW.results.map(r => <div><dd>{r.v}</dd><dt>{r.l}</dt></div>)}</dl>
+      <p class="mw-note mono">{MATW.resultsNote}</p>
+    </div>
+  </section>
+
+  <!-- 8. Embark+ -->
+  <section class="section white ep" aria-labelledby="ep-h">
+    <div class="wrap ep-in">
+      <div class="ep-copy">
+        <p class="label">Embark+ for Charities</p>
+        <h2 id="ep-h" class="display" data-split>{EPLUS.line}</h2>
+        <p class="lead" data-reveal>{EPLUS.problem}</p>
+        <p data-reveal>Embark+ is our content platform. Write the brief once, then adapt the creative for each appeal, donation value, market and format, with your team approving every piece.</p>
+        <div class="btns" data-reveal><a class="btn" href="/charity/embark-plus/">Explore Embark+ <Arrow /></a></div>
+      </div>
+      <div class="ep-fan" data-reveal aria-hidden="true">
+        {['cr-orphan6', 'cr-zakat', 'cr-sudan'].map(k => <Image src={EPLUS_IMG[k]} alt="" widths={[400, 640]} sizes="(min-width: 1024px) 22vw, 40vw" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Insights -->
+  <section class="section light" aria-labelledby="in-h">
+    <div class="wrap">
+      <div class="sh-row"><div><p class="label">Insights</p><h2 id="in-h" class="display" data-split>Practical thinking on charity growth</h2></div><a class="go" href="/charity/insights/">Read our insights <Arrow /></a></div>
+      <a class="pbf" href={`/charity/insights/${PLAYBOOK.slug}/`} data-reveal>
+        <div class="pbf-l"><p class="label">Free guide · {CHAPTERS.length} chapters</p><h3 class="pbf-t">{PLAYBOOK.title}</h3><p>{PLAYBOOK.line}</p><span class="btn pbf-b">Read the Playbook <Arrow /></span></div>
+        <ol role="list" class="pbf-c">{CHAPTERS.slice(0, 7).map(c => <li><span class="mono">{c.n}</span>{c.title}</li>)}<li class="pbf-more mono">+ {CHAPTERS.length - 7} more chapters</li></ol>
+      </a>
+      <ul role="list" class="art-l">
+        {CH_ARTICLES.slice(0, 3).map(a => <li data-reveal><a href={`/charity/insights/${a.slug}/`}><span class="label">{a.topic}</span><span class="h3">{a.title}</span><span class="faint">{a.dek}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+</CharityLayout>
+<style>
+  .ch-ghost { --fg: #fff !important; --bd: rgba(255,255,255,.4) !important; }
+  .pp-t { font-size: clamp(2.5rem, 1.2rem + 5vw, 6rem); font-weight: 460; letter-spacing: -0.045em; line-height: .98; max-width: 14ch; margin: var(--s4) 0 clamp(40px, 5vw, 72px); }
+  .pp-g { display: grid; gap: var(--s7); }
+  @media (min-width: 1024px) { .pp-g { grid-template-columns: 6fr 5fr; gap: var(--s9); } }
+  .pp-copy { display: grid; gap: var(--s4); align-content: start; }
+  .pp-note { font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: var(--purple); }
+  .pp-pts { display: grid; gap: var(--s5); }
+  .pp-pts li { display: grid; gap: 6px; border-left: 3px solid var(--purple); padding-left: var(--s4); }
+  .pp-pts .mono { font-size: .75rem; color: var(--purple); }
+  .pp-pts p { color: var(--ink-2); }
+  .pp-dia { margin: clamp(56px, 7vw, 104px) 0 0; display: grid; gap: 10px; }
+  .pp-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pp-lead, .pp-us { justify-content: space-between; align-items: baseline; padding: 18px 22px; }
+  .pp-lead { border: 1px solid var(--line-2); } .pp-lead span, .pp-us span { font-weight: 600; font-size: 1.125rem; }
+  .pp-row em { font-style: normal; color: var(--ink-3); font-size: .9375rem; }
+  .pp-teams span { flex: 1 1 140px; text-align: center; padding: 14px; background: var(--mist, #f1eefb); font-size: .9375rem; }
+  .pp-us { background: var(--purple); color: #fff; } .pp-us em { color: #e4defc; }
+  .gl { background: var(--midnight); color: #f4f2fb; }
+  .gl .label { color: var(--amber); }
+  .gl-t { margin: var(--s3) 0 clamp(40px, 5vw, 72px); }
+  .gl-g { display: grid; gap: var(--s6); }
+  @media (min-width: 900px) { .gl-g { grid-template-columns: repeat(4, 1fr); } }
+  .gl-g li { display: grid; gap: var(--s3); align-content: start; }
+  .gl-w { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem); font-weight: 460; letter-spacing: -0.035em; line-height: 1; color: #fff; }
+  .gl-g p { color: #c4bfdc; }
+  .who-in { display: grid; gap: var(--s7); align-items: center; }
+  @media (min-width: 1024px) { .who-in { grid-template-columns: 5fr 6fr; gap: var(--s9); } }
+  .who-img { display: grid; gap: 8px; }
+  .who-img :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .who-cap { font-size: .6875rem; color: var(--ink-3); letter-spacing: .08em; }
+  .who-copy { display: grid; gap: var(--s4); }
+  .cap { border-top: 1px solid var(--line-2); }
+  .cap li { border-bottom: 1px solid var(--line-2); }
+  .cap a { display: grid; grid-template-columns: 3rem 1fr auto; gap: 4px var(--s5); align-items: baseline; padding: clamp(18px, 2.2vw, 28px) 0; text-decoration: none; }
+  @media (min-width: 900px) { .cap a { grid-template-columns: 4rem 1.2fr 1fr auto; } }
+  .cap-n { color: var(--purple); font-size: .75rem; }
+  .cap-t { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 500; letter-spacing: -0.02em; }
+  .cap-d { color: var(--ink-3); grid-column: 2; }
+  @media (min-width: 900px) { .cap-d { grid-column: auto; } }
+  .cap a :global(svg) { width: 18px; height: 18px; color: var(--purple); grid-row: 1; grid-column: 3; transition: transform .3s; }
+  @media (min-width: 900px) { .cap a :global(svg) { grid-column: 4; } }
+  .cap a:hover .cap-t { color: var(--purple); } .cap a:hover :global(svg) { transform: translateX(4px); }
+  .cap-note { margin-top: var(--s5); color: var(--ink-2); max-width: 60ch; }
+  .mw { background: var(--midnight); color: #f4f2fb; }
+  .mw .label { color: var(--amber); }
+  .mw-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4); margin-bottom: clamp(40px, 5vw, 64px); }
+  .mw-top .display { max-width: 18ch; margin-top: var(--s3); } .mw .go { color: #fff; }
+  .mw-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s3); }
+  @media (min-width: 900px) { .mw-strip { grid-template-columns: repeat(4, 1fr); } }
+  .mw-strip :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .mw-res { display: grid; gap: var(--s5); margin-top: clamp(40px, 5vw, 64px); }
+  @media (min-width: 720px) { .mw-res { grid-template-columns: repeat(3, 1fr); } }
+  .mw-res div { border-top: 2px solid var(--amber); padding-top: var(--s3); }
+  .mw-res dd { font-size: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); font-weight: 460; letter-spacing: -0.04em; line-height: 1; margin: 0; }
+  .mw-res dt { color: #c4bfdc; margin-top: 6px; }
+  .mw-note { margin-top: var(--s5); font-size: .6875rem; letter-spacing: .06em; color: #a9a3c4; max-width: 90ch; line-height: 1.6; }
+  .ep-in { display: grid; gap: var(--s7); align-items: center; }
+  @media (min-width: 1024px) { .ep-in { grid-template-columns: 6fr 5fr; gap: var(--s9); } }
+  .ep-copy { display: grid; gap: var(--s4); justify-items: start; }
+  .ep-copy p:not(.label):not(.lead) { color: var(--ink-2); max-width: 54ch; }
+  .ep-fan { position: relative; height: clamp(360px, 40vw, 520px); }
+  .ep-fan :global(img) { position: absolute; width: 56%; height: auto; box-shadow: 0 24px 60px rgba(9,4,34,.25); }
+  .ep-fan :global(img:nth-child(1)) { left: 0; top: 8%; transform: rotate(-6deg); }
+  .ep-fan :global(img:nth-child(2)) { left: 22%; top: 0; z-index: 2; }
+  .ep-fan :global(img:nth-child(3)) { right: 0; top: 10%; transform: rotate(6deg); }
+  .pbf { display: grid; gap: var(--s6); background: var(--midnight); color: #f4f2fb; padding: clamp(28px, 4vw, 56px); text-decoration: none; margin-bottom: clamp(40px, 5vw, 64px); }
+  @media (min-width: 1024px) { .pbf { grid-template-columns: 6fr 5fr; gap: var(--s8); } }
+  .pbf .label { color: var(--amber); }
+  .pbf-l { display: grid; gap: var(--s4); align-content: start; justify-items: start; }
+  .pbf-l p:not(.label) { color: #c4bfdc; max-width: 46ch; }
+  .pbf-t { font-size: clamp(2.25rem, 1.2rem + 3.5vw, 4.5rem); font-weight: 460; letter-spacing: -0.04em; line-height: 1; }
+  .pbf-b { --bg: var(--amber); --fg: #1a1530; --bd: var(--amber); }
+  .pbf-c { display: grid; gap: 0; align-content: start; border-top: 1px solid rgba(255,255,255,.18); }
+  .pbf-c li { display: grid; grid-template-columns: 2.5rem 1fr; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: .9375rem; }
+  .pbf-c .mono { color: var(--amber); font-size: .75rem; padding-top: 3px; }
+  .pbf-more { display: block !important; color: #a9a3c4; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+  .pbf:hover .pbf-t { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .art-l { display: grid; gap: var(--s6); }
+  @media (min-width: 900px) { .art-l { grid-template-columns: repeat(3, 1fr); } }
+  .art-l a { display: grid; gap: var(--s3); text-decoration: none; border-top: 2px solid var(--black); padding-top: var(--s4); }
+  .art-l a:hover .h3 { color: var(--purple); }
+</style>

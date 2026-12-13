@@ -1,0 +1,189 @@
+---
+import CharityLayout from '../../../../layouts/CharityLayout.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Arrow from '../../../../components/Arrow.astro';
+import PlaybookChapter from '../../../../components/charity/PlaybookChapter.astro';
+import { PLAYBOOK, CHAPTERS } from '../../../../content/playbook';
+const open = CHAPTERS.slice(0, PLAYBOOK.gateAfter);
+const locked = CHAPTERS.slice(PLAYBOOK.gateAfter);
+const crumbs = [{ name: 'Insights', href: '/charity/insights/' }, { name: PLAYBOOK.title, href: `/charity/insights/${PLAYBOOK.slug}/` }];
+const date = new Date(PLAYBOOK.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: PLAYBOOK.title, description: PLAYBOOK.line, dateModified: PLAYBOOK.updated, author: { '@type': 'Organization', name: 'Embark' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, isAccessibleForFree: false, hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.pb-locked' } }];
+---
+<CharityLayout title={PLAYBOOK.metaTitle} description={PLAYBOOK.metaDescription} crumbs={crumbs} schema={schema} ctaLocation="charity_playbook">
+  <header class="ph">
+    <div class="wrap ph-in">
+      <div class="ph-copy">
+        <Breadcrumbs items={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} />
+        <p class="label">Free guide · {CHAPTERS.length} chapters · {PLAYBOOK.read}</p>
+        <h1 class="ph-t" data-hero-split>{PLAYBOOK.title}</h1>
+        <p class="lead" data-hero-fade>{PLAYBOOK.line}</p>
+        <p class="mono ph-by" data-hero-fade>Embark for Charities · Updated {date}</p>
+      </div>
+      <div class="ph-cover" aria-hidden="true">
+        <span class="mono">Embark for Charities</span>
+        <strong>The Charity<br />Marketing<br />Playbook</strong>
+        <span class="mono">{CHAPTERS.length} chapters</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="section white pbw">
+    <div class="wrap pb-in">
+      <nav class="toc" aria-label="Chapters">
+        <p class="mono toc-k">Chapters</p>
+        <ol role="list">
+          {CHAPTERS.map((c, i) => <li class:list={{ lk: i >= PLAYBOOK.gateAfter }}><a href={`#${c.id}`} data-toc><span class="mono">{c.n}</span>{c.title}</a></li>)}
+        </ol>
+      </nav>
+      <div class="pb-main">
+        <div class="pb-intro">{PLAYBOOK.intro.map(t => <p>{t}</p>)}</div>
+        <div class="pb-open">{open.map(c => <PlaybookChapter c={c} />)}</div>
+
+        <section class="gate" aria-labelledby="gate-h" data-gate>
+          <p class="label">Chapters {locked[0].n} to {locked[locked.length - 1].n}</p>
+          <h2 id="gate-h" class="h2">Want the complete Charity Marketing Playbook?</h2>
+          <p class="gate-lead">Tell us a little about you and the remaining {locked.length} chapters will open on this page straight away, from the annual calendar and Ramadan planning to ROI, donor trust, search and building the right team.</p>
+          <form class="gate-f" action="/.netlify/functions/contact" method="post" novalidate data-gate-form>
+            <div class="hp" aria-hidden="true"><label for="p-website">Leave this field empty</label><input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+            <div class="gate-g">
+              <div class="f"><label for="p-first">First name *</label><input id="p-first" name="first" type="text" autocomplete="given-name" required maxlength="60" /><p class="err" hidden>Please tell us your first name.</p></div>
+              <div class="f"><label for="p-last">Last name *</label><input id="p-last" name="last" type="text" autocomplete="family-name" required maxlength="60" /><p class="err" hidden>Please tell us your last name.</p></div>
+              <div class="f"><label for="p-email">Work email *</label><input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" /><p class="err" hidden>Please enter a valid email address, like name@charity.org.</p></div>
+              <div class="f"><label for="p-charity">Charity name *</label><input id="p-charity" name="charity" type="text" autocomplete="organization" required maxlength="160" /><p class="err" hidden>Please tell us which charity you work with.</p></div>
+              <div class="f f--w"><label for="p-role">Job role *</label><input id="p-role" name="role" type="text" autocomplete="organization-title" required maxlength="120" /><p class="err" hidden>Please tell us your role.</p></div>
+            </div>
+            <label class="cons"><input type="checkbox" name="consent" value="yes" /> <span>I would like to hear from Embark about charity insights and events. This is optional and you can unsubscribe at any time.</span></label>
+            <p class="small muted">We use these details to give you access to the Playbook and to understand who is reading it. Ticking the box above is not needed to read it. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+            <button class="btn" type="submit" data-gate-submit>Unlock the full Playbook <Arrow /></button>
+            <p class="gate-st" role="status" aria-live="polite" data-gate-status></p>
+          </form>
+        </section>
+
+        <div class="pb-locked" hidden data-gate-rest>
+          <p class="gate-ok" tabindex="-1" hidden data-gate-ok>Thank you. The full Playbook is open below.</p>
+          {locked.map(c => <PlaybookChapter c={c} />)}
+          <aside class="pb-end">
+            <p class="label">What next</p>
+            <h2 class="h2">See how your charity measures up</h2>
+            <p>Our free Charity Digital Growth Assessment applies the ideas in this Playbook to your own website, social channels, search visibility and donor journey.</p>
+            <div class="btns"><a class="btn btn--purple" href="/charity/assessment/">Get your free assessment <Arrow /></a><a class="btn btn--ghost" href="/contact/?need=charity">Talk to our charity team</a></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</CharityLayout>
+<script>
+  const KEY = 'embark-charity-playbook';
+  const gate = document.querySelector<HTMLElement>('[data-gate]')!;
+  const rest = document.querySelector<HTMLElement>('[data-gate-rest]')!;
+  const form = document.querySelector<HTMLFormElement>('[data-gate-form]')!;
+  const ok = rest.querySelector<HTMLElement>('[data-gate-ok]')!;
+  const unlock = (msg?: string) => {
+    // Keep the reader where they are: the gate's position becomes the start of chapter 3.
+    const y = window.scrollY;
+    gate.hidden = true; rest.hidden = false;
+    document.querySelectorAll('.toc .lk').forEach(li => li.classList.remove('lk'));
+    if (msg !== undefined) { ok.hidden = false; if (msg) ok.textContent = msg; ok.focus({ preventScroll: true }); }
+    window.scrollTo({ top: y }); window.dispatchEvent(new Event('resize'));
+  };
+  let saved = false;
+  try { saved = sessionStorage.getItem(KEY) === '1' || localStorage.getItem(KEY) === '1'; } catch {}
+  if (saved) unlock();
+  // A locked chapter link scrolls to the gate until the Playbook is open.
+  document.querySelectorAll<HTMLAnchorElement>('[data-toc]').forEach(a => a.addEventListener('click', e => {
+    if (rest.hidden && a.closest('.lk')) { e.preventDefault(); gate.scrollIntoView({ behavior: 'smooth', block: 'start' }); (form.querySelector('input:not([tabindex])') as HTMLInputElement)?.focus({ preventScroll: true }); }
+  }));
+  const remember = () => { try { sessionStorage.setItem(KEY, '1'); localStorage.setItem(KEY, '1'); } catch {} };
+  const started = Date.now();
+  const status = form.querySelector<HTMLElement>('[data-gate-status]')!;
+  const submit = form.querySelector<HTMLButtonElement>('[data-gate-submit]')!;
+  const fields = Array.from(form.querySelectorAll<HTMLInputElement>('.gate-g input'));
+  const check = (f: HTMLInputElement) => {
+    const bad = !f.value.trim() || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.value.trim()));
+    const err = f.parentElement!.querySelector<HTMLElement>('.err')!; err.hidden = !bad; f.setAttribute('aria-invalid', String(bad)); return !bad;
+  };
+  fields.forEach(f => f.addEventListener('blur', () => { if (f.value) check(f); }));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = fields.filter(f => !check(f));
+    if (bad.length) { bad[0].focus(); return; }
+    const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement).value || '').trim();
+    const consent = (form.elements.namedItem('consent') as HTMLInputElement).checked;
+    const body = {
+      name: `${v('first')} ${v('last')}`, company: v('charity'), email: v('email'), role: v('role'),
+      need: 'Charity Marketing Playbook', website: v('website'), started: String(started),
+      message: `Charity Marketing Playbook download. Role: ${v('role')}. Charity: ${v('charity')}. Marketing consent: ${consent ? 'yes' : 'no'}.`,
+    };
+    submit.disabled = true; status.textContent = 'Opening the Playbook...';
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      if (res.status === 404 || res.status === 405) {
+        try { sessionStorage.setItem(KEY, '1'); } catch {}
+        unlock('Preview only: the form service is not connected here, so your details were not sent. The full Playbook is open below.');
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error('send');
+      (window as any).embarkTrack?.('generate_lead', { form: 'charity_playbook', consent });
+      remember(); unlock('');
+    } catch {
+      status.textContent = 'Sorry, we could not send your details just now. Please try again in a moment.';
+      submit.disabled = false;
+    }
+  });
+</script>
+<style>
+  .ph { padding: clamp(24px, 3vw, 40px) 0 clamp(48px, 6vw, 88px); }
+  .ph .lead { color: #c4bfdc; } .ph .label { color: var(--amber); }
+  .ph-in { display: grid; gap: var(--s7); align-items: end; }
+  @media (min-width: 1024px) { .ph-in { grid-template-columns: 7fr 4fr; gap: var(--s8); } }
+  .ph-copy { display: grid; gap: var(--s4); }
+  .ph-t { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.25rem); font-weight: 420; letter-spacing: -0.05em; line-height: .98; max-width: 14ch; margin-top: var(--s3); }
+  .ph-by { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .ph-cover { aspect-ratio: 3 / 4; max-width: 380px; width: 100%; justify-self: end; background: var(--midnight); color: #fff; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(9,4,34,.5); transform: rotate(2deg); }
+  @media (max-width: 1023px) { .ph-cover { display: none; } }
+  .ph-cover::after { content: ''; position: absolute; right: -30%; bottom: -20%; width: 90%; aspect-ratio: 1; border: 2px solid var(--amber); border-radius: 50%; opacity: .7; }
+  .ph-cover::before { content: ''; position: absolute; right: -10%; bottom: -35%; width: 80%; aspect-ratio: 1; border: 2px solid var(--purple); border-radius: 50%; }
+  .ph-cover .mono { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); position: relative; z-index: 1; }
+  .ph-cover strong { font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); font-weight: 440; letter-spacing: -0.045em; line-height: .98; position: relative; z-index: 1; }
+  .pb-in { display: grid; gap: var(--s7); }
+  @media (min-width: 1024px) { .pb-in { grid-template-columns: 3fr 8fr; gap: var(--s8); } }
+  .toc { border-top: 2px solid var(--black); padding-top: var(--s4); align-self: start; }
+  @media (min-width: 1024px) { .toc { position: sticky; top: calc(var(--header-h) + 72px); max-height: calc(100vh - var(--header-h) - 96px); overflow: auto; } }
+  .toc-k { font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--s3); }
+  .toc ol { display: grid; }
+  @media (max-width: 1023px) { .toc ol { max-height: 260px; overflow: auto; border-bottom: 1px solid var(--line-2); } .toc .lk a::after { display: none; } }
+  .toc a { display: grid; grid-template-columns: 28px 1fr; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line-2); text-decoration: none; font-size: .9375rem; line-height: 1.35; color: var(--ink); }
+  .toc a:hover { color: var(--purple); }
+  .toc .mono { font-size: .6875rem; color: var(--purple); padding-top: 3px; }
+  .toc .lk a { color: var(--ink-3); }
+  .toc .lk a::after { content: 'Locked'; grid-column: 2; font-family: var(--font-mono); font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .pb-main { min-width: 0; max-width: 760px; }
+  .pb-intro { display: grid; gap: var(--s4); font-size: 1.25rem; line-height: 1.6; color: var(--ink); }
+  .gate { margin-top: clamp(48px, 6vw, 80px); background: var(--midnight); color: #f4f2fb; padding: clamp(24px, 4vw, 48px); display: grid; gap: var(--s4); }
+  .gate[hidden], .pb-locked[hidden] { display: none; }
+  .gate .label { color: var(--amber); }
+  .gate-lead { color: #c4bfdc; max-width: 56ch; font-size: 1.0625rem; line-height: 1.5; }
+  .gate-f { display: grid; gap: var(--s4); margin-top: var(--s2); }
+  .gate-g { display: grid; gap: var(--s4); }
+  @media (min-width: 720px) { .gate-g { grid-template-columns: 1fr 1fr; } .f--w { grid-column: 1 / -1; } }
+  .gate .f { display: grid; gap: 6px; }
+  .gate label { font-size: .875rem; font-weight: 500; }
+  .gate input[type="text"], .gate input[type="email"] { font: inherit; font-size: 1rem; padding: 12px 14px; border: 1px solid rgba(255,255,255,.3); background: #fff; color: var(--ink); border-radius: 0; width: 100%; }
+  .gate input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .gate [aria-invalid="true"] { border-color: #ffb4a8; }
+  .gate .err { color: #ffb4a8; font-size: .875rem; }
+  .cons { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-weight: 400 !important; color: #e4e1f3; }
+  .cons input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--amber); }
+  .gate .small { font-size: .875rem; } .gate .muted { color: #a9a3c4; } .gate a { color: #fff; }
+  .gate .btn { justify-self: start; --bg: var(--amber); --fg: #1a1530; --bd: var(--amber); }
+  .gate .btn[disabled] { opacity: .7; cursor: progress; }
+  .gate-st { font-size: .9375rem; color: #ffd9a0; min-height: 1.2em; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .gate-ok { background: #f1eefb; color: var(--ink); padding: var(--s4); font-size: 1rem; border-left: 3px solid var(--purple); margin-top: var(--s6); }
+  .gate-ok[hidden] { display: none; }
+  .pb-end { margin-top: clamp(48px, 6vw, 80px); border-top: 3px solid var(--purple); padding-top: var(--s5); display: grid; gap: var(--s4); }
+  .pb-end p:not(.label) { color: var(--ink-2); font-size: 1.125rem; max-width: 56ch; }
+</style>

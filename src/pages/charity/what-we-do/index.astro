@@ -1,0 +1,66 @@
+---
+import CharityLayout from '../../../layouts/CharityLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Arrow from '../../../components/Arrow.astro';
+import { CAPABILITIES } from '../../../content/charity';
+const crumbs = [{ name: 'What we do', href: '/charity/what-we-do/' }];
+const schema = CAPABILITIES.map(c => ({ '@context': 'https://schema.org', '@type': 'Service', name: c.name, description: c.intro, serviceType: c.name, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' }, provider: { '@id': 'https://embark-growth.com/#organization' }, url: `https://embark-growth.com/charity/what-we-do/${c.slug}/` }));
+---
+<CharityLayout title="What we do for charities | Embark for Charities" description="Six connected capabilities for charity growth: fundraising strategy, performance and ROI, organic growth, content and Embark+, donor trust, and events and partnerships." crumbs={crumbs} schema={schema} ctaLocation="charity_capabilities">
+  <PageHero label="What we do" title="Strategy and execution, planned as one" lead="We bring strategy, content, social media, search and performance together, so the work is planned and delivered as one. Take the full team, or the capabilities you are missing." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="arc-midnight-right" size="compact" />
+
+  <section class="section white" aria-labelledby="con-h">
+    <div class="wrap two">
+      <div class="sticky sh"><p class="label">How it connects</p><h2 id="con-h" class="display" data-split>One plan feeds everything else</h2></div>
+      <div class="con" data-reveal>
+        <p class="lead">Each capability is useful on its own. They work better together. The fundraising plan decides what every other team works on and when. Content and donor stories feed paid and organic channels. Search and social build the audience that paid media then converts. And every part is measured against the same question: what did it raise, and what did it cost?</p>
+        <figure class="hub" aria-label="How the six capabilities connect">
+          <div class="hub-c"><span>Your targets</span><em>ROI across everything</em></div>
+          <ol role="list">{CAPABILITIES.map(c => <li><a href={`#${c.slug}`}><span class="mono">{c.n}</span>{c.name}</a></li>)}</ol>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  {CAPABILITIES.map((c, i) => (
+    <section class:list={['section', i % 2 ? 'white' : 'light', 'cp']} id={c.slug} aria-labelledby={`${c.slug}-h`}>
+      <div class="wrap cp-in">
+        <div class="cp-head">
+          <p class="mono cp-n">{c.n} / 06</p>
+          <h2 id={`${c.slug}-h`} class="display" data-split>{c.name}</h2>
+          <p class="lead" data-reveal>{c.intro}</p>
+          <a class="go" href={`/charity/what-we-do/${c.slug}/`}>More on {c.name.split(' and ')[0].toLowerCase()} <Arrow /></a>
+        </div>
+        <ul role="list" class="cp-l" data-stagger>{c.items.map(x => <li>{x}</li>)}</ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="section white" aria-labelledby="sc-h">
+    <div class="wrap two">
+      <div class="sh"><p class="label">Scope</p><h2 id="sc-h" class="display" data-split>The full team, or the gaps</h2></div>
+      <div class="sc" data-reveal>
+        <p class="lead">Some charities ask us to run most of their digital fundraising. Others have a strong in-house team and need one or two specialist skills, or extra capacity for Ramadan. We agree the scope with you, join your planning and reporting, and change it as your needs change.</p>
+        <p>Whatever the scope, your leadership keeps the direction, the brand and the decisions. We are responsible for the work we agree to do, and we report on it every week.</p>
+      </div>
+    </div>
+  </section>
+</CharityLayout>
+<style>
+  .con { display: grid; gap: var(--s6); }
+  .hub { margin: 0; display: grid; gap: var(--s3); }
+  .hub-c { background: var(--midnight); color: #fff; padding: 22px 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .hub-c span { font-weight: 600; font-size: 1.125rem; } .hub-c em { font-style: normal; color: var(--amber); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; align-self: center; }
+  .hub ol { display: grid; gap: var(--s3); }
+  @media (min-width: 640px) { .hub ol { grid-template-columns: repeat(3, 1fr); } }
+  .hub a { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--line-2); text-decoration: none; font-weight: 500; height: 100%; }
+  .hub a:hover { border-color: var(--purple); color: var(--purple); }
+  .hub .mono { color: var(--purple); font-size: .6875rem; }
+  .cp-in { display: grid; gap: var(--s7); }
+  @media (min-width: 1024px) { .cp-in { grid-template-columns: 6fr 5fr; gap: var(--s9); align-items: start; } }
+  .cp-head { display: grid; gap: var(--s4); justify-items: start; }
+  .cp-n { font-size: .75rem; letter-spacing: .12em; color: var(--purple); }
+  .cp-l { border-top: 2px solid var(--black); }
+  .cp-l li { padding: 14px 0; border-bottom: 1px solid var(--line-2); font-size: 1.0625rem; }
+  .sc { display: grid; gap: var(--s4); } .sc p:not(.lead) { color: var(--ink-2); }
+</style>

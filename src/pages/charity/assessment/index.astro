@@ -1,0 +1,62 @@
+---
+import CharityLayout from '../../../layouts/CharityLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import AssessmentForm from '../../../components/charity/AssessmentForm.astro';
+import { ASSESSMENT } from '../../../content/charity';
+const crumbs = [{ name: 'Free assessment', href: '/charity/assessment/' }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: ASSESSMENT.name, description: ASSESSMENT.text, serviceType: 'Charity digital assessment', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP', description: 'Free, with no obligation' }, provider: { '@id': 'https://embark-growth.com/#organization' }, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' } }];
+---
+<CharityLayout title="Free Charity Digital Growth Assessment | Embark for Charities" description="A free, no-obligation review of your charity's website, donation journey, search, AI search, social media, content, brand and paid acquisition, written up by our team." crumbs={crumbs} schema={schema} cta={false}>
+  <header class="ah">
+    <div class="wrap ah-in">
+      <div class="ah-copy">
+        <Breadcrumbs items={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} />
+        <p class="label">{ASSESSMENT.name}</p>
+        <h1 class="ah-t" data-hero-split>{ASSESSMENT.headline}</h1>
+        <p class="lead" data-hero-fade>{ASSESSMENT.text}</p>
+        <p class="ah-free" data-hero-fade>{ASSESSMENT.free}</p>
+        <div class="ah-how" data-hero-fade><p class="mono">How it works</p><p>{ASSESSMENT.how}</p></div>
+      </div>
+      <div class="ah-form" id="request"><AssessmentForm tone="light" id="as" /></div>
+    </div>
+  </header>
+
+  <section class="section white" aria-labelledby="ar-h">
+    <div class="wrap two">
+      <div class="sticky"><p class="label">What we look at</p><h2 id="ar-h" class="display" data-split>Eight areas, seen the way a donor sees them</h2></div>
+      <ol role="list" class="ar" data-stagger>
+        {ASSESSMENT.areas.map((a, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><strong>{a.t}</strong><p>{a.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section mid" aria-labelledby="rc-h">
+    <div class="wrap rc">
+      <div><p class="label">What you receive</p><h2 id="rc-h" class="display" data-split>A clear picture, and a short list of what to do first</h2></div>
+      <ol role="list" class="rc-l" data-stagger>{ASSESSMENT.receive.map((r, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{r}</li>)}</ol>
+      <a class="btn" href="#request">Get your free assessment</a>
+    </div>
+  </section>
+</CharityLayout>
+<style>
+  .ah { padding: clamp(24px, 3vw, 40px) 0 clamp(56px, 7vw, 104px); }
+  .ah-in { display: grid; gap: var(--s7); align-items: start; }
+  @media (min-width: 1024px) { .ah-in { grid-template-columns: 6fr 5fr; gap: var(--s8); } }
+  .ah-copy { display: grid; gap: var(--s4); }
+  .ah-t { font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.5rem); font-weight: 420; letter-spacing: -0.05em; line-height: 1; max-width: 16ch; margin-top: var(--s2); }
+  .ah-free { font-weight: 600; color: var(--amber); font-size: 1.125rem; }
+  .ah-how { border-top: 1px solid rgba(255,255,255,.2); padding-top: var(--s4); display: grid; gap: 6px; color: #c4bfdc; max-width: 56ch; }
+  .ah-how .mono { font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .ah-form { scroll-margin-top: calc(var(--header-h) + 72px); }
+  .ar { display: grid; gap: 0; }
+  @media (min-width: 720px) { .ar { grid-template-columns: 1fr 1fr; column-gap: var(--s6); } }
+  .ar li { border-top: 1px solid var(--line-2); padding: var(--s4) 0 var(--s5); display: grid; gap: 6px; align-content: start; }
+  .ar .mono { color: var(--purple); font-size: .75rem; } .ar strong { font-size: 1.25rem; font-weight: 520; } .ar p { color: var(--ink-2); }
+  .mid { background: var(--midnight); color: #f4f2fb; } .mid .label { color: var(--amber); }
+  .rc { display: grid; gap: var(--s6); justify-items: start; }
+  .rc .display { max-width: 20ch; margin-top: var(--s3); }
+  .rc-l { display: grid; gap: var(--s3); width: 100%; }
+  @media (min-width: 900px) { .rc-l { grid-template-columns: repeat(5, 1fr); } }
+  .rc-l li { border-top: 2px solid var(--amber); padding-top: var(--s3); font-size: 1.125rem; display: grid; gap: 8px; }
+  .rc-l .mono { color: var(--amber); font-size: .75rem; }
+</style>

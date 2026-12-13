@@ -1,0 +1,89 @@
+---
+import CharityLayout from '../../../layouts/CharityLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Arrow from '../../../components/Arrow.astro';
+import { CAPABILITIES, type Capability } from '../../../content/charity';
+import { CH_ARTICLES } from '../../../content/charity-insights';
+import { PLAYBOOK } from '../../../content/playbook';
+export function getStaticPaths() { return CAPABILITIES.map(c => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props as { c: Capability };
+const crumbs = [{ name: 'What we do', href: '/charity/what-we-do/' }, { name: c.name, href: `/charity/what-we-do/${c.slug}/` }];
+const others = CAPABILITIES.filter(x => x.slug !== c.slug);
+const arts = CH_ARTICLES.filter(a => c.articles.includes(a.slug));
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: c.name, description: c.intro, serviceType: c.name, audience: { '@type': 'Audience', audienceType: 'Charities and non-profit organisations' }, provider: { '@id': 'https://embark-growth.com/#organization' } }];
+const gestures = ['loop-midnight-right', 'arc-midnight-right', 'drift-midnight', 'loop-midnight-right', 'arc-midnight-right', 'drift-midnight'];
+---
+<CharityLayout title={c.metaTitle} description={c.metaDescription} crumbs={crumbs} schema={schema} ctaLocation={`charity_cap_${c.slug}`}>
+  <PageHero label={`Capability ${c.n}`} title={c.name} lead={c.intro} crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture={gestures[+c.n - 1]} size="compact" />
+
+  <section class="section white" aria-labelledby="inc-h">
+    <div class="wrap two">
+      <div class="sticky sh"><p class="label">What is included</p><h2 id="inc-h" class="display" data-split>{c.short}</h2></div>
+      <ol role="list" class="rows">{c.items.map((x, n) => <li data-reveal><span class="r-n">{String(n + 1).padStart(2, '0')}</span><span class="r-t">{x}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section kv" aria-labelledby="why-h">
+    <div class="wrap kv-in">
+      <p class="label">Why it matters</p>
+      <h2 id="why-h" class="kv-t" data-split>{c.why}</h2>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sh"><p class="label">How we work</p><h2 id="how-h" class="display" data-split>What we do, step by step</h2></div>
+      <ol role="list" class="steps" data-stagger>{c.how.map((s, n) => <li><span class="mono">0{n + 1}</span><p>{s}</p></li>)}</ol>
+      <p class="conn"><strong>How it connects.</strong> {c.connects}</p>
+    </div>
+  </section>
+
+  {c.matw && (
+    <section class="section white" aria-labelledby="mw-h">
+      <div class="wrap mwp">
+        <p class="label">In practice</p>
+        <h2 id="mw-h" class="h2">With MATW Global</h2>
+        <p class="lead">{c.matw}</p>
+        <a class="go" href="/charity/our-work/matw-global/">Explore our work with MATW <Arrow /></a>
+      </div>
+    </section>
+  )}
+
+  <section class="section light" aria-labelledby="rel-h">
+    <div class="wrap rel">
+      <div>
+        <p class="label">Read more</p>
+        <h2 id="rel-h" class="h2">Related thinking</h2>
+        <ul role="list" class="rel-l">
+          {arts.map(a => <li><a href={`/charity/insights/${a.slug}/`}><span class="label">{a.topic}</span><span class="h3">{a.title}</span></a></li>)}
+          <li><a href={`/charity/insights/${PLAYBOOK.slug}/`}><span class="label">Free guide</span><span class="h3">{PLAYBOOK.title}</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Other capabilities</p>
+        <ul role="list" class="oth">{others.map(o => <li><a href={`/charity/what-we-do/${o.slug}/`}><span class="mono">{o.n}</span>{o.name}<Arrow /></a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+</CharityLayout>
+<style>
+  .kv { background: var(--midnight); color: #f4f2fb; }
+  .kv .label { color: var(--amber); }
+  .kv-t { font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem); font-weight: 440; letter-spacing: -0.03em; line-height: 1.12; max-width: 28ch; margin-top: var(--s4); }
+  .steps { display: grid; gap: var(--s5); }
+  @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .steps li { border-top: 2px solid var(--black); padding-top: var(--s3); display: grid; gap: var(--s2); align-content: start; }
+  .steps .mono { color: var(--purple); font-size: .75rem; } .steps p { font-size: 1.0625rem; }
+  .conn { margin-top: clamp(32px, 4vw, 56px); max-width: 70ch; color: var(--ink-2); font-size: 1.0625rem; }
+  .mwp { display: grid; gap: var(--s4); justify-items: start; max-width: 860px; }
+  .rel { display: grid; gap: var(--s8); }
+  @media (min-width: 1024px) { .rel { grid-template-columns: 1fr 1fr; } }
+  .rel-l { display: grid; gap: var(--s4); margin-top: var(--s5); }
+  .rel-l a { display: grid; gap: 6px; text-decoration: none; border-top: 2px solid var(--black); padding-top: var(--s3); }
+  .rel-l a:hover .h3 { color: var(--purple); }
+  .oth { margin-top: var(--s4); border-top: 1px solid var(--line-2); }
+  .oth a { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--s3); align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line-2); text-decoration: none; font-weight: 500; }
+  .oth .mono { color: var(--purple); font-size: .75rem; }
+  .oth a :global(svg) { width: 16px; height: 16px; color: var(--purple); }
+  .oth a:hover { color: var(--purple); }
+</style>
