@@ -24,13 +24,13 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
       <Breadcrumbs items={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} />
       <div class="mh-in">
         <div class="mh-copy">
-          <div class="mh-logo"><Image src={M['matw-logo']} alt="MATW Project logo" width={112} height={110} /><p class="label">Case study · {MATW.name}</p></div>
+          <div class="mh-logo"><Image src={M['matw-logo-white']} alt="MATW Project logo" width={104} height={101} /><p class="label">Case study · {MATW.name}</p></div>
           <h1 class="mh-t" data-hero-split>{MATW.title}</h1>
           <nav class="mh-toc mono" aria-label="On this page" data-hero-fade>
             <a href="#overview">01 Overview</a><a href="#work">02 What we have done</a><a href="#markets">03 Markets we manage</a><a href="#outcomes">04 Outcomes</a>
           </nav>
         </div>
-        <div class="mh-img" data-hero-fade><Image src={M['food-pack-palestine']} alt="Children in Palestine with a MATW Ramadan food pack" widths={[600, 1000]} sizes="(min-width: 1024px) 38vw, 100vw" loading="eager" /></div>
+        <figure class="mh-img" data-hero-fade><Image src={M['matw-zakat-2026']} alt="MATW Zakat 2026 campaign: a girl in Gaza holding a Zakat distribution card" widths={[800, 1400, 1920]} sizes="(min-width: 1280px) 1200px, 100vw" loading="eager" /><figcaption class="mono">MATW Zakat campaign, 2026</figcaption></figure>
       </div>
     </div>
   </header>
@@ -66,9 +66,9 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
         {work.slice(0, 4).map((w, i) => <li class="wk-i" data-reveal><span class="mono">{String(i + 1).padStart(2, '0')}</span><div><h3 class="h3">{w.t}</h3><p>{w.d}</p></div>{w.stat && <p class="wk-s"><strong>{w.stat.v}</strong><span>{w.stat.l}</span><em>Embark-reported</em></p>}</li>)}
       </ol>
       <figure class="brk" data-reveal>
-        <Image src={M['ramadan-2026-banner-hd']} alt="MATW Ramadan 2026 campaign: Together, We Will Provide" widths={[600, 1056]} sizes="(min-width: 900px) 50vw, 100vw" />
-        <Image src={M['proof-of-delivery']} alt="MATW post showing proof of delivery in Gaza" widths={[400, 700]} sizes="(min-width: 900px) 25vw, 50vw" />
-        <Image src={M['al-radwan-masjid']} alt="MATW appeal to help rebuild Al Radwan Masjid in Gaza" widths={[400, 700]} sizes="(min-width: 900px) 25vw, 50vw" />
+        <Image src={M['matw-volunteer']} alt="A MATW team member with an elderly man during a distribution" widths={[600, 1280]} sizes="(min-width: 900px) 50vw, 100vw" />
+        <Image src={M['matw-food-pack']} alt="A MATW Ramadan food pack being handed over" widths={[400, 900]} sizes="(min-width: 900px) 25vw, 50vw" />
+        <Image src={M['matw-masjid']} alt="A masjid built through MATW donors" widths={[400, 900]} sizes="(min-width: 900px) 25vw, 50vw" />
       </figure>
       <ol role="list" class="wk" start="5">
         {work.slice(4).map((w, i) => <li class="wk-i" data-reveal><span class="mono">{String(i + 5).padStart(2, '0')}</span><div><h3 class="h3">{w.t}</h3><p>{w.d}</p></div></li>)}
@@ -111,7 +111,7 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
   .mid { background: var(--midnight); color: #f4f2fb; } .mid .label { color: var(--amber); }
   .mh { background: var(--black, #090422); color: #fff; padding: var(--s7) 0 clamp(56px, 7vw, 104px); }
   .mh-in { display: grid; gap: var(--s7); margin-top: var(--s6); align-items: end; }
-  @media (min-width: 1024px) { .mh-in { grid-template-columns: 8fr 4fr; gap: var(--s8); } }
+  
   .mh-copy { display: grid; gap: var(--s5); }
   .mh-logo { display: flex; align-items: center; gap: var(--s4); } .mh-logo :global(img) { height: auto; }
   .mh .label { color: var(--amber); }
@@ -119,9 +119,10 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
   .mh-toc { display: flex; flex-wrap: wrap; gap: 8px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
   .mh-toc a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); padding: 8px 12px; border-radius: 99px; }
   .mh-toc a:hover { border-color: var(--amber); color: var(--amber); }
-  .mh-img { max-width: 340px; justify-self: end; width: 100%; }
-  .mh-img :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-  @media (max-width: 1023px) { .mh-img { justify-self: start; max-width: 100%; } .mh-img :global(img) { aspect-ratio: 16 / 10; } }
+  .mh-img { margin: 0; display: grid; gap: 8px; }
+  .mh-img :global(img) { width: 100%; height: auto; display: block; }
+  .mh-img figcaption { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: #a9a3c4; }
+  @media (max-width: 699px) { .mh-img :global(img) { aspect-ratio: 4 / 3; object-fit: cover; object-position: 45% center; } }
   section[id] { scroll-margin-top: calc(var(--header-h) + 64px); }
   .ov-t { max-width: 22ch; margin: var(--s3) 0 clamp(40px, 5vw, 64px); }
   .ov { display: grid; gap: var(--s7); }
@@ -141,7 +142,7 @@ const markets = ['Australia', 'United Kingdom', 'United States', 'Canada', 'Euro
   .wk-s em { font-style: normal; font-family: var(--font-mono); font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }
   .brk { margin: clamp(40px, 5vw, 64px) 0; display: grid; gap: var(--s3); grid-template-columns: 1fr 1fr; }
   @media (min-width: 900px) { .brk { grid-template-columns: 2fr 1fr 1fr; } }
-  .brk :global(img) { width: 100%; height: clamp(180px, 20vw, 300px); object-fit: cover; display: block; }
+  .brk :global(img) { width: 100%; height: clamp(200px, 22vw, 340px); object-fit: cover; display: block; }
   .brk :global(img:first-child) { grid-column: 1 / -1; }
   @media (min-width: 900px) { .brk :global(img:first-child) { grid-column: auto; } }
   .mk-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s5); margin-bottom: var(--s6); }

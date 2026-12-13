@@ -1,0 +1,267 @@
+
+
+<a class="sr" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="nav-logo" href="#top" aria-label="Embark+ home"><img src="img/logo-white-neon.png" alt="Embark+" width="900" height="128"></a>
+    <ul class="nav-links">
+      <li><a href="#problem">The problem</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#create">What you can create</a></li>
+      <li><a href="#faqs">FAQs</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="btn btn-neon" href="#demo" data-track="nav_demo_click">Book a demo</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#problem">The problem</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#create">What you can create</a><a href="#faqs">FAQs</a>
+  <a class="btn btn-neon" href="#demo" data-track="nav_demo_click">Book a demo</a>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- HERO: full bleed. Background loop is set in CONFIG.HERO_LOOP_SRC; the full video in CONFIG.VIDEO_SRC. -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="h-bg" aria-hidden="true"><video id="heroLoop" muted playsinline loop preload="none" poster="img/hero-loop-poster.webp"></video></div>
+  <div class="wrap hero-in">
+    <div class="h-copy">
+      <p class="h-eyebrow mono"><i aria-hidden="true"></i>Branded content creation for charities</p>
+      <h1 id="heroTitle" class="h-title"><span>More fundraising content.</span> <span>Less time. Less cost.</span></h1>
+      <ul class="h-stats">
+        <li><b><small>Up to</small>70%</b><span>lower content production costs</span></li>
+        <li><b><small>Up to</small>80%</b><span>less production time</span></li>
+      </ul>
+      <p class="h-body">Create fundraising content once. Adapt it for different programmes, donation values, audiences and markets, without starting from scratch every time.</p>
+      <div class="h-cta">
+        <a class="btn btn-neon" href="#cal" data-track="hero_cta_click" data-label="primary">See what Embark+ can create for your charity</a>
+        <button class="btn btn-glass" type="button" id="watchBtn" data-track="hero_cta_click" data-label="watch_video">Watch the video</button>
+      </div>
+      <p class="h-proof"><b>250+ separate pieces of content a day across 15+ markets</b> for a global Islamic charity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE PROBLEM: a fundraising month -->
+<section class="problem" id="problem" aria-labelledby="probTitle">
+  <div class="wrap">
+    <div class="pr-head">
+      <h2 id="probTitle" class="sec-h rv">Your fundraising calendar doesn't slow down. Your content production shouldn't hold it back.</h2>
+      <div class="rv d1">
+        <p class="lead">A single appeal can need multiple creative versions.</p>
+        <p class="body">Different donation values, different audiences, different languages and different formats. Every new version can mean more briefing, design and review time.</p>
+      </div>
+    </div>
+    <div class="cal" id="cal">
+      <div class="cal-top">
+        <div><p class="mono" style="margin:0">An illustrative four weeks</p><h3>Every appeal needs its own set of versions.</h3></div>
+        <p class="cal-n" style="margin:0" aria-live="polite"><b id="calN">0</b><span>versions to<br>produce</span></p>
+      </div>
+      <div class="cal-grid" id="calGrid" aria-label="Fundraising month calendar"></div>
+      <p class="cal-foot"><span>Each appeal × donation values × markets × languages × formats.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS: scroll to run the workflow -->
+<section class="how" id="how" aria-labelledby="howTitle">
+  <div class="wrap how-head">
+    <h2 id="howTitle" class="sec-h">One brief. Multiple fundraising creatives.</h2>
+    <button type="button" id="fullWf" data-track="workflow_interaction" data-label="see_full_workflow">See the full workflow</button>
+  </div>
+  <div class="wf-track" id="wfTrack">
+    <div class="wf-pin" id="wfPin">
+      <div class="wrap">
+        <ol class="steps" id="steps" aria-label="Workflow stages"></ol>
+        <div class="wf">
+          <div class="wf-cap" aria-live="polite">
+            <p class="k mono" id="wfK">Stage 1 of 6</p>
+            <h3 id="wfT">Brief</h3>
+            <p id="wfP">Create a campaign brief.</p>
+            <div class="wf-ctl">
+              <button class="ic" type="button" id="wfPrev" aria-label="Previous stage"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg></button>
+              <button class="ic" type="button" id="wfNext" aria-label="Next stage"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg></button>
+            </div>
+            <p class="wf-hint">Scroll to move through the workflow</p>
+          </div>
+          <div class="wf-stage" id="wfStage">
+            <div class="win" aria-label="Embark+ product screen"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="app" id="app"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATE ONCE. ADAPT ACROSS MARKETS. -->
+<section class="markets" id="markets" aria-labelledby="mkTitle">
+  <div class="mk-track" id="mkTrack">
+  <div class="mk-pin" id="mkPin">
+  <div class="wrap">
+    <div class="mk-top"><h2 id="mkTitle" class="sec-h mk-h">Create once. Adapt across markets.</h2><p class="wf-hint mk-hint">Scroll to change market</p></div>
+    <div class="mk-ui">
+      <div class="mk-list-col">
+        <div class="mk-list" role="tablist" aria-label="Choose a market" id="mkList"></div>
+      </div>
+      <div class="mk-stage" id="mkPanel" role="tabpanel">
+        <div class="fmt-seg" role="group" aria-label="Format" id="fmtSeg">
+          <button type="button" data-f="post" aria-pressed="true">Post 4:5</button>
+          <button type="button" data-f="story" aria-pressed="false">Story 9:16</button>
+          <button type="button" data-f="carousel" aria-pressed="false">Carousel</button>
+        </div>
+        <div class="cv-wrap" id="cvWrap">
+          <div class="cv-stack" aria-hidden="true"><i></i><i></i></div>
+          <div class="cv" id="cv" role="img" aria-label="">
+            <div class="cv-ph"></div>
+            <span class="cv-tag"><svg viewBox="0 0 12 14" fill="currentColor"><path d="M6 0a5 5 0 0 0-5 5c0 3.8 5 9 5 9s5-5.2 5-9a5 5 0 0 0-5-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg><span id="cvTag">ORPHANS</span></span>
+            <span class="cv-logo"><i><svg viewBox="0 0 20 18" fill="#1E9BE0"><path d="M10 18S0 11.6 0 5.3A5.1 5.1 0 0 1 10 2.7a5.1 5.1 0 0 1 10 2.6C20 11.6 10 18 10 18z"/></svg></i><s></s>Charity</span>
+            <div class="cv-txt" id="cvTxt"></div>
+            <span class="cv-slides">1/6</span>
+          </div>
+        </div>
+        <p class="mk-chip" id="mkChip"></p>
+      </div>
+      <div>
+        <dl class="mk-spec" id="mkSpec"></dl>
+        <p class="mk-note" id="mkNote"></p>
+      </div>
+    </div>
+  </div>
+  </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="results" aria-labelledby="resTitle">
+  <div class="wrap">
+    <div class="r-head rv">
+      <div><p class="mono" style="margin:0">The results</p><h2 id="resTitle" class="sec-h">The numbers speak for themselves.</h2></div>
+      <a class="btn btn-neon" href="#demo" data-track="results_cta_click">See what Embark+ can create for your charity</a>
+    </div>
+    <div class="r-cmp">
+      <div class="r-blk rv">
+        <div class="r-big"><small>Up to</small><b data-count="70" data-suf="%">70%</b></div>
+        <p>lower content production costs.</p>
+        <div class="bars" aria-hidden="true">
+          <div class="bar"><span>Traditional</span><span class="tr"><i></i></span></div>
+          <div class="bar e"><span>With Embark+</span><span class="tr"><i style="width:30%"></i></span></div>
+        </div>
+      </div>
+      <div class="r-blk rv d1">
+        <div class="r-big"><small>Up to</small><b data-count="80" data-suf="%">80%</b></div>
+        <p>less time spent producing content.</p>
+        <div class="bars" aria-hidden="true">
+          <div class="bar"><span>Traditional</span><span class="tr"><i></i></span></div>
+          <div class="bar e"><span>With Embark+</span><span class="tr"><i style="width:20%"></i></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="r-day rv">
+      <div>
+        <div class="r-big"><small>Every day</small><b data-count="250" data-suf="+">250+</b></div>
+        <p>separate content pieces across 15+ markets.</p>
+      </div>
+      <div class="r-strip" id="rStrip" aria-hidden="true"></div>
+    </div>
+    <div class="r-foot rv">
+      <div>
+        <p>The last figure is from a live deployment with a global Islamic charity.</p>
+        <p>Reported results. Savings are up to figures and depend on production scope and requirements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU CAN CREATE -->
+<section class="create" id="create" aria-labelledby="crTitle">
+  <div class="wrap">
+    <div class="cr-head rv">
+      <h2 id="crTitle" class="sec-h">More ways to support every fundraising priority.</h2>
+      <p class="body">Static posts, carousels, stories and reels, in multiple languages, with reel voiceovers in multiple languages too.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by format">
+      <button type="button" aria-pressed="true" data-f="all">All</button>
+      <button type="button" aria-pressed="false" data-f="post">Posts</button>
+      <button type="button" aria-pressed="false" data-f="carousel">Carousels</button>
+    </div>
+    <ul class="gal" id="gal"></ul>
+    <p class="cap">Real creatives produced with Embark+ for a global Islamic charity. Charity branding replaced with a placeholder.</p>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="who" aria-labelledby="whoTitle">
+  <div class="wrap">
+    <h2 id="whoTitle" class="sec-h rv" style="max-width:20ch">Built for the people responsible for charity fundraising content.</h2>
+    <ul class="who-grid">
+      <li class="rv"><h3>Marketing teams</h3><p>Get more creative output from existing production resources.</p></li>
+      <li class="rv d1"><h3>Digital fundraising teams</h3><p>Adapt creative for different audiences, donation values and markets.</p></li>
+      <li class="rv d2"><h3>Fundraising teams</h3><p>Support more appeals and programmes with relevant fundraising content.</p></li>
+      <li class="rv d2"><h3>Content and creative teams</h3><p>Reduce repetitive production work while maintaining brand consistency.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQS -->
+<section class="faqs" id="faqs" aria-labelledby="faqTitle">
+  <div class="wrap faq-grid">
+    <div class="side">
+      <h2 id="faqTitle">Frequently asked questions.</h2>
+      <p>What charity teams ask before they book a demo.</p>
+    </div>
+    <div class="acc" id="acc">
+      <details><summary>Does Embark+ replace our existing creative team?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>No. It gives your team a way to create and adapt fundraising content with less repeated production work. Your team retains control of its brand, messaging and approvals.</p></div></details>
+      <details><summary>Can we use our existing brand guidelines?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Your brand requirements and approved assets are set up as part of onboarding. We'll show you the brand controls available in the demo.</p></div></details>
+      <details><summary>Can content be adapted for different markets?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Yes. Embark+ can adapt content for different markets, languages, audiences and donation values. Local requirements and nuances should be part of the brief and review process.</p></div></details>
+      <details><summary>What types of content can it produce?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Static posts, carousels, stories and reels, in multiple languages. Reels can carry voiceovers in multiple languages too.</p></div></details>
+      
+      <details><summary>How do we get started?<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Book a demonstration using one of your existing fundraising appeals. The team will show you the workflow and discuss what would be required to get started.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- RAMADAN CALCULATOR -->
+
+
+<!-- BOOK A DEMO -->
+<section class="final" id="demo" aria-labelledby="demoTitle">
+  <div class="wrap final-grid">
+    <div>
+      <h2 id="demoTitle">See what Embark+ can create for your charity.</h2>
+      <p class="body">Bring one of your existing fundraising appeals. We'll show you how it can be adapted for different audiences, markets and donation values.</p>
+      <div class="contact"><a href="mailto:Prashant@embark.media" data-track="email_click"><span>Email Prashant</span><b>Prashant@embark.media</b></a></div>
+    </div>
+    <form class="form" id="demoForm" name="charity-demo" method="POST" data-netlify="true" netlify-honeypot="company_site" novalidate>
+      <input type="hidden" name="form-name" value="charity-demo">
+      <h3>Book a demo</h3>
+      <div class="row">
+        <div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+        <div class="fld"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" spellcheck="false" required></div>
+      </div>
+      <div class="row">
+        <div class="fld"><label for="f-org">Charity or organisation</label><input id="f-org" name="organisation" type="text" autocomplete="organization" maxlength="160" required></div>
+        <div class="fld"><label for="f-job">Job title</label><input id="f-job" name="job_title" type="text" autocomplete="organization-title" maxlength="120"></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="f-hp">Leave this field empty</label><input id="f-hp" name="company_site" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="f-err" id="f-err" role="alert"></p>
+      <button class="btn btn-neon" type="submit" id="f-submit">Show me Embark+</button>
+      <div id="f-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+
+
+<a class="mcta" id="mcta" href="#demo" data-track="sticky_cta_click" aria-hidden="true" tabindex="-1">Book a demo</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT" hidden>
+  <div class="lb-top"><span id="lbCount"></span><button class="ic" type="button" id="lbClose" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <figure class="lb-fig" id="lbFig"><img id="lbImg" alt=""></figure>
+  <div class="lb-cap"><div><b id="lbT"></b><small id="lbS"></small></div><div class="lb-nav" id="lbNav"><button class="ic" type="button" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg></button><button class="ic" type="button" id="lbNext" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg></button></div></div>
+</div>
+

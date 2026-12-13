@@ -1,4 +1,5 @@
 ---
+import { chArt } from '../../../content/charity-art';
 import { Image } from 'astro:assets';
 import CharityLayout from '../../../layouts/CharityLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -44,13 +45,13 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
       </div>
       <div class="ar" data-list>
         <a class="ar-lead" href={`/charity/insights/${lead.slug}/`} data-t={lead.topic}>
-          <div class="ar-art"><Image src={fluidMid(lead.fluid)} alt="" widths={[700, 1200]} sizes="(min-width: 900px) 55vw, 100vw" /></div>
+          <div class="ar-art"><Image src={chArt(lead)} alt="" widths={[700, 1200]} sizes="(min-width: 900px) 55vw, 100vw" /></div>
           <div class="ar-c"><p class="label">{lead.topic}</p><h3 class="h2">{lead.title}</h3><p class="faint">{lead.dek}</p><p class="mono meta">{fmt(lead.date)} · {lead.read}</p><span class="ar-go">Read article <Arrow /></span></div>
         </a>
         <ul role="list" class="ar-list">
           {rest.map(a => (
             <li data-t={a.topic}><a href={`/charity/insights/${a.slug}/`}>
-              <div class="ar-th"><Image src={fluidMid(a.fluid)} alt="" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 80vw" /></div>
+              <div class="ar-th"><Image src={chArt(a)} alt="" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 80vw" /></div>
               <div class="ar-b"><p class="label">{a.topic}</p><h3 class="h3">{a.title}</h3><p class="faint">{a.dek}</p><p class="mono meta">{fmt(a.date)} · {a.read}</p><span class="ar-go">Read article <Arrow /></span></div>
             </a></li>
           ))}

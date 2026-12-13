@@ -1,4 +1,5 @@
 ---
+import { chArt } from '../../content/charity-art';
 import { Image } from 'astro:assets';
 import CharityLayout from '../../layouts/CharityLayout.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -100,7 +101,7 @@ const schema = [{
         <a class="go" href="/charity/our-work/matw-global/">Read the case study <Arrow /></a>
       </div>
       <div class="mw-g">
-        <figure class="mw-img" data-reveal><Image src={MATW_IMG['ramadan-2026-banner-hd']} alt="MATW Ramadan 2026 campaign: Together, We Will Provide" widths={[560, 1056]} sizes="(min-width: 900px) 560px, 100vw" /><figcaption class="mono">Ramadan 2026 campaign</figcaption></figure>
+        <figure class="mw-img" data-reveal><Image src={MATW_IMG['matw-zakat-2026']} alt="MATW Zakat 2026 campaign: a girl in Gaza holding a Zakat distribution card" widths={[640, 1200, 1920]} sizes="(min-width: 900px) 640px, 100vw" /><figcaption class="mono">MATW Zakat campaign, 2026</figcaption></figure>
         <dl class="mw-res" data-stagger>{MATW.results.map(r => <div><dd>{r.v}</dd><dt>{r.l}</dt></div>)}</dl>
       </div>
       <p class="mw-note mono">{MATW.resultsNote}</p>
@@ -133,7 +134,7 @@ const schema = [{
         <ol role="list" class="pbf-c">{CHAPTERS.slice(0, 7).map(c => <li><span class="mono">{c.n}</span>{c.title}</li>)}<li class="pbf-more mono">+ {CHAPTERS.length - 7} more chapters</li></ol>
       </a>
       <ul role="list" class="art-l">
-        {CH_ARTICLES.slice(0, 3).map(a => <li data-reveal><a href={`/charity/insights/${a.slug}/`}><div class="art-img"><Image src={fluidMid(a.fluid)} alt="" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 80vw" /></div><div class="art-c"><span class="label">{a.topic}</span><span class="h3">{a.title}</span><span class="faint">{a.dek}</span><span class="art-go">Read article <Arrow /></span></div></a></li>)}
+        {CH_ARTICLES.slice(0, 3).map(a => <li data-reveal><a href={`/charity/insights/${a.slug}/`}><div class="art-img"><Image src={chArt(a)} alt="" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 80vw" /></div><div class="art-c"><span class="label">{a.topic}</span><span class="h3">{a.title}</span><span class="faint">{a.dek}</span><span class="art-go">Read article <Arrow /></span></div></a></li>)}
       </ul>
     </div>
   </section>
@@ -200,7 +201,7 @@ const schema = [{
   .mw-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4); margin-bottom: clamp(40px, 5vw, 64px); }
   .mw-top .display { max-width: 18ch; margin-top: var(--s3); } .mw .go { color: #fff; }
   .mw-g { display: grid; gap: var(--s6); align-items: center; }
-  @media (min-width: 900px) { .mw-g { grid-template-columns: minmax(0, 560px) 1fr; gap: var(--s8); } }
+  @media (min-width: 900px) { .mw-g { grid-template-columns: minmax(0, 640px) 1fr; gap: var(--s8); } }
   .mw-img { margin: 0; display: grid; gap: 8px; }
   .mw-img :global(img) { width: 100%; height: auto; display: block; }
   .mw-img figcaption { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: #a9a3c4; }

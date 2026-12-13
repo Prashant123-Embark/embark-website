@@ -1,4 +1,5 @@
 ---
+import { chArt } from '../../../content/charity-art';
 import CharityLayout from '../../../layouts/CharityLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Arrow from '../../../components/Arrow.astro';
@@ -102,7 +103,7 @@ const gestures = ['loop-midnight-right', 'arc-midnight-right', 'drift-midnight',
       <div class="rl">
         {arts.map(a => (
           <a class="rl-a" href={`/charity/insights/${a.slug}/`}>
-            <div class="rl-art"><Image src={fluidMid(a.fluid)} alt="" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 100vw" /></div>
+            <div class="rl-art"><Image src={chArt(a)} alt="" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 100vw" /></div>
             <span class="label">{a.topic}</span><span class="h3">{a.title}</span><span class="faint">{a.dek}</span>
           </a>
         ))}
