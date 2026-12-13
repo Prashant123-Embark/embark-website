@@ -8,6 +8,7 @@ import CaseCard from '../components/CaseCard.astro';
 import LogoMarquee from '../components/LogoMarquee.astro';
 import Rail from '../components/Rail.astro';
 import VideoBlock from '../components/VideoBlock.astro';
+const SHOW_FILM = false;
 import IntelPreview from '../components/IntelPreview.astro';
 import Leadership from '../components/Leadership.astro';
 import DataPlatforms from '../components/DataPlatforms.astro';
@@ -63,7 +64,8 @@ const rest = CASES.filter(c => c.slug !== 'matw-project');
     </div>
   </section>
 
-  <!-- Master video: placeholder until the film is supplied -->
+  <!-- Master video: hidden until the Embark film is produced. Set SHOW_FILM to true to bring it back. -->
+  {SHOW_FILM && (
   <section class="mv" aria-label="Embark film">
     <div class="wrap">
       {SITE.masterVideo
@@ -79,6 +81,7 @@ const rest = CASES.filter(c => c.slug !== 'matw-project');
           </div>}
     </div>
   </section>
+  )}
 
   <section class="section white" aria-labelledby="doors-h">
     <div class="wrap">
