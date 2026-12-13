@@ -1,7 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import CharityLayout from '../../../../layouts/CharityLayout.astro';
-import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import PageHero from '../../../../components/PageHero.astro';
 import Arrow from '../../../../components/Arrow.astro';
 import { WHITE_PAPERS, wpCover, wpFile, type WhitePaper } from '../../../../content/whitepapers';
 export function getStaticPaths() { return WHITE_PAPERS.map(p => ({ params: { slug: p.slug }, props: { p } })); }
@@ -15,25 +15,18 @@ const desc = `${p.sub}. A free white paper for charity leaders from Embark for C
 ---
 <CharityLayout title={`${p.title}: Free White Paper | Embark for Charities`} description={desc} crumbs={crumbs} schema={schema} ogImage={og.src} ctaLocation="charity_whitepaper">
   <article>
-    <header class="wh">
-      <div class="wrap wh-in">
-        <div class="wh-copy">
-          <Breadcrumbs items={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} />
-          <p class="label">White paper · {p.topic}</p>
-          <h1 class="display wh-t">{p.title}</h1>
-          <p class="wh-sub">{p.sub}</p>
-          <p class="mono meta">PDF · {p.pages} pages · Free download</p>
-          <a class="btn btn--purple" href="#get">Get the white paper <Arrow /></a>
-        </div>
-        <div class="wh-c"><Image src={wpCover(p)} alt={`Cover of ${p.title}`} widths={[400, 700]} sizes="(min-width: 900px) 30vw, 70vw" loading="eager" /></div>
-      </div>
-    </header>
+    <PageHero label={`White paper · ${p.topic}`} title={p.title} lead={p.sub} crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="drift-midnight" size="compact">
+      <p class="mono wh-meta" data-hero-fade>PDF · {p.pages} pages · Free download</p>
+      <a class="btn btn--purple" href="#get" data-hero-fade>Get the white paper <Arrow /></a>
+    </PageHero>
 
     <section class="section white">
       <div class="wrap wb">
         <div class="wb-main">
-          <p class="label">In brief</p>
-          <p class="wb-sum">{p.summary}</p>
+          <div class="wb-top">
+            <div class="wb-cv"><Image src={wpCover(p)} alt={`Cover of ${p.title}`} widths={[300, 500]} sizes="(min-width: 900px) 200px, 40vw" loading="eager" /></div>
+            <div><p class="label">In brief</p><p class="wb-sum">{p.summary}</p></div>
+          </div>
           {p.points.length > 0 && <>
             <h2 class="h3 wb-h">The leadership briefing</h2>
             <ol role="list" class="wb-pts">{p.points.map(([t, d], i) => <li><span class="mono">0{i + 1}</span><div><strong>{t}</strong>{d && <p>{d}</p>}</div></li>)}</ol>
@@ -132,15 +125,11 @@ const desc = `${p.sub}. A free white paper for charity leaders from Embark for C
   }
 </script>
 <style>
-  .wh { background: var(--midnight); color: #f4f2fb; padding: calc(var(--header-h) + clamp(16px, 2vw, 32px)) 0 clamp(48px, 6vw, 88px); }
-  .wh-in { display: grid; gap: var(--s7); align-items: center; }
-  @media (min-width: 900px) { .wh-in { grid-template-columns: 7fr 4fr; gap: var(--s8); } }
-  .wh .label { color: #cfc8f5; margin-top: var(--s5); }
-  .wh-t { margin: var(--s3) 0 var(--s4); max-width: 18ch; color: #fff; }
-  .wh-sub { color: #d9d4f2; max-width: 46ch; font-size: var(--fs-lead); line-height: 1.5; }
-  .wh .meta { color: #a9a3c4; font-size: .8125rem; letter-spacing: .08em; margin: var(--s4) 0 var(--s5); }
-  .wh-c { max-width: 360px; justify-self: center; width: 100%; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
-  .wh-c img { width: 100%; height: auto; display: block; }
+  .wh-meta { font-size: .8125rem; letter-spacing: .08em; color: var(--ink-3); }
+  .wb-top { display: grid; gap: var(--s5); align-items: start; }
+  @media (min-width: 640px) { .wb-top { grid-template-columns: 180px 1fr; } }
+  .wb-cv { max-width: 200px; box-shadow: 0 24px 48px -24px rgba(9,4,34,.55); }
+  .wb-cv img { width: 100%; height: auto; display: block; }
   .wb { display: grid; gap: var(--s8); align-items: start; }
   @media (min-width: 1024px) { .wb { grid-template-columns: 7fr 5fr; } .gate { position: sticky; top: calc(var(--header-h) + 24px); } }
   .wb-sum { font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.5; margin-top: var(--s3); max-width: 52ch; }
