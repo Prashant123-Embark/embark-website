@@ -3,7 +3,7 @@ const EP_STARTED=Date.now();
 {
 /* ================= CONFIG: the only things left to fill in ================= */
 const CONFIG={
-  VIDEO_SRC:'video/hero-loop.mp4',   // full video: MP4 path (e.g. video/embark-charities.mp4), or a YouTube / Vimeo link
+  VIDEO_SRC:'/video/embark-plus-two-weeks-ramadan.mp4',   // full video opened by Watch the video
   HERO_LOOP_SRC:'video/hero-loop.mp4',            // silent background loop in the hero; swap for a short clip of the final video
   CONTACT_EMAIL:'Prashant@embark.media',
   PRIVACY_URL:'/privacy-policy/',
@@ -42,10 +42,10 @@ function mountVideo(box){
   if(!isSet(src)){const n=document.createElement('span');n.className='soon';n.setAttribute('role','status');n.textContent='Video coming soon';box.appendChild(n);return}
   let el;const yt=src.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/),vm=src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if(yt||vm){el=document.createElement('iframe');el.src=yt?'https://www.youtube-nocookie.com/embed/'+yt[1]+'?autoplay=1&rel=0':'https://player.vimeo.com/video/'+vm[1]+'?autoplay=1';el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title='Embark+ for charities'}
-  else{el=document.createElement('video');el.src=src;el.poster='img/video-poster.webp';el.controls=true;el.playsInline=true;el.setAttribute('aria-label','Embark+ in 60 seconds, for charity teams')}
+  else{el=document.createElement('video');el.src=src;el.controls=true;el.playsInline=true;el.setAttribute('aria-label','Embark+ for Charities: Two Weeks to Ramadan')}
   box.appendChild(el);el.focus();if(el.play)el.play().catch(()=>{})}
 function videoModal(){lbSet=[];lbImg.hidden=true;lbFig.querySelectorAll('.player').forEach(p=>p.remove());
-  const p=document.createElement('div');p.className='player';p.innerHTML='<img src="img/video-poster.webp" alt="" style="width:100%;height:100%;object-fit:cover">';lbFig.appendChild(p);
+  const p=document.createElement('div');p.className='player';lbFig.appendChild(p);
   $('lbT').textContent='Embark+ for charities';$('lbS').textContent='For charity teams';$('lbCount').textContent='';$('lbNav').hidden=true;lbOpen();mountVideo(p)}
 $('watchBtn').addEventListener('click',()=>videoModal());
 const heroLoop=$('heroLoop'),saveData=navigator.connection&&navigator.connection.saveData;
