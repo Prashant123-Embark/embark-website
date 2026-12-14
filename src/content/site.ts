@@ -19,7 +19,7 @@ export const SITE = {
   city: 'Dubai, United Arab Emirates',
   embarkPlusUrl: '/charity/embark-plus/',
   embarkPlusVideo: 'https://plus.embark-growth.com/video/embark-overview.mp4',
-  masterVideo: '', // TODO: master brand video for the home page. Placeholder shows until supplied.
+  masterVideo: '/video/make-growth-make-sense.mp4',
   linkedin: 'https://www.linkedin.com/company/embarkgrowth/',
 };
 
