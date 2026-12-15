@@ -9,10 +9,9 @@ const CAP = (slug: string, label: string, text: string) => ({ label, href: `/cha
 export const CH_ARTICLES_PROBLEMS: CharityArticle[] = [
   {
     slug: 'why-charity-ad-costs-keep-rising',
-    draft: true,
     title: 'Why every pound raised from paid ads is costing your charity more',
     dek: 'Falling returns on paid media rarely have one cause. Here is how to find the real ones before you cut the budget.',
-    topic: 'Donor growth performance', date: '2026-12-17', read: '7 min read', fluid: 'l-loop-midnight',
+    topic: 'Donor growth performance', date: '2026-12-15', read: '7 min read', fluid: 'l-loop-midnight',
     metaTitle: 'Why charity ad costs keep rising, and what to check | Embark for Charities',
     metaDescription: 'Paid ads raising less for every pound spent? The usual causes of falling ROAS for charities, where to look for each, and what to fix first.',
     keypoints: [
@@ -63,10 +62,9 @@ export const CH_ARTICLES_PROBLEMS: CharityArticle[] = [
   },
   {
     slug: 'agency-results-dont-match-your-dashboard',
-    draft: true,
     title: "Why your agency's results don't match your own dashboard",
     dek: 'When the ad report and the finance figures disagree, both can be telling the truth. The problem is that nobody agreed which question each one answers.',
-    topic: 'Donor growth performance', date: '2026-12-20', read: '7 min read', fluid: 'l-drift-purple',
+    topic: 'Donor growth performance', date: '2026-12-15', read: '7 min read', fluid: 'l-drift-purple',
     metaTitle: 'Charity marketing attribution: when reports disagree | Embark for Charities',
     metaDescription: "Why agency and platform results rarely match a charity's own income figures, what causes the gap, and how to agree one set of numbers leadership can trust.",
     keypoints: [
@@ -114,10 +112,9 @@ export const CH_ARTICLES_PROBLEMS: CharityArticle[] = [
   },
   {
     slug: 'donor-database-segmentation',
-    draft: true,
     title: 'Your donor database is the cheapest growth channel you are not using',
     dek: 'Most charities spend heavily to find new donors while tens of thousands of past supporters hear nothing relevant from them.',
-    topic: 'Donor relationships', date: '2026-12-24', read: '7 min read', fluid: 'p-fold-purple',
+    topic: 'Donor relationships', date: '2026-12-15', read: '7 min read', fluid: 'p-fold-purple',
     metaTitle: 'Donor segmentation for charities: where to start | Embark for Charities',
     metaDescription: 'How charities can put an unused donor database to work, the simple segments that make the biggest difference, and how to start without a big CRM project.',
     keypoints: [
@@ -170,10 +167,9 @@ export const CH_ARTICLES_PROBLEMS: CharityArticle[] = [
   },
   {
     slug: 'ramadan-donor-retention-after-eid',
-    draft: true,
     title: 'What happens to your Ramadan donors after Eid?',
     dek: 'Most charities recruit thousands of new donors in Ramadan. Far fewer have a plan for the week after it ends.',
-    topic: 'Ramadan', date: '2026-12-28', read: '6 min read', fluid: 'l-arc-midnight',
+    topic: 'Ramadan', date: '2026-12-15', read: '6 min read', fluid: 'l-arc-midnight',
     metaTitle: 'Ramadan donor retention: a plan for after Eid | Embark for Charities',
     metaDescription: 'Why so many Ramadan donors give once and lapse, and a practical post-Eid plan to turn first-time Ramadan givers into year-round supporters.',
     keypoints: [
@@ -218,10 +214,9 @@ export const CH_ARTICLES_PROBLEMS: CharityArticle[] = [
   },
   {
     slug: 'impact-donors-never-see',
-    draft: true,
     title: 'The impact your donors never see',
     dek: 'Most charities have more proof of their work than they will ever use. The problem is getting it from the field to the donor.',
-    topic: 'Trust', date: '2026-12-31', read: '6 min read', fluid: 'p-loop-midnight',
+    topic: 'Trust', date: '2026-12-15', read: '6 min read', fluid: 'p-loop-midnight',
     metaTitle: 'Charity impact reporting donors actually see | Embark for Charities',
     metaDescription: 'Why charity impact often stays on hard drives and in annual reports, and a simple routine for turning field footage and updates into donor communications.',
     keypoints: [
@@ -267,10 +262,9 @@ export const CH_ARTICLES_PROBLEMS: CharityArticle[] = [
   },
   {
     slug: 'zakat-policy-transparency',
-    draft: true,
     title: 'What donors want to know about your Zakat policy',
     dek: 'Zakat donors are trusting a charity with a religious obligation. Many charities ask for that trust without explaining how they honour it.',
-    topic: 'Trust', date: '2027-01-04', read: '7 min read', fluid: 'l-drift-midnight',
+    topic: 'Trust', date: '2026-12-15', read: '7 min read', fluid: 'l-drift-midnight',
     metaTitle: 'Zakat policy and transparency for charities | Embark for Charities',
     metaDescription: 'The questions Zakat donors ask before they give, what a clear Zakat policy should cover, and how charities can explain it without overclaiming.',
     keypoints: [
@@ -320,10 +314,9 @@ export const CH_ARTICLES_PROBLEMS: CharityArticle[] = [
   },
   {
     slug: 'zakat-sadaqah-ramadan-search',
-    draft: true,
     title: 'Why your Zakat and Ramadan pages are not ranking, in Google or in AI search',
     dek: 'Every year donors search for Zakat calculators, Fidya amounts and Sadaqah Jariyah ideas. A small number of sites win most of those searches. Here is why.',
-    topic: 'Search', date: '2027-01-07', read: '7 min read', fluid: 'l-arc-midnight-right',
+    topic: 'Search', date: '2026-12-15', read: '7 min read', fluid: 'l-arc-midnight-right',
     metaTitle: 'Islamic charity SEO: Zakat and Ramadan pages that rank | Embark for Charities',
     metaDescription: 'Why Zakat, Sadaqah and Ramadan pages often fail to rank in Google and AI search, and how Islamic charities can build pages that are found and trusted.',
     keypoints: [
