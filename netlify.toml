@@ -8,8 +8,10 @@
 
 # Deploy previews and branch deploys must never be indexed.
 [context.deploy-preview]
+  environment = { SHOW_DRAFTS = "true" }
   command = "npm run build && printf 'User-agent: *\\nDisallow: /\\n' > dist/robots.txt"
 [context.branch-deploy]
+  environment = { SHOW_DRAFTS = "true" }
   command = "npm run build && printf 'User-agent: *\\nDisallow: /\\n' > dist/robots.txt"
 
 [[headers]]

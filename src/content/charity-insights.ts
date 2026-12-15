@@ -1,11 +1,14 @@
 // Embark for Charities insights. Drafts for review. No client figures are used in these articles.
 import type { Block } from './insights';
 import { CH_ARTICLES_MORE } from './charity-insights-more';
+import { CH_ARTICLES_PROBLEMS } from './charity-insights-problems';
 
 export type CharityArticle = {
   slug: string; title: string; dek: string; topic: string; date: string; read: string; fluid: string;
   metaTitle: string; metaDescription: string; keypoints: string[]; body: Block[];
   next: { label: string; href: string; text: string };
+  /** true keeps the article off the live site. Deploy previews and branch deploys show drafts (SHOW_DRAFTS=true). */
+  draft?: boolean;
 };
 
 export const CH_TOPICS = ['Donor growth performance', 'Ramadan', 'Trust', 'Brand', 'Organic growth', 'Content', 'Search', 'Donor relationships', 'Planning'];
@@ -118,4 +121,9 @@ const CH_ARTICLES_BASE: CharityArticle[] = [
   },
 ];
 
-export const CH_ARTICLES: CharityArticle[] = [...CH_ARTICLES_BASE, ...CH_ARTICLES_MORE];
+const SHOW_DRAFTS = process.env.SHOW_DRAFTS === 'true';
+
+/** All published charity articles, newest first. */
+export const CH_ARTICLES: CharityArticle[] = [...CH_ARTICLES_PROBLEMS, ...CH_ARTICLES_BASE, ...CH_ARTICLES_MORE]
+  .filter(a => SHOW_DRAFTS || !a.draft)
+  .sort((a, b) => b.date.localeCompare(a.date));
