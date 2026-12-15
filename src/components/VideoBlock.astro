@@ -11,11 +11,16 @@ const p = pimg ? (await getImage({ src: pimg, width: 1600, format: 'webp', quali
 <figure class:list={['vb', cls]}>
   <div class="vid" data-video data-clip={clip ? true : undefined} style={`aspect-ratio:${ratio}`}>
     <video muted loop playsinline preload="none" data-src={src} poster={p} aria-label={label}></video>
-    <button class="vid-toggle" type="button" data-video-toggle aria-pressed="true">
-      <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg>
-      <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>
-      <span class="vt-l">Play video</span>
-    </button>
+    <div class="vid-ctrls">
+      <button class="vid-sound" type="button" data-video-sound aria-pressed="false">
+        <span class="vt-l">Sound on</span>
+      </button>
+      <button class="vid-toggle" type="button" data-video-toggle aria-pressed="true">
+        <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg>
+        <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>
+        <span class="vt-l">Play video</span>
+      </button>
+    </div>
   </div>
   {caption && <figcaption class="vb-cap mono">{caption}</figcaption>}
 </figure>

@@ -273,10 +273,18 @@ function videos() {
   $$('[data-video]').forEach((wrap) => {
     const v = wrap.querySelector('video')!;
     const btn = wrap.querySelector<HTMLButtonElement>('[data-video-toggle]');
+    const sound = wrap.querySelector<HTMLButtonElement>('[data-video-sound]');
     let userPaused = reduce;
     const sync = () => { if (btn) { btn.setAttribute('aria-pressed', String(v.paused)); btn.querySelector('.vt-l')!.textContent = v.paused ? 'Play video' : 'Pause video'; } };
+    const syncSound = () => { if (sound) { sound.setAttribute('aria-pressed', String(!v.muted)); sound.querySelector('.vt-l')!.textContent = v.muted ? 'Sound on' : 'Sound off'; } };
     v.addEventListener('play', sync); v.addEventListener('pause', sync);
     btn?.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play().catch(() => {}); } else { userPaused = true; v.pause(); } });
+    sound?.addEventListener('click', () => {
+      v.muted = !v.muted;
+      if (!v.muted) { v.volume = 1; userPaused = false; v.play().catch(() => {}); }
+      syncSound();
+    });
+    syncSound();
     v.addEventListener('error', () => wrap.classList.add('is-error'), true);
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !userPaused) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); }
