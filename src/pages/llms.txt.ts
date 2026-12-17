@@ -29,6 +29,7 @@ export const GET: APIRoute = () => {
     `- [What we do for charities](${u('/charity/what-we-do/')}): six service pillars, taken as a full team or one at a time.`,
     ...CAPABILITIES.map(c => `- [${c.name}](${u('/charity/what-we-do/' + c.slug + '/')}): ${c.short}`),
     `- [MATW Project case study](${u('/charity/our-work/matw-global/')}): Embark spent five years working alongside MATW Project's internal teams, an international Islamic charity, across 15+ markets. Embark-reported figures: donors +1,337%, website traffic +143% and charitable donations +71% (Ramadan 2025 vs Ramadan 2024); return on ad spend improved from 2x to 6x; a 2.1M global social media community managed across all markets and platforms.`,
+    `- [Embark+](${u('/embark-plus/')}): branded content creation engine. On-brand statics, stories, carousels and reels from your own brand assets, edited, reviewed and approved in one platform.`,
     `- [Embark+ for Charities](${u('/charity/embark-plus/')}): your brand, your content studio, at scale. Technology-enabled content production across campaigns, markets, languages and formats.`,
     `- [Ramadan 2027 readiness](${u('/charity/ramadan-2027/')}): an established specialist Ramadan marketing team that integrates with a charity's own organisation.`,
     `- [${ASSESSMENT.name}](${u('/charity/assessment/')}): a complimentary review of a charity's publicly visible digital marketing presence, with a prioritised overview of recommendations and a consultation. No obligation.`,
