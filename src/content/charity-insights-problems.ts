@@ -8,6 +8,226 @@ const CAP = (slug: string, label: string, text: string) => ({ label, href: `/cha
 
 export const CH_ARTICLES_PROBLEMS: CharityArticle[] = [
   {
+    "slug": "targeting-the-untargetable",
+    "title": "Targeting the untargetable",
+    "dek": "Most ad platforms do not give you a Muslim tick-box. Here is how Islamic charities reach Muslim donors at scale through behaviour, media and creative.",
+    "topic": "Donor growth performance",
+    "date": "2026-12-18",
+    "read": "7 min read",
+    "fluid": "l-drift-midnight",
+    "metaTitle": "Targeting the untargetable: reaching Muslim donors at scale | Embark for Charities",
+    "metaDescription": "Ad platforms do not allow religious targeting. The donor behaviours, media strategies and creative that help Islamic charities reach Muslim donors at scale, all year round.",
+    "keypoints": [
+      "No major ad platform lets a charity target people by religion. A tick-box was never a good description of a donor anyway.",
+      "Muslim donors can be reached at scale through what they do: how they give Zakat, Sadaqah and Qurbani, what they search for, watch and listen to, and when.",
+      "Creative now does much of the targeting. Appeals that feel recognisable, specific and trustworthy find the right donors faster than any setting in an ad account."
+    ],
+    "body": [
+      {
+        "t": "p",
+        "text": "Sooner or later, every Islamic charity's digital plan runs into the same question. Where is the Muslim tick-box? There isn't one. Meta removed detailed targeting options that referred to religion in January 2022, and Google treats religious belief as a sensitive category that advertisers cannot use for personalised ads. Most other platforms follow similar rules, and they apply to charities just as they do to brands."
+      },
+      {
+        "t": "p",
+        "text": "For fundraising teams used to thinking in terms of \"Muslim donors\", that can feel like losing the one setting that mattered. We think it is closer to the opposite. Muslims are around a quarter of the world's population, and a donor in Birmingham, a family in Dubai and a student in Toronto have a faith in common and very different lives, habits and reasons for giving. A single label was never going to describe them well."
+      },
+      {
+        "t": "quote",
+        "text": "The tick-box was never the strategy. Being relevant to the right donors is."
+      },
+      {
+        "t": "p",
+        "text": "So how does a charity reach Muslim donors at scale without religious targeting? In our experience it comes down to three things: understanding giving behaviour, choosing media by intent and context, and letting the creative do more of the work."
+      },
+      {
+        "t": "h2",
+        "text": "Start with how people give, not what they believe"
+      },
+      {
+        "t": "p",
+        "text": "Faith shapes giving in ways that show up in clear, visible behaviour. Those behaviours can be planned around, and none of them require anyone to declare anything. A useful first step is to list the ones that matter for your charity."
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Obligations with a calendar: Zakat, often calculated and paid in Ramadan; Zakat al-Fitr before Eid; Qurbani in Dhul Hijjah; Fidya and Kaffarah when fasts are missed.",
+          "Voluntary giving: Sadaqah, Sadaqah Jariyah projects such as water wells and schools, Aqiqah, and giving in someone's memory.",
+          "Weekly and seasonal rhythms: Friday giving, the last ten nights of Ramadan, the first ten days of Dhul Hijjah and the Day of Arafah.",
+          "Search: donors actively look for Zakat calculators, Qurbani prices, Fidya amounts and ways to give to a specific emergency.",
+          "Media and community: Islamic lectures, Quran recitation and nasheeds on YouTube, faith podcasts, prayer-time and Quran apps, community TV and radio, and the mosque.",
+          "Language and place: Arabic, Urdu, Bengali, Turkish, Somali, Malay and other languages, and the cities and neighbourhoods where communities live."
+        ]
+      },
+      {
+        "t": "p",
+        "text": "None of these signals is a perfect stand-in for faith, and they should not be treated as one. You are not trying to label people. You are trying to show up where donors are already thinking about giving, with an appeal that answers the question in their head."
+      },
+      {
+        "t": "chart",
+        "kind": "compare",
+        "title": "Targeting a label versus reaching through behaviour",
+        "note": "Our view of the two approaches.",
+        "cols": [
+          "",
+          "Targeting a label",
+          "Reaching through behaviour"
+        ],
+        "rows": [
+          [
+            "What it relies on",
+            "A setting that platforms no longer offer",
+            "How donors give, search, watch and gather"
+          ],
+          [
+            "Who it reaches",
+            "Everyone with the label, ready to give or not",
+            "Donors at the moment they are deciding"
+          ],
+          [
+            "Creative",
+            "One appeal for a whole faith",
+            "Appeals that fit an obligation, a moment or a cause"
+          ],
+          [
+            "Durability",
+            "Breaks when platform rules change",
+            "Holds up across platforms and years"
+          ]
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "Media strategies that work at scale"
+      },
+      {
+        "t": "p",
+        "text": "Once the behaviours are clear, the media plan follows from them. These are the approaches we use most often, usually in combination."
+      },
+      {
+        "t": "p",
+        "text": "Search intent first. Search is where religious obligation becomes visible without anyone being labelled. Someone typing \"Zakat calculator\", \"Qurbani 2027\" or \"how much is Fidya\" has told you exactly what they need. Paid search on these terms, backed by pages that answer the question properly, is often the most efficient donor acquisition a charity has. Bid on the obligation and the cause, not only on your own name."
+      },
+      {
+        "t": "p",
+        "text": "Context next. Place appeals next to the content donors already choose: lectures and recitation channels on YouTube, faith and family podcasts, Islamic lifestyle publishers and app networks that carry prayer times or Quran reading. Contextual buying does not depend on personal data, and an appeal that matches what someone is watching feels far less intrusive."
+      },
+      {
+        "t": "p",
+        "text": "Interests and causes, tested rather than assumed. Platforms still allow targeting by interests such as humanitarian causes, specific countries and regions, education or water. Some sit very close to your donors and some only look as if they do. Test them against each other and against broad targeting, keep what earns its place, and check what each platform currently allows before building a plan around it."
+      },
+      {
+        "t": "p",
+        "text": "Geography and language. Location targeting by city or area does a lot of work for charities with strong community roots. Appeals in Arabic, Urdu, Bengali or Somali can reach donors who rarely see themselves in English-only fundraising. Running the same appeal in two or three languages is often a cheaper way to scale than adding another channel."
+      },
+      {
+        "t": "p",
+        "text": "Timing. Giving follows the calendar. Activity moves late into the night in Ramadan, peaks across the last ten nights, and rises again in the first ten days of Dhul Hijjah. Fridays carry their own rhythm all year. Scheduling budgets and messages around these moments costs nothing and frequently raises more."
+      },
+      {
+        "t": "p",
+        "text": "Your own donors. A consented donor list is the strongest signal any charity has. Use it to build lookalike or similar audiences, and to show the platform what a valuable donor looks like, ideally someone who gave more than once, not just anyone who clicked. Buying systems such as Meta's Advantage+ and Google's Performance Max are built to find more people like your best donors, provided you feed them good data and good creative."
+      },
+      {
+        "t": "p",
+        "text": "Communities and trusted voices. Trust travels through people. Mosques, university Islamic societies, community events, scholars, ambassadors and creators who share your donors' values reach people no algorithm will. Pick partners for credibility, not follower counts, and be clear and accurate about what each appeal funds."
+      },
+      {
+        "t": "h2",
+        "text": "Let the creative do the targeting"
+      },
+      {
+        "t": "p",
+        "text": "On most platforms today, the creative is the targeting. The system shows an appeal to a small group, learns who stops, engages and gives, then finds more people like them. An appeal that feels made for a particular donor will find that donor faster than any setting in the account."
+      },
+      {
+        "t": "p",
+        "text": "That puts a lot of weight on getting the creative right. What we see work:"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Specifics, not symbols. A crescent and a lantern do not make an appeal relevant. A clear Zakat-eligible label, a Qurbani price, a named project and a delivery date do.",
+          "Proof and transparency. Show where the money goes, how quickly, and who confirms it. Donors who give out of obligation want to know it was fulfilled properly.",
+          "Dignity for the people you serve. Real stories told with respect connect better and last longer than images designed only to shock.",
+          "Accurate religious references. If an appeal quotes the Quran or a hadith, check it with a qualified scholar. Donors notice errors, and they remember them.",
+          "The right language and tone. Native Arabic, Urdu or Bengali copy rather than translation, and music and imagery chosen with your donors in mind.",
+          "Several versions. Different donors respond to different stories. Give the platform a range of appeals and let the results show which reaches whom."
+        ]
+      },
+      {
+        "t": "p",
+        "text": "One rule is worth knowing before anyone writes a headline. Meta's advertising standards do not allow ads that assert or imply a person's religion. A line such as \"Are you a Muslim? Pay your Zakat today\" is likely to be rejected, and it reads badly even where it is allowed. Speak about the obligation and the impact instead. \"Calculate your Zakat and see exactly where it goes\" says the same thing without labelling the reader."
+      },
+      {
+        "t": "quote",
+        "text": "Talk about the giving, not the giver. The right donors will recognise themselves."
+      },
+      {
+        "t": "h2",
+        "text": "Relevance all year, not one month"
+      },
+      {
+        "t": "p",
+        "text": "Ramadan is the busiest and most expensive time of year to advertise. Charities that only appear then are competing with every other appeal at once, and then disappear for the other eleven months. The giving calendar is much fuller than that: Dhul Hijjah and Qurbani, the Islamic new year, winter appeals, emergencies, Sadaqah Jariyah projects, and every Friday."
+      },
+      {
+        "t": "p",
+        "text": "Being present across those moments builds familiarity, so that when Ramadan comes round your charity is already known and trusted. It also spreads spend into periods when attention is cheaper. With Ramadan 2027 expected to begin in early February, now is the time to plan both the month itself and what comes after it."
+      },
+      {
+        "t": "chart",
+        "kind": "flow",
+        "title": "Reaching donors without a tick-box",
+        "note": "How we approach it.",
+        "steps": [
+          {
+            "label": "Map",
+            "text": "List the giving behaviours, searches, languages and moments that matter for your appeals."
+          },
+          {
+            "label": "Choose",
+            "text": "Pick the search terms, contexts, communities and channels where those behaviours show up."
+          },
+          {
+            "label": "Create",
+            "text": "Make several versions of each appeal, built on specifics, proof and dignity."
+          },
+          {
+            "label": "Learn",
+            "text": "Test, keep what raises the most for each pound, and refresh before results fade."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "Measuring whether you reached the right donors"
+      },
+      {
+        "t": "p",
+        "text": "Without a religion field in the dashboard, you cannot report the share of Muslim donors reached, and you should not try to infer it. Measure what matters instead. Look at cost per new donor and second gift rate by search term, context, language, region and creative version. Track how many people use your Zakat calculator and then give. Watch searches for your charity's name alongside terms such as Zakat and Qurbani. And read the comments, because communities are quick to say when a charity has got it right, and quicker when it has not."
+      },
+      {
+        "t": "h2",
+        "text": "Where to start"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Write down the five giving behaviours that connect your appeals to your donors' lives.",
+          "Audit your media plan for search intent, context, language and timing, not just platform targeting.",
+          "Review your appeals for symbols without substance, and for any line that labels the reader.",
+          "Plan beyond Ramadan, with at least three other giving moments in the year.",
+          "Agree how you will measure success, including second gifts, before the campaign starts."
+        ]
+      },
+      {
+        "t": "p",
+        "text": "Reaching Muslim donors at scale was never really about a tick-box. It is about understanding how people give well enough to be there, with the right appeal, at the moment they decide. If you would like a second pair of eyes on your audiences, media or appeals, our free Charity Digital Audit and Growth Plan is a good place to start."
+      }
+    ],
+    "next": CAP('digital-marketing-performance', 'Digital Marketing & Performance', 'How we plan audiences, media and creative for donor growth.')
+  },
+  {
     slug: 'why-charity-ad-costs-keep-rising',
     title: 'Why every pound raised from paid ads is costing your charity more',
     dek: 'Falling returns on paid media rarely have one cause. Here is how to find the real ones before you cut the budget.',
