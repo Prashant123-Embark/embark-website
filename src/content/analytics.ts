@@ -4,7 +4,7 @@
 export const ANALYTICS = {
   gtmId: '',                       // e.g. 'GTM-XXXXXXX'
   ga4Id: '',                       // e.g. 'G-XXXXXXXXXX' (used only if no GTM ID)
-  searchConsoleVerification: '',   // the content value of Google's verification meta tag
+  searchConsoleVerification: 'Xp70KTbugjS0VQzLksELN8ewdjtt_Es-VcERZTtG548',
 };
 // Events pushed to window.dataLayer:
 //   cta_lets_talk          { location, href }
