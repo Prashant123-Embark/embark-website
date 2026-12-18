@@ -2,8 +2,8 @@
 // Tracking only starts after a visitor accepts analytics cookies in the consent banner,
 // which appears automatically once an ID is set.
 export const ANALYTICS = {
-  gtmId: '',                       // e.g. 'GTM-XXXXXXX'
-  ga4Id: '',                       // e.g. 'G-XXXXXXXXXX' (used only if no GTM ID)
+  gtmId: '',                       // e.g. 'GTM-XXXXXXX' for a Tag Manager container
+  ga4Id: 'GTM-PM3NG3DB',           // Google tag for the Embark GA4 property
   searchConsoleVerification: 'Xp70KTbugjS0VQzLksELN8ewdjtt_Es-VcERZTtG548',
 };
 // Events pushed to window.dataLayer:
