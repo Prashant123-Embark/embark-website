@@ -22,6 +22,12 @@ export const PLAYBOOK = {
   gateAfter: 2, // number of open chapters
   metaTitle: 'The Charity Marketing Playbook | Free guide | Embark for Charities',
   metaDescription: 'A free, practical guide for charity leaders on brand, donor growth strategy, Ramadan planning, ROI, organic social, content, donor trust, search, partnerships and team structure.',
+  cover: ['The Charity', 'Marketing', 'Playbook'],
+  gateTitle: 'Want the complete Charity Marketing Playbook?',
+  gateLead: 'Tell us a little about you and the remaining {n} chapters will open on this page straight away, from the annual calendar and Ramadan planning to ROI, donor trust, search and building the right team.',
+  need: 'Charity Marketing Playbook',
+  storageKey: 'embark-charity-playbook',
+  ctaLocation: 'charity_playbook',
 };
 
 export const CHAPTERS: Chapter[] = [
