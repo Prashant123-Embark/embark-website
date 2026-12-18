@@ -6,13 +6,14 @@ import PageHero from '../../../components/PageHero.astro';
 import Arrow from '../../../components/Arrow.astro';
 import { CH_ARTICLES, CH_TOPICS } from '../../../content/charity-insights';
 import { PLAYBOOK, CHAPTERS } from '../../../content/playbook';
+import { YEAR_ROUND, YR_CHAPTERS } from '../../../content/year-round-playbook';
 import { fluidMid } from '../../../content/images';
 import { WHITE_PAPERS, wpCover } from '../../../content/whitepapers';
 const crumbs = [{ name: 'Insights', href: '/charity/insights/' }];
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const [lead, ...rest] = CH_ARTICLES;
 const used = new Set(CH_ARTICLES.map(a => a.topic));
-const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Embark for Charities insights', hasPart: [{ '@type': 'Article', headline: PLAYBOOK.title, url: `https://embark-growth.com/charity/insights/${PLAYBOOK.slug}/` }, ...CH_ARTICLES.map(a => ({ '@type': 'Article', headline: a.title, url: `https://embark-growth.com/charity/insights/${a.slug}/` }))] }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Embark for Charities insights', hasPart: [{ '@type': 'Article', headline: PLAYBOOK.title, url: `https://embark-growth.com/charity/insights/${PLAYBOOK.slug}/` }, { '@type': 'Article', headline: YEAR_ROUND.title, url: `https://embark-growth.com/charity/insights/${YEAR_ROUND.slug}/` }, ...CH_ARTICLES.map(a => ({ '@type': 'Article', headline: a.title, url: `https://embark-growth.com/charity/insights/${a.slug}/` }))] }];
 ---
 <CharityLayout title="Charity Marketing Insights and White Papers | Embark for Charities" description="Practical charity marketing advice on donor growth ROI, Ramadan campaigns, donor trust, brand, SEO and AI search, content and planning, plus the free Charity Marketing Playbook." crumbs={crumbs} schema={schema} ctaLocation="charity_insights">
   <PageHero label="Insights" title="Practical thinking for people who grow donors" lead="What we have learned about donor growth, donor trust, content and growth, written for charity leaders and the teams who do the work." crumbs={[{ name: 'Embark for Charities', href: '/charity/' }, ...crumbs]} gesture="drift-midnight" size="compact" />
@@ -31,6 +32,20 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
           <p class="lead">{PLAYBOOK.line}</p>
           <ol role="list" class="pb-ch">{CHAPTERS.map(c => <li><span class="mono">{c.n}</span>{c.title}</li>)}</ol>
           <span class="btn btn--purple">Read the Playbook <Arrow /></span>
+        </div>
+      </a>
+      <a class="pb pb--alt" href={`/charity/insights/${YEAR_ROUND.slug}/`}>
+        <div class="pb-cover" aria-hidden="true">
+          <span class="mono">Embark for Charities</span>
+          <strong>{YEAR_ROUND.cover.map((l, i) => <>{i > 0 && <br />}{l}</>)}</strong>
+          <span class="mono">{YR_CHAPTERS.length} chapters · {YEAR_ROUND.read}</span>
+        </div>
+        <div class="pb-copy">
+          <p class="label">New free guide · {YEAR_ROUND.subtitle}</p>
+          <h2 class="display">{YEAR_ROUND.title}</h2>
+          <p class="lead">{YEAR_ROUND.line}</p>
+          <ol role="list" class="pb-ch">{YR_CHAPTERS.map(c => <li><span class="mono">{c.n}</span>{c.title}</li>)}</ol>
+          <span class="btn btn--purple">Read the year-round playbook <Arrow /></span>
         </div>
       </a>
     </div>
@@ -106,6 +121,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   .pb-cover::before { content: ''; position: absolute; right: -10%; bottom: -35%; width: 80%; aspect-ratio: 1; border: 2px solid var(--purple); border-radius: 50%; }
   .pb-cover .mono { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); position: relative; z-index: 1; }
   .pb-cover strong { font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem); font-weight: 440; letter-spacing: -0.045em; line-height: .98; position: relative; z-index: 1; }
+  .pb--alt { margin-top: clamp(64px, 8vw, 120px); padding-top: clamp(48px, 6vw, 88px); border-top: 1px solid var(--line-2); }
+  @media (min-width: 1024px) { .pb--alt { grid-template-columns: 7fr 5fr; } .pb--alt .pb-cover { order: 2; } }
   .pb-copy { display: grid; gap: var(--s4); justify-items: start; }
   .pb-ch { columns: 2; column-gap: var(--s6); font-size: .9375rem; color: var(--ink-2); margin: var(--s3) 0; width: 100%; }
   @media (max-width: 640px) { .pb-ch { columns: 1; } }

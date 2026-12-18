@@ -4,6 +4,7 @@ import { PERSPECTIVES } from '../content/insights';
 import { CAPABILITIES, ASSESSMENT, CH_FAQ } from '../content/charity';
 import { CH_ARTICLES } from '../content/charity-insights';
 import { PLAYBOOK } from '../content/playbook';
+import { YEAR_ROUND } from '../content/year-round-playbook';
 import { WHITE_PAPERS } from '../content/whitepapers';
 
 const u = (p: string) => new URL(p, SITE.url).href;
@@ -34,6 +35,7 @@ export const GET: APIRoute = () => {
     `- [Ramadan 2027 readiness](${u('/charity/ramadan-2027/')}): an established specialist Ramadan marketing team that integrates with a charity's own organisation.`,
     `- [${ASSESSMENT.name}](${u('/charity/assessment/')}): a complimentary review of a charity's publicly visible digital marketing presence, with a prioritised overview of recommendations and a consultation. No obligation.`,
     `- [${PLAYBOOK.title}](${u('/charity/insights/' + PLAYBOOK.slug + '/')}): ${PLAYBOOK.line}`,
+    `- [${YEAR_ROUND.title}: ${YEAR_ROUND.subtitle}](${u('/charity/insights/' + YEAR_ROUND.slug + '/')}): ${YEAR_ROUND.line}`,
     `- [Charity marketing insights](${u('/charity/insights/')})`,
     ...CH_ARTICLES.map(a => `- [${a.title}](${u('/charity/insights/' + a.slug + '/')}): ${a.dek} Key points: ${a.keypoints.join(' ')}`),
     `- [Charity marketing white papers](${u('/charity/insights/white-papers/')}): ${WHITE_PAPERS.length} free PDF white papers for charity leaders (download after a short form).`,
