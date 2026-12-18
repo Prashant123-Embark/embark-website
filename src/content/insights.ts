@@ -54,11 +54,11 @@ export const PULSE = {
 
 export const PERSPECTIVES: Perspective[] = [
   {
-    slug: 'reaching-muslim-consumers-at-scale',
-    title: 'How to reach Muslim consumers at scale without a tick-box',
-    dek: 'Most ad platforms do not let you target by religion. Behaviour, context and creative will take you further.',
+    slug: 'targeting-the-untargetable',
+    title: 'Targeting the untargetable',
+    dek: 'Most ad platforms do not give you a Muslim tick-box. Here is how to reach Muslim consumers at scale through behaviour, media and creative.',
     tag: 'Audiences', topic: 'Channels and launch', date: '2026-12-18', read: '7 min read', fluid: 'l-loop-midnight', author: 'Embark',
-    metaTitle: 'How to reach Muslim consumers at scale | Embark',
+    metaTitle: 'Targeting the untargetable: reaching Muslim consumers at scale | Embark',
     metaDescription: 'Ad platforms do not offer religious targeting. The behaviours, media strategies and creative that help brands reach Muslim consumers at scale, all year round.',
     body: [],
   },
