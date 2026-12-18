@@ -1,17 +1,17 @@
-// The Other 92%: the year-round giving playbook. Draft for review.
+// The Other 48 Weeks: the year-round giving playbook. Draft for review.
 // Third-party figures are attributed in the text and listed in the final chapter. No client figures.
 import type { Chapter } from './playbook';
 
 export const YEAR_ROUND = {
-  slug: 'year-round-giving-playbook',
-  title: 'The Other 92%',
+  slug: 'the-other-48-weeks',
+  title: 'The Other 48 Weeks',
   subtitle: 'The year-round giving playbook',
-  line: 'Ramadan is the most important month in the Muslim calendar. This playbook shows how charities can stay relevant to Muslim donors for the other 92% of the year.',
+  line: 'Ramadan is the most important month in the Muslim calendar. This playbook shows how charities can stay relevant to Muslim donors for the other 48 weeks of the year.',
   updated: '2026-12-18',
   read: '30 min read',
-  cover: ['The Other', '92%'],
+  cover: ['The Other', '48 Weeks'],
   intro: [
-    'Ramadan lasts 29 or 30 days of a lunar year of about 354. That is roughly 8% of the year, and for many charities it brings in a far larger share of their income. The other 92% is often treated as quiet time between campaigns. It should not be.',
+    'Ramadan lasts 29 or 30 days, about four weeks. For many charities those four weeks bring in a far larger share of the year\'s income than any other time. The other 48 weeks are often treated as quiet time between campaigns. They should not be.',
     'This playbook is for charity chief executives, heads of donor growth and the marketing teams who work with Muslim donors. It looks at the cultural moments, giving behaviours, communities and donor insights that can turn seasonal activity into a relationship that lasts all year. Each chapter ends with a checklist and questions to take into your next planning meeting.',
   ],
   gateAfter: 2,
@@ -20,13 +20,13 @@ export const YEAR_ROUND = {
   need: 'Year-round Giving Playbook',
   storageKey: 'embark-year-round-playbook',
   ctaLocation: 'charity_year_round_playbook',
-  metaTitle: 'The Other 92%: Year-round Giving Playbook | Free guide | Embark for Charities',
+  metaTitle: 'The Other 48 Weeks: Year-round Giving Playbook | Free guide | Embark for Charities',
   metaDescription: 'A free playbook for charities on connecting with Muslim donors beyond Ramadan: cultural moments, giving behaviours, communities, donor insights and a 12-month plan.',
 };
 
 export const YR_CHAPTERS: Chapter[] = [
   {
-    n: '01', id: 'why-the-other-92', title: 'Why the other 92% matters',
+    n: '01', id: 'why-the-other-48-weeks', title: 'Why the other 48 weeks matter',
     summary: 'Muslim giving does not stop when Ramadan ends. Most charity marketing does.',
     body: [
       { t: 'p', text: 'Ask most charities working with Muslim donors when they raise their money and the answer is the same: Ramadan, and especially the last ten nights. It is the moment donors are most focused on giving, and it rightly gets the most attention. But planning only for Ramadan leaves a lot of giving, and a lot of goodwill, on the table.' },
@@ -36,8 +36,8 @@ export const YR_CHAPTERS: Chapter[] = [
       { t: 'h3', text: 'The cost of a single peak' },
       { t: 'table', title: 'What happens when everything rides on Ramadan', cols: ['Problem', 'What it looks like'], rows: [['Rising media costs', 'Every charity bids for the same audiences in the same weeks, so the cost of reaching a donor climbs.'], ['Noise', 'Donors see dozens of appeals a night and struggle to tell charities apart.'], ['Thin relationships', 'Donors hear from you for a month, then rarely, then a lot again the next year.'], ['Stretched teams', 'Months of work is squeezed into a few weeks, with little time to learn or test.'], ['Fragile income', 'A weak Ramadan, a clash with another crisis or a platform change can damage the whole year.']] },
       { t: 'h3', text: 'Relevance, not just more appeals' },
-      { t: 'p', text: 'Being present for the other 92% does not mean sending more appeals. It means showing up at the moments that matter to your donors, in ways that are useful, respectful and true to what your charity does. When that happens, Ramadan becomes the high point of a relationship rather than the start of a new one each year.' },
-      { t: 'note', text: 'A useful test: if a donor only heard from you outside Ramadan, would they still know what you do, why it matters and that their money arrives?' },
+      { t: 'p', text: 'Being present for the other 48 weeks does not mean sending more appeals. It means showing up at the moments that matter to your donors, in ways that are useful, respectful and true to what your charity does. When that happens, Ramadan becomes the high point of a relationship rather than the start of a new one each year.' },
+      { t: 'note', text: 'A useful test: if a donor only heard from you in the other 48 weeks, would they still know what you do, why it matters and that their money arrives?' },
       { t: 'check', title: 'Check where you stand', items: ['We know what share of our income comes from Ramadan, and from the last ten nights.', 'We know how many Ramadan donors give again before the next Ramadan.', 'We have a plan, budget and content for at least four other moments in the year.', 'Our Sadaqah and regular giving products are visible all year, not just in campaigns.', 'Our team has time outside Ramadan to test, learn and build.'] },
       { t: 'questions', items: ['If Ramadan underperformed next year, how exposed would we be?', 'What do our Ramadan donors hear from us between Eid al-Fitr and the following Sha\'ban?', 'Which moment outside Ramadan could we own?'] },
     ],
