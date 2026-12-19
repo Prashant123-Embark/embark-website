@@ -256,7 +256,7 @@ export const PERSPECTIVES: Perspective[] = [
     title: 'UAE or Saudi Arabia first?',
     dek: 'Most brands ask which market is bigger. The better question is which one you can win in first.',
     tag: 'Market choice', topic: 'Market entry', date: '2026-07-01', read: '5 min read', fluid: 'l-fold-purple', author: 'Embark',
-    metaTitle: 'UAE or Saudi Arabia first? | Embark', metaDescription: 'How brands should decide whether to enter the UAE or Saudi Arabia first.',
+    metaTitle: 'UAE or Saudi First? How to Choose | Embark', metaDescription: 'How brands should decide whether to enter the UAE or Saudi Arabia first.',
     keypoints: ['Size matters less than your ability to win and learn quickly.', 'The two markets differ in customers, channels, rules and pace.', 'Many brands use one market to prove the model before taking on the other.'],
     body: [
       { t: 'p', text: 'It is the first question in most entry conversations: should we start in the UAE or in Saudi Arabia? The instinct is to compare population and spending. That matters, but it rarely decides whether a launch works.' },

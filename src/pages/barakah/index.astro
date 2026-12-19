@@ -136,7 +136,7 @@ const schema = [
     <div class="wrap">
       <div class="sh"><p class="label">Contact</p><h2 id="ct-h" class="display" data-split>Book a corporate giving consultation</h2><p class="lead" data-reveal>Thirty minutes, no obligation. We will tell you what was tax deductible, what the new rules mean for you, and what your giving achieved.</p></div>
       <ul role="list" class="bk-ct" data-stagger>
-        <li><a href={`mailto:${B.email}`}><span class="mono">Email</span><strong>{B.email}</strong></a></li>
+        <li><Fragment set:html={`<!--email_off--><a href="mailto:${B.email}"><span class="mono">Email</span><strong>${B.email}</strong></a><!--/email_off-->`} /></li>
         <li><a href={B.whatsapp} target="_blank" rel="noopener"><span class="mono">WhatsApp or call</span><strong>{B.phone}</strong><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><div><span class="mono">Office</span><strong>Dubai, United Arab Emirates</strong></div></li>
       </ul>

@@ -9,8 +9,8 @@ const logos = LOGO_ORDER.filter(l => LOGOS[l]);
 <section class="lm white" aria-label={label}>
   <div class="wrap lm-head"><p class="label label--muted">{label}</p></div>
   <div class="marquee" style="--marquee-speed:60s">
-    <ul role="list" class="marquee-track">{logos.map(l => <li><Image src={LOGOS[l]} alt={CLIENT_NAMES[l]} height={56} densities={[1, 2]} class="lm-img" /></li>)}</ul>
-    <ul role="list" class="marquee-track" aria-hidden="true">{logos.map(l => <li><Image src={LOGOS[l]} alt="" height={56} densities={[1, 2]} class="lm-img" /></li>)}</ul>
+    <ul role="list" class="marquee-track">{logos.map(l => <li><Image src={LOGOS[l]} alt={`${CLIENT_NAMES[l]} logo`} height={56} densities={[1, 2]} class="lm-img" /></li>)}</ul>
+    <ul role="list" class="marquee-track" aria-hidden="true">{logos.map(l => <li><Image src={LOGOS[l]} alt={`${CLIENT_NAMES[l]} logo`} height={56} densities={[1, 2]} class="lm-img" /></li>)}</ul>
   </div>
 </section>
 <style>

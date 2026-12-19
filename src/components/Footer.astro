@@ -1,4 +1,5 @@
 ---
+import Email from './Email.astro';
 import Logo from './Logo.astro';
 import Arrow from './Arrow.astro';
 import Social from './Social.astro';
@@ -43,7 +44,7 @@ const year = new Date().getFullYear();
       <div class="ftr-col">
         <p class="label">Dubai</p>
         <ul role="list">
-          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><Email email={SITE.email} /></li>
           <li><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></li>
           {SITE.linkedin && <li><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>}
         </ul>

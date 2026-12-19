@@ -1,4 +1,5 @@
 ---
+import Email from '../../components/Email.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { SITE } from '../../content/site';
@@ -15,7 +16,7 @@ const crumbs = [{ name: 'Privacy Policy', href: '/privacy-policy/' }];
       <h2 class="h3">Who we are</h2>
       <p>This website is operated by {SITE.legalName}, trading as Embark, Dubai, United Arab Emirates.</p>
       <h2 class="h3">Questions</h2>
-      <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <p>Email <Email email={SITE.email} />.</p>
     </div>
   </section>
 </Base>

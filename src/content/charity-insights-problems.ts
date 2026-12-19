@@ -537,7 +537,7 @@ export const CH_ARTICLES_PROBLEMS: CharityArticle[] = [
     title: 'Why your Zakat and Ramadan pages are not ranking, in Google or in AI search',
     dek: 'Every year donors search for Zakat calculators, Fidya amounts and Sadaqah Jariyah ideas. A small number of sites win most of those searches. Here is why.',
     topic: 'Search', date: '2026-12-15', read: '7 min read', fluid: 'l-arc-midnight-right',
-    metaTitle: 'Islamic charity SEO: Zakat and Ramadan pages that rank | Embark for Charities',
+    metaTitle: 'How Donors Search for Zakat & Sadaqah in Ramadan | Embark',
     metaDescription: 'Why Zakat, Sadaqah and Ramadan pages often fail to rank in Google and AI search, and how Islamic charities can build pages that are found and trusted.',
     keypoints: [
       'Pages rebuilt every Ramadan on new web addresses throw away the search history they had earned.',

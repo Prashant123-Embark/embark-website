@@ -375,7 +375,7 @@ export const INDUSTRIES: Industry[] = [
     insights: ["claims-before-creative", "choosing-your-first-channel", "arabic-is-not-a-translation"],
     services: ['market-readiness-opportunity', 'demand-generation-validation', 'market-launch-execution'],
     cases: ['ya-man'], logos: ['yaman-ar'], fluid: { l: 'l-arc-midnight-right', p: 'p-drift-midnight' }, image: 'ya-man-campaign-creative',
-    metaTitle: 'Beauty & Personal Care | Embark Growth Partners',
+    metaTitle: 'Launching a Beauty Brand in the UAE & Saudi | Embark',
     metaDescription: 'Entering and growing in the UAE and Saudi Arabia as a beauty or personal care brand.',
   },
   {
@@ -398,7 +398,7 @@ export const INDUSTRIES: Industry[] = [
     insights: ["what-distributors-want", "ramadan-is-not-one-campaign", "test-before-you-ship"],
     services: ['demand-generation-validation', 'market-entry-strategy', 'growth-performance-management'],
     cases: [], logos: ['timhortons', 'papajohns'], fluid: { l: 'l-drift-midnight', p: 'p-drift-midnight' },
-    metaTitle: 'Food & Beverage | Embark Growth Partners',
+    metaTitle: 'Food & Beverage Market Entry in the UAE & GCC | Embark',
     metaDescription: 'Building demand that distributors, retailers and delivery apps want to stock, in the UAE and Saudi Arabia.',
   },
   {
@@ -536,7 +536,7 @@ export const INDUSTRIES: Industry[] = [
     insights: ["why-sales-flatten-after-year-one", "arabic-is-not-a-translation", "saudi-is-not-a-bigger-uae"],
     services: ['demand-generation-validation', 'growth-performance-management'],
     cases: ['mardi-holding', 'remax-zam'], logos: ['mardi-hi', 'remaxzam', 'dubai-investments'], fluid: { l: 'l-arc-midnight', p: 'p-drift-midnight' }, image: 'mardi-holding-batumi-development',
-    metaTitle: 'Real Estate | Embark Growth Partners',
+    metaTitle: 'Real Estate Marketing for Dubai Developers & Brokers | Embark',
     metaDescription: 'Reaching buyers and investors who are ready to buy, and judging the work on sales.',
   },
   {

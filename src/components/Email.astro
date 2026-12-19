@@ -1,0 +1,8 @@
+---
+// Email link wrapped in Cloudflare's email_off markers, so Cloudflare does not replace it with
+// "[email protected]" for crawlers and visitors without JavaScript (SEO audit, Dec 2026).
+interface Props { email: string; label?: string; class?: string }
+const { email, label = email, class: cls } = Astro.props;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+---
+<Fragment set:html={`<!--email_off--><a href="mailto:${esc(email)}"${cls ? ` class="${esc(cls)}"` : ''}>${esc(label)}</a><!--/email_off-->`} />

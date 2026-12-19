@@ -1,4 +1,5 @@
 ---
+import Email from '../../components/Email.astro';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Arrow from '../../components/Arrow.astro';
@@ -28,7 +29,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url:
         </ul>
         <p class="ct-sub" data-hero-fade>Tell us yours. We will come back with a straight answer, even if it is that you do not need us yet.</p>
         <dl class="details">
-          <div><dt class="label label--muted">Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+          <div><dt class="label label--muted">Email</dt><dd><Email email={SITE.email} /></dd></div>
           <div><dt class="label label--muted">Phone</dt><dd><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></dd></div>
           <div><dt class="label label--muted">Office</dt><dd>{SITE.city}</dd></div>
         </dl>

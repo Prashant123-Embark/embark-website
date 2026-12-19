@@ -7,6 +7,6 @@ export default defineConfig({
   site: 'https://embark-growth.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/privacy-policy/'), lastmod: new Date() })],
   compressHTML: true,
 });

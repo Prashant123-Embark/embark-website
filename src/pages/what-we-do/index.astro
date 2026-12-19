@@ -14,7 +14,7 @@ const all = [...SERVICES, AI_SERVICE];
 const svcSchema = all.map(s => ({ '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.short, serviceType: s.name, url: `${SITE.url}/what-we-do/#${s.slug}`, provider: { '@id': `${SITE.url}/#organization` }, areaServed: ['AE', 'SA'] }));
 const art = ['l-arc-midnight', 'l-drift-purple', 'l-loop-midnight-right', 'l-fold-purple', 'l-drift-midnight', 'l-arc-midnight-right'];
 ---
-<Base title="Services | Embark Growth Partners" description="Five services that take a business from the first question about a market to growing in it, plus AI Strategy & Implementation." crumbs={crumbs} schema={[...svcSchema, faqSchema(FAQ_SERVICES)]}>
+<Base title="Market Entry & Growth Services for UAE and Saudi | Embark" description="Six services for market entry and growth in the UAE and Saudi Arabia, from the first question about a market to launching, growing and putting AI to work." crumbs={crumbs} schema={[...svcSchema, faqSchema(FAQ_SERVICES)]}>
   <PageHero label="Services" title="From the first decision to lasting growth." lead="Six services that cover the whole journey: deciding where to grow, proving demand, launching, scaling and putting AI to work. Use one, or all of them." crumbs={crumbs} gesture="arc-midnight-right" size="compact" />
 
 
