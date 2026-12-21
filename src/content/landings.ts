@@ -1090,6 +1090,79 @@ export const LANDINGS: Landing[] = [
     keywords: ['charity video production', 'nonprofit video production', 'fundraising video', 'charity video'],
   },
   {
+    slug: 'google-ad-grants', path: '/charity/google-ad-grants/', track: 'charity',
+    label: 'Google Ad Grants for charities',
+    h1: 'Google Ad Grants for charities: get the most from up to $10,000 a month',
+    answer: 'Google Ad Grants gives eligible charities and nonprofits up to US$10,000 a month in free Google Search ads. Many charities never spend most of it, or lose the grant for breaking the rules. We help charities apply, set up accounts that meet Google\'s requirements, and manage them so the grant brings in donors, volunteers and Zakat enquiries, not just clicks.',
+    facts: [
+      'Up to US$10,000 a month in Google Search ads, for eligible charities and nonprofits through Google for Nonprofits.',
+      'Accounts must keep a click-through rate of at least 5% each month; two months below can lead to suspension.',
+      'Conversion tracking is required, with at least one conversion recorded each month.',
+      'Single-word keywords (except your brand), overly generic keywords and keywords with a Quality Score of 1 or 2 are not allowed.',
+      'The grant works best alongside paid search, which can bid on the competitive terms the grant cannot reach.',
+    ],
+    sections: [
+      {
+        h: 'Who is eligible',
+        p: [
+          'Registered charities and nonprofits in the countries where Google for Nonprofits runs, such as 501(c)(3) organisations in the US and registered charities in the UK, Canada and Australia. Government bodies, hospitals and schools are not eligible, though their charitable foundations often are.',
+          'Your website must be your own, secure (HTTPS), with substantial content about your work and limited commercial activity. Check Google\'s current rules for your country before you apply.',
+        ],
+      },
+      {
+        h: 'The rules that keep the grant active',
+        list: [
+          { t: '5% click-through rate', d: 'Across the account, every month. Ads must match what people search for closely.' },
+          { t: 'Conversion tracking', d: 'Track real actions, such as donations, sign-ups or Zakat calculator use, and record at least one each month.' },
+          { t: 'Smart bidding', d: 'Use conversion-based bidding, such as maximise conversions.' },
+          { t: 'Keyword quality', d: 'No single-word or overly generic keywords, and pause anything with a Quality Score of 1 or 2.' },
+          { t: 'Account structure', d: 'At least two ad groups per campaign and at least two sitelinks, with location targeting that matches where you work.' },
+          { t: 'Annual survey', d: 'Complete Google\'s programme survey each year.' },
+        ],
+      },
+      {
+        h: 'How to get more from the grant',
+        list: [
+          { t: 'Answer questions donors ask', d: 'How to pay Zakat, what Sadaqah Jariyah is, how to sponsor an orphan. Informational searches fit the grant well, and good pages convert them.' },
+          { t: 'Build landing pages for each theme', d: 'One clear page per campaign theme lifts relevance, click-through and conversions.' },
+          { t: 'Plan for the giving calendar', d: 'Ramadan, Qurbani and emergencies change what people search for. Prepare campaigns in advance.' },
+          { t: 'Pair it with paid search', d: 'Competitive terms such as "donate Zakat" often need a paid budget. Use the grant for everything else.' },
+        ],
+      },
+      {
+        h: 'How we help',
+        steps: [
+          'Check eligibility and help you apply through Google for Nonprofits.',
+          'Set up conversion tracking, campaigns, ad groups, keywords and sitelinks that meet the rules.',
+          'Build or improve landing pages so clicks turn into donations and sign-ups.',
+          'Monitor click-through rate, quality and conversions every week, and fix problems before Google does.',
+          'Report monthly on what the grant delivered, alongside your paid campaigns.',
+        ],
+      },
+    ],
+    cases: [
+      { title: 'MATW Project', text: 'Paid donor acquisition and SEO planning for Ramadan campaigns across 15+ countries, alongside MATW Project\'s team.', href: '/charity/our-work/matw-global/' },
+    ],
+    links: [
+      { label: 'Digital Marketing & Performance', href: '/charity/what-we-do/digital-marketing-performance/', text: 'Paid campaigns measured on ROI as well as ROAS.' },
+      { label: 'How donors search', href: '/charity/insights/how-donors-search/', text: 'What donors look for, and when.' },
+      { label: 'Zakat, Sadaqah and Ramadan search', href: '/charity/insights/zakat-sadaqah-ramadan-search/', text: 'Being found when donors are looking.' },
+      { label: 'Donor acquisition', href: '/charity/donor-acquisition/', text: 'Finding new donors at a sustainable cost.' },
+      { label: 'Free Charity Marketing Audit', href: '/charity/assessment/', text: 'Find out where your charity could grow.' },
+    ],
+    faqs: [
+      { q: 'What is Google Ad Grants?', a: 'A Google programme that gives eligible charities and nonprofits up to US$10,000 a month in free Google Search ads.' },
+      { q: 'Why do charities lose their Ad Grant?', a: 'Usually for falling below a 5% click-through rate for two months in a row, missing conversion tracking, or using keywords the rules do not allow.' },
+      { q: 'Can we use Ad Grants for Zakat and Ramadan campaigns?', a: 'Yes, as long as the ads and keywords follow the rules. Competitive terms may perform better with a paid budget alongside the grant.' },
+      { q: 'Do you manage Google Ad Grants accounts?', a: 'Yes. We help charities apply, set up compliant accounts and manage them alongside paid search, with monthly reporting.' },
+      { q: 'Is Google Ad Grants available in the UK, Canada and Australia?', a: 'Yes, Google for Nonprofits runs in many countries, including the UK, Canada and Australia. Eligibility rules vary, so check your country\'s requirements.' },
+    ],
+    metaTitle: 'Google Ad Grants for Charities: Rules, Eligibility and Management | Embark',
+    metaDescription: 'How charities get the most from Google Ad Grants: up to $10,000 a month in search ads, eligibility, the 5% CTR and conversion rules, and how we manage it.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['google ad grants', 'google ad grants agency', 'google grants for charities', 'google ad grants management'],
+  },
+  {
     slug: 'charity-uk', path: '/charity/uk/', track: 'charity',
     market: { group: 'charity', lang: 'en-gb', name: 'United Kingdom', xDefault: '/charity/' },
     label: 'Charity marketing in the UK',
@@ -1181,7 +1254,7 @@ export const LANDINGS: Landing[] = [
           { t: 'Tax-deductible receipts', d: 'Make your 501(c)(3) status clear and send prompt, accurate receipts, especially at year end.' },
           { t: 'Donor-advised funds', d: 'Many larger gifts now come through donor-advised funds. Make it easy to give that way.' },
           { t: 'Zakat transparency', d: 'Explain which programs are Zakat-eligible and how Zakat is distributed.' },
-          { t: 'Google Ad Grants', d: 'If your organization has a Google Ad Grant, it should be part of the search plan, alongside paid search.' },
+          { t: 'Google Ad Grants', d: 'Up to US$10,000 a month in free search ads for eligible nonprofits. We help you apply, stay within the rules and use it alongside paid search.' },
         ],
       },
       {
