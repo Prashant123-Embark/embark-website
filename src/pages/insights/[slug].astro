@@ -6,7 +6,7 @@ import Arrow from '../../components/Arrow.astro';
 import Close from '../../components/Close.astro';
 import { PERSPECTIVES, REPORT, type Perspective } from '../../content/insights';
 import { fluidMid, insightArt } from '../../content/images';
-import { authorSchema } from '../../content/site';
+import { authorSchema, authorHref } from '../../content/site';
 import ArticleChart from '../../components/ArticleChart.astro';
 export function getStaticPaths() { return PERSPECTIVES.map(p => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: Perspective };
@@ -26,7 +26,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
         <div class="ah-copy">
           <h1 class="ah-t" data-hero-split>{p.title}</h1>
           <p class="ah-d" data-hero-fade>{p.dek}</p>
-          <p class="mono ah-by" data-hero-fade>By <a href="/about/leadership/">{p.author}</a> · {date} · {p.read}</p>
+          <p class="mono ah-by" data-hero-fade>By <a href={authorHref(p.author)}>{p.author}</a> · {date} · {p.read}</p>
         </div>
         <div class="ah-art" data-hero-fade><Image src={insightArt(p)} alt="" widths={[600, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" /></div>
       </div>
@@ -37,7 +37,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <div class="wrap art-in">
       <aside class="art-side">
         <p class="mono art-k">Topic</p><p>{p.tag}</p>
-        <p class="mono art-k">Written by</p><p>{p.author}</p>
+        <p class="mono art-k">Written by</p><p><a href={authorHref(p.author)}>{p.author}</a></p>
         <p class="mono art-k">Read</p><p>{p.read}</p>
       </aside>
       <div class="art-main">
