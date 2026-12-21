@@ -10,12 +10,17 @@ type Shape = { el: HTMLElement; img: HTMLElement | null; u: Float32Array; v: Flo
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas = document.querySelector<HTMLCanvasElement>('[data-particles]');
 
-if (canvas && !reduce) init(canvas);
+// Start after the page has loaded and the browser is idle, so the animation never delays first paint or input.
+const start = () => { if (canvas && !reduce) init(canvas); };
+const whenIdle = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200));
+if (document.readyState === 'complete') whenIdle(); else addEventListener('load', whenIdle, { once: true });
 
 function init(cv: HTMLCanvasElement) {
   const ctx = cv.getContext('2d', { alpha: true })!;
   const small = innerWidth < 768;
-  const N = small ? 2600 : 7000;
+  const N = small ? 1500 : 7000;
+  // Phones draw every other frame: the motion is slow, so 30fps looks the same and halves the work.
+  const STEP = small ? 2 : 1; let frame = 0;
   const DPR = Math.min(devicePixelRatio || 1, small ? 1.5 : 2);
   let W = 0, H = 0;
 
@@ -94,6 +99,7 @@ function init(cv: HTMLCanvasElement) {
 
   function tick(now: number) {
     if (!visible) return;
+    if (STEP > 1 && (++frame % STEP)) { requestAnimationFrame(tick); return; }
     const t = (now - born) / 1000;
     const scroll = scrollY;
     ctx.clearRect(0, 0, W, H);

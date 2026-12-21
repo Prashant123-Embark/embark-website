@@ -8,6 +8,7 @@ import { CH_ARTICLES } from '../../../content/charity-insights';
 import { PLAYBOOK, CHAPTERS } from '../../../content/playbook';
 import { CAP_DEEP } from '../../../content/charity-capabilities';
 import Faq from '../../../components/Faq.astro';
+import RelatedGuides from '../../../components/RelatedGuides.astro';
 import { faqSchema } from '../../../content/site';
 import { fluidMid } from '../../../content/images';
 import { Image } from 'astro:assets';
@@ -112,6 +113,7 @@ const gestures = ['loop-midnight-right', 'arc-midnight-right', 'drift-midnight',
           <a class="go" href={`/charity/insights/${PLAYBOOK.slug}/`}>Read the Playbook <Arrow /></a>
         </div>
       </div>
+      <RelatedGuides track="charity" text={JSON.stringify(c) + ' ' + JSON.stringify(D)} />
     </div>
   </section>
 
