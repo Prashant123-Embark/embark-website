@@ -5,6 +5,7 @@ import Arrow from './Arrow.astro';
 import Social from './Social.astro';
 import { SITE, SERVICES, AI_SERVICE, INDUSTRIES, LEGAL_APPROVED, OPERATIONAL_SCOPE } from '../content/site';
 const year = new Date().getFullYear();
+import { LANDINGS } from '../content/landings';
 ---
 <footer class="ftr">
   <div class="wrap">
@@ -20,6 +21,7 @@ const year = new Date().getFullYear();
           {SERVICES.map(s => <li><a href={`/what-we-do/#${s.slug}`}>{s.name}</a></li>)}
           <li><a href={`/what-we-do/#${AI_SERVICE.slug}`}>{AI_SERVICE.name}</a></li>
           <li><a href="/what-we-do/intelligence/">Intelligence</a></li>
+          {LANDINGS.filter(l => l.track === 'business').map(l => <li><a href={l.path}>{l.label}</a></li>)}
         </ul>
       </nav>
       <nav aria-label="Industries" class="ftr-col">
@@ -37,6 +39,7 @@ const year = new Date().getFullYear();
           <li><a href="/about/partners/">Partners</a></li>
           <li><a href="/careers/">Careers</a></li>
           <li><a href="/charity/">Embark for Charities</a></li>
+          {LANDINGS.filter(l => l.track === 'charity').map(l => <li><a href={l.path}>{l.label}</a></li>)}
           <li><a href="/barakah/">Barakah</a></li>
           <li><a href={SITE.embarkPlusUrl}>Embark+</a></li>
         </ul>
