@@ -1,0 +1,6 @@
+---
+import KeywordLanding from '../../../components/KeywordLanding.astro';
+import { LANDINGS } from '../../../content/landings';
+const l = LANDINGS.find(x => x.slug === 'charity-us')!;
+---
+<KeywordLanding l={l} />

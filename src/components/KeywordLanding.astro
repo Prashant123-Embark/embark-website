@@ -6,19 +6,21 @@ import PageHero from './PageHero.astro';
 import Faq from './Faq.astro';
 import Close from './Close.astro';
 import { SITE, authorSchema, authorHref } from '../content/site';
-import type { Landing } from '../content/landings';
+import { marketAlternates, type Landing } from '../content/landings';
 interface Props { l: Landing }
 const { l } = Astro.props;
 const url = `${SITE.url}${l.path}`;
 const crumbs = l.track === 'charity' ? [{ name: l.label, href: l.path }] : [{ name: l.label, href: l.path }];
 const updated = new Date(l.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const lang = l.market ? l.market.lang.replace(/^en-(\w+)$/, (_, c) => `en-${c.toUpperCase()}`) : 'en-GB';
+const alternates = l.market ? marketAlternates(l.market.group) : [];
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: l.metaTitle, description: l.metaDescription, inLanguage: 'en-GB', dateModified: l.date, keywords: l.keywords.join(', '), author: authorSchema(l.author), publisher: { '@id': `${SITE.url}/#organization` }, about: l.keywords.map(k => ({ '@type': 'Thing', name: k })) },
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: l.metaTitle, description: l.metaDescription, inLanguage: lang, dateModified: l.date, keywords: l.keywords.join(', '), author: authorSchema(l.author), publisher: { '@id': `${SITE.url}/#organization` }, about: l.keywords.map(k => ({ '@type': 'Thing', name: k })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: l.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 const Layout = l.track === 'charity' ? CharityLayout : Base;
 ---
-<Layout title={l.metaTitle} description={l.metaDescription} crumbs={crumbs} schema={schema}>
+<Layout title={l.metaTitle} description={l.metaDescription} crumbs={crumbs} schema={schema} lang={lang} alternates={alternates}>
   <PageHero label={l.label} title={l.h1} lead={l.answer} crumbs={l.track === 'business' ? [{ name: l.label, href: l.path }] : undefined} size="compact" gesture="drift-midnight" />
   <section class="section white" aria-labelledby="kl-facts">
     <div class="wrap kl">
