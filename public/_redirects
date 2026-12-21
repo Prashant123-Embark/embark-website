@@ -1,10 +1,9 @@
 # Old agency-era URLs, moved permanently to the Embark 2.0 structure
+# Static rules first. Cloudflare Pages ignores rules after 100 dynamic ones,
+# and a splat or :placeholder makes every later rule count as dynamic.
 /why-embark/            /about/                          301
-/who-we-work-with/*     /industries/                     301
 /our-work/matw/         /case-studies/matw-project/      301
 /our-work/              /case-studies/                   301
-/our-work/*             /case-studies/:splat             301
-/our-thinking/*         /insights/                       301
 /what-we-do/strategy-growth-consulting/                 /what-we-do/#market-entry-strategy   301
 /what-we-do/brand-creative-content/                     /what-we-do/#market-launch-execution   301
 /what-we-do/performance-marketing-media/                /what-we-do/#demand-generation-validation   301
@@ -12,7 +11,6 @@
 /what-we-do/customer-engagement-lifecycle-marketing/    /what-we-do/#growth-performance-management   301
 /what-we-do/marketing-intelligence-technology/          /what-we-do/intelligence/                   301
 /industries/other-industries/   /industries/                     301
-/markets/*               /what-we-do/#market-entry-strategy   301
 /markets/                /what-we-do/#market-entry-strategy   301
 /what-we-do/market-readiness-opportunity/   /what-we-do/#market-readiness-opportunity   301
 /what-we-do/market-entry-strategy/   /what-we-do/#market-entry-strategy   301
@@ -60,10 +58,6 @@
 /insights/ai-powered-digital-marketing-platforms-for-personalization/                      /insights/  301
 /insights/best-8-digital-marketing-platforms-to-try-in-2025                                /insights/  301
 /insights/best-8-digital-marketing-platforms-to-try-in-2025/                               /insights/  301
-/insights/content-personalization:-the-key-to-engagement-2                                 /insights/  301
-/insights/content-personalization:-the-key-to-engagement-2/                                /insights/  301
-/insights/content-personalization:-the-key-to-engagement                                   /insights/  301
-/insights/content-personalization:-the-key-to-engagement/                                  /insights/  301
 /insights/the-most-popular-email-marketing-platforms-for-e-commerce                        /insights/  301
 /insights/the-most-popular-email-marketing-platforms-for-e-commerce/                       /insights/  301
 /insights/best-email-marketing-platforms-for-shopify                                       /insights/  301
@@ -76,8 +70,6 @@
 /insights/building-a-strong-online-presence/                                               /insights/  301
 /insights/creating-compelling-visual-content-for-marketing-2                               /insights/  301
 /insights/creating-compelling-visual-content-for-marketing-2/                              /insights/  301
-/insights/omnichannel-marketing:-connecting-the-dots-2                                     /insights/  301
-/insights/omnichannel-marketing:-connecting-the-dots-2/                                    /insights/  301
 /insights/maximizing-roi-with-paid-advertising                                             /insights/  301
 /insights/maximizing-roi-with-paid-advertising/                                            /insights/  301
 /insights/the-power-of-data-driven-decisions                                               /insights/  301
@@ -88,7 +80,6 @@
 /insights/cross-channel-marketing-platforms-to-expand-reach/                               /insights/  301
 /insights/-the-best-b2b-salesforce-marketing-platform-features                             /insights/  301
 /insights/-the-best-b2b-salesforce-marketing-platform-features/                            /insights/  301
-/services/*                   /what-we-do/                301
 # Search Console exports, 21 December 2026. Old articles with no matching page go to /insights/.
 /insights/email-marketing-tools-for-large-businesses                                       /insights/  301
 /insights/email-marketing-tools-for-large-businesses/                                      /insights/  301
@@ -116,12 +107,6 @@
 /insights/examples-of-digital-marketing-platforms-that-drive-results/                      /insights/  301
 /insights/the-role-of-social-media-marketing-platforms-in-business-growth                  /insights/  301
 /insights/the-role-of-social-media-marketing-platforms-in-business-growth/                 /insights/  301
-/insights/ai-driven-marketing-platforms:-transforming-modern-marketing                     /insights/  301
-/insights/ai-driven-marketing-platforms:-transforming-modern-marketing/                    /insights/  301
-/insights/mailchimp:-an-all-in-one-marketing-platform-for-small-businesses                 /insights/  301
-/insights/mailchimp:-an-all-in-one-marketing-platform-for-small-businesses/                /insights/  301
-/insights/fastest-growing-digital-marketing-platforms:-transforming-online-marketing       /insights/  301
-/insights/fastest-growing-digital-marketing-platforms:-transforming-online-marketing/      /insights/  301
 /embark-plus-platform         /embark-plus/               301
 /embark-plus-platform/        /embark-plus/               301
 /embark-plus                  /embark-plus/               301
@@ -133,5 +118,23 @@
 /resources/                   /insights/                  301
 /embarkplus                   /embark-plus/               301
 /embarkplus/                  /embark-plus/               301
+# Dynamic rules last. A colon in an old article address counts as dynamic.
+/insights/content-personalization:-the-key-to-engagement-2                                 /insights/  301
+/insights/content-personalization:-the-key-to-engagement-2/                                /insights/  301
+/insights/content-personalization:-the-key-to-engagement                                   /insights/  301
+/insights/content-personalization:-the-key-to-engagement/                                  /insights/  301
+/insights/omnichannel-marketing:-connecting-the-dots-2                                     /insights/  301
+/insights/omnichannel-marketing:-connecting-the-dots-2/                                    /insights/  301
+/insights/ai-driven-marketing-platforms:-transforming-modern-marketing                     /insights/  301
+/insights/ai-driven-marketing-platforms:-transforming-modern-marketing/                    /insights/  301
+/insights/mailchimp:-an-all-in-one-marketing-platform-for-small-businesses                 /insights/  301
+/insights/mailchimp:-an-all-in-one-marketing-platform-for-small-businesses/                /insights/  301
+/insights/fastest-growing-digital-marketing-platforms:-transforming-online-marketing       /insights/  301
+/insights/fastest-growing-digital-marketing-platforms:-transforming-online-marketing/      /insights/  301
+/who-we-work-with/*     /industries/                     301
+/our-work/*             /case-studies/:splat             301
+/our-thinking/*         /insights/                       301
+/markets/*               /what-we-do/#market-entry-strategy   301
+/services/*                   /what-we-do/                301
 /resources/*                  /insights/                  301
 /embarkplus/*                 /embark-plus/               301
