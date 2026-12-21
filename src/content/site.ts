@@ -48,16 +48,17 @@ export const NAV = [
 
 /* Two routes in. */
 /* Social profiles. */
-export const SOCIAL: { name: 'LinkedIn' | 'Instagram' | 'Facebook' | 'TikTok'; href: string }[] = [
+export const SOCIAL: { name: 'LinkedIn' | 'Instagram' | 'Facebook' | 'TikTok' | 'YouTube'; href: string }[] = [
   { name: 'LinkedIn', href: 'https://www.linkedin.com/company/embarkgrowthpartners/' },
   { name: 'Instagram', href: 'https://www.instagram.com/embarkgrowth/' },
   { name: 'Facebook', href: 'https://www.facebook.com/embarkgrowthllc' },
   { name: 'TikTok', href: 'https://www.tiktok.com/@embarkgrowth' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@EmbarkGrowthPartners' },
 ];
 
 /* Profiles listed in the Organization schema only (no footer icon). */
 export const GBP_URL = 'https://www.google.com/maps?cid=10332093590903363454';
-export const SCHEMA_ONLY_PROFILES: string[] = [GBP_URL];
+export const SCHEMA_ONLY_PROFILES: string[] = [GBP_URL, 'https://www.crunchbase.com/organization/embark-growth-partners', 'https://www.wikidata.org/wiki/Q142857881'];
 
 /* Results disclaimer for MATW Project figures (Implementation Brief, action 13). */
 export const MATW_DISCLAIMER = 'The results presented reflect the collective efforts of MATW Project, its internal teams, field operations and external partners, including Embark. Figures are based on available programme and campaign reporting and should not be interpreted as outcomes attributable solely to Embark or as a guarantee of future performance.';

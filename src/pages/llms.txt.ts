@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { SITE, SERVICES, AI_SERVICE, INDUSTRIES, CASES, LEADERSHIP, FAQ_HOME } from '../content/site';
+import { SITE, SOCIAL, SCHEMA_ONLY_PROFILES, SERVICES, AI_SERVICE, INDUSTRIES, CASES, LEADERSHIP, FAQ_HOME } from '../content/site';
 import { PERSPECTIVES } from '../content/insights';
 import { CAPABILITIES, ASSESSMENT, CH_FAQ } from '../content/charity';
 import { CH_ARTICLES } from '../content/charity-insights';
@@ -16,6 +16,14 @@ export const GET: APIRoute = () => {
     `> ${SITE.name} is a growth consultancy based in ${SITE.city}. ${SITE.proposition} ${SITE.belief}`,
     '',
     `Contact: ${SITE.email}, ${SITE.phone}. Talk to us: ${u('/contact/')}`,
+    '',
+    `Last updated: ${new Date().toISOString().slice(0, 10)}`,
+    '',
+    '## Official profiles',
+    ...SOCIAL.map(x => `- ${x.name}: ${x.href}`),
+    `- Google Business Profile: ${SCHEMA_ONLY_PROFILES[0]}`,
+    `- Crunchbase: ${SCHEMA_ONLY_PROFILES[1]}`,
+    `- Wikidata: ${SCHEMA_ONLY_PROFILES[2]}`,
     '',
     '## Services',
     ...[...SERVICES, AI_SERVICE].map(s => `- [${s.name}](${u('/what-we-do/#' + s.slug)}): ${s.short} Typical length: ${s.duration}.`),
@@ -47,7 +55,7 @@ export const GET: APIRoute = () => {
     ...CH_FAQ.flatMap((f: any) => [`#### ${f.q}`, f.a, '']),
     '',
     '## Guides',
-    ...LANDINGS.map(l => `- [${l.h1}](${u(l.path)}): ${l.answer}`),
+    ...LANDINGS.flatMap(l => [`- [${l.h1}](${u(l.path)}): ${l.answer}`, ...l.facts.map(f => `  - ${f}`), ...(l.sources || []).map(x => `  - Source: ${x.label}, ${x.href}`)]),
     '',
     '## Industries',
     ...INDUSTRIES.map(i => `- [${i.name}](${u('/industries/' + i.slug + '/')})`),

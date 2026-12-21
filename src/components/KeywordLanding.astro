@@ -11,6 +11,10 @@ interface Props { l: Landing }
 const { l } = Astro.props;
 const url = `${SITE.url}${l.path}`;
 const crumbs = l.track === 'charity' ? [{ name: l.label, href: l.path }] : [{ name: l.label, href: l.path }];
+const factText = l.facts.join(' ');
+const srcs = [...(l.sources || []),
+  ...(/2x to 6x|2\.1M/.test(factText) ? [{ label: 'Embark case study: a global international charity (Embark-reported figures)', href: '/charity/our-work/matw-global/' }] : []),
+  ...(/250\+ pieces/.test(factText) ? [{ label: 'Embark+ (client-reported figures)', href: '/embark-plus/' }] : [])];
 const updated = new Date(l.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const lang = l.market ? l.market.lang.replace(/^en-(\w+)$/, (_, c) => `en-${c.toUpperCase()}`) : 'en-GB';
 const group = marketGroupFor(l);
@@ -30,6 +34,7 @@ const Layout = l.track === 'charity' ? CharityLayout : Base;
         <h2 id="kl-facts" class="h3">Key facts</h2>
         <ul role="list">{l.facts.map(f => <li>{f}</li>)}</ul>
         <p class="mono kl-by">By <a href={authorHref(l.author)}>{l.author}</a> · Updated {updated}</p>
+        {srcs.length > 0 && <p class="kl-src">Sources: {srcs.map((x, i) => <>{i > 0 && '; '}<a href={x.href} rel={x.href.startsWith('http') ? 'noopener' : undefined}>{x.label}</a></>)}.</p>}
       </div>
       {l.sections.map(s => (
         <div class="kl-s">
@@ -65,6 +70,8 @@ const Layout = l.track === 'charity' ? CharityLayout : Base;
   .kl-mkt a { text-decoration: underline; text-underline-offset: 3px; }
   .kl { display: grid; gap: var(--s8); max-width: 860px; }
   .kl-facts { border-left: 3px solid var(--purple); padding-left: var(--s5); display: grid; gap: var(--s3); }
+  .kl-src { font-size: .875rem; color: var(--ink-3); line-height: 1.5; }
+  .kl-src a { color: inherit; }
   .kl-facts ul { padding-left: 1.1em; display: grid; gap: var(--s2); margin: 0; }
   .kl-by { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
   .kl-s { display: grid; gap: var(--s4); }

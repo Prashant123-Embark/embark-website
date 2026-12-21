@@ -13,6 +13,8 @@ export type Landing = {
   metaTitle: string; metaDescription: string; author: string; date: string; keywords: string[];
   /* Market versions: pages in one group list each other with hreflang; xDefault is the global page. */
   market?: { group: string; lang: string; name: string; xDefault: string };
+  /* Where third-party figures on the page come from. */
+  sources?: { label: string; href: string }[];
 };
 
 export const LANDINGS: Landing[] = [
@@ -90,6 +92,7 @@ export const LANDINGS: Landing[] = [
     label: 'Saudi Arabia',
     h1: 'Market entry and marketing in Saudi Arabia',
     answer: 'Embark helps brands enter and grow in Saudi Arabia. We test demand with real Saudi shoppers, build an entry plan your board can approve, and run the launch and marketing in Arabic and English for Riyadh, Jeddah and the wider Kingdom. Our Saudi work includes YA-MAN and Madfu.',
+    sources: [{ label: 'ZATCA: Value Added Tax rules (Saudi Arabia, 15%)', href: 'https://zatca.gov.sa/en/RulesRegulations/VAT' }, { label: 'UAE Federal Tax Authority: VAT (5%)', href: 'https://tax.gov.ae/en/taxes/vat.aspx' }],
     facts: [
       'Saudi Arabia is not a bigger UAE: the customer, the language balance and the partners all change.',
       'Arabic leads. English-first content usually underperforms.',
@@ -158,6 +161,7 @@ export const LANDINGS: Landing[] = [
     label: 'UAE market entry',
     h1: 'UAE market entry strategy for brands',
     answer: 'Embark helps brands enter the UAE with a plan built on evidence. We test demand with real UAE shoppers, choose the first customer, city and channels, set prices that work after VAT and partner margins, and then run the launch from our team in Dubai. Most brands start in Dubai and add Abu Dhabi and the northern emirates once the model is proven.',
+    sources: [{ label: 'UAE Federal Tax Authority: VAT (5%)', href: 'https://tax.gov.ae/en/taxes/vat.aspx' }, { label: 'Central Bank of the UAE (dirham peg to the US dollar)', href: 'https://www.centralbank.ae/en/' }],
     facts: [
       'Setting up in the UAE is quick. Standing out is the hard part: new brands arrive every week.',
       'Prices must account for 5% VAT, plus marketplace, retailer or distributor margins.',
@@ -782,6 +786,7 @@ export const LANDINGS: Landing[] = [
     label: 'Selling on Amazon and Noon in the UAE and Saudi Arabia',
     h1: 'Selling on Amazon and Noon in the UAE and Saudi Arabia',
     answer: 'Amazon and Noon are often the fastest way for a brand to reach shoppers in the UAE and Saudi Arabia, and they show quickly whether a product will sell. Success depends on listings written in Arabic and English, a price that still works after fees and VAT, reviews, and advertising managed alongside your other channels.',
+    sources: [{ label: 'UAE Federal Tax Authority: VAT (5%)', href: 'https://tax.gov.ae/en/taxes/vat.aspx' }, { label: 'ZATCA: Value Added Tax rules (Saudi Arabia, 15%)', href: 'https://zatca.gov.sa/en/RulesRegulations/VAT' }],
     facts: [
       'Amazon.ae, Amazon.sa and Noon are the main general marketplaces in the UAE and Saudi Arabia.',
       'Marketplace data, such as search, reviews and best sellers, is one of the fastest ways to read a category.',
@@ -1094,6 +1099,7 @@ export const LANDINGS: Landing[] = [
     label: 'Google Ad Grants for charities',
     h1: 'Google Ad Grants for charities: get the most from up to $10,000 a month',
     answer: 'Google Ad Grants gives eligible charities and nonprofits up to US$10,000 a month in free Google Search ads. Many charities never spend most of it, or lose the grant for breaking the rules. We help charities apply, set up accounts that meet Google\'s requirements, and manage them so the grant brings in donors, volunteers and Zakat enquiries, not just clicks.',
+    sources: [{ label: 'Google for Nonprofits: Google Ad Grants (up to US$10,000 a month)', href: 'https://www.google.com/nonprofits/find-solutions/ad-grants/' }, { label: 'Google for Nonprofits Help: Ad Grants account management policy (5% click-through rate, conversion tracking, keyword rules)', href: 'https://support.google.com/nonprofits/answer/117827' }],
     facts: [
       'Up to US$10,000 a month in Google Search ads, for eligible charities and nonprofits through Google for Nonprofits.',
       'Accounts must keep a click-through rate of at least 5% each month; two months below can lead to suspension.',
