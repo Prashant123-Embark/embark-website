@@ -903,6 +903,193 @@ export const LANDINGS: Landing[] = [
     keywords: ['gcc market research', 'market research uae', 'market research saudi arabia', 'market research company dubai'],
   },
   {
+    slug: 'charity-crm', path: '/charity/charity-crm/', track: 'charity',
+    label: 'Charity CRM and donor data',
+    h1: 'Charity CRM and donor data: how to use what you already know',
+    answer: 'A charity CRM holds every donor\'s gifts, contact details and consent in one place. Used well, it lets a charity thank donors properly, send the right appeal to the right people and grow regular giving. Most charities do not need a new CRM; they need clean data, clear segments and simple routines that use it every week.',
+    facts: [
+      'Your donor database is often the cheapest growth channel you have: past donors give again at a fraction of the cost of finding new ones.',
+      'Start with a few segments: first-time, regular, lapsed, high-value and Ramadan-only donors.',
+      'Consent and data protection come first: know who you can contact, how, and for what.',
+      'We help charities set up the systems, workflows and reporting their marketing needs, alongside their team.',
+    ],
+    sections: [
+      {
+        h: 'What a charity CRM should do for fundraising',
+        list: [
+          { t: 'One record per donor', d: 'Every gift, channel, campaign and contact preference in one place, without duplicates.' },
+          { t: 'Consent tracking', d: 'Who agreed to hear from you, by which channel and when, so every message is lawful and welcome.' },
+          { t: 'Gift Aid and receipts', d: 'Tax relief and receipts handled automatically where they apply, such as Gift Aid in the UK.' },
+          { t: 'Segments and journeys', d: 'Welcome, thank-you and second-gift journeys triggered by what donors do.' },
+          { t: 'Reporting', d: 'Retention, second gift rate and value over time, not just income by campaign.' },
+        ],
+      },
+      {
+        h: 'Before you buy a new CRM',
+        p: [
+          'Many charities change systems hoping it will fix their fundraising, then move the same messy data and habits into a more expensive tool. Check first whether the problem is the software, the data or the way the team uses it.',
+          'A short review usually shows the quick wins: merging duplicates, fixing how online gifts flow in, agreeing a small set of segments and setting up a weekly report that leaders actually read.',
+        ],
+      },
+      {
+        h: 'A 90-day donor data plan',
+        steps: [
+          'Audit the data: duplicates, missing consent, gaps in how online, offline and event gifts are recorded.',
+          'Connect your donation platform, payment tools and email so gifts reach the CRM without manual work.',
+          'Agree five segments and what each should hear next.',
+          'Build the welcome and thank-you journey for new donors, and the second-gift ask.',
+          'Set up a weekly report: new donors, second gift rate, lapsed donors won back and income by segment.',
+        ],
+      },
+    ],
+    cases: [
+      { title: 'MATW Project', text: 'Weekly performance reviews and donor communications alongside MATW Project\'s team, across 15+ countries.', href: '/charity/our-work/matw-global/' },
+    ],
+    links: [
+      { label: 'Marketing Technology & Operations', href: '/charity/what-we-do/marketing-technology-operations/', text: 'Systems, workflows and reporting for charities.' },
+      { label: 'Your donor database is the cheapest growth channel', href: '/charity/insights/donor-database-segmentation/', text: 'Where to start with segmentation.' },
+      { label: 'Donor value beyond the first gift', href: '/charity/insights/donor-value-beyond-first-donation/', text: 'Why the second gift matters most.' },
+      { label: 'Donor acquisition', href: '/charity/donor-acquisition/', text: 'Finding new donors at a sustainable cost.' },
+      { label: 'Free Charity Marketing Audit', href: '/charity/assessment/', text: 'Find out where your charity could grow.' },
+    ],
+    faqs: [
+      { q: 'What is a charity CRM?', a: 'A database built to manage donors and supporters: their gifts, contact details, consent, tax relief and communications, so fundraising can be personal and measurable.' },
+      { q: 'Does a small charity need a CRM?', a: 'Once you have more than a few hundred donors, yes. A spreadsheet cannot track consent, gifts and journeys reliably. Start simple and grow into it.' },
+      { q: 'Which CRM is best for charities?', a: 'The best one is the one your team will use. Choose on how well it connects to your donation and email tools, how it handles consent and tax relief, and what it costs to run, not on features alone.' },
+      { q: 'Do you sell or implement CRM software?', a: 'We are not a software reseller. We help charities review their systems and data, set up workflows and reporting, and use donor data in campaigns, working with your CRM provider where needed.' },
+    ],
+    metaTitle: 'Charity CRM and Donor Data: How to Use What You Already Know | Embark',
+    metaDescription: 'What a charity CRM should do for fundraising, what to fix before buying a new one, and a 90-day plan to turn donor data into more second gifts.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['charity crm', 'nonprofit crm', 'donor database', 'donor management software'],
+  },
+  {
+    slug: 'mosque-fundraising', path: '/charity/mosque-fundraising/', track: 'charity',
+    label: 'Mosque and masjid fundraising',
+    h1: 'Mosque fundraising: ideas and a plan for masjid projects',
+    answer: 'Mosque fundraising works best with a clear project, a visible target, regular small gifts from the community and an honest report on progress. Online giving now matters as much as the Friday collection: a simple donation page, monthly giving and Ramadan campaigns help mosques and masjid projects raise more, more steadily.',
+    facts: [
+      'Monthly giving gives a mosque predictable income for running costs, not just one-off appeals.',
+      'Building a masjid is often presented as Sadaqah Jariyah, continuing charity, a strong reason to give.',
+      'Ramadan, the last ten nights and Fridays are the main giving moments.',
+      'Transparency, with targets, progress and accounts, builds trust for the next appeal.',
+    ],
+    sections: [
+      {
+        h: 'Mosque fundraising ideas',
+        list: [
+          { t: 'Monthly giving', d: 'Ask the congregation to give a small amount every month towards running costs.' },
+          { t: 'A clear building target', d: 'Show the total, what has been raised and what each part costs, such as a brick, a prayer mat or a square metre.' },
+          { t: 'Online and QR giving', d: 'A fast mobile donation page and QR codes in the mosque, so people can give without cash.' },
+          { t: 'Ramadan and the last ten nights', d: 'Nightly giving campaigns, iftar sponsorship and Laylat al-Qadr appeals.' },
+          { t: 'Friday reminders', d: 'Short updates after Jumu\'ah prayer, with progress and a simple way to give.' },
+          { t: 'Community events', d: 'Open days, dinners and youth events that bring people together and invite support.' },
+        ],
+      },
+      {
+        h: 'Fundraising for a masjid project abroad',
+        p: [
+          'Many charities fund mosques and masjid projects in other countries, often as Sadaqah Jariyah. Donors want to know where the mosque is, who will use it, what it costs and when it will open.',
+          'Photos, updates and a short report on completion are what bring donors back. Names on a plaque, where offered, should be handled accurately and respectfully.',
+        ],
+      },
+      {
+        h: 'A simple plan for a mosque appeal',
+        steps: [
+          'Set the target and break it into parts people can picture.',
+          'Build a donation page with monthly and one-off options, and Gift Aid or tax receipts where they apply.',
+          'Launch at Jumu\'ah and online, with a short video from the imam or committee.',
+          'Share progress every month, and thank donors personally.',
+          'Plan a Ramadan push, then report back after Eid.',
+        ],
+      },
+    ],
+    cases: [
+      { title: 'MATW Project', text: 'MATW Project runs emergency relief, orphan care, water, food and masjid projects, with donors in many countries. We support its marketing team.', href: '/charity/our-work/matw-global/' },
+    ],
+    links: [
+      { label: 'Ramadan fundraising ideas', href: '/charity/ramadan-fundraising-ideas/', text: '15 ideas and a Ramadan 2027 timeline.' },
+      { label: 'Everyday transparency', href: '/charity/insights/everyday-transparency/', text: 'Building trust between appeals.' },
+      { label: 'Donor acquisition', href: '/charity/donor-acquisition/', text: 'Finding new donors at a sustainable cost.' },
+      { label: 'Charity video production', href: '/charity/charity-video-production/', text: 'Video that helps people give.' },
+      { label: 'Free Charity Marketing Audit', href: '/charity/assessment/', text: 'Find out where your charity could grow.' },
+    ],
+    faqs: [
+      { q: 'How can a mosque raise money?', a: 'Through monthly giving from the congregation, clear building or project appeals, online and QR giving, Ramadan campaigns, Friday reminders and community events.' },
+      { q: 'How do we get more regular donations for our masjid?', a: 'Ask for a small monthly amount, make it easy to set up online, and show regularly what it pays for.' },
+      { q: 'Is giving to build a mosque Sadaqah Jariyah?', a: 'It is widely described that way, as continuing charity. Have your messaging checked by a scholar you trust.' },
+      { q: 'Can you help a mosque or Islamic centre with its fundraising?', a: 'Yes. We help with the plan, donation pages, campaigns and content, alongside your committee and volunteers.' },
+    ],
+    metaTitle: 'Mosque Fundraising Ideas and a Plan for Masjid Projects | Embark',
+    metaDescription: 'Mosque fundraising ideas that work: monthly giving, clear building targets, online and QR giving, Ramadan campaigns and honest reporting for masjid projects.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['mosque fundraising', 'masjid fundraising', 'mosque fundraising ideas', 'build a mosque donation'],
+  },
+  {
+    slug: 'charity-video-production', path: '/charity/charity-video-production/', track: 'charity',
+    label: 'Charity video production',
+    h1: 'Charity video production that helps people give',
+    answer: 'Good charity video shows one real person or need, explains what a gift does and asks clearly, in the first few seconds. Most charities now need many short versions for every platform, market and language, not one long film. Embark produces charity video and adapts it at scale through Embark+, with your team approving every piece.',
+    facts: [
+      'Short vertical video for Reels, TikTok, Shorts and Stories now does most of the work in fundraising.',
+      'The first three seconds decide whether anyone watches; the ask should be clear without sound.',
+      'Embark+ produced 250+ pieces of content a day for a global client, at up to 70% lower cost and up to 80% less time (client-reported).',
+      'Stories from the field must be true, respectful and used with consent.',
+    ],
+    sections: [
+      {
+        h: 'What makes charity video work',
+        list: [
+          { t: 'One person, one need', d: 'A single story is more powerful than statistics about thousands.' },
+          { t: 'A clear ask', d: 'What a gift does, how much, and where to give, on screen and in captions.' },
+          { t: 'Made for the platform', d: 'Vertical, captioned and quick to start for social; longer for websites and events.' },
+          { t: 'Many versions', d: 'Different openings, lengths, languages and calls to action, so the best can win.' },
+          { t: 'Honest and respectful', d: 'No staged suffering. Dignity and consent come before impact.' },
+        ],
+      },
+      {
+        h: 'Types of charity video',
+        list: [
+          { t: 'Appeal videos', d: 'Short, direct asks for a specific campaign, such as Ramadan, Qurbani or an emergency.' },
+          { t: 'Impact updates', d: 'Showing donors what their gift achieved, from the field.' },
+          { t: 'Ambassador and creator content', d: 'Trusted voices talking to their own audiences.' },
+          { t: 'Explainers', d: 'Zakat, Sadaqah Jariyah or how a project works, in under a minute.' },
+          { t: 'Thank-you videos', d: 'Personal thanks after a gift or campaign.' },
+        ],
+      },
+      {
+        h: 'How we produce charity video',
+        steps: [
+          'Agree the brand rules, tone and approved footage with your team.',
+          'Write one brief per campaign, with the story, ask and versions needed.',
+          'Produce the core video from field footage, ambassadors or new filming.',
+          'Adapt it for every platform, market and language through Embark+.',
+          'Your team reviews and approves everything, then we test versions and move budget to what works.',
+        ],
+      },
+    ],
+    cases: [
+      { title: 'Embark+ for Charities', text: 'With Embark+, MATW Project produced 250+ pieces of content a day across markets, at up to 70% lower cost and up to 80% less time (client-reported).', href: '/charity/embark-plus/' },
+    ],
+    links: [
+      { label: 'Creative & Content Production', href: '/charity/what-we-do/creative-content-production/', text: 'Brand, static and video creative for charities.' },
+      { label: 'Embark+ for Charities', href: '/charity/embark-plus/', text: 'Your branded content studio, at scale.' },
+      { label: 'More content, less pressure', href: '/charity/insights/more-content-less-pressure/', text: 'Producing more without burning out the team.' },
+      { label: 'AI for charities', href: '/charity/ai-for-charities/', text: 'Where AI helps, and where people must lead.' },
+      { label: 'Free Charity Marketing Audit', href: '/charity/assessment/', text: 'Find out where your charity could grow.' },
+    ],
+    faqs: [
+      { q: 'How long should a charity fundraising video be?', a: 'For social, 15 to 45 seconds, with the ask clear in the first few seconds. Longer films suit websites, events and major donors.' },
+      { q: 'Do we need new filming?', a: 'Not always. Many campaigns can be built from existing field footage, photos and ambassador clips, adapted into many versions.' },
+      { q: 'Can you produce video in Arabic and other languages?', a: 'Yes. We adapt video for different markets and languages, and your team approves every version.' },
+      { q: 'How do you protect beneficiaries in video?', a: 'We use stories with consent, avoid images that strip people of dignity, and follow your charity\'s safeguarding rules.' },
+    ],
+    metaTitle: 'Charity Video Production That Helps People Give | Embark',
+    metaDescription: 'Charity video production for fundraising: short appeal videos, impact updates and explainers, adapted at scale for every platform and market with Embark+.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['charity video production', 'nonprofit video production', 'fundraising video', 'charity video'],
+  },
+  {
     slug: 'charity-uk', path: '/charity/uk/', track: 'charity',
     market: { group: 'charity', lang: 'en-gb', name: 'United Kingdom', xDefault: '/charity/' },
     label: 'Charity marketing in the UK',
