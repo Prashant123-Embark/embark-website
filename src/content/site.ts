@@ -20,7 +20,7 @@ export const SITE = {
   embarkPlusUrl: '/embark-plus/',
   embarkPlusVideo: '/video/embark-plus-overview.mp4',
   masterVideo: '/video/make-growth-make-sense.mp4',
-  linkedin: 'https://www.linkedin.com/company/embarkgrowth/',
+  linkedin: 'https://www.linkedin.com/company/embarkgrowthpartners/',
 };
 
 /* Legal approval gate (Implementation Brief actions 17, 24, 25 and 33). Copy for these actions is
@@ -49,7 +49,7 @@ export const NAV = [
 /* Two routes in. */
 /* Social profiles. */
 export const SOCIAL: { name: 'LinkedIn' | 'Instagram' | 'Facebook' | 'TikTok'; href: string }[] = [
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/embarkgrowth/' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/embarkgrowthpartners/' },
   { name: 'Instagram', href: 'https://www.instagram.com/embarkgrowth/' },
   { name: 'Facebook', href: 'https://www.facebook.com/embarkgrowthllc' },
   { name: 'TikTok', href: 'https://www.tiktok.com/@embarkgrowth' },
