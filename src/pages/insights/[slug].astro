@@ -15,7 +15,7 @@ let ex = 0;
 const exhibits = p.body.map(b => b.t === 'chart' ? ++ex : 0);
 const crumbs = [{ name: 'Insights', href: '/insights/' }, { name: p.title, href: `/insights/${p.slug}/` }];
 const date = new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.dek, datePublished: p.date, author: authorSchema(p.author), publisher: { '@id': 'https://embark-growth.com/#organization' } }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.dek, datePublished: p.date, dateModified: p.date, inLanguage: 'en-GB', author: authorSchema(p.author), publisher: { '@id': 'https://embark-growth.com/#organization' } }];
 ---
 <Base title={p.metaTitle} description={p.metaDescription} crumbs={crumbs} schema={schema}>
   <header class="ah" data-hero>
