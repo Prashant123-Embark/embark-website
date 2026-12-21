@@ -118,6 +118,19 @@
 /resources/                   /insights/                  301
 /embarkplus                   /embark-plus/               301
 /embarkplus/                  /embark-plus/               301
+# Remaining old URLs from the 21 December Search Console check.
+/embarkplus-new               /embark-plus/               301
+/embarkplus-new/              /embark-plus/               301
+/restaurant-owner             /industries/hospitality-leisure/  301
+/restaurant-owner/            /industries/hospitality-leisure/  301
+/page-2                       /insights/                  301
+/page-2/                      /insights/                  301
+/case-studies-list            /case-studies/              301
+/case-studies-list/           /case-studies/              301
+/insights/fastest-growing-marketing-platforms-to-watch-in-2025                             /insights/  301
+/insights/fastest-growing-marketing-platforms-to-watch-in-2025/                            /insights/  301
+/insights/why-omnichannel-marketing-platforms-are-a-game-changer                           /insights/  301
+/insights/why-omnichannel-marketing-platforms-are-a-game-changer/                          /insights/  301
 # Dynamic rules last. A colon in an old article address counts as dynamic.
 /insights/content-personalization:-the-key-to-engagement-2                                 /insights/  301
 /insights/content-personalization:-the-key-to-engagement-2/                                /insights/  301
@@ -138,3 +151,5 @@
 /services/*                   /what-we-do/                301
 /resources/*                  /insights/                  301
 /embarkplus/*                 /embark-plus/               301
+/newsletter/*                 /insights/                  301
+/case-studies-list/*          /case-studies/              301
