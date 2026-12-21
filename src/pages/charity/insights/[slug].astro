@@ -9,6 +9,7 @@ import ArticleChart from '../../../components/ArticleChart.astro';
 import { CH_ARTICLES, type CharityArticle } from '../../../content/charity-insights';
 import { PLAYBOOK, CHAPTERS } from '../../../content/playbook';
 import { fluidMid } from '../../../content/images';
+import { authorSchema, CHARITY_AUTHOR } from '../../../content/site';
 export function getStaticPaths() { return CH_ARTICLES.map(a => ({ params: { slug: a.slug }, props: { a } })); }
 const { a } = Astro.props as { a: CharityArticle };
 const others = CH_ARTICLES.filter(x => x !== a).slice(0, 2);
@@ -18,7 +19,7 @@ const crumbs = [{ name: 'Insights', href: '/charity/insights/' }, { name: a.titl
 const date = new Date(a.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const og = await getImage({ src: chArt(a), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const url = `https://embark-growth.com/charity/insights/${a.slug}/`;
-const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.metaDescription, image: new URL(og.src, 'https://embark-growth.com').href, datePublished: a.date, dateModified: a.date, inLanguage: 'en-GB', articleSection: a.topic, keywords: ['charity marketing', 'donor growth', a.topic.toLowerCase(), 'nonprofit digital marketing'].join(', '), about: [{ '@type': 'Thing', name: 'Charity marketing' }, { '@type': 'Thing', name: a.topic }], abstract: a.keypoints.join(' '), author: { '@type': 'Organization', name: 'Embark for Charities', url: 'https://embark-growth.com/charity/' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, isPartOf: { '@type': 'CollectionPage', name: 'Embark for Charities insights', url: 'https://embark-growth.com/charity/insights/' }, mainEntityOfPage: url }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.metaDescription, image: new URL(og.src, 'https://embark-growth.com').href, datePublished: a.date, dateModified: a.date, inLanguage: 'en-GB', articleSection: a.topic, keywords: ['charity marketing', 'donor growth', a.topic.toLowerCase(), 'nonprofit digital marketing'].join(', '), about: [{ '@type': 'Thing', name: 'Charity marketing' }, { '@type': 'Thing', name: a.topic }], abstract: a.keypoints.join(' '), author: authorSchema(CHARITY_AUTHOR), publisher: { '@id': 'https://embark-growth.com/#organization' }, isPartOf: { '@type': 'CollectionPage', name: 'Embark for Charities insights', url: 'https://embark-growth.com/charity/insights/' }, mainEntityOfPage: url }];
 ---
 <CharityLayout title={a.metaTitle} description={a.metaDescription} ogImage={og.src} crumbs={crumbs} schema={schema} ctaLocation={`charity_article_${a.slug}`}>
   <header class="ah">
@@ -29,7 +30,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
         <div class="ah-copy">
           <h1 class="ah-t" data-hero-split>{a.title}</h1>
           <p class="ah-d" data-hero-fade>{a.dek}</p>
-          <p class="mono ah-by" data-hero-fade>Embark · {date} · {a.read}</p>
+          <p class="mono ah-by" data-hero-fade>By <a href="/about/leadership/">{CHARITY_AUTHOR}</a> · {date} · {a.read}</p>
         </div>
         <div class="ah-art" data-hero-fade><Image src={chArt(a)} alt={chAlt(a)} widths={[600, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" /></div>
       </div>
