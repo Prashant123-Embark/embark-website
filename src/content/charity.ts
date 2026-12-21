@@ -44,7 +44,7 @@ export const ASSESSMENT = {
     { t: 'Publicly visible marketing opportunities', d: 'Gaps and opportunities we can see from the outside, across your channels.' },
   ],
   receive: ['A prioritised overview of recommendations', 'Practical opportunities to improve visibility, engagement and efficiency', 'A consultation with our charity marketing team'],
-  how: 'One of our team reviews your publicly visible marketing presence and writes up a prioritised overview of recommendations, followed by a consultation with our charity marketing team. The review uses only publicly observable information. Anything that needs internal data is agreed with you first and accessed only with your authorisation. It is not an automated scan.',
+  how: 'One of our team reviews your publicly visible marketing presence and writes up a prioritised overview of recommendations, followed by a consultation with our charity marketing team. The review uses only publicly observable information. Anything that needs internal data is agreed with you first and accessed only with your authorisation.',
   markets: ['United Kingdom', 'United States', 'Canada', 'Australia', 'UAE', 'Saudi Arabia', 'Europe', 'Several markets', 'Other'],
 };
 
