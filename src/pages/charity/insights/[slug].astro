@@ -9,7 +9,7 @@ import ArticleChart from '../../../components/ArticleChart.astro';
 import { CH_ARTICLES, type CharityArticle } from '../../../content/charity-insights';
 import { PLAYBOOK, CHAPTERS } from '../../../content/playbook';
 import { fluidMid } from '../../../content/images';
-import { authorSchema, CHARITY_AUTHOR } from '../../../content/site';
+import { authorSchema, authorHref, CHARITY_AUTHOR } from '../../../content/site';
 export function getStaticPaths() { return CH_ARTICLES.map(a => ({ params: { slug: a.slug }, props: { a } })); }
 const { a } = Astro.props as { a: CharityArticle };
 const others = CH_ARTICLES.filter(x => x !== a).slice(0, 2);
@@ -30,7 +30,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
         <div class="ah-copy">
           <h1 class="ah-t" data-hero-split>{a.title}</h1>
           <p class="ah-d" data-hero-fade>{a.dek}</p>
-          <p class="mono ah-by" data-hero-fade>By <a href="/about/leadership/">{CHARITY_AUTHOR}</a> · {date} · {a.read}</p>
+          <p class="mono ah-by" data-hero-fade>By <a href={authorHref(CHARITY_AUTHOR)}>{CHARITY_AUTHOR}</a> · {date} · {a.read}</p>
         </div>
         <div class="ah-art" data-hero-fade><Image src={chArt(a)} alt={chAlt(a)} widths={[600, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" /></div>
       </div>

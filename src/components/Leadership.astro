@@ -11,7 +11,7 @@ const { full = false } = Astro.props;
   {LEADERSHIP.map(p => (
     <li class="ld-i">
       <div class:list={['ld-ph', { 'ld-ph--on': p.photo && PEOPLE[p.photo] }]}>{p.photo && PEOPLE[p.photo] ? <Image src={PEOPLE[p.photo]} alt={p.name} widths={[400, 700]} sizes="(min-width: 1024px) 30vw, 100vw" /> : <span class="ld-ph-t">Photo to come</span>}</div>
-      <h3 class="ld-n">{p.name}</h3>
+      <h3 class="ld-n"><a href={`/about/leadership/${p.slug}/`}>{p.name}</a></h3>
       <p class="ld-r">{p.role}</p>
       <p class="ld-l">{full ? p.bio : p.line}</p>
     </li>

@@ -7,7 +7,7 @@ import Close from '../../components/Close.astro';
 import ArticleChart from '../../components/ArticleChart.astro';
 import { REPORT, type Block } from '../../content/insights';
 import { fluidMid } from '../../content/images';
-import { authorSchema } from '../../content/site';
+import { authorSchema, authorHref } from '../../content/site';
 const crumbs = [{ name: 'Insights', href: '/insights/' }, { name: REPORT.name, href: `/insights/${REPORT.slug}/` }];
 const date = new Date(REPORT.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: REPORT.name, description: REPORT.line, datePublished: REPORT.date, author: authorSchema(REPORT.author), publisher: { '@id': 'https://embark-growth.com/#organization' }, isAccessibleForFree: false, hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.gate-rest' } }];
@@ -25,7 +25,7 @@ const gated = render(REPORT.gated);
         <div class="ah-copy">
           <h1 class="ah-t" data-hero-split>{REPORT.name}</h1>
           <p class="ah-d" data-hero-fade>{REPORT.dek}</p>
-          <p class="mono ah-by" data-hero-fade>By <a href="/about/leadership/">{REPORT.author}</a> · {date} · {REPORT.read}</p>
+          <p class="mono ah-by" data-hero-fade>By <a href={authorHref(REPORT.author)}>{REPORT.author}</a> · {date} · {REPORT.read}</p>
         </div>
         <div class="ah-art" data-hero-fade><Image src={fluidMid('l-arc-midnight-right')} alt="" widths={[600, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" /></div>
       </div>

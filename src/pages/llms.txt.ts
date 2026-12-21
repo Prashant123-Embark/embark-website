@@ -55,7 +55,7 @@ export const GET: APIRoute = () => {
     ...PERSPECTIVES.map((p: any) => `- [${p.title}](${u('/insights/' + p.slug + '/')})`),
     '',
     '## Leadership',
-    ...LEADERSHIP.map(p => `- ${p.name}, ${p.role}`),
+    ...LEADERSHIP.map(p => `- [${p.name}](${u('/about/leadership/' + p.slug + '/')}), ${p.role}: ${p.bio}`),
     '',
     '## Frequently asked questions',
     ...FAQ_HOME.flatMap(f => [`### ${f.q}`, f.a, '']),

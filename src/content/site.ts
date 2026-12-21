@@ -920,9 +920,9 @@ export const LOGO_ORDER = ['matw', 'timhortons', 'madfu', 'doubletree', 'yaman-a
 
 // TODO: full names, titles, photographs and approved bios. Placeholders show until supplied.
 export const LEADERSHIP = [
-  { name: 'Faisal Contractor', role: 'Founder & CEO', line: 'Founded Embark and leads the business and its direction as a growth consultancy.', bio: 'Faisal founded Embark and leads it as CEO. He sets the direction of the business and works with clients on the decisions that matter most: where to grow, what to invest in and how to measure the return.', photo: 'faisal' },
-  { name: 'Prashant Lodaya', role: 'Head of Growth', line: 'Leads growth for Embark and its clients, from the plan to the weekly results.', bio: 'Prashant leads growth at Embark. He turns client plans into launches and campaigns across markets and channels, and makes sure every piece of work is measured against the commercial result.', photo: 'prashant' },
-  { name: 'Saurav Singhania', role: 'Financial Modelling & Business P&L', line: 'Builds the financial models and P&L behind every market and growth decision.', bio: 'Saurav leads financial modelling and business P&L at Embark, so every recommendation is tested against the numbers before a client commits budget.', photo: 'saurav' },
+  { slug: 'faisal-contractor', name: 'Faisal Contractor', role: 'Founder & CEO', line: 'Founded Embark and leads the business and its direction as a growth consultancy.', bio: 'Faisal founded Embark and leads it as CEO. He sets the direction of the business and works with clients on the decisions that matter most: where to grow, what to invest in and how to measure the return.', photo: 'faisal' },
+  { slug: 'prashant-lodaya', name: 'Prashant Lodaya', role: 'Head of Growth', line: 'Leads growth for Embark and its clients, from the plan to the weekly results.', bio: 'Prashant leads growth at Embark. He turns client plans into launches and campaigns across markets and channels, and makes sure every piece of work is measured against the commercial result.', photo: 'prashant' },
+  { slug: 'saurav-singhania', name: 'Saurav Singhania', role: 'Financial Modelling & Business P&L', line: 'Builds the financial models and P&L behind every market and growth decision.', bio: 'Saurav leads financial modelling and business P&L at Embark, so every recommendation is tested against the numbers before a client commits budget.', photo: 'saurav' },
 ];
 
 export const VALUES = [
@@ -1055,6 +1055,10 @@ export const CAREERS = {
 /* Named authors for insights. Charity articles: Faisal. Business insights: split between Faisal and Prashant. */
 export const authorSchema = (byline: string) => {
   const [name, jobTitle] = byline.split(', ');
-  return { '@type': 'Person', name, ...(jobTitle ? { jobTitle } : {}), url: 'https://embark-growth.com/about/leadership/', worksFor: { '@id': 'https://embark-growth.com/#organization' } };
+  const slug = name.toLowerCase().replace(/[^a-z]+/g, '-');
+  const url = `https://embark-growth.com/about/leadership/${slug}/`;
+  return { '@type': 'Person', '@id': `${url}#person`, name, ...(jobTitle ? { jobTitle } : {}), url, worksFor: { '@id': 'https://embark-growth.com/#organization' } };
 };
 export const CHARITY_AUTHOR = 'Faisal Contractor, Founder & CEO';
+
+export const authorHref = (byline: string) => `/about/leadership/${byline.split(', ')[0].toLowerCase().replace(/[^a-z]+/g, '-')}/`;
