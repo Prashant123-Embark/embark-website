@@ -1276,11 +1276,132 @@ export const LANDINGS: Landing[] = [
   },
 ];
 
+/* Home-market versions of the UAE market entry page: same content, with a local section, facts and FAQs. */
+type HomeMarket = { code: string; lang: string; name: string; adj: string; cur: string; h1: string; answerLead: string; facts: string[]; local: LandingSection; faqs: { q: string; a: string }[]; metaTitle: string; metaDescription: string; keywords: string[] };
+const HOME_MARKETS: HomeMarket[] = [
+  {
+    code: 'india', lang: 'en-in', name: 'India', adj: 'Indian', cur: '₹',
+    h1: 'UAE market entry for Indian brands',
+    answerLead: 'Embark helps Indian brands enter the UAE with a plan built on evidence.',
+    facts: ['The India–UAE Comprehensive Economic Partnership Agreement (CEPA) has cut tariffs on many goods since 2022.', 'Indians are the largest expatriate community in the UAE, a natural first audience for many Indian brands, but rarely the only one.', 'We plan budgets in AED and show them in ₹ so your finance team can compare.'],
+    local: { h: 'What Indian brands should plan for', list: [
+      { t: 'Start with the diaspora, then widen', d: 'Indian residents already know many Indian brands. They make a strong first audience, but growth usually depends on reaching Arab, Western and other Asian shoppers too.' },
+      { t: 'D2C and FMCG', d: 'D2C brands often start on Amazon.ae, Noon and their own site. FMCG brands usually need a distributor and retail listings, and proof of demand to win them.' },
+      { t: 'CEPA and pricing', d: 'Check how CEPA affects duty on your products, then price against UAE shelves, not Indian MRP.' },
+      { t: 'Labels and approvals', d: 'Food, cosmetics and supplements need UAE registration and labelling, including Arabic, before launch.' },
+    ] },
+    faqs: [
+      { q: 'Is the UAE a good first international market for Indian brands?', a: 'Often, yes: it is close, well connected and home to a large Indian community. It is also competitive, so test demand before committing stock.' },
+      { q: 'Does CEPA help Indian brands entering the UAE?', a: 'For many products it reduces or removes import duty. Check your product codes with your trade adviser and build the result into pricing.' },
+      { q: 'Should we target only Indian expats?', a: 'They are a good place to start, but most brands need a wider audience to scale. Research shows which groups are most likely to buy.' },
+    ],
+    metaTitle: 'UAE Market Entry for Indian Brands | Embark',
+    metaDescription: 'How Indian D2C and FMCG brands enter the UAE: CEPA, pricing against UAE shelves, the diaspora and beyond, demand tests and a launch run from Dubai.',
+    keywords: ['uae market entry for indian companies', 'expand business from india to dubai', 'indian brands in uae', 'india uae cepa'],
+  },
+  {
+    code: 'uk', lang: 'en-gb', name: 'United Kingdom', adj: 'UK', cur: '£',
+    h1: 'UAE market entry for UK brands',
+    answerLead: 'Embark helps UK brands enter the UAE with a plan built on evidence.',
+    facts: ['British brands are well known in the UAE, which helps trust but raises expectations on price and service.', 'The UAE is three hours ahead of the UK in summer and four in winter, so working days overlap.', 'We plan budgets in AED and show them in £ so your finance team can compare.'],
+    local: { h: 'What UK brands should plan for', list: [
+      { t: 'Retail, franchise or direct', d: 'Many UK brands enter through a retail partner or franchise. Others start online. Each route needs a different plan and different proof.' },
+      { t: 'Price against UAE shelves', d: 'Shoppers compare with other international brands already here, not with UK prices.' },
+      { t: 'Arabic as well as English', d: 'English goes a long way in the UAE, but Arabic builds trust with Emirati and Arab customers.' },
+      { t: 'Seasons that differ', d: 'Summer is the quiet season and Ramadan reshapes the calendar. UK launch timings rarely transfer.' },
+    ] },
+    faqs: [
+      { q: 'Do UK brands need a local partner in the UAE?', a: 'Not always. Many sell online first. Retail and franchise routes usually involve a local partner, who will want proof of demand.' },
+      { q: 'Is English enough to sell in the UAE?', a: 'English often leads, but most categories need Arabic too, especially to reach Emirati and Arab shoppers.' },
+      { q: 'How do UK and UAE working hours fit?', a: 'The UAE is three or four hours ahead, so most of the UK working day overlaps with ours.' },
+    ],
+    metaTitle: 'UAE Market Entry for UK Brands | Embark',
+    metaDescription: 'How UK brands enter the UAE: retail, franchise or direct routes, pricing against UAE shelves, Arabic content, demand tests and a launch run from Dubai.',
+    keywords: ['uae market entry for uk companies', 'expanding uk business to dubai', 'uk brands in uae', 'export to uae from uk'],
+  },
+  {
+    code: 'us', lang: 'en-us', name: 'United States', adj: 'US', cur: 'US$',
+    h1: 'UAE market entry for US brands',
+    answerLead: 'Embark helps US brands enter the UAE with a go-to-market plan built on evidence.',
+    facts: ['The UAE dirham is pegged to the US dollar (about AED 3.67 to US$1), which makes pricing and forecasting simpler.', 'Amazon.ae is a familiar, low-risk way for many US brands to test demand.', 'We plan budgets in AED and show them in US$ so your finance team can compare.'],
+    local: { h: 'What US brands should plan for', list: [
+      { t: 'Amazon.ae as a test route', d: 'Many US brands already sell on Amazon. A UAE listing can be a fast first test of demand, price and reviews.' },
+      { t: 'A smaller, more diverse market', d: 'The UAE is small but very international. Targeting needs to be sharper than in the US.' },
+      { t: 'Arabic as well as English', d: 'English goes a long way, but Arabic builds trust with Emirati and Arab customers.' },
+      { t: 'Claims and labels', d: 'Supplements, cosmetics and food often need changes to claims and labels for the UAE.' },
+    ] },
+    faqs: [
+      { q: 'Can US brands sell on Amazon.ae?', a: 'Yes, often through a local seller or fulfilment partner. It is a common first test for US brands.' },
+      { q: 'Do US product claims work in the UAE?', a: 'Not always. Health, beauty and supplement claims may need changing to meet UAE rules.' },
+      { q: 'Is the UAE a good gateway to the Middle East?', a: 'For many brands, yes. It is often the first step before Saudi Arabia, which needs its own plan.' },
+    ],
+    metaTitle: 'UAE Market Entry for US Brands | Embark',
+    metaDescription: 'How US brands enter the UAE: Amazon.ae as a test route, pricing in a dollar-pegged market, claims and labels, demand tests and a launch run from Dubai.',
+    keywords: ['uae market entry for us companies', 'expand us business to dubai', 'us brands in uae', 'go to market uae'],
+  },
+  {
+    code: 'australia', lang: 'en-au', name: 'Australia', adj: 'Australian', cur: 'A$',
+    h1: 'UAE market entry for Australian brands',
+    answerLead: 'Embark helps Australian brands enter the UAE with a plan built on evidence.',
+    facts: ['Australian food, beauty and wellness brands have a strong reputation for quality in the UAE.', 'Dubai is a short time difference from Australia compared with Europe or the US, and working hours overlap.', 'We plan budgets in AED and show them in A$ so your finance team can compare.'],
+    local: { h: 'What Australian brands should plan for', list: [
+      { t: 'Food, beauty and wellness', d: 'Clean, natural and premium positioning travels well, but needs proof on the shelf and in reviews.' },
+      { t: 'Registrations and labels', d: 'Food, cosmetics and supplements need UAE registration and labelling, including Arabic, before launch.' },
+      { t: 'Price against UAE shelves', d: 'Freight and margins add up. Price against competitors here, not against Australian prices.' },
+      { t: 'Seasons reversed', d: 'The UAE summer is the quiet season and Ramadan reshapes the calendar. Plan launches around them.' },
+    ] },
+    faqs: [
+      { q: 'Is the UAE a good market for Australian food and beauty brands?', a: 'Often, yes. Quality perceptions are strong, but competition is high, so test demand and price before committing stock.' },
+      { q: 'What registrations do Australian products need in the UAE?', a: 'It depends on the category. Food, cosmetics and supplements need registration and Arabic labelling. Your setup and regulatory partners handle this; we plan the marketing around it.' },
+      { q: 'How do Australian and UAE working hours fit?', a: 'Dubai mornings overlap with the Australian afternoon, which makes weekly working sessions easy.' },
+    ],
+    metaTitle: 'UAE Market Entry for Australian Brands | Embark',
+    metaDescription: 'How Australian food, beauty and wellness brands enter the UAE: registrations, pricing against UAE shelves, demand tests and a launch run from Dubai.',
+    keywords: ['uae market entry for australian companies', 'export to uae from australia', 'australian brands in dubai'],
+  },
+  {
+    code: 'canada', lang: 'en-ca', name: 'Canada', adj: 'Canadian', cur: 'C$',
+    h1: 'UAE market entry for Canadian brands',
+    answerLead: 'Embark helps Canadian brands enter the UAE with a plan built on evidence.',
+    facts: ['Canadian brands are trusted in the UAE, but most shoppers will not know yours yet.', 'Amazon.ae and Noon are common first channels for consumer brands.', 'We plan budgets in AED and show them in C$ so your finance team can compare.'],
+    local: { h: 'What Canadian brands should plan for', list: [
+      { t: 'Awareness from zero', d: 'Being Canadian helps trust, but most UAE shoppers will need to discover your brand. Plan for it in budget and creative.' },
+      { t: 'Marketplaces first', d: 'Amazon.ae and Noon offer a fast way to test demand before retail or distribution.' },
+      { t: 'Arabic as well as English', d: 'English goes a long way, but Arabic builds trust with Emirati and Arab customers.' },
+      { t: 'Claims and labels', d: 'Food, cosmetics and supplements need UAE registration and labelling before launch.' },
+    ] },
+    faqs: [
+      { q: 'Is the UAE a good market for Canadian brands?', a: 'For many consumer brands, yes. It is international, English-friendly and a gateway to the wider Gulf.' },
+      { q: 'Should Canadian brands start online or in retail?', a: 'Many start on marketplaces to prove demand, then use that proof to win retail or distribution partners.' },
+      { q: 'Do you work in Canadian time zones?', a: 'We schedule working sessions to overlap with your morning, which is late afternoon in Dubai.' },
+    ],
+    metaTitle: 'UAE Market Entry for Canadian Brands | Embark',
+    metaDescription: 'How Canadian brands enter the UAE: marketplaces first, building awareness, Arabic content, claims and labels, demand tests and a launch run from Dubai.',
+    keywords: ['uae market entry for canadian companies', 'export to uae from canada', 'canadian brands in dubai'],
+  },
+];
+const UAE_BASE = LANDINGS.find(x => x.slug === 'uae-market-entry')!;
+for (const h of HOME_MARKETS) {
+  LANDINGS.push({
+    ...UAE_BASE,
+    slug: `uae-market-entry-${h.code}`, path: `/uae-market-entry/${h.code}/`,
+    market: { group: 'uae-market-entry', lang: h.lang, name: h.name, xDefault: '/uae-market-entry/' },
+    label: `UAE market entry for ${h.adj} brands`, h1: h.h1,
+    answer: UAE_BASE.answer.replace('Embark helps brands enter the UAE with a plan built on evidence.', h.answerLead),
+    facts: [...h.facts, ...UAE_BASE.facts.slice(1, 4)],
+    sections: [h.local, ...UAE_BASE.sections],
+    links: [...UAE_BASE.links, { label: 'UAE market entry', href: '/uae-market-entry/', text: 'Our main guide for every brand.' }],
+    faqs: [...h.faqs, ...UAE_BASE.faqs.slice(0, 3)],
+    metaTitle: h.metaTitle, metaDescription: h.metaDescription, keywords: h.keywords,
+  });
+}
+
 /* hreflang alternates for a market group, including the global x-default page. */
 export const marketAlternates = (group: string) => {
   const g = LANDINGS.filter(x => x.market?.group === group);
   if (!g.length) return [];
   return [...g.map(x => ({ lang: x.market!.lang, href: x.path })), { lang: 'x-default', href: g[0].market!.xDefault }];
 };
+export const marketGroupFor = (l: Landing) => l.market?.group ?? LANDINGS.find(x => x.market?.xDefault === l.path)?.market?.group;
 export const marketVersions = (group: string) => LANDINGS.filter(x => x.market?.group === group);
 

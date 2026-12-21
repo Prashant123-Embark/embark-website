@@ -6,14 +6,16 @@ import PageHero from './PageHero.astro';
 import Faq from './Faq.astro';
 import Close from './Close.astro';
 import { SITE, authorSchema, authorHref } from '../content/site';
-import { marketAlternates, type Landing } from '../content/landings';
+import { marketAlternates, marketGroupFor, marketVersions, type Landing } from '../content/landings';
 interface Props { l: Landing }
 const { l } = Astro.props;
 const url = `${SITE.url}${l.path}`;
 const crumbs = l.track === 'charity' ? [{ name: l.label, href: l.path }] : [{ name: l.label, href: l.path }];
 const updated = new Date(l.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const lang = l.market ? l.market.lang.replace(/^en-(\w+)$/, (_, c) => `en-${c.toUpperCase()}`) : 'en-GB';
-const alternates = l.market ? marketAlternates(l.market.group) : [];
+const group = marketGroupFor(l);
+const alternates = group ? marketAlternates(group) : [];
+const versions = !l.market && group ? marketVersions(group) : [];
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: l.metaTitle, description: l.metaDescription, inLanguage: lang, dateModified: l.date, keywords: l.keywords.join(', '), author: authorSchema(l.author), publisher: { '@id': `${SITE.url}/#organization` }, about: l.keywords.map(k => ({ '@type': 'Thing', name: k })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: l.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
@@ -47,12 +49,20 @@ const Layout = l.track === 'charity' ? CharityLayout : Base;
         <h2 class="display kl-h">Read next</h2>
         <ul role="list" class="kl-links">{l.links.map(k => <li><a href={k.href}>{k.label}</a> <span>{k.text}</span></li>)}</ul>
       </div>
+      {versions.length > 0 && (
+        <div class="kl-s">
+          <h2 class="label">Versions for your home market</h2>
+          <ul role="list" class="kl-mkt">{versions.map(v => <li><a href={v.path}>{v.market!.name}</a></li>)}</ul>
+        </div>
+      )}
     </div>
   </section>
   <Faq items={l.faqs} />
   {l.track === 'business' && <Close />}
 </Layout>
 <style>
+  .kl-mkt { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); padding: 0; margin: 0; }
+  .kl-mkt a { text-decoration: underline; text-underline-offset: 3px; }
   .kl { display: grid; gap: var(--s8); max-width: 860px; }
   .kl-facts { border-left: 3px solid var(--purple); padding-left: var(--s5); display: grid; gap: var(--s3); }
   .kl-facts ul { padding-left: 1.1em; display: grid; gap: var(--s2); margin: 0; }
