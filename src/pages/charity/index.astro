@@ -11,6 +11,7 @@ import { CH_ARTICLES } from '../../content/charity-insights';
 import { PLAYBOOK, CHAPTERS } from '../../content/playbook';
 import { MATW_IMG, EPLUS_IMG } from '../../content/charity-images';
 import { WORK, fluidMid } from '../../content/images';
+import { marketAlternates, marketVersions } from '../../content/landings';
 const schema = [{
   '@context': 'https://schema.org', '@type': 'Service', '@id': 'https://embark-growth.com/charity/#service', name: 'Embark for Charities', url: 'https://embark-growth.com/charity/', serviceType: CH.category, alternateName: ['Islamic charity marketing consultancy', 'Charity marketing and growth consultancy', 'Digital marketing for charities'], audience: { '@type': 'Audience', audienceType: 'Charities, non-profit organisations and Islamic charities' }, areaServed: ['Australia', 'United Kingdom', 'United States', 'Canada', 'Europe', 'Middle East', 'Southeast Asia'], slogan: CH.tagline,
   provider: { '@id': 'https://embark-growth.com/#organization' }, description: CH.sub,
@@ -18,7 +19,7 @@ const schema = [{
 }];
 
 ---
-<CharityLayout title="Islamic Charity Marketing & Growth Consultancy | Embark" description="Specialist marketing consultancy for Islamic charities. Five years of experience across strategy, communications, digital marketing, audience engagement and technology." schema={schema} ctaLocation="charity_home_close">
+<CharityLayout title="Islamic Charity Marketing & Growth Consultancy | Embark" description="Specialist marketing consultancy for Islamic charities. Five years of experience across strategy, communications, digital marketing, audience engagement and technology." schema={schema} ctaLocation="charity_home_close" alternates={marketAlternates('charity')}>
   <PageHero label="Embark for Charities" title="Every donation reaches someone in need.<br>We help charities grow their donors." lead="We understand donor growth. We are specialists who work alongside charity leaders and their teams, bringing the strategy, people and skills to grow more, reach more donors and help the community." gesture="loop-midnight-right">
     <div class="btns" data-hero-fade>
       <a class="btn" href="/charity/assessment/" data-magnetic data-track="charity_assessment_cta" data-track-location="charity_hero">Get your free audit and growth plan <Arrow /></a>
@@ -179,8 +180,18 @@ const schema = [{
       </ul>
     </div>
   </section>
+  <!-- Market versions -->
+  <section class="section white mkt" aria-labelledby="mkt-h">
+    <div class="wrap">
+      <h2 id="mkt-h" class="label">Embark for Charities in your country</h2>
+      <ul role="list" class="mkt-l">{marketVersions('charity').map(m => <li><a href={m.path}>{m.market!.name}</a></li>)}</ul>
+    </div>
+  </section>
 </CharityLayout>
 <style>
+  .mkt { padding-block: var(--s6); }
+  .mkt-l { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); margin-top: var(--s3); padding: 0; }
+  .mkt-l a { text-decoration: underline; text-underline-offset: 3px; }
   .ch-ghost { --fg: #fff !important; --bd: rgba(255,255,255,.4) !important; }
   .pp-head { display: grid; gap: var(--s6); margin-bottom: clamp(40px, 5vw, 72px); }
   @media (min-width: 1024px) { .pp-head { grid-template-columns: 6fr 5fr; gap: var(--s8); align-items: end; } }

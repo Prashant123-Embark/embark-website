@@ -13,8 +13,9 @@ interface Crumb { name: string; href: string }
 interface Props {
   title: string; description: string; headerTheme?: 'light' | 'dark';
   ogImage?: string; schema?: object[]; crumbs?: Crumb[]; noindex?: boolean;
+  lang?: string; alternates?: { lang: string; href: string }[];
 }
-const { title, description, headerTheme = 'light', ogImage = '/og-default.jpg', schema = [], crumbs, noindex = false } = Astro.props;
+const { title, description, headerTheme = 'light', ogImage = '/og-default.jpg', schema = [], crumbs, noindex = false, lang = 'en-GB', alternates = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const og = new URL(ogImage, SITE.url).href;
 
@@ -36,13 +37,14 @@ const ld = [org, website, webpage, ...bc, ...schema];
 const gtm = ANALYTICS.gtmId, ga = ANALYTICS.ga4Id;
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {alternates.map(a => <link rel="alternate" hreflang={a.lang} href={new URL(a.href, SITE.url).href} />)}
   {noindex && <meta name="robots" content="noindex, follow" />}
   <meta name="theme-color" content="#090422" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -57,7 +59,7 @@ const gtm = ANALYTICS.gtmId, ga = ANALYTICS.ga4Id;
   <meta property="og:image" content={og} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale" content={lang.replace('-', '_')} />
   <meta name="twitter:card" content="summary_large_image" />
   {ANALYTICS.searchConsoleVerification && <meta name="google-site-verification" content={ANALYTICS.searchConsoleVerification} />}
   <script is:inline>
