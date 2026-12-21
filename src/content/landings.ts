@@ -1026,6 +1026,254 @@ export const LANDINGS: Landing[] = [
     author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
     keywords: ['nonprofit marketing agency', 'muslim nonprofit marketing', 'nonprofit digital marketing usa', 'islamic charity marketing usa'],
   },
+  {
+    slug: 'charity-canada', path: '/charity/canada/', track: 'charity',
+    market: { group: 'charity', lang: 'en-ca', name: 'Canada', xDefault: '/charity/' },
+    label: 'Charity marketing in Canada',
+    h1: 'Charity and nonprofit marketing for Muslim charities in Canada',
+    answer: 'Embark for Charities helps Canadian charities and nonprofits, and Muslim charities in particular, grow their donors. We work alongside your team on strategy, paid and organic campaigns, content and reporting, with Ramadan, Zakat, Qurbani and the year-end receipting deadline built into the plan. We add to your team; we do not replace it.',
+    facts: [
+      'Specialist marketing for Canadian registered charities and nonprofits, with deep experience of Muslim donors, Zakat, Sadaqah and the Ramadan calendar.',
+      'For a global international charity, our team helped improve paid fundraising ROAS from 2x to 6x and grow a 2.1M social community across 15+ markets.',
+      'Plans are built around Canadian rules: CRA registration, official donation receipts and CASL consent.',
+      'Embark+ produces campaign content at scale: 250+ pieces a day, up to 70% lower cost and up to 80% less time (client-reported).',
+      'Start with a free Charity Marketing Audit.',
+    ],
+    sections: [
+      {
+        h: 'How we help Canadian charities grow',
+        list: [
+          { t: 'Strategy and planning', d: 'An annual plan built around Ramadan, Qurbani, GivingTuesday and the 31 December receipting deadline, agreed with your board and leadership.' },
+          { t: 'Digital marketing and performance', d: 'Paid social and search measured on cost per new donor and donor value over time, not only ROAS.' },
+          { t: 'Organic growth and AI search', d: 'Being found when Canadian donors search for Zakat, Qurbani or a cause, in Google and in AI answers.' },
+          { t: 'Creative and content', d: 'Campaign creative and video for every platform, produced at scale through Embark+.' },
+          { t: 'Donor engagement', d: 'Thank-yous, impact updates and journeys that turn one-time Ramadan donors into monthly givers.' },
+        ],
+      },
+      {
+        h: 'Canadian rules your marketing must get right',
+        list: [
+          { t: 'CRA registration', d: 'Show your charitable registration number and keep fundraising claims consistent with your registered purposes.' },
+          { t: 'Official donation receipts', d: 'Issue prompt, accurate receipts, and remind donors before the 31 December deadline for the tax year.' },
+          { t: 'CASL consent', d: 'Commercial electronic messages need consent. Registered charities have an exemption for fundraising messages, but clear consent and an easy unsubscribe are still good practice.' },
+          { t: 'Zakat transparency', d: 'Explain which programs are Zakat-eligible and how Zakat is distributed.' },
+        ],
+      },
+      {
+        h: 'The Canadian giving calendar',
+        p: [
+          'Ramadan 2027 is expected to begin around 8 February, with Eid al-Adha and Qurbani around 16 or 17 May, both subject to moon sighting. In Canada, GivingTuesday (30 November 2027) and year-end giving before 31 December are also major moments.',
+          'The charities that grow fastest plan the whole year, not only Ramadan, so donors hear from them at every moment that matters.',
+        ],
+      },
+    ],
+    cases: [
+      { title: 'MATW Project', text: 'Ramadan planning, organic social across 15+ countries, paid donor acquisition and weekly performance reviews alongside MATW Project\'s own team.', href: '/charity/our-work/matw-global/' },
+    ],
+    links: [
+      { label: 'Embark for Charities', href: '/charity/', text: 'Our global charity practice.' },
+      { label: 'Ramadan fundraising ideas', href: '/charity/ramadan-fundraising-ideas/', text: '15 ideas and a Ramadan 2027 timeline.' },
+      { label: 'Donor acquisition', href: '/charity/donor-acquisition/', text: 'Finding new donors at a sustainable cost.' },
+      { label: 'Qurbani 2027 campaign planning', href: '/charity/qurbani-campaign/', text: 'Dates, timeline and ideas.' },
+      { label: 'Free Charity Marketing Audit', href: '/charity/assessment/', text: 'Find out where your charity could grow.' },
+    ],
+    faqs: [
+      { q: 'Do you work with Canadian charities?', a: 'Yes. We work with charities and nonprofits in Canada and 15+ other markets, from our base in Dubai, and schedule around your team\'s time zone.' },
+      { q: 'Do you only work with Muslim charities?', a: 'Much of our experience is with Islamic charities and Muslim donors, but the way we work applies to charities and nonprofits more broadly.' },
+      { q: 'Can you help with GivingTuesday and year-end campaigns?', a: 'Yes. We plan them as part of the full giving year, alongside Ramadan and Qurbani.' },
+      { q: 'How do we start?', a: 'With a free Charity Marketing Audit of your website, search visibility, social channels and campaigns, followed by a conversation about where your charity could grow.' },
+    ],
+    metaTitle: 'Charity and Nonprofit Marketing for Muslim Charities in Canada | Embark',
+    metaDescription: 'Marketing for Canadian charities and Muslim nonprofits: donor growth, Ramadan and Qurbani campaigns, GivingTuesday, year-end giving and AI search visibility. Free audit.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['charity marketing canada', 'nonprofit marketing agency canada', 'muslim charity marketing canada', 'fundraising agency canada'],
+  },
+  {
+    slug: 'charity-australia', path: '/charity/australia/', track: 'charity',
+    market: { group: 'charity', lang: 'en-au', name: 'Australia', xDefault: '/charity/' },
+    label: 'Charity marketing in Australia',
+    h1: 'Charity and not-for-profit marketing for Muslim charities in Australia',
+    answer: 'Embark for Charities helps Australian charities and not-for-profits, and Muslim charities in particular, grow their donors. We work alongside your team on strategy, paid and organic campaigns, content and reporting, with Ramadan, Zakat, Qurbani and the end of financial year appeal built into the plan. We add to your team; we do not replace it.',
+    facts: [
+      'Specialist marketing for Australian charities and not-for-profits (NFPs), with deep experience of Muslim donors, Zakat, Sadaqah and the Ramadan calendar.',
+      'For a global international charity, our team helped improve paid fundraising ROAS from 2x to 6x and grow a 2.1M social community across 15+ markets.',
+      'Plans are built around Australian rules: ACNC registration, DGR status and Spam Act consent.',
+      'Embark+ produces campaign content at scale: 250+ pieces a day, up to 70% lower cost and up to 80% less time (client-reported).',
+      'Start with a free Charity Marketing Audit.',
+    ],
+    sections: [
+      {
+        h: 'How we help Australian charities grow',
+        list: [
+          { t: 'Strategy and planning', d: 'An annual plan built around Ramadan, Qurbani and the end of financial year appeal in June, agreed with your board and leadership.' },
+          { t: 'Digital marketing and performance', d: 'Paid social and search measured on cost per new donor and donor value over time, not only ROAS.' },
+          { t: 'Organic growth and AI search', d: 'Being found when Australian donors search for Zakat, Qurbani or a cause, in Google and in AI answers.' },
+          { t: 'Creative and content', d: 'Campaign creative and video for every platform, produced at scale through Embark+.' },
+          { t: 'Donor engagement', d: 'Thank-yous, impact updates and journeys that turn one-off Ramadan donors into regular givers.' },
+        ],
+      },
+      {
+        h: 'Australian rules your marketing must get right',
+        list: [
+          { t: 'ACNC registration', d: 'Show your ACNC registration and be transparent about how funds, including Zakat, are spent.' },
+          { t: 'DGR status and tax-deductible gifts', d: 'If you have DGR status, make tax deductibility clear and receipts easy, especially before 30 June.' },
+          { t: 'Spam Act consent', d: 'Email and SMS need consent and a working unsubscribe. Plan your lists and journeys around it.' },
+          { t: 'Zakat transparency', d: 'Explain which programs are Zakat-eligible and how Zakat is distributed.' },
+        ],
+      },
+      {
+        h: 'The Australian giving calendar',
+        p: [
+          'Ramadan 2027 is expected to begin around 8 February, with Eid al-Adha and Qurbani around 16 or 17 May, both subject to moon sighting. In Australia, the end of financial year on 30 June is also a major giving moment.',
+          'The charities that grow fastest plan the whole year, not only Ramadan, so donors hear from them at every moment that matters.',
+        ],
+      },
+    ],
+    cases: [
+      { title: 'MATW Project', text: 'Ramadan planning, organic social across 15+ countries, paid donor acquisition and weekly performance reviews alongside MATW Project\'s own team.', href: '/charity/our-work/matw-global/' },
+    ],
+    links: [
+      { label: 'Embark for Charities', href: '/charity/', text: 'Our global charity practice.' },
+      { label: 'Ramadan fundraising ideas', href: '/charity/ramadan-fundraising-ideas/', text: '15 ideas and a Ramadan 2027 timeline.' },
+      { label: 'Donor acquisition', href: '/charity/donor-acquisition/', text: 'Finding new donors at a sustainable cost.' },
+      { label: 'Qurbani 2027 campaign planning', href: '/charity/qurbani-campaign/', text: 'Dates, timeline and ideas.' },
+      { label: 'Free Charity Marketing Audit', href: '/charity/assessment/', text: 'Find out where your charity could grow.' },
+    ],
+    faqs: [
+      { q: 'Do you work with Australian charities?', a: 'Yes. We work with charities and not-for-profits in Australia and 15+ other markets, from our base in Dubai, and Dubai working hours overlap with the Australian afternoon.' },
+      { q: 'Do you only work with Muslim charities?', a: 'Much of our experience is with Islamic charities and Muslim donors, but the way we work applies to charities and not-for-profits more broadly.' },
+      { q: 'Can you help with an end of financial year appeal?', a: 'Yes. We plan it as part of the full giving year, alongside Ramadan and Qurbani.' },
+      { q: 'How do we start?', a: 'With a free Charity Marketing Audit of your website, search visibility, social channels and campaigns, followed by a conversation about where your charity could grow.' },
+    ],
+    metaTitle: 'Charity and Not-for-Profit Marketing for Muslim Charities in Australia | Embark',
+    metaDescription: 'Marketing for Australian charities and Muslim not-for-profits: donor growth, Ramadan and Qurbani campaigns, EOFY appeals and AI search visibility. Free audit.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['charity marketing australia', 'not for profit marketing agency', 'muslim charity marketing australia', 'nfp digital marketing'],
+  },
+  {
+    slug: 'charity-india', path: '/charity/india/', track: 'charity',
+    market: { group: 'charity', lang: 'en-in', name: 'India', xDefault: '/charity/' },
+    label: 'NGO and charity marketing in India',
+    h1: 'NGO and charity marketing for Muslim NGOs in India',
+    answer: 'Embark for Charities helps NGOs and charities in India, and Muslim NGOs in particular, grow their donors. We work alongside your team on strategy, paid and organic campaigns, content and reporting, with Ramadan, Zakat and Qurbani built into the plan. We add to your team; we do not replace it.',
+    facts: [
+      'Specialist marketing for NGOs and charities, with deep experience of Muslim donors, Zakat, Sadaqah and the Ramadan calendar.',
+      'For a global international charity, our team helped improve paid fundraising ROAS from 2x to 6x and grow a 2.1M social community across 15+ markets.',
+      'Plans take account of 80G tax benefits, FCRA rules on foreign contributions and UPI giving.',
+      'Embark+ produces campaign content at scale: 250+ pieces a day, up to 70% lower cost and up to 80% less time (client-reported).',
+      'Start with a free Charity Marketing Audit.',
+    ],
+    sections: [
+      {
+        h: 'How we help NGOs in India grow',
+        list: [
+          { t: 'Strategy and planning', d: 'An annual plan built around Ramadan, Qurbani and year-round programmes, agreed with your trustees and leadership.' },
+          { t: 'Digital marketing and performance', d: 'Paid social and search measured on cost per new donor and donor value over time, not only ROAS.' },
+          { t: 'Organic growth and AI search', d: 'Being found when donors search for Zakat, Qurbani or a cause, in Google and in AI answers.' },
+          { t: 'Creative and content', d: 'Campaign creative and video for every platform, produced at scale through Embark+.' },
+          { t: 'Donor engagement', d: 'Thank-yous, impact updates and journeys that turn one-off Ramadan donors into regular givers.' },
+        ],
+      },
+      {
+        h: 'Rules your marketing must get right in India',
+        list: [
+          { t: '80G tax benefit', d: 'If your NGO has 80G registration, make the tax benefit and receipts clear to donors.' },
+          { t: 'FCRA', d: 'Donations from foreign sources need FCRA registration. Keep diaspora and overseas campaigns within it.' },
+          { t: 'UPI giving', d: 'Make giving by UPI quick and simple on mobile, alongside cards and net banking.' },
+          { t: 'Zakat transparency', d: 'Explain which programmes are Zakat-eligible and how Zakat is distributed.' },
+        ],
+      },
+      {
+        h: 'The giving calendar in India',
+        p: [
+          'Ramadan 2027 is expected to begin around 8 February, with Eid al-Adha and Qurbani around 16 or 17 May, both subject to moon sighting.',
+          'The NGOs that grow fastest plan the whole year, not only Ramadan, so donors hear from them at every moment that matters.',
+        ],
+      },
+    ],
+    cases: [
+      { title: 'MATW Project', text: 'Ramadan planning, organic social across 15+ countries, paid donor acquisition and weekly performance reviews alongside MATW Project\'s own team.', href: '/charity/our-work/matw-global/' },
+    ],
+    links: [
+      { label: 'Embark for Charities', href: '/charity/', text: 'Our global charity practice.' },
+      { label: 'Ramadan fundraising ideas', href: '/charity/ramadan-fundraising-ideas/', text: '15 ideas and a Ramadan 2027 timeline.' },
+      { label: 'Donor acquisition', href: '/charity/donor-acquisition/', text: 'Finding new donors at a sustainable cost.' },
+      { label: 'Qurbani 2027 campaign planning', href: '/charity/qurbani-campaign/', text: 'Dates, timeline and ideas.' },
+      { label: 'Free Charity Marketing Audit', href: '/charity/assessment/', text: 'Find out where your NGO could grow.' },
+    ],
+    faqs: [
+      { q: 'Do you work with NGOs in India?', a: 'Yes. We work with NGOs and charities in India and 15+ other markets, from our base in Dubai.' },
+      { q: 'Can you help us reach donors in the Gulf and the diaspora?', a: 'Yes, where your registrations allow it. We plan campaigns for donors in India and abroad within the FCRA rules that apply to you.' },
+      { q: 'Do you only work with Muslim NGOs?', a: 'Much of our experience is with Islamic charities and Muslim donors, but the way we work applies to NGOs more broadly.' },
+      { q: 'How do we start?', a: 'With a free Charity Marketing Audit of your website, search visibility, social channels and campaigns, followed by a conversation about where your NGO could grow.' },
+    ],
+    metaTitle: 'NGO and Charity Marketing for Muslim NGOs in India | Embark',
+    metaDescription: 'Marketing for NGOs and Muslim charities in India: donor growth, Ramadan, Zakat and Qurbani campaigns, 80G and UPI-ready giving and AI search visibility. Free audit.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['ngo marketing india', 'ngo digital marketing agency', 'muslim ngo fundraising india', 'charity marketing india'],
+  },
+  {
+    slug: 'charity-uae', path: '/charity/uae/', track: 'charity',
+    market: { group: 'charity', lang: 'en-ae', name: 'United Arab Emirates', xDefault: '/charity/' },
+    label: 'Charity marketing in the UAE',
+    h1: 'Charity marketing for licensed charities in the UAE',
+    answer: 'Embark for Charities helps licensed charities in the UAE grow their donors. We work alongside your team on strategy, paid and organic campaigns, content and reporting, with Ramadan, Zakat and Eid built into the plan and every campaign run within the UAE\'s fundraising rules. We are based in Dubai. We add to your team; we do not replace it.',
+    facts: [
+      'Specialist marketing for UAE charities, from our base in Dubai, with deep experience of Zakat, Sadaqah and the Ramadan calendar.',
+      'For a global international charity, our team helped improve paid fundraising ROAS from 2x to 6x and grow a 2.1M social community across 15+ markets.',
+      'Campaigns run within UAE rules: fundraising permits, licensed collection and the 2025 zakat law.',
+      'Embark+ produces campaign content at scale: 250+ pieces a day, up to 70% lower cost and up to 80% less time (client-reported).',
+      'Start with a free Charity Marketing Audit.',
+    ],
+    sections: [
+      {
+        h: 'How we help UAE charities grow',
+        list: [
+          { t: 'Strategy and planning', d: 'An annual plan built around Ramadan, Zakat, Eid and Qurbani, agreed with your leadership.' },
+          { t: 'Digital marketing and performance', d: 'Paid social and search measured on cost per new donor and donor value over time, not only ROAS.' },
+          { t: 'Organic growth and AI search', d: 'Being found when donors in the UAE search for Zakat, Qurbani or a cause, in Google and in AI answers, in Arabic and English.' },
+          { t: 'Creative and content', d: 'Campaign creative and video for every platform, produced at scale through Embark+.' },
+          { t: 'Donor engagement', d: 'Thank-yous, impact updates and journeys that turn one-off Ramadan donors into regular givers.' },
+        ],
+      },
+      {
+        h: 'UAE rules your marketing must get right',
+        list: [
+          { t: 'Fundraising permits', d: 'Public fundraising and donation campaigns need the right permits from the relevant authority. Plan approvals into the campaign timeline.' },
+          { t: 'Zakat', d: 'Under Federal Law No. 4 of 2025, only permitted entities may receive, collect or distribute zakat. Be clear about your status.' },
+          { t: 'Arabic and English', d: 'Donors in the UAE give in both languages. Write each version for its audience, not as a translation.' },
+          { t: 'Trust and transparency', d: 'Show your licence and report back clearly on how funds are used.' },
+        ],
+      },
+      {
+        h: 'The UAE giving calendar',
+        p: [
+          'Ramadan 2027 is expected to begin around 8 February, with Eid al-Adha and Qurbani around 16 or 17 May, both subject to moon sighting. National Ramadan campaigns and corporate giving are also strong in the UAE during the month.',
+          'The charities that grow fastest plan the whole year, not only Ramadan, so donors hear from them at every moment that matters.',
+        ],
+      },
+    ],
+    cases: [
+      { title: 'MATW Project', text: 'Ramadan planning, organic social across 15+ countries, paid donor acquisition and weekly performance reviews alongside MATW Project\'s own team.', href: '/charity/our-work/matw-global/' },
+    ],
+    links: [
+      { label: 'Embark for Charities', href: '/charity/', text: 'Our global charity practice.' },
+      { label: 'Ramadan fundraising ideas', href: '/charity/ramadan-fundraising-ideas/', text: '15 ideas and a Ramadan 2027 timeline.' },
+      { label: 'Donor acquisition', href: '/charity/donor-acquisition/', text: 'Finding new donors at a sustainable cost.' },
+      { label: 'Qurbani 2027 campaign planning', href: '/charity/qurbani-campaign/', text: 'Dates, timeline and ideas.' },
+      { label: 'Free Charity Marketing Audit', href: '/charity/assessment/', text: 'Find out where your charity could grow.' },
+    ],
+    faqs: [
+      { q: 'Are you based in the UAE?', a: 'Yes. Embark is based in Dubai, and we work with charities in the UAE and 15+ other markets.' },
+      { q: 'Do you handle fundraising permits?', a: 'No. Your charity holds its licences and permits. We plan campaigns around them and make sure the marketing matches what is approved.' },
+      { q: 'Do you produce content in Arabic?', a: 'Yes. We plan and produce campaigns in Arabic and English.' },
+      { q: 'How do we start?', a: 'With a free Charity Marketing Audit of your website, search visibility, social channels and campaigns, followed by a conversation about where your charity could grow.' },
+    ],
+    metaTitle: 'Charity Marketing for Licensed Charities in the UAE | Embark',
+    metaDescription: 'Marketing for licensed UAE charities from a Dubai team: donor growth, Ramadan and Zakat campaigns in Arabic and English, within UAE fundraising rules. Free audit.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['charity marketing uae', 'charity marketing agency dubai', 'fundraising agency uae', 'islamic charity marketing uae'],
+  },
 ];
 
 /* hreflang alternates for a market group, including the global x-default page. */
