@@ -6,7 +6,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Logo from '../components/Logo.astro';
-import { SITE, SOCIAL } from '../content/site';
+import { SITE, SOCIAL, SCHEMA_ONLY_PROFILES, GBP_URL } from '../content/site';
 import { ANALYTICS } from '../content/analytics';
 
 interface Crumb { name: string; href: string }
@@ -25,7 +25,7 @@ const org = {
   email: SITE.email, telephone: SITE.phone, slogan: SITE.strapline, description: `${SITE.name}, ${SITE.descriptor}. ${SITE.proposition}`, areaServed: ['AE', 'SA'],
   address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
   knowsAbout: ['Market entry in the UAE and Saudi Arabia', 'Growth strategy', 'Demand generation', 'Performance marketing', 'Charity marketing', 'Donor growth strategy', 'Nonprofit digital marketing', 'Ramadan donor growth campaigns', 'Donor acquisition and retention', 'SEO and AI search visibility for charities'],
-  sameAs: SOCIAL.map(x => x.href).filter(Boolean),
+  sameAs: [...SOCIAL.map(x => x.href), ...SCHEMA_ONLY_PROFILES].filter(Boolean), hasMap: GBP_URL,
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { '@id': `${SITE.url}/#organization` } };
 const webpage = { '@context': 'https://schema.org', '@type': 'WebPage', url: canonical, name: title, description, isPartOf: { '@id': `${SITE.url}/#website` } };
