@@ -4,7 +4,7 @@ import CharityLayout from '../../../../layouts/CharityLayout.astro';
 import PageHero from '../../../../components/PageHero.astro';
 import Arrow from '../../../../components/Arrow.astro';
 import { WHITE_PAPERS, wpCover, wpFile, type WhitePaper } from '../../../../content/whitepapers';
-import { PRIVACY_LINE } from '../../../../content/site';
+import { PRIVACY_LINE, authorSchema, CHARITY_AUTHOR } from '../../../../content/site';
 import { WP_DISCLAIMER } from '../../../../content/charity';
 export function getStaticPaths() { return WHITE_PAPERS.map(p => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: WhitePaper };
@@ -12,7 +12,7 @@ const url = `https://embark-growth.com/charity/insights/white-papers/${p.slug}/`
 const crumbs = [{ name: 'Insights', href: '/charity/insights/' }, { name: 'White papers', href: '/charity/insights/white-papers/' }, { name: p.title, href: `/charity/insights/white-papers/${p.slug}/` }];
 const related = WHITE_PAPERS.filter(x => x.slug !== p.slug && x.topic === p.topic).concat(WHITE_PAPERS.filter(x => x.slug !== p.slug && x.topic !== p.topic)).slice(0, 3);
 const og = await getImage({ src: wpCover(p), width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' });
-const schema = [{ '@context': 'https://schema.org', '@type': 'Report', name: p.title, alternativeHeadline: p.sub, description: p.summary, url, inLanguage: 'en-GB', about: [p.topic, 'Charity marketing'], numberOfPages: p.pages, isAccessibleForFree: false, author: { '@type': 'Organization', name: 'Embark for Charities' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, isPartOf: { '@type': 'CollectionPage', url: 'https://embark-growth.com/charity/insights/white-papers/' } }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Report', name: p.title, alternativeHeadline: p.sub, description: p.summary, url, inLanguage: 'en-GB', about: [p.topic, 'Charity marketing'], numberOfPages: p.pages, isAccessibleForFree: false, author: authorSchema(CHARITY_AUTHOR), publisher: { '@id': 'https://embark-growth.com/#organization' }, isPartOf: { '@type': 'CollectionPage', url: 'https://embark-growth.com/charity/insights/white-papers/' } }];
 const desc = `${p.sub}. A free white paper for charity leaders from Embark for Charities. ${p.pages} pages, PDF.`.slice(0, 158);
 ---
 <CharityLayout title={`${p.title}: Free White Paper | Embark for Charities`} description={desc} crumbs={crumbs} schema={schema} ogImage={og.src} ctaLocation="charity_whitepaper">

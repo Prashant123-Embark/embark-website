@@ -6,6 +6,7 @@ import Arrow from '../../components/Arrow.astro';
 import Close from '../../components/Close.astro';
 import { PERSPECTIVES, REPORT, type Perspective } from '../../content/insights';
 import { fluidMid, insightArt } from '../../content/images';
+import { authorSchema } from '../../content/site';
 import ArticleChart from '../../components/ArticleChart.astro';
 export function getStaticPaths() { return PERSPECTIVES.map(p => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: Perspective };
@@ -14,7 +15,7 @@ let ex = 0;
 const exhibits = p.body.map(b => b.t === 'chart' ? ++ex : 0);
 const crumbs = [{ name: 'Insights', href: '/insights/' }, { name: p.title, href: `/insights/${p.slug}/` }];
 const date = new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.dek, datePublished: p.date, author: { '@type': 'Organization', name: 'Embark' }, publisher: { '@id': 'https://embark-growth.com/#organization' } }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.dek, datePublished: p.date, author: authorSchema(p.author), publisher: { '@id': 'https://embark-growth.com/#organization' } }];
 ---
 <Base title={p.metaTitle} description={p.metaDescription} crumbs={crumbs} schema={schema}>
   <header class="ah" data-hero>
@@ -25,7 +26,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
         <div class="ah-copy">
           <h1 class="ah-t" data-hero-split>{p.title}</h1>
           <p class="ah-d" data-hero-fade>{p.dek}</p>
-          <p class="mono ah-by" data-hero-fade>By {p.author} · {date} · {p.read}</p>
+          <p class="mono ah-by" data-hero-fade>By <a href="/about/leadership/">{p.author}</a> · {date} · {p.read}</p>
         </div>
         <div class="ah-art" data-hero-fade><Image src={insightArt(p)} alt="" widths={[600, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" /></div>
       </div>

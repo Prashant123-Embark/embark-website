@@ -4,6 +4,7 @@ import Breadcrumbs from '../Breadcrumbs.astro';
 import Arrow from '../Arrow.astro';
 import PlaybookChapter from './PlaybookChapter.astro';
 import type { Chapter } from '../../content/playbook';
+import { authorSchema, CHARITY_AUTHOR } from '../../content/site';
 // Shared layout for gated playbooks: open chapters, a lead form, then the rest.
 interface Props {
   pb: { slug: string; title: string; line: string; updated: string; read: string; intro: string[]; gateAfter: number; metaTitle: string; metaDescription: string;
@@ -15,7 +16,7 @@ const open = CHAPTERS.slice(0, PLAYBOOK.gateAfter);
 const locked = CHAPTERS.slice(PLAYBOOK.gateAfter);
 const crumbs = [{ name: 'Insights', href: '/charity/insights/' }, { name: PLAYBOOK.title, href: `/charity/insights/${PLAYBOOK.slug}/` }];
 const date = new Date(PLAYBOOK.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: PLAYBOOK.title, description: PLAYBOOK.line, dateModified: PLAYBOOK.updated, author: { '@type': 'Organization', name: 'Embark' }, publisher: { '@id': 'https://embark-growth.com/#organization' }, isAccessibleForFree: false, hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.pb-locked' } }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: PLAYBOOK.title, description: PLAYBOOK.line, dateModified: PLAYBOOK.updated, author: authorSchema(CHARITY_AUTHOR), publisher: { '@id': 'https://embark-growth.com/#organization' }, isAccessibleForFree: false, hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.pb-locked' } }];
 ---
 <CharityLayout title={PLAYBOOK.metaTitle} description={PLAYBOOK.metaDescription} crumbs={crumbs} schema={schema} ctaLocation={PLAYBOOK.ctaLocation}>
   <header class="ph">

@@ -1051,3 +1051,10 @@ export const CAREERS = {
     },
   ],
 };
+
+/* Named authors for insights. Charity articles: Faisal. Business insights: split between Faisal and Prashant. */
+export const authorSchema = (byline: string) => {
+  const [name, jobTitle] = byline.split(', ');
+  return { '@type': 'Person', name, ...(jobTitle ? { jobTitle } : {}), url: 'https://embark-growth.com/about/leadership/', worksFor: { '@id': 'https://embark-growth.com/#organization' } };
+};
+export const CHARITY_AUTHOR = 'Faisal Contractor, Founder & CEO';
