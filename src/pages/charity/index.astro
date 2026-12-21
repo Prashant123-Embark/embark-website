@@ -1,5 +1,6 @@
 ---
 import teamImg from '../../assets/team.jpg';
+import Leadership from '../../components/Leadership.astro';
 import { chArt, chAlt } from '../../content/charity-art';
 import { Image } from 'astro:assets';
 import CharityLayout from '../../layouts/CharityLayout.astro';
@@ -80,6 +81,13 @@ const schema = [{
         <h2 id="who-h" class="display" data-split>{H.who.title}</h2>
         {H.who.text.map(t => <p class="lead" data-reveal>{t}</p>)}
       </div>
+    </div>
+    <div class="wrap who-ld">
+      <div class="sh-row">
+        <div><h3 class="h2">The people you will work with</h3></div>
+        <a class="go" href="/about/leadership/">Meet the team <Arrow /></a>
+      </div>
+      <Leadership />
     </div>
   </section>
 
@@ -235,6 +243,7 @@ const schema = [{
   .who-img :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
   .who-cap { font-size: .6875rem; color: var(--ink-3); letter-spacing: .08em; }
   .who-copy { display: grid; gap: var(--s4); }
+  .who-ld { margin-top: var(--s8); }
   .cap { border-top: 1px solid var(--line-2); }
   .cap li { border-bottom: 1px solid var(--line-2); }
   .cap a { display: grid; grid-template-columns: 3rem 1fr auto; gap: 4px var(--s5); align-items: baseline; padding: clamp(18px, 2.2vw, 28px) 0; text-decoration: none; }
