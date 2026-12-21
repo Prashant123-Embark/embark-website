@@ -8,6 +8,7 @@ import { PERSPECTIVES, REPORT, type Perspective } from '../../content/insights';
 import { fluidMid, insightArt } from '../../content/images';
 import { authorSchema, authorHref } from '../../content/site';
 import ArticleChart from '../../components/ArticleChart.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
 export function getStaticPaths() { return PERSPECTIVES.map(p => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: Perspective };
 const others = [...PERSPECTIVES.filter(x => x !== p && x.topic === p.topic), ...PERSPECTIVES.filter(x => x !== p && x.topic !== p.topic)].slice(0, 2);
@@ -57,6 +58,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
         <div class="prose" data-read>
           {p.body.map((b, k) => b.t === 'p' ? <p class:list={{ first: k === 0 }}>{b.text}</p> : b.t === 'h2' ? <h2>{b.text}</h2> : b.t === 'quote' ? <blockquote>{b.text}</blockquote> : b.t === 'ul' ? <ul>{b.items.map(i => <li>{i}</li>)}</ul> : <ArticleChart c={b} n={exhibits[k]} />)}
         </div>
+        <RelatedGuides track="business" text={p.title + ' ' + JSON.stringify(p.body)} />
       </div>
     </div>
   </article>
@@ -167,4 +169,5 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
   .mo-r { background: var(--midnight); color: #f4f2fb; padding: clamp(24px, 3vw, 40px); justify-items: start; }
   .mo-r p:not(.label) { color: #c4bfdc; }
   .mo-r .go { color: #fff; }
+  .mo-r .label { color: var(--lavender); }
 </style>

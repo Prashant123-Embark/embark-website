@@ -6,6 +6,7 @@ import CharityLayout from '../../../layouts/CharityLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Arrow from '../../../components/Arrow.astro';
 import ArticleChart from '../../../components/ArticleChart.astro';
+import RelatedGuides from '../../../components/RelatedGuides.astro';
 import { CH_ARTICLES, type CharityArticle } from '../../../content/charity-insights';
 import { PLAYBOOK, CHAPTERS } from '../../../content/playbook';
 import { fluidMid } from '../../../content/images';
@@ -52,6 +53,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
         <div class="prose">
           {a.body.map((b, k) => b.t === 'p' ? <p class:list={{ first: k === 0 }}>{b.text}</p> : b.t === 'h2' ? <h2>{b.text}</h2> : b.t === 'quote' ? <blockquote>{b.text}</blockquote> : b.t === 'ul' ? <ul>{b.items.map(i => <li>{i}</li>)}</ul> : <ArticleChart c={b} n={exhibits[k]} />)}
         </div>
+        <RelatedGuides track="charity" text={a.title + ' ' + JSON.stringify(a.body)} />
         <aside class="nx" aria-label="Next step">
           <p class="label">Next step</p>
           <p class="nx-t">{a.next.text}</p>

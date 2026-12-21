@@ -1,0 +1,42 @@
+---
+// Contextual links from articles to the keyword guides, picked by the words the article uses.
+import { LANDINGS } from '../content/landings';
+interface Props { track: 'charity' | 'business'; text: string }
+const { track, text } = Astro.props;
+const TRIGGERS: Record<string, string[]> = {
+  '/charity/ai-for-charities/': ['ai', 'artificial intelligence', 'automation', 'chatgpt', 'ai search'],
+  '/charity/fundraising-consultant/': ['consultant', 'strategy', 'fundraising plan', 'trustees', 'board'],
+  '/charity/ramadan-fundraising-ideas/': ['ramadan', 'laylat', 'last ten nights', 'iftar', 'eid'],
+  '/charity/donor-acquisition/': ['acquisition', 'new donors', 'cost per donor', 'roas', 'paid social', 'paid media'],
+  '/charity/qurbani-campaign/': ['qurbani', 'udhiyah', 'dhul hijjah', 'eid al-adha', 'hajj'],
+  '/charity/charity-crm/': ['crm', 'donor data', 'retention', 'regular giving', 'lifetime value', 'segment'],
+  '/charity/mosque-fundraising/': ['mosque', 'masjid', 'jummah', 'friday'],
+  '/charity/charity-video-production/': ['video', 'videos', 'field footage', 'storytelling', 'filming'],
+  '/charity/google-ad-grants/': ['google ads', 'ad grants', 'search ads', 'paid search', 'keywords', 'google search', 'search terms'],
+  '/saudi-arabia/': ['saudi', 'ksa', 'riyadh', 'jeddah', 'vision 2030'],
+  '/uae-market-entry/': ['uae', 'market entry', 'trade licence', 'free zone', 'dubai'],
+  '/growth-marketing-agency-dubai/': ['growth marketing', 'performance', 'paid media', 'acquisition', 'roas'],
+  '/real-estate-marketing-dubai/': ['real estate', 'property', 'developer', 'off-plan'],
+  '/business-consultant-dubai/': ['consultant', 'consultancy', 'board', 'growth plan', 'p&l'],
+  '/go-to-market-strategy/': ['go-to-market', 'launch', 'positioning', 'pricing', 'distributor', 'distributors'],
+  '/amazon-noon-marketing-uae/': ['amazon', 'noon', 'marketplace', 'marketplaces', 'e-commerce', 'ecommerce', 'quick commerce'],
+  '/gcc-market-research/': ['market research', 'consumer research', 'survey', 'gcc', 'research'],
+};
+const t = text.toLowerCase();
+const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const hits = (w: string) => (t.match(new RegExp(`(^|[^a-z0-9])${esc(w)}(?=[^a-z0-9]|$)`, 'g')) || []).length;
+const pool = LANDINGS.filter(l => l.track === track && !l.market);
+const scored = pool.map(l => ({ l, s: (TRIGGERS[l.path] || []).reduce((n, w) => n + hits(w), 0) }))
+  .filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 3).map(x => x.l);
+const picks = scored.length ? scored : pool.slice(0, 3);
+---
+<aside class="rg" aria-labelledby="rg-h">
+  <p id="rg-h" class="label">Related guides</p>
+  <ul role="list">{picks.map(l => <li><a href={l.path}>{l.label}</a></li>)}</ul>
+</aside>
+<style>
+  .rg { margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--line-2); display: grid; gap: var(--s3); }
+  .rg ul { padding: 0; margin: 0; display: grid; gap: var(--s2); }
+  .rg a { font-size: 1.125rem; font-weight: 520; color: var(--ink); text-decoration-color: var(--purple); text-underline-offset: 4px; }
+  .rg a:hover { color: var(--purple); }
+</style>
