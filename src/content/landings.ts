@@ -151,4 +151,193 @@ export const LANDINGS: Landing[] = [
     author: 'Prashant Lodaya, Head of Growth', date: '2026-12-21',
     keywords: ['saudi market entry', 'marketing agency riyadh', 'market entry strategy saudi arabia', 'setting up business in saudi arabia'],
   },
+  {
+    slug: 'uae-market-entry', path: '/uae-market-entry/', track: 'business',
+    label: 'UAE market entry',
+    h1: 'UAE market entry strategy for brands',
+    answer: 'Embark helps brands enter the UAE with a plan built on evidence. We test demand with real UAE shoppers, choose the first customer, city and channels, set prices that work after VAT and partner margins, and then run the launch from our team in Dubai. Most brands start in Dubai and add Abu Dhabi and the northern emirates once the model is proven.',
+    facts: [
+      'Setting up in the UAE is quick. Standing out is the hard part: new brands arrive every week.',
+      'Prices must account for 5% VAT, plus marketplace, retailer or distributor margins.',
+      'English often leads, but Arabic is expected. Most categories need both.',
+      'Key dates: Ramadan, Eid, Dubai Shopping Festival, White Friday, back to school and summer.',
+      'A 30-day live test with UAE shoppers answers most entry questions before the main budget is spent.',
+    ],
+    sections: [
+      {
+        h: 'What makes the UAE different',
+        list: [
+          { t: 'Many markets in one', d: 'Residents from dozens of countries, with different languages, habits and price expectations. A brand that tries to reach everyone usually reaches no one at a sensible cost.' },
+          { t: 'Channel economics', d: 'Amazon.ae, Noon, quick commerce, retail and your own website each take a different cut and need different content. We model them before you commit stock.' },
+          { t: 'Seasonality', d: 'Ramadan, Eid, Dubai Shopping Festival and White Friday shift demand and advertising costs sharply. Launch dates are planned around them.' },
+          { t: 'Regulation and claims', d: 'Food, cosmetics, supplements and health products need the right registrations and approved claims before launch. Creative is planned around what is allowed.' },
+        ],
+      },
+      {
+        h: 'How we take a brand into the UAE',
+        steps: [
+          'Market readiness: is there a real opportunity for your product in the UAE, and are you ready for it? Usually a few weeks.',
+          'Entry strategy: who to target first, which emirate, which channels and partners, at what price, with a forecast and budget. 3 to 4 weeks.',
+          'Demand validation: 30 days of live campaigns with real UAE shoppers, pointing to a test page or marketplace listing.',
+          'Launch: brand, content and campaigns in English and Arabic, and the channels the plan calls for. 8 to 12 weeks.',
+          'Growth: monthly management of every channel, with a weekly revenue report.',
+        ],
+      },
+      {
+        h: 'Setting up a business in the UAE: the marketing checklist',
+        p: ['Your setup adviser handles the licence, free zone or mainland choice and visas. These are the commercial questions to answer alongside them.'],
+        list: [
+          { t: 'The first customer', d: 'Pick one clear audience to win first, based on research rather than assumptions from your home market.' },
+          { t: 'Price', d: 'Set shelf and online prices that include 5% VAT and leave room for every margin in the chain.' },
+          { t: 'Channels', d: 'Decide between marketplaces, quick commerce, retail and your own store on the economics of each.' },
+          { t: 'Partners', d: 'Know what a distributor or retailer will ask for: proof of demand, a marketing plan and a budget.' },
+          { t: 'Language', d: 'Write for UAE shoppers in English and Arabic. Translation alone is not enough.' },
+          { t: 'Next market', d: 'If Saudi Arabia is the next step, plan for it early. It is a different market, not a bigger UAE.' },
+        ],
+      },
+    ],
+    cases: [
+      { title: 'DoubleTree by Hilton Fujairah', text: '50 wedding enquiries wanted in 30 days. Reached in 15.', href: '/case-studies/doubletree-hilton-fujairah/' },
+      { title: 'CFI', text: 'Ratings, reviews and search treated as one job: App Store ratings up to 4.84 in five months.', href: '/case-studies/cfi/' },
+    ],
+    links: [
+      { label: 'Entering the Gulf on evidence', href: '/insights/entering-the-gulf-on-evidence/', text: 'Why a test comes before the big spend.' },
+      { label: 'UAE or Saudi first?', href: '/insights/uae-or-saudi-first/', text: 'How to choose where to start.' },
+      { label: 'What a distributor wants to see', href: '/insights/what-distributors-want/', text: 'Before they say yes.' },
+      { label: 'Saudi Arabia market entry', href: '/saudi-arabia/', text: 'The next step after the UAE.' },
+      { label: 'Free Readiness Score', href: '/readiness-score/', text: 'How ready are you for the UAE?' },
+    ],
+    faqs: [
+      { q: 'How long does it take to enter the UAE market?', a: 'A typical path is a few weeks for readiness, 3 to 4 weeks for the entry strategy, 30 days of live testing and 8 to 12 weeks for the launch. Company setup can run alongside.' },
+      { q: 'Should we start with Amazon.ae and Noon?', a: 'Marketplaces are often the fastest way to learn, but not always the most profitable channel. We model the economics of each channel before you commit stock.' },
+      { q: 'Do we need Arabic content in the UAE?', a: 'Most categories need both English and Arabic. English often leads, but Arabic is expected and builds trust with Emirati and Arab customers.' },
+      { q: 'Can we test the UAE before committing?', a: 'Yes. A 30-day live test with real UAE shoppers shows which audiences, messages and prices work before the main budget is spent.' },
+      { q: 'Do you help with company setup and licences?', a: 'We work alongside your setup and legal advisers. Our part is the commercial plan: who to sell to, where, through which channels and at what price.' },
+    ],
+    metaTitle: 'UAE Market Entry Strategy & Consultants in Dubai | Embark',
+    metaDescription: 'Enter the UAE on evidence: demand tested with real UAE shoppers, an entry plan with prices, channels and partners, and a launch run from Dubai.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['uae market entry', 'market entry strategy uae', 'market entry consultants dubai', 'setting up business in uae'],
+  },
+  {
+    slug: 'growth-marketing-agency-dubai', path: '/growth-marketing-agency-dubai/', track: 'business',
+    label: 'Growth marketing agency Dubai',
+    h1: 'Growth marketing agency in Dubai',
+    answer: 'Embark is a growth marketing agency and consultancy in Dubai. We decide where growth will come from first, test it with real customers, then run performance marketing, content and creators against one number: revenue. Every channel is reported weekly, and budget moves to what is working.',
+    facts: [
+      'Based in Dubai, working across the UAE, Saudi Arabia and 15+ markets for charities.',
+      'Strategy first: we agree the customer, the channel and the target before spending on media.',
+      'Channels: Meta, Google, TikTok, Snapchat, marketplaces, creators and content.',
+      'Embark+, our AI-powered content studio, produces on-brand content at scale.',
+      'One weekly report on revenue, not a pile of channel dashboards.',
+    ],
+    sections: [
+      {
+        h: 'What a growth marketing agency should do',
+        p: [
+          'Most agencies sell activity: posts, ads, impressions. Growth marketing starts from the commercial target and works back to the few activities that will move it.',
+          'That means choosing the customer to win first, testing offers and messages with real people before scaling spend, and cutting what does not work quickly.',
+        ],
+      },
+      {
+        h: 'How we work',
+        steps: [
+          'Diagnose: where revenue comes from today, where it leaks and what is holding growth back.',
+          'Plan: the customer, channels, offer and budget, with a target the whole team agrees.',
+          'Test: live campaigns that show which audiences, messages and prices work.',
+          'Scale: more budget behind what works, less behind what does not, every week.',
+          'Report: one weekly view of revenue and the decisions it needs.',
+        ],
+      },
+      {
+        h: 'Services',
+        list: [
+          { t: 'Performance marketing', d: 'Paid social and search across Meta, Google, TikTok and Snapchat, managed against revenue.' },
+          { t: 'Content and creators', d: 'Content in English and Arabic, creator programmes and Embark+ for content at scale.' },
+          { t: 'Marketplaces', d: 'Amazon.ae, Noon and quick commerce listings, ads and pricing.' },
+          { t: 'Growth strategy', d: 'Market, customer and channel choices made on evidence, with our intelligence tools.' },
+        ],
+      },
+    ],
+    cases: [
+      { title: 'DoubleTree by Hilton Fujairah', text: '50 wedding enquiries wanted in 30 days. Reached in 15.', href: '/case-studies/doubletree-hilton-fujairah/' },
+      { title: 'Madfu', text: 'Building a customer base for a Sharia-compliant pay-later app in Saudi Arabia: 100,000+ installs.', href: '/case-studies/madfu/' },
+    ],
+    links: [
+      { label: 'What we do', href: '/what-we-do/', text: 'Our services from the first question to lasting growth.' },
+      { label: 'Why sales flatten after year one', href: '/insights/why-sales-flatten-after-year-one/', text: 'And what to do about it.' },
+      { label: 'The weekly report', href: '/insights/the-weekly-report/', text: 'What a useful growth report contains.' },
+      { label: 'Creators without waste', href: '/insights/creators-without-waste/', text: 'Making creator budgets pay.' },
+      { label: 'UAE market entry', href: '/uae-market-entry/', text: 'For brands new to the UAE.' },
+    ],
+    faqs: [
+      { q: 'What is the difference between a growth marketing agency and a digital marketing agency?', a: 'A digital marketing agency usually runs channels. A growth marketing agency starts from a revenue target, tests what will move it and puts budget behind what works, across every channel.' },
+      { q: 'Which industries do you work with in Dubai?', a: 'Consumer brands, beauty, food, wellness, real estate, financial services, hospitality and charities.' },
+      { q: 'Do you work with brands outside the UAE?', a: 'Yes. We work across the UAE and Saudi Arabia, and with charities in 15+ markets.' },
+      { q: 'How do you report results?', a: 'One weekly report on revenue and the decisions it needs, with channel detail underneath.' },
+    ],
+    metaTitle: 'Growth Marketing Agency in Dubai | Embark Growth Partners',
+    metaDescription: 'A Dubai growth marketing agency and consultancy: strategy first, tested with real customers, then performance marketing, content and creators managed against revenue.',
+    author: 'Prashant Lodaya, Head of Growth', date: '2026-12-21',
+    keywords: ['growth marketing agency dubai', 'growth marketing agency uae', 'performance marketing agency dubai', 'growth consultancy dubai'],
+  },
+  {
+    slug: 'real-estate-marketing-dubai', path: '/real-estate-marketing-dubai/', track: 'business',
+    label: 'Real estate marketing Dubai',
+    h1: 'Real estate marketing in Dubai for developers and brokers',
+    answer: 'Embark runs real estate marketing in Dubai for developers and brokers that want buyers, not just leads. We find the buyer and investor profiles most likely to purchase, write campaigns around what they need to hear, and move budget towards the lead sources that turn into sales. For Mardi Holding, this contributed to USD 10M of closed sales.',
+    facts: [
+      'Cost per lead is a poor measure on its own. We track leads through to sales where your systems allow.',
+      'Residents, GCC investors and overseas buyers need different messages.',
+      'Off-plan and overseas purchases need clear information and a consistent presence to build confidence.',
+      'Mardi Holding: USD 10M closed sales and 265+ leads from GCC investors.',
+    ],
+    sections: [
+      {
+        h: 'Why property campaigns produce leads that do not buy',
+        list: [
+          { t: 'Optimising for cheap leads', d: 'Platforms find the cheapest form-fillers, not the people able and ready to buy.' },
+          { t: 'One message for everyone', d: 'A resident upgrading and an investor in Riyadh or London ask different questions.' },
+          { t: 'No link to sales', d: 'When nobody knows which sources convert, budget keeps flowing to the wrong ones.' },
+        ],
+      },
+      {
+        h: 'How we market property in Dubai',
+        steps: [
+          'Profile the buyers: residents, GCC investors and overseas buyers most likely to purchase this project.',
+          'Build the case: messaging, content and landing pages around what each buyer needs to trust the developer and location.',
+          'Test: campaigns across Meta, Google and portals to see which audiences and messages bring qualified enquiries.',
+          'Follow the sales: budget moves to the sources that produce buyers, using CRM data where available.',
+          'Report weekly on qualified leads, viewings and sales, not clicks.',
+        ],
+      },
+      {
+        h: 'Selling to buyers abroad',
+        p: [
+          'Overseas buyers spend longer researching and need proof: the developer\'s track record, the process and legal clarity. Video calls and events often replace site visits.',
+          'We also work the other way, taking projects outside the UAE to Gulf investors, as we did for Mardi Holding in Batumi, Georgia.',
+        ],
+      },
+    ],
+    cases: [
+      { title: 'Mardi Holding', text: 'Opening the GCC investor market for a Georgian developer: USD 10M of closed sales.', href: '/case-studies/mardi-holding/' },
+      { title: 'REMAX ZAM', text: 'A consistent presence and targeted campaigns for a Dubai property agency.', href: '/case-studies/remax-zam/' },
+    ],
+    links: [
+      { label: 'Selling property to buyers abroad', href: '/insights/selling-property-to-buyers-abroad/', text: 'What overseas buyers need before they enquire.' },
+      { label: 'Real estate', href: '/industries/real-estate/', text: 'How we work with developers and brokers.' },
+      { label: 'Arabic is not a translation', href: '/insights/arabic-is-not-a-translation/', text: 'Writing for Arab buyers.' },
+      { label: 'Growth marketing agency Dubai', href: '/growth-marketing-agency-dubai/', text: 'Our wider growth marketing work.' },
+    ],
+    faqs: [
+      { q: 'How do you improve lead quality for property campaigns?', a: 'By optimising towards leads that turn into viewings and sales, using CRM feedback where available, and by writing different messages for residents, GCC investors and overseas buyers.' },
+      { q: 'Do you work with developers and brokers?', a: 'Yes, both. Developers usually need project launches and investor markets; brokers need a consistent presence and steady qualified enquiries.' },
+      { q: 'Can you market Dubai property to overseas investors?', a: 'Yes. We plan campaigns by investor market, with content that answers the questions buyers abroad ask about the developer, process and location.' },
+      { q: 'Which channels work best for real estate in Dubai?', a: 'Usually a mix of Meta, Google, property portals and video. The right mix depends on the project and buyer, so we test before scaling.' },
+    ],
+    metaTitle: 'Real Estate Marketing Agency in Dubai for Developers & Brokers | Embark',
+    metaDescription: 'Real estate marketing in Dubai that is judged on sales: buyer and investor targeting, campaigns that build confidence and budget moved to leads that buy.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['real estate marketing dubai', 'real estate marketing agency dubai', 'property marketing dubai', 'off plan marketing dubai'],
+  },
 ];
