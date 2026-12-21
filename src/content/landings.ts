@@ -499,4 +499,152 @@ export const LANDINGS: Landing[] = [
     author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
     keywords: ['ramadan fundraising ideas', 'ramadan appeal', 'ramadan campaign for charities', 'ramadan 2027 fundraising'],
   },
+  {
+    slug: 'donor-acquisition', path: '/charity/donor-acquisition/', track: 'charity',
+    label: 'Donor acquisition for charities',
+    h1: 'Donor acquisition for charities: how to find new donors at a cost you can sustain',
+    answer: 'Donor acquisition is how a charity finds and secures new donors. Online, it usually means paid social and search, a fast donation page and a plan for the second gift. Good acquisition is judged on cost per new donor and what those donors give over time, not on the first gift or platform ROAS alone.',
+    facts: [
+      'Measure cost per new donor and second gift rate, not just return on ad spend.',
+      'Search on Zakat, Qurbani and cause terms is often the most efficient acquisition an Islamic charity has.',
+      'A slow or confusing donation page wastes more budget than weak ads.',
+      'For a global international charity, our team helped improve paid fundraising ROAS from 2x to 6x.',
+      'Acquisition only pays if the charity has a plan to welcome, thank and keep new donors.',
+    ],
+    sections: [
+      {
+        h: 'The main donor acquisition channels',
+        list: [
+          { t: 'Paid search', d: 'Donors searching for a cause, a Zakat calculator or a Qurbani price have already told you what they want. Bid on the need, not only your own name.' },
+          { t: 'Paid social', d: 'Meta, TikTok, Snapchat and YouTube reach people before they search. Strong stories and many creative versions matter more than clever targeting.' },
+          { t: 'Organic search and AI search', d: 'Clear pages that answer donor questions bring in new donors at no media cost, and are what AI answers quote.' },
+          { t: 'Ambassadors and creators', d: 'Trusted voices reach communities that ads struggle to. Brief them well and track what each one raises.' },
+          { t: 'Partners and events', d: 'Mosques, community groups, businesses and events introduce your charity to people who already care about the cause.' },
+        ],
+      },
+      {
+        h: 'Measure what matters',
+        p: [
+          'Ad platforms report ROAS: the donations they credit to an ad, divided by its cost. It is useful for comparing ads, but it misses the cost of staff, fees and agency work, and it ignores what a donor gives after the first gift.',
+          'Agree a small set of measures with finance before you spend: cost per new donor, average first gift, second gift rate within 90 days and value over 12 months. Those show whether acquisition is building the charity or just buying one-off gifts.',
+        ],
+      },
+      {
+        h: 'A donor acquisition plan in six steps',
+        steps: [
+          'Check the basics: tracking, a fast mobile donation page and clear Zakat and Gift Aid information where it applies.',
+          'Pick two or three channels based on where your donors already are, and set a cost per new donor you can afford.',
+          'Build creative in many versions: different stories, formats, languages and calls to action.',
+          'Test weekly and move budget to what brings in donors at the target cost.',
+          'Welcome every new donor within days, with a thank you and a clear picture of what their gift does.',
+          'Ask for the second gift at the right moment, such as the next seasonal appeal or a small monthly gift.',
+        ],
+      },
+      {
+        h: 'Common mistakes',
+        list: [
+          { t: 'Only advertising in Ramadan', d: 'Costs are highest when every charity is competing. Acquiring donors in quieter months is often cheaper.' },
+          { t: 'Judging on the first gift', d: 'A donor who gives a small amount and then gives monthly is worth far more than one large gift.' },
+          { t: 'Too few creative versions', d: 'Ads tire quickly. Without fresh versions, costs rise week after week.' },
+          { t: 'No welcome journey', d: 'New donors who hear nothing until the next appeal rarely give again.' },
+        ],
+      },
+    ],
+    cases: [
+      { title: 'MATW Project', text: 'Paid donor acquisition, organic social across 15+ countries and weekly performance reviews, alongside MATW Project\'s own team.', href: '/charity/our-work/matw-global/' },
+    ],
+    links: [
+      { label: 'Digital Marketing & Performance', href: '/charity/what-we-do/digital-marketing-performance/', text: 'Paid campaigns measured on ROI as well as ROAS.' },
+      { label: 'ROI vs ROAS for charities', href: '/charity/insights/roi-vs-roas/', text: 'What charities should actually measure.' },
+      { label: 'Why charity ad costs keep rising', href: '/charity/insights/why-charity-ad-costs-keep-rising/', text: 'And what to do about it.' },
+      { label: 'Donor value beyond the first gift', href: '/charity/insights/donor-value-beyond-first-donation/', text: 'Why the second gift matters most.' },
+      { label: 'Charity fundraising consultant', href: '/charity/fundraising-consultant/', text: 'What one does and how to choose.' },
+      { label: 'Free Charity Marketing Audit', href: '/charity/assessment/', text: 'Find out where your charity could grow.' },
+    ],
+    faqs: [
+      { q: 'What is donor acquisition?', a: 'It is how a charity finds and secures new donors, through channels such as paid search and social, organic search, ambassadors, partners and events.' },
+      { q: 'What is a good cost per new donor?', a: 'It depends on your average gift and how many donors give again. Work out what a donor is worth over 12 months, then set a cost per new donor that leaves a healthy return.' },
+      { q: 'Which channel is best for acquiring new donors?', a: 'Search usually converts best because donors are already looking. Paid social reaches more new people. Most charities need both, plus a strong donation page.' },
+      { q: 'How do Islamic charities acquire donors without religious targeting?', a: 'Through what donors do: searching for Zakat, Qurbani and Fidya, watching relevant content and engaging with trusted voices. Ad platforms do not allow targeting by religion, and charities should not try to infer it.' },
+      { q: 'How quickly should we ask a new donor to give again?', a: 'Thank them first and show what their gift did. The second ask usually works best at the next natural moment, such as a seasonal appeal, or as an invitation to give monthly.' },
+    ],
+    metaTitle: 'Donor Acquisition for Charities: Find New Donors at a Sustainable Cost | Embark',
+    metaDescription: 'How charities find new donors through search, social, ambassadors and partners, what to measure beyond ROAS, and a six-step donor acquisition plan.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['donor acquisition', 'charity donor acquisition', 'nonprofit donor acquisition', 'how to get new donors'],
+  },
+  {
+    slug: 'qurbani-campaign', path: '/charity/qurbani-campaign/', track: 'charity',
+    label: 'Qurbani campaign planning for charities',
+    h1: 'Qurbani campaign planning for charities (Qurbani 2027)',
+    answer: 'A strong Qurbani campaign gives donors a clear price, a named country, a delivery promise and proof afterwards. For Qurbani 2027, with Eid al-Adha expected around 16 or 17 May subject to moon sighting, charities should have prices, pages and messages ready before Ramadan ends, then invite Ramadan donors straight into Qurbani.',
+    facts: [
+      'Dhul Hijjah 2027 is expected to begin around 7 May, with the Day of Arafah on 15 or 16 May and Eid al-Adha on 16 or 17 May (subject to moon sighting).',
+      'Donors search for Qurbani prices by country, so clear, up-to-date price pages matter.',
+      'Ramadan donors are the most likely Qurbani donors. Eid al-Adha falls about ten weeks after Eid al-Fitr.',
+      'Proof of delivery, such as photos, reports and distribution updates, is what brings Qurbani donors back next year.',
+    ],
+    sections: [
+      {
+        h: 'What donors look for in a Qurbani appeal',
+        list: [
+          { t: 'A clear price', d: 'The cost of a share or a whole animal, by country, shown upfront.' },
+          { t: 'Where it goes', d: 'Named countries and communities, and why they need it this year.' },
+          { t: 'A delivery promise', d: 'That the sacrifice takes place in the right days and the meat reaches families.' },
+          { t: 'Easy giving for the family', d: 'Several Qurbanis in one checkout, with names for each person.' },
+          { t: 'Proof afterwards', d: 'Updates, photos and a short report once distribution is complete.' },
+        ],
+      },
+      {
+        h: 'Qurbani campaign timeline for 2027',
+        steps: [
+          'During Ramadan: set prices by country, build Qurbani pages and plan the creative.',
+          'Eid al-Fitr to April: thank Ramadan donors, report back and give them early notice of Qurbani.',
+          'Late April: open Qurbani orders, start search and social campaigns, brief ambassadors and partners.',
+          'First ten days of Dhul Hijjah (from about 7 May): the main appeal, with daily reminders and Day of Arafah messages.',
+          'Eid al-Adha and the days after: final orders where allowed, Eid thanks and live updates from the field.',
+          'June: send every donor a delivery report and invite them to the next step, such as regular giving.',
+        ],
+      },
+      {
+        h: 'Ideas that lift Qurbani giving',
+        list: [
+          { t: 'Pre-order before Dhul Hijjah', d: 'Let committed donors order early, which spreads the workload and secures income.' },
+          { t: 'Family Qurbani', d: 'Make it simple to give for each family member in one go.' },
+          { t: 'Ten days of good deeds', d: 'Daily giving across the first ten days of Dhul Hijjah, alongside the Qurbani ask.' },
+          { t: 'Search pages that answer questions', d: 'Pages for Qurbani prices, rules and timing answer what donors search for and what AI answers quote.' },
+          { t: 'Honest reporting', d: 'Show when and where animals were sacrificed and how meat was shared. Transparency is the strongest message for next year.' },
+        ],
+      },
+      {
+        h: 'Getting it right',
+        p: [
+          'Qurbani is a religious act with clear rules on timing and eligibility. Have your content checked by people who understand it, state clearly when orders close, and never promise what your field teams cannot deliver.',
+          'Use images of animals and distribution with care and respect, and tell the stories of the families you serve with their consent.',
+        ],
+      },
+    ],
+    cases: [
+      { title: 'MATW Project', text: 'Supporting MATW Project\'s seasonal campaigns, including Ramadan and Qurbani planning, across 15+ countries.', href: '/charity/our-work/matw-global/' },
+    ],
+    links: [
+      { label: 'Ramadan fundraising ideas', href: '/charity/ramadan-fundraising-ideas/', text: '15 ideas and a Ramadan 2027 timeline.' },
+      { label: 'Keeping Ramadan donors after Eid', href: '/charity/insights/ramadan-donor-retention-after-eid/', text: 'Turning Ramadan donors into Qurbani donors.' },
+      { label: 'The Other 48 Weeks', href: '/charity/insights/the-other-48-weeks/', text: 'Our playbook for giving beyond Ramadan.' },
+      { label: 'Year-round charity marketing calendar', href: '/charity/insights/year-round-charity-marketing-calendar/', text: 'Every giving moment in the year.' },
+      { label: 'Donor acquisition for charities', href: '/charity/donor-acquisition/', text: 'Finding new donors at a sustainable cost.' },
+      { label: 'Free Charity Marketing Audit', href: '/charity/assessment/', text: 'Find out where your charity could grow.' },
+    ],
+    faqs: [
+      { q: 'When is Qurbani 2027?', a: 'Eid al-Adha 2027 is expected on 16 or 17 May, with the first ten days of Dhul Hijjah from about 7 May. Qurbani takes place on Eid al-Adha and the days that follow. Exact dates depend on moon sighting.' },
+      { q: 'When should a charity open Qurbani orders?', a: 'Many charities open orders in late April, after thanking Ramadan donors, and run the main appeal in the first ten days of Dhul Hijjah.' },
+      { q: 'How should a charity show Qurbani prices?', a: 'Clearly and by country, with what each price includes. Keep prices up to date, because donors compare them across charities.' },
+      { q: 'How do we turn Ramadan donors into Qurbani donors?', a: 'Thank them quickly after Eid al-Fitr, show what their Ramadan gift achieved, then give them early notice of Qurbani with a simple way to order.' },
+      { q: 'What should a Qurbani delivery report include?', a: 'Where and when the sacrifice took place, how many families received meat, and photos or short updates from the field, shared with care and consent.' },
+    ],
+    metaTitle: 'Qurbani Campaign Planning for Charities: Qurbani 2027 Guide | Embark',
+    metaDescription: 'How charities plan a Qurbani 2027 campaign: dates, timeline, pricing pages, ideas that lift giving and how to turn Ramadan donors into Qurbani donors.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['qurbani campaign', 'qurbani 2027', 'qurbani fundraising', 'qurbani appeal charity'],
+  },
 ];
