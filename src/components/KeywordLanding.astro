@@ -1,0 +1,70 @@
+---
+// Dedicated keyword landing page: direct answer and key facts first, then sections, proof, FAQs.
+import Base from '../layouts/Base.astro';
+import CharityLayout from '../layouts/CharityLayout.astro';
+import PageHero from './PageHero.astro';
+import Faq from './Faq.astro';
+import Close from './Close.astro';
+import { SITE, authorSchema, authorHref } from '../content/site';
+import type { Landing } from '../content/landings';
+interface Props { l: Landing }
+const { l } = Astro.props;
+const url = `${SITE.url}${l.path}`;
+const crumbs = l.track === 'charity' ? [{ name: l.label, href: l.path }] : [{ name: l.label, href: l.path }];
+const updated = new Date(l.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: l.metaTitle, description: l.metaDescription, inLanguage: 'en-GB', dateModified: l.date, keywords: l.keywords.join(', '), author: authorSchema(l.author), publisher: { '@id': `${SITE.url}/#organization` }, about: l.keywords.map(k => ({ '@type': 'Thing', name: k })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: l.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const Layout = l.track === 'charity' ? CharityLayout : Base;
+---
+<Layout title={l.metaTitle} description={l.metaDescription} crumbs={crumbs} schema={schema}>
+  <PageHero label={l.label} title={l.h1} lead={l.answer} crumbs={l.track === 'business' ? [{ name: l.label, href: l.path }] : undefined} size="compact" gesture="drift-midnight" />
+  <section class="section white" aria-labelledby="kl-facts">
+    <div class="wrap kl">
+      <div class="kl-facts">
+        <h2 id="kl-facts" class="h3">Key facts</h2>
+        <ul role="list">{l.facts.map(f => <li>{f}</li>)}</ul>
+        <p class="mono kl-by">By <a href={authorHref(l.author)}>{l.author}</a> · Updated {updated}</p>
+      </div>
+      {l.sections.map(s => (
+        <div class="kl-s">
+          <h2 class="display kl-h">{s.h}</h2>
+          {s.p && s.p.map(t => <p>{t}</p>)}
+          {s.list && <dl class="kl-dl">{s.list.map(i => <div><dt>{i.t}</dt><dd>{i.d}</dd></div>)}</dl>}
+          {s.steps && <ol class="kl-ol">{s.steps.map(t => <li>{t}</li>)}</ol>}
+        </div>
+      ))}
+      {l.cases && l.cases.length > 0 && (
+        <div class="kl-s">
+          <h2 class="display kl-h">Our work</h2>
+          <ul role="list" class="kl-cards">{l.cases.map(c => <li><a href={c.href}><strong>{c.title}</strong><span>{c.text}</span></a></li>)}</ul>
+        </div>
+      )}
+      <div class="kl-s">
+        <h2 class="display kl-h">Read next</h2>
+        <ul role="list" class="kl-links">{l.links.map(k => <li><a href={k.href}>{k.label}</a> <span>{k.text}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <Faq items={l.faqs} />
+  {l.track === 'business' && <Close />}
+</Layout>
+<style>
+  .kl { display: grid; gap: var(--s8); max-width: 860px; }
+  .kl-facts { border-left: 3px solid var(--purple); padding-left: var(--s5); display: grid; gap: var(--s3); }
+  .kl-facts ul { padding-left: 1.1em; display: grid; gap: var(--s2); margin: 0; }
+  .kl-by { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .kl-s { display: grid; gap: var(--s4); }
+  .kl-h { font-size: var(--fs-h2, 2rem); }
+  .kl-s p { color: var(--ink-2); max-width: 68ch; }
+  .kl-dl { display: grid; gap: var(--s4); margin: 0; }
+  .kl-dl dt { font-weight: 600; }
+  .kl-dl dd { margin: var(--s1, 4px) 0 0; color: var(--ink-2); }
+  .kl-ol { padding-left: 1.3em; display: grid; gap: var(--s3); color: var(--ink-2); }
+  .kl-cards { display: grid; gap: var(--s4); padding: 0; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .kl-cards a { display: grid; gap: var(--s2); padding: var(--s5); border: 1px solid var(--line-2); text-decoration: none; color: inherit; height: 100%; }
+  .kl-cards span { color: var(--ink-2); }
+  .kl-links { padding: 0; display: grid; gap: var(--s3); }
+  .kl-links span { color: var(--ink-3); }
+</style>

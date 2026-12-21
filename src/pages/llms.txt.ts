@@ -6,6 +6,7 @@ import { CH_ARTICLES } from '../content/charity-insights';
 import { PLAYBOOK } from '../content/playbook';
 import { YEAR_ROUND } from '../content/year-round-playbook';
 import { WHITE_PAPERS } from '../content/whitepapers';
+import { LANDINGS } from '../content/landings';
 
 const u = (p: string) => new URL(p, SITE.url).href;
 export const GET: APIRoute = () => {
@@ -44,6 +45,9 @@ export const GET: APIRoute = () => {
     '',
     '### Charity marketing questions',
     ...CH_FAQ.flatMap((f: any) => [`#### ${f.q}`, f.a, '']),
+    '',
+    '## Guides',
+    ...LANDINGS.map(l => `- [${l.h1}](${u(l.path)}): ${l.answer}`),
     '',
     '## Industries',
     ...INDUSTRIES.map(i => `- [${i.name}](${u('/industries/' + i.slug + '/')})`),
