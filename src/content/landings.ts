@@ -340,4 +340,163 @@ export const LANDINGS: Landing[] = [
     author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
     keywords: ['real estate marketing dubai', 'real estate marketing agency dubai', 'property marketing dubai', 'off plan marketing dubai'],
   },
+  {
+    slug: 'fundraising-consultant', path: '/charity/fundraising-consultant/', track: 'charity',
+    label: 'Charity fundraising consultant',
+    h1: 'Charity fundraising consultant: what one does and how to choose',
+    answer: 'A charity fundraising consultant helps a charity or nonprofit raise more money from the right donors, at a cost it can sustain. The best ones do more than advise: they look at your data, build the plan with your team, help deliver it and report on what it raised. Embark works this way, as an extra team alongside yours, for charities across 15+ markets.',
+    facts: [
+      'A good fundraising consultant starts with your numbers: income by channel, cost per donor and how donors give over time.',
+      'Advice alone rarely changes results. Look for a consultant who also helps deliver and reports every week.',
+      'For a global international charity, our team helped improve paid fundraising ROAS from 2x to 6x and grow a 2.1M social community.',
+      'We add to your team; we do not replace it.',
+      'Start with a free Charity Marketing Audit before you commit to anything.',
+    ],
+    sections: [
+      {
+        h: 'What a charity fundraising consultant does',
+        list: [
+          { t: 'Reviews where your income comes from', d: 'Which channels, campaigns and donor groups raise the most, what each costs, and where money is being lost.' },
+          { t: 'Builds the fundraising plan', d: 'Priorities for the year, the seasonal peaks, budgets by channel and the targets each campaign should hit.' },
+          { t: 'Improves donor acquisition', d: 'Paid social and search, landing pages and donation forms that bring in new donors at a cost the charity can sustain.' },
+          { t: 'Grows donor value', d: 'Turning first gifts into second gifts and regular giving, through better thank-yous, reporting back and segmentation.' },
+          { t: 'Sets up measurement', d: 'Clear measures agreed with finance, so the board sees return on investment and not just platform figures.' },
+        ],
+      },
+      {
+        h: 'Consultant, agency or in-house: which do you need?',
+        p: [
+          'A traditional consultant writes a strategy and leaves the team to deliver it. An agency delivers campaigns but may not own the wider plan. An in-house hire takes time to recruit and carries one person\'s experience.',
+          'Many charities need a mix: someone senior to set direction, and a team that can step in and deliver alongside staff. That is the model we work to. We plug into your team, take on the work you do not have capacity for, and leave your people stronger.',
+        ],
+      },
+      {
+        h: 'How to choose a fundraising consultant',
+        list: [
+          { t: 'Charity experience', d: 'Ask for charity work at a similar scale and in similar markets, not just commercial results.' },
+          { t: 'Evidence, not promises', d: 'Ask what changed for past clients, how it was measured and over what period.' },
+          { t: 'Understanding of your donors', d: 'For faith-based charities, that means knowing Zakat, Sadaqah and the Ramadan and Qurbani calendar well.' },
+          { t: 'How they report', d: 'Weekly or monthly, in plain language, with clear recommendations rather than dashboards alone.' },
+          { t: 'Fit with your team', d: 'Will they work with your staff, share what they know and hand over cleanly?' },
+          { t: 'Clear fees', d: 'A fixed fee or retainer is easier to manage than fees tied to a percentage of money raised, which many fundraising codes discourage.' },
+        ],
+      },
+      {
+        h: 'How we work with a charity',
+        steps: [
+          'Free Charity Marketing Audit: a review of your website, search visibility, social channels and campaigns, with practical opportunities.',
+          'Growth plan: the priorities, calendar, budget and targets for the year, agreed with your leadership.',
+          'Delivery alongside your team: campaigns, content, donor journeys and reporting, through the services you need.',
+          'Weekly review: what raised money, what did not and what we are changing as a result.',
+          'Quarterly reset: check progress against the plan and move budget to what works.',
+        ],
+      },
+    ],
+    cases: [
+      { title: 'MATW Project', text: 'Working alongside MATW Project\'s team on Ramadan planning, organic social across 15+ countries, paid donor acquisition and weekly performance reviews.', href: '/charity/our-work/matw-global/' },
+    ],
+    links: [
+      { label: 'Strategy & Growth Advisory', href: '/charity/what-we-do/strategy-growth-advisory/', text: 'Charity marketing strategy and annual planning.' },
+      { label: 'Digital Marketing & Performance', href: '/charity/what-we-do/digital-marketing-performance/', text: 'Paid campaigns measured on ROI as well as ROAS.' },
+      { label: 'ROI vs ROAS for charities', href: '/charity/insights/roi-vs-roas/', text: 'What charities should actually measure.' },
+      { label: 'Donor value beyond the first gift', href: '/charity/insights/donor-value-beyond-first-donation/', text: 'Why the second gift matters most.' },
+      { label: 'The Charity Marketing Playbook', href: '/charity/insights/charity-marketing-playbook/', text: 'Our practical guide for charity leaders.' },
+      { label: 'Free Charity Marketing Audit', href: '/charity/assessment/', text: 'Find out where your charity could grow.' },
+    ],
+    faqs: [
+      { q: 'What does a charity fundraising consultant do?', a: 'They help a charity raise more money from the right donors at a sustainable cost. That usually means reviewing income and costs by channel, building a fundraising plan, improving donor acquisition and retention, and setting up clear measurement.' },
+      { q: 'How much does a fundraising consultant cost?', a: 'Fees vary with scope, from a fixed fee for a review or plan to a monthly retainer for ongoing support and delivery. Be wary of fees based on a percentage of money raised, which many fundraising codes of practice discourage.' },
+      { q: 'Is a fundraising consultant worth it for a small charity?', a: 'It can be, if the work is focused. A short review and a clear plan for one or two channels often pays for itself. Start with a free audit to see where the opportunity is before you commit to more.' },
+      { q: 'Do you work with Islamic charities?', a: 'Yes. Much of our charity experience is with an international Islamic charity, so we know Zakat, Sadaqah, Qurbani and the Ramadan calendar well. We also work with charities more broadly.' },
+      { q: 'Which countries do you work in?', a: 'We have supported charity fundraising across 15+ markets, including the UK, US, Canada, Australia and the Gulf, from our base in Dubai.' },
+    ],
+    metaTitle: 'Charity Fundraising Consultant: What One Does and How to Choose | Embark',
+    metaDescription: 'What a charity fundraising consultant does, how to choose one and how Embark works alongside your team to raise more from the right donors. Free audit.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['fundraising consultant', 'charity fundraising consultant', 'nonprofit fundraising consultant', 'fundraising consultancy'],
+  },
+  {
+    slug: 'ramadan-fundraising-ideas', path: '/charity/ramadan-fundraising-ideas/', track: 'charity',
+    label: 'Ramadan fundraising ideas',
+    h1: 'Ramadan fundraising ideas for charities: 15 that work',
+    answer: 'The best Ramadan fundraising ideas give donors an easy way to give every day, a clear reason to give more in the last ten nights, and an honest report on what their money did. For Ramadan 2027, expected to begin around 8 February subject to moon sighting, charities should be planning now: warm donors up in Rajab and Sha\'ban, run the month, then carry donors on to Eid and Qurbani.',
+    facts: [
+      'Ramadan 2027 is expected to begin around 8 February, with the last ten nights from about 27 February and Eid al-Fitr on 9 or 10 March (subject to moon sighting).',
+      'Daily giving, last-ten-nights appeals, Zakat help and Zakat al-Fitr are the four pillars of most Ramadan campaigns.',
+      'Many donors decide where to give before Ramadan starts, so preparation in January matters as much as the month itself.',
+      'The biggest missed opportunity is after Eid: thanking, reporting back and inviting Ramadan donors to give again.',
+    ],
+    sections: [
+      {
+        h: 'Before Ramadan: ideas to start now',
+        list: [
+          { t: '1. A Ramadan sign-up list', d: 'Invite supporters to register for Ramadan updates in January. People who sign up early give more readily when the month starts.' },
+          { t: '2. A Zakat calculator and explainer', d: 'Many donors pay Zakat in Ramadan and want help working it out. A simple calculator, with clear answers to common questions, builds trust and brings in search traffic.' },
+          { t: '3. Schedule your giving in advance', d: 'Let donors set up their Ramadan giving once, split across all 30 nights or the last ten, so they never miss a night.' },
+          { t: '4. Brief ambassadors and partners early', d: 'Give scholars, influencers, mosques and community partners their content and dates before Ramadan, not during it.' },
+        ],
+      },
+      {
+        h: 'During Ramadan: daily and community ideas',
+        list: [
+          { t: '5. Daily giving', d: 'A small amount every day of Ramadan, with a short daily message about where it goes.' },
+          { t: '6. Feed a fasting person (iftar)', d: 'A clear, concrete gift: the cost of an iftar meal or a food pack for a family for the month.' },
+          { t: '7. A daily content series', d: 'One short story, reflection or update each day, so supporters have a reason to come back.' },
+          { t: '8. Matched giving days', d: 'A major donor or business matches gifts on a set day, which gives everyone a reason to act now.' },
+          { t: '9. Community iftars and events', d: 'Local iftars, mosque collections and online events that bring supporters together and invite them to give.' },
+          { t: '10. Business and workplace giving', d: 'Invite Muslim-owned businesses and employee groups to fundraise or match staff donations.' },
+        ],
+      },
+      {
+        h: 'The last ten nights and Eid',
+        list: [
+          { t: '11. Last ten nights appeal', d: 'The most generous period of the month. A clear, separate campaign for these nights, often with automated giving across all ten.' },
+          { t: '12. Laylat al-Qadr', d: 'Remind donors of the significance of the odd nights, carefully and accurately, and make it easy to give on each one.' },
+          { t: '13. Zakat al-Fitr reminders', d: 'Clear amounts and deadlines so it is paid before the Eid prayer, with confirmation that it reaches families in time.' },
+          { t: '14. An Eid thank you', d: 'Thank every donor within days, and show what their giving made possible.' },
+          { t: '15. Carry donors on to Qurbani', d: 'Eid al-Adha follows about ten weeks later. Invite Ramadan donors to give again, or to start regular giving, while their connection is strongest.' },
+        ],
+      },
+      {
+        h: 'A simple Ramadan fundraising timeline',
+        steps: [
+          'December and January: plan the campaign, set targets, build donation pages, the Zakat calculator and sign-up list.',
+          'Late January: brief ambassadors and partners, warm up donors and open scheduled giving.',
+          'Ramadan, first twenty days: daily giving, daily content, iftar and food appeals, matched days.',
+          'Last ten nights: a dedicated appeal, Laylat al-Qadr reminders and Zakat al-Fitr.',
+          'Eid and Shawwal: thank donors, report back and invite regular giving.',
+          'Before Dhul Hijjah: move straight into Qurbani, using what Ramadan taught you about each donor.',
+        ],
+      },
+      {
+        h: 'Getting the tone right',
+        p: [
+          'Ramadan giving is an act of faith, not a sale. Use terms such as Zakat, Sadaqah and Sadaqah Jariyah accurately, have religious content checked by people who understand it, and be transparent about where Zakat goes.',
+          'Stories about the people your charity serves should be true, respectful and used with consent. Donors trust charities that report back honestly, and that trust is what brings them back next Ramadan.',
+        ],
+      },
+    ],
+    cases: [
+      { title: 'MATW Project', text: 'We wrote MATW Project\'s Ramadan campaign briefs from 2024 onwards and helped roll out Ramadan campaigns across 15+ countries.', href: '/charity/our-work/matw-global/' },
+    ],
+    links: [
+      { label: 'Ramadan 2027', href: '/charity/ramadan-2027/', text: 'How we help charities plan Ramadan 2027.' },
+      { label: 'Ramadan starts before Ramadan', href: '/charity/insights/ramadan-starts-before-ramadan/', text: 'Why preparation decides the result.' },
+      { label: 'Keeping Ramadan donors after Eid', href: '/charity/insights/ramadan-donor-retention-after-eid/', text: 'Turning one gift into a relationship.' },
+      { label: 'How donors search for Zakat and Sadaqah', href: '/charity/insights/zakat-sadaqah-ramadan-search/', text: 'Being found when donors are looking.' },
+      { label: 'The Other 48 Weeks', href: '/charity/insights/the-other-48-weeks/', text: 'Our playbook for giving beyond Ramadan.' },
+      { label: 'Free Charity Marketing Audit', href: '/charity/assessment/', text: 'Find out where your charity could grow before Ramadan.' },
+    ],
+    faqs: [
+      { q: 'When is Ramadan 2027?', a: 'Ramadan 2027 is expected to begin around 8 February 2027, with Eid al-Fitr on 9 or 10 March. Exact dates depend on moon sighting and can differ by a day between countries.' },
+      { q: 'When should a charity start planning its Ramadan campaign?', a: 'Three to four months before. Many donors decide where to give before Ramadan begins, so plans, donation pages, partners and content should be ready by January.' },
+      { q: 'What are good Ramadan fundraising ideas for a small charity?', a: 'Keep it focused: a daily giving option, a clear last-ten-nights appeal, a Zakat explainer and a personal thank you after Eid. Doing a few things well beats running many small campaigns.' },
+      { q: 'How do charities raise more in the last ten nights?', a: 'Make it easy to give every night with scheduled or automated giving, run a separate appeal for those nights, and remind donors about Laylat al-Qadr accurately and respectfully.' },
+      { q: 'How do we keep Ramadan donors giving after Eid?', a: 'Thank them quickly, show what their gift achieved, and invite them to a next step such as Qurbani or a small monthly gift while Ramadan is still fresh.' },
+    ],
+    metaTitle: 'Ramadan Fundraising Ideas for Charities: 15 That Work (2027) | Embark',
+    metaDescription: '15 Ramadan fundraising ideas for charities, from daily giving and Zakat help to the last ten nights and Eid, with a timeline for Ramadan 2027.',
+    author: 'Faisal Contractor, Founder & CEO', date: '2026-12-21',
+    keywords: ['ramadan fundraising ideas', 'ramadan appeal', 'ramadan campaign for charities', 'ramadan 2027 fundraising'],
+  },
 ];
