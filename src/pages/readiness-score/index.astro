@@ -176,9 +176,9 @@ const qs = [
     if (!d.name || !d.company || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { msg.textContent = 'Please add your name, company and a valid email.'; return; }
     msg.textContent = 'Sending...';
     try {
-      const r = await fetch('/.netlify/functions/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...d, need: 'My free Readiness Score', message: root.dataset.summary, started }) });
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...d, need: 'My free Readiness Score', message: root.dataset.summary, started }) });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) { form.innerHTML = '<div class="qz-form-h"><h3 class="h2">Thank you. Your scorecard is on its way.</h3><p class="muted">We will be in touch to suggest a time for the call.</p></div>'; }
+      if (r.ok && j.ok) { (window as any).embarkTrack?.('generate_lead', { form: 'readiness_score' }); form.innerHTML = '<div class="qz-form-h"><h3 class="h2">Thank you. Your scorecard is on its way.</h3><p class="muted">We will be in touch to suggest a time for the call.</p></div>'; }
       else msg.textContent = 'Sorry, that did not send. Please email prashant@embark.media and we will reply.';
     } catch { msg.textContent = 'Sorry, that did not send. Please email prashant@embark.media and we will reply.'; }
   });

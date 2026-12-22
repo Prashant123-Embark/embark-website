@@ -52,7 +52,7 @@ const gated = render(REPORT.gated);
           <p class="label">Keep reading</p>
           <h2 id="gate-h" class="h2">Read the full preview and get the report</h2>
           <p class="gate-lead">Tell us who you are and we will open the rest of this page now, then send you the GCC Brand Entry Report when it is published in {REPORT.status.replace('Launching ', '')}.</p>
-          <form class="gate-f" action="/.netlify/functions/contact" method="post" novalidate data-gate-form>
+          <form class="gate-f" action="/api/contact" method="post" novalidate data-gate-form>
             <div class="hp" aria-hidden="true"><label for="g-website">Leave this field empty</label><input id="g-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
             <input type="hidden" name="started" value="" data-started />
             <input type="hidden" name="need" value="The GCC Brand Entry Report" />

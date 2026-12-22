@@ -7,7 +7,7 @@
 const INBOX = 'prashant@embark.media';
 const MAX = { name: 120, email: 200, phone: 40, role: 120, linkedin: 300, note: 2000 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE = /^[0-9+()\- ]{6,40}$/;
+const PHONE = /^[0-9+().\- ]{6,40}$/;
 const LINKEDIN = /^https:\/\/([a-z]{2,3}\.)?(www\.)?linkedin\.com\/in\/[^\s/?#]+\/?(\?.*)?$/i;
 const CV_TYPES = {
   'application/pdf': 'pdf',

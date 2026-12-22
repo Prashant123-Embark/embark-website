@@ -7,7 +7,7 @@ const CONFIG={
   HERO_LOOP_SRC:'video/hero-loop.mp4',            // silent background loop in the hero; swap for a short clip of the final video
   CONTACT_EMAIL:'Prashant@embark.media',
   PRIVACY_URL:'/privacy-policy/',
-  LEAD_ENDPOINT:'/.netlify/functions/contact',                                 // form backend or CRM webhook; receives a JSON POST
+  LEAD_ENDPOINT:'/api/contact',                                 // form backend or CRM webhook; receives a JSON POST
   GTM_ID:'[INSERT GTM ID]'                          // events go to window.dataLayer either way
 };
 const isSet=v=>!!v&&!/^\[INSERT/.test(v);
@@ -19,7 +19,7 @@ const C=n=>'img/'+n+'.webp', T=n=>'img/'+n+'-t.webp';
 
 /* ---------- tracking ---------- */
 window.dataLayer=window.dataLayer||[];
-function track(event,props){window.dataLayer.push(Object.assign({event},props||{}))}
+function track(event,props){if(window.embarkTrack)window.embarkTrack(event,props);else window.dataLayer.push(Object.assign({event},props||{}))}
 if(isSet(CONFIG.GTM_ID)){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(CONFIG.GTM_ID);document.head.appendChild(s);window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-track]');if(t)track(t.dataset.track,{label:t.dataset.label||t.textContent.trim().slice(0,60)})});
 

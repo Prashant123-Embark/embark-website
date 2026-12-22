@@ -281,7 +281,7 @@
     const msg=['Embark+ platform demo request.','Business: '+data.business,data.website?'Website: '+data.website:'',data.create?'Looking to create: '+data.create:''].filter(Boolean).join('\n');
     const payload={name:data.name,company:data.business,email:data.email,phone:data.phone,need:'Embark+ platform demo',service:'Embark+ platform demo',origin_site:'embark-growth.com/embark-plus',origin_page:location.pathname,message:msg,started:String(XP_STARTED)};
     const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
-    try{const r=await fetch('/.netlify/functions/contact',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:ac.signal});
+    try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:ac.signal});
       if(r.status===404||r.status===405||r.status===503)return 'unconnected';
       if(!r.ok)throw new Error('http '+r.status)}finally{clearTimeout(t)}
     window.embarkTrack&&window.embarkTrack('form_submit_success',{form:'embark_plus_demo'});

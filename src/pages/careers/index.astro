@@ -72,7 +72,7 @@ const schema = CAREERS.roles.map(r => ({
         <p class="lead">No cover letter, no long forms. If there is a fit, someone from the team will contact you directly. Don't see your role? Choose "Open application" and tell us what you would bring.</p>
       </div>
       <div>
-        <form class="ap-f" action="/.netlify/functions/apply" method="post" enctype="multipart/form-data" novalidate data-apply-form data-email={SITE.email}>
+        <form class="ap-f" action="/api/apply" method="post" enctype="multipart/form-data" novalidate data-apply-form data-email={SITE.email}>
           <div class="hp" aria-hidden="true"><label for="a-website">Leave this field empty</label><input id="a-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
           <input type="hidden" name="started" value="" data-started />
           <div class="f"><label for="a-role">Role *</label>

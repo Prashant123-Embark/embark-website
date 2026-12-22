@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Static output: every page is pre-rendered HTML. The contact form posts to a
-// Netlify Function (netlify/functions/contact.mjs). See README for deployment.
+// Cloudflare Pages Functions at /api/contact and /api/apply.
 export default defineConfig({
   site: 'https://embark-growth.com',
   trailingSlash: 'always',

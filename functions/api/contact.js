@@ -7,7 +7,7 @@
 const INBOX = 'prashant@embark.media';
 const MAX = { name: 120, company: 160, email: 200, phone: 40, need: 80, message: 4000 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE = /^[0-9+()\- ]{6,40}$/;
+const PHONE = /^[0-9+().\- ]{6,40}$/;
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const html = (status, msg) => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Embark</title><body style="font-family:Arial,sans-serif;max-width:560px;margin:15vh auto;padding:0 20px"><h1>${msg}</h1><p><a href="/">Back to Embark</a></p></body>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
@@ -97,8 +97,8 @@ export async function onRequest(context) {
   if (!EMAIL.test(v.email)) errors.push('email');
   if (v.phone && !PHONE.test(v.phone)) errors.push('phone');
   if (!v.need) errors.push('need');
-  if (v.message.length < 20) errors.push('message');
   if (errors.length) return wantsJson ? json(422, { ok: false, error: 'invalid', fields: errors }) : html(422, 'Please go back and check the form.');
+  if (!v.message) v.message = '(No additional information)';
 
   const page = pageOf(request, d);
   const source = sourceOf(request, d);

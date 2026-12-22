@@ -8,7 +8,7 @@ interface Props { tone?: 'light' | 'dark'; id?: string }
 const { tone = 'light', id = 'af' } = Astro.props;
 ---
 <div class:list={['af', `af--${tone}`]}>
-  <form class="af-f white" action="/.netlify/functions/contact" method="post" novalidate data-af>
+  <form class="af-f white" action="/api/contact" method="post" novalidate data-af>
     <div class="hp" aria-hidden="true"><label for={`${id}-website`}>Leave this field empty</label><input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" /></div>
     <input type="hidden" name="started" value="" data-started />
     <input type="hidden" name="need" value={ASSESSMENT.name} />

@@ -80,7 +80,7 @@ const gtm = ANALYTICS.gtmId, ga = ANALYTICS.ga4Id;
   <script is:inline define:vars={{ gtm, ga }}>
     // Analytics loads only when an ID is configured AND the visitor has accepted analytics cookies.
     window.dataLayer = window.dataLayer || [];
-    window.embarkTrack = function (event, params) { window.dataLayer.push(Object.assign({ event }, params || {})); };
+    window.embarkTrack = function (event, params) { params = params || {}; window.dataLayer.push(Object.assign({ event }, params)); if (typeof window.gtag === 'function') window.gtag('event', event, params); };
     window.embarkLoadAnalytics = function () {
       if (window.__embarkAnalytics || (!gtm && !ga)) return; window.__embarkAnalytics = true;
       if (gtm) { window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm; document.head.appendChild(s); }

@@ -52,7 +52,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
           <p class="label">Chapters {locked[0].n} to {locked[locked.length - 1].n}</p>
           <h2 id="gate-h" class="h2">{PLAYBOOK.gateTitle}</h2>
           <p class="gate-lead">{PLAYBOOK.gateLead.replace('{n}', String(locked.length))}</p>
-          <form class="gate-f" action="/.netlify/functions/contact" method="post" novalidate data-gate-form>
+          <form class="gate-f" action="/api/contact" method="post" novalidate data-gate-form>
             <div class="hp" aria-hidden="true"><label for="p-website">Leave this field empty</label><input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
             <div class="gate-g">
               <div class="f"><label for="p-first">First name *</label><input id="p-first" name="first" type="text" autocomplete="given-name" required maxlength="60" /><p class="err" hidden>Please tell us your first name.</p></div>
