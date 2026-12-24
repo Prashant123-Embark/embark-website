@@ -5,7 +5,7 @@
 // If neither is configured the function returns 503 and the page shows an error,
 // so a visitor is never told their message was sent when it wasn't.
 
-const MAX = { name: 120, company: 160, email: 200, phone: 40, country: 80, need: 80, message: 4000, origin_site: 80, origin_page: 200, service: 120 };
+const MAX = { name: 120, company: 160, email: 200, phone: 40, country: 80, heard: 60, need: 80, message: 4000, origin_site: 80, origin_page: 200, service: 120 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^[0-9+()\- ]{6,40}$/;
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || 'https://embark-growth.com,https://www.embark-growth.com').split(',');
@@ -43,7 +43,7 @@ export default async (req) => {
   if (errors.length) return wantsJson ? json(422, { ok: false, error: 'invalid', fields: errors }) : html(422, 'Please go back and check the form.');
 
   const subject = `New enquiry: ${v.company} (${v.need})`;
-  const text = `Name: ${v.name}\nOrganisation: ${v.company}\nEmail: ${v.email}\nPhone or WhatsApp: ${v.phone || '-'}\nCountry: ${v.country || '-'}\nArea of interest: ${v.need}\nService: ${v.service || '-'}\nOriginating site: ${v.origin_site || '-'}\nPage: ${v.origin_page || '-'}\n\n${v.message || '(No additional information)'}`;
+  const text = `Name: ${v.name}\nOrganisation: ${v.company}\nEmail: ${v.email}\nPhone or WhatsApp: ${v.phone || '-'}\nCountry: ${v.country || '-'}\nHeard about us: ${v.heard || '-'}\nArea of interest: ${v.need}\nService: ${v.service || '-'}\nOriginating site: ${v.origin_site || '-'}\nPage: ${v.origin_page || '-'}\n\n${v.message || '(No additional information)'}`;
 
   try {
     if (process.env.RESEND_API_KEY && process.env.CONTACT_TO && process.env.CONTACT_FROM) {

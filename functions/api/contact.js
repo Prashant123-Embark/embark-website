@@ -5,7 +5,7 @@
 // verified in Resend. Nothing secret is stored in this file.
 
 const INBOX = 'prashant@embark.media';
-const MAX = { name: 120, company: 160, email: 200, phone: 40, need: 80, message: 4000 };
+const MAX = { name: 120, company: 160, email: 200, phone: 40, need: 80, country: 80, heard: 60, message: 4000 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^[0-9+().\- ]{6,40}$/;
 
@@ -103,7 +103,7 @@ export async function onRequest(context) {
   const page = pageOf(request, d);
   const source = sourceOf(request, d);
   const subject = `New enquiry: ${v.company} (${v.need})`;
-  const text = `Page: ${page || '-'}\nSource: ${source || '-'}\nName: ${v.name}\nEmail: ${v.email}\nCategory: ${v.need}\nCompany: ${v.company}\nPhone: ${v.phone || '-'}\n\n${v.message}`;
+  const text = `Page: ${page || '-'}\nSource: ${source || '-'}\nName: ${v.name}\nEmail: ${v.email}\nCategory: ${v.need}\nCompany: ${v.company}\nPhone: ${v.phone || '-'}\nCountry: ${v.country || '-'}\nHeard about us: ${v.heard || '-'}\n\n${v.message}`;
   const to = recipients(env.CONTACT_TO, INBOX);
 
   try {
