@@ -78,15 +78,18 @@ const gtm = ANALYTICS.gtmId, ga = ANALYTICS.ga4Id;
   </script>
   {ld.map(s => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <script is:inline define:vars={{ gtm, ga }}>
-    // Analytics loads only when an ID is configured AND the visitor has accepted analytics cookies.
+    // Google Consent Mode v2. The Google tag always loads, but analytics cookies stay off
+    // until the visitor clicks Accept. Before that, Google receives only cookieless pings
+    // (no identifiers), which it uses to estimate visits and leads it would otherwise miss.
+    // Advertising storage and ad personalisation are always denied.
     window.dataLayer = window.dataLayer || [];
-    window.embarkTrack = function (event, params) { params = params || {}; window.dataLayer.push(Object.assign({ event }, params)); if (typeof window.gtag === 'function') window.gtag('event', event, params); };
-    window.embarkLoadAnalytics = function () {
-      if (window.__embarkAnalytics || (!gtm && !ga)) return; window.__embarkAnalytics = true;
-      if (gtm) { window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm; document.head.appendChild(s); }
-      else if (ga) { var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga; document.head.appendChild(g); window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', ga); }
-    };
-    try { if ((gtm || ga) && localStorage.getItem('embark-consent') === 'granted') window.embarkLoadAnalytics(); } catch (e) {}
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    var granted = false; try { granted = localStorage.getItem('embark-consent') === 'granted'; } catch (e) {}
+    window.gtag('consent', 'default', { analytics_storage: granted ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+    window.embarkTrack = function (event, params) { params = params || {}; window.gtag('event', event, params); };
+    window.embarkConsent = function (ok) { window.gtag('consent', 'update', { analytics_storage: ok ? 'granted' : 'denied' }); };
+    if (gtm) { window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm; document.head.appendChild(s); }
+    else if (ga) { var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga; document.head.appendChild(g); window.gtag('js', new Date()); window.gtag('config', ga); }
   </script>
 </head>
 <body>
@@ -100,7 +103,7 @@ const gtm = ANALYTICS.gtmId, ga = ANALYTICS.ga4Id;
   <Footer />
   {(gtm || ga) && (
     <div class="consent" data-consent hidden role="region" aria-label="Cookie preferences">
-      <p>We use analytics cookies to understand how the site is used. They stay off unless you accept.</p>
+      <p>We use analytics cookies to understand how the site is used. They stay off unless you accept. Without them, Google Analytics only receives anonymous, cookieless signals. <a href="/privacy-policy/">Privacy Policy</a></p>
       <div class="btns"><button class="btn btn--sm" data-consent-accept>Accept</button><button class="btn btn--sm btn--ghost" data-consent-decline>Decline</button></div>
     </div>
   )}
@@ -114,15 +117,15 @@ const gtm = ANALYTICS.gtmId, ga = ANALYTICS.ga4Id;
       els.forEach(el => io.observe(el));
     } else els.forEach(el => el.classList.add('in'));
 
-    // CTA and outbound tracking hooks (pushed to dataLayer; nothing is sent without analytics consent).
+    // CTA and outbound tracking hooks (sent with Consent Mode: cookieless until the visitor accepts).
     document.addEventListener('click', (e) => {
       const a = (e.target as HTMLElement).closest('[data-track]') as HTMLElement | null;
       if (a) (window as any).embarkTrack?.(a.dataset.track, { location: a.dataset.trackLocation || location.pathname, href: a.getAttribute('href') });
-      // Phone, WhatsApp and file downloads are tracked everywhere without personal data (Implementation Brief action 32).
+      // Phone, WhatsApp, email links and file downloads are tracked everywhere without personal data (Implementation Brief action 32).
       const l = (e.target as HTMLElement).closest('a[href]') as HTMLAnchorElement | null;
       if (!l || l.hasAttribute('data-track')) return;
       const h = l.getAttribute('href') || '';
-      const ev = h.startsWith('tel:') ? 'phone_click' : /wa\.me|whatsapp/.test(h) ? 'whatsapp_click' : /\.pdf($|\?)/i.test(h) || l.hasAttribute('download') ? 'file_download' : '';
+      const ev = h.startsWith('tel:') ? 'phone_click' : h.startsWith('mailto:') ? 'email_click' : /wa\.me|whatsapp/.test(h) ? 'whatsapp_click' : /\.pdf($|\?)/i.test(h) || l.hasAttribute('download') ? 'file_download' : '';
       if (ev) (window as any).embarkTrack?.(ev, { location: location.pathname, file: ev === 'file_download' ? h.split('/').pop() : undefined });
     });
 
@@ -130,7 +133,7 @@ const gtm = ANALYTICS.gtmId, ga = ANALYTICS.ga4Id;
     if (c) {
       let v: string | null = null; try { v = localStorage.getItem('embark-consent'); } catch {}
       if (!v) c.hidden = false;
-      const set = (val: string) => { try { localStorage.setItem('embark-consent', val); } catch {} c.hidden = true; if (val === 'granted') (window as any).embarkLoadAnalytics?.(); };
+      const set = (val: string) => { try { localStorage.setItem('embark-consent', val); } catch {} c.hidden = true; (window as any).embarkConsent?.(val === 'granted'); };
       c.querySelector('[data-consent-accept]')?.addEventListener('click', () => set('granted'));
       c.querySelector('[data-consent-decline]')?.addEventListener('click', () => set('denied'));
     }
