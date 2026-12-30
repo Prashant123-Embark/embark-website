@@ -8,6 +8,171 @@ const CAP = (slug: string, label: string, text: string) => ({ label, href: `/cha
 
 export const CH_ARTICLES_PROBLEMS: CharityArticle[] = [
   {
+    "slug": "meta-ad-account-problems-charities",
+    "title": "Meta ad account restricted? What charities can do",
+    "dek": "Rejected appeals, blocked tracking, restricted ad accounts and lost Page access. What causes each on Facebook and Instagram, and what charities can do about it.",
+    "topic": "Donor growth performance",
+    "date": "2026-12-30",
+    "read": "7 min read",
+    "fluid": "l-fold-purple",
+    "metaTitle": "Meta or Facebook ad account restricted or disabled? Fixes for charities | Embark for Charities",
+    "metaDescription": "Charity ads flagged as social issues, donation tracking blocked, ad accounts restricted or disabled, Pages locked. Practical fixes for Facebook and Instagram, based on Meta's rules.",
+    "keypoints": [
+      "Appeals about refugees, health or conflict can count as social issue ads. Get authorised early, and know that Meta no longer runs these ads in the EU.",
+      "Meta can put a charity website in a restricted category, such as religion, nationality or personal hardship, which limits donation tracking. Check your category and measure outside Meta.",
+      "Most lockouts start with people: keep two current staff as full admins, with two-factor authentication, and never open a new account to get around a ban."
+    ],
+    "body": [
+      {
+        "t": "p",
+        "text": "An appeal is rejected two days before Ramadan. A donation campaign stops spending overnight. A Page admin leaves and takes access with them. We see charities run into these problems again and again. The fixes below apply to charity and nonprofit ads on Facebook and Instagram."
+      },
+      {
+        "t": "p",
+        "text": "Many of them trace back to a published Meta rule, and knowing which one you have hit is the first step to fixing it. Here are the four we see most often, and what to do about each."
+      },
+      {
+        "t": "h2",
+        "text": "1. Your appeal is flagged as a “social issue” ad"
+      },
+      {
+        "t": "p",
+        "text": "This is the one that catches humanitarian charities most. Meta treats an ad as a social issue ad if it is about a social issue where it runs. In the US, Meta’s published topic list includes civil and social rights, crime, economy, education, environmental politics, guns, health, immigration, political values and governance, and security and foreign policy."
+      },
+      {
+        "t": "p",
+        "text": "An emergency appeal for refugees, a health campaign or a message about a conflict can touch several of those topics at once. If the ad has no “Paid for by” disclaimer, Meta disapproves it. If it is already running, it can be flagged and pulled, then added to the Ad Library."
+      },
+      {
+        "t": "p",
+        "text": "What to do:"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Get authorised before you need it. Meta requires authorisation from advertisers based in, or targeting, the countries where its social issue rules apply. Complete it, and set up the “Paid for by” disclaimer every such ad must carry. Do this weeks before Ramadan or year-end, not the night before launch.",
+          "Know the EU rule. Since 6 October 2025, Meta no longer runs social issue, electoral or political ads in the EU at all, even with authorisation. For EU audiences, build the ad around the help you give, not the issue. Meta’s own examples of eligible ads include “Watch our film on life in a refugee camp”.",
+          "Appeal with a reason. If you think the flag is wrong, request a review from the rejected ad and say plainly why the ad is about the charity’s work, not a political position."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "2. Your donation tracking stopped working"
+      },
+      {
+        "t": "p",
+        "text": "Meta assigns categories to websites and can restrict the data it accepts from some of them. Meta’s help centre lists the restricted categories, which include health and wellness, religion, nationality (including refugee status), personal hardship and economic vulnerability. Many charity websites could fall into one or more of these. Meta can assign a category itself, and you cannot change a category that Meta has assigned, only ask for a review. According to the charity agencies Blue State and Torchbox, these restrictions began rolling out in January 2025."
+      },
+      {
+        "t": "p",
+        "text": "Blue State reported in January 2025 that on a restricted site, website audiences for retargeting stop working and several lower-funnel events are switched off. The Donate event still records that a donation happened, but no longer passes its value to Meta. Torchbox reports that, from September 2025, Meta also began blocking custom audiences and conversions built on sensitive data, such as health conditions or financial status."
+      },
+      {
+        "t": "p",
+        "text": "What to do:"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Check your category. In Events Manager, see which category your website has been given. If Meta assigned one that is wrong, ask Meta to review it, and you will be told the decision by email.",
+          "Move to the Donate event. Use Donate or a custom conversion, and check in Events Manager that it fires.",
+          "Measure outside Meta. Use reliable UTMs, GA4 and your CRM as the main record of what each campaign raised. If Meta cannot see donation values, its reporting cannot show what you raised.",
+          "Build audiences from your own data. Use supporter lists you have permission to use, and add more ways to capture data on your site.",
+          "Use on-platform formats. Blue State reports that in-platform lead and donation campaigns are not affected."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "3. Your ad account is restricted or disabled"
+      },
+      {
+        "t": "p",
+        "text": "When an account is restricted, check Account Quality in Meta Business Suite. It shows the reason and whether you can request a review."
+      },
+      {
+        "t": "p",
+        "text": "What to do:"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Read the reason first. Find out which ad or policy triggered the restriction before you appeal, and fix that cause.",
+          "Clear any unpaid balance. Pay anything outstanding before you appeal, and keep a second payment method on file.",
+          "Appeal once, clearly. Give the account ID and say what you have changed.",
+          "Do not open a new account to get around a ban. Meta’s policy bars attempts to create new business assets after earlier ones were restricted, and says advertisers who do this may face advertising restrictions."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "4. You are locked out of your Page or business portfolio"
+      },
+      {
+        "t": "p",
+        "text": "This one usually starts with people, not policy. A former staff member, a volunteer or an old agency is still the only full admin. Or an admin’s personal profile gets hacked, and every asset connected to it goes with it."
+      },
+      {
+        "t": "p",
+        "text": "What to do:"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Keep at least two full admins. Both should be current staff on your business portfolio.",
+          "Turn on two-factor authentication for every admin. Use an authenticator app.",
+          "Review access every quarter. Remove people and agencies who no longer work with you.",
+          "Verify the business. Make sure your charity’s legal name and address match your registration documents exactly.",
+          "If an account is hacked, start at facebook.com/hacked from the affected profile."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "Before your next campaign"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Authorisation for social issue ads is done for every country you target.",
+          "No social issue ads are aimed at EU audiences.",
+          "Your domain category in Events Manager is checked.",
+          "The Donate event fires, and UTMs feed GA4 and your CRM.",
+          "Two current staff are full admins, both with two-factor authentication.",
+          "Two payment methods are on file, with no unpaid balance.",
+          "Business verification details match your registration."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "How Embark can help"
+      },
+      {
+        "t": "p",
+        "text": "We work with charities on their paid and organic growth, and Meta accounts are part of that work every week. We add to your team, we don’t replace it. That means we can sort out access and authorisation, rebuild tracking around Meta’s data rules, and plan campaigns so Ramadan does not start with a rejected appeal."
+      },
+      {
+        "t": "p",
+        "text": "If your Meta accounts are holding your fundraising back, start with our free Charity Digital Audit and Growth Plan. We’ll look at your accounts, tracking and campaigns, and tell you what to fix first."
+      },
+      {
+        "t": "h2",
+        "text": "Sources"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Meta, Ads about social issues, elections or politics (transparency.meta.com)",
+          "Meta, Ending political, electoral and social issue advertising in the EU (about.fb.com, July 2025, updated 6 October 2025)",
+          "Meta, Evading enforcement (transparency.meta.com)",
+          "Meta, Prohibiting social issue, electoral and political ads in the EU (advertiser notice, 2025)",
+          "Social Media Today, Meta outlines political ad restrictions (US topic list)",
+          "Meta, About data source categories in Meta Events Manager (Meta Business Help Centre)",
+          "Blue State, New year, new Meta data sharing challenges",
+          "Torchbox, Meta advertising changes for charities"
+        ]
+      }
+    ],
+    "next": { "label": "Get your free audit and growth plan", "href": "/charity/assessment/", "text": "Our free Charity Digital Audit and Growth Plan looks at your accounts, tracking and campaigns." }
+  },
+  {
     "slug": "targeting-the-untargetable",
     "title": "Targeting the untargetable",
     "dek": "Most ad platforms do not give you a Muslim tick-box. Here is how Islamic charities reach Muslim donors at scale through behaviour, media and creative.",
