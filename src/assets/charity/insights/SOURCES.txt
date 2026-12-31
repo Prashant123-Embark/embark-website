@@ -17,3 +17,12 @@ donor-value-beyond-first-donation: https://images.unsplash.com/photo-15822137821
 relationships-beyond-seasonal-giving: https://images.unsplash.com/photo-1727475805926-b731fa90dee3
 year-round-charity-marketing-calendar: https://images.unsplash.com/photo-1542810634-71277d95dcbb
 annual-digital-growth-plan: https://images.unsplash.com/photo-1710093072218-0024b8391475
+meta-ad-account-problems-charities: https://images.unsplash.com/photo-1516321318423-f06f85e504b3
+agency-results-dont-match-your-dashboard: https://images.unsplash.com/photo-1531538606174-0f90ff5dce83
+donor-database-segmentation: https://images.unsplash.com/photo-1573167243872-43c6433b9d40
+why-charity-ad-costs-keep-rising: https://images.unsplash.com/photo-1543269865-0a740d43b90c
+targeting-the-untargetable: https://images.unsplash.com/photo-1694286068611-d0c24cbc2cd5
+ramadan-donor-retention-after-eid: https://images.unsplash.com/photo-1710092784814-4a6f158913b8
+impact-donors-never-see: https://images.unsplash.com/photo-1783028104792-8506735c0383
+zakat-policy-transparency: https://images.unsplash.com/photo-1593113616828-6f22bca04804
+zakat-sadaqah-ramadan-search: https://images.unsplash.com/photo-1790597038266-331053593165
