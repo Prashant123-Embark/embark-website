@@ -8,7 +8,7 @@ const schema = CAREERS.roles.map(r => ({
   '@context': 'https://schema.org', '@type': 'JobPosting', title: r.title, description: `${r.summary} ${r.do} ${r.bring.join(' ')}`,
   datePosted: '2026-12-11', employmentType: 'FULL_TIME', directApply: true,
   hiringOrganization: { '@id': 'https://embark-growth.com/#organization' },
-  jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' } },
+  jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', streetAddress: 'Office 1102-1103, Bay View Tower, Business Bay', addressLocality: 'Dubai', addressRegion: 'Dubai', addressCountry: 'AE' } },
 }));
 ---
 <Base title="Careers | Embark Growth Partners" description="Work at Embark in Dubai: who we are, why we exist, our mission and the roles we are hiring for. Apply with your CV and LinkedIn profile." crumbs={crumbs} schema={schema}>
